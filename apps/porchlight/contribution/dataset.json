@@ -1,37 +1,42 @@
 {
   "schema_version": "pale.dataset.v1",
-  "dataset_id": "porchlight-smoke",
+  "dataset_id": "porchlight-evaluation-okafor",
   "version": "1.0.0",
-  "description": "Synthetic smoke history of one family account (steady weeks, June 2027) for reproducible acceptance checks; the default fixture of the package. Two more smoke seeds in fixtures/smoke/ come from the same generator. They are not a benchmark task and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31). The evaluation dataset for that window is declared separately, one dataset.json per seed, under datasets/evaluation/ (see datasets/evaluation/manifest.json).",
+  "description": "Synthetic evaluation history of one family account (Adaeze Okafor-Lindgren, daughter and representative for Ezekiel Okafor, with Hollowbrook Home Companions), part of the Porchlight evaluation dataset that covers 2025-01-01 through 2026-12-31. One seed per App instance. Not a benchmark task.",
   "record_source_ids": [
-    "authored"
+    "generated"
   ],
   "sources": [
     {
-      "source_id": "authored",
+      "source_id": "generated",
       "kind": "synthetic",
-      "description": "Invented family members, clients, caregivers, an invented home-care agency and invented payers, with .example addresses. No scraping and no copied text; public pages of home-care software were read for plausibility only. The rules are illustrative and describe no real agency, payer or law.",
+      "description": "Invented family members, clients, caregivers, agencies and payers, with .example addresses. A hand-written account outline is turned into a dated timeline by a seeded generator and replayed through the App handlers. No scraping, no collected data, no copied text. The rules are illustrative and describe no real agency, payer or law.",
       "uri": null,
       "license": "MIT",
       "usage": "permitted",
       "collection": null,
       "generation": {
-        "method": "scripted replay of a hand-authored history through the App handlers",
-        "tool": "apps/porchlight/scripts/generate-fixtures.cjs",
+        "method": "seeded timeline generation (mulberry32) replayed through the App handlers",
+        "tool": "apps/porchlight/scripts/generate-dataset.cjs",
         "tool_version": "1.0.0",
-        "seed": null,
+        "seed": 20250101,
         "parameters": {
-          "clock": "2027-06-07T08:00:00-05:00",
-          "time_zone": "America/Chicago"
+          "account": "okafor",
+          "account_index": 0,
+          "window_from": "2025-01-01",
+          "window_to": "2026-12-31",
+          "state_as_of": "2026-12-28T08:00:00-06:00",
+          "agency_time_zone": "America/Chicago",
+          "counting_zone": "America/Chicago"
         }
       }
     }
   ],
   "transformations": [
-    "Records produced by the App handlers at authored virtual times; IDs from the App counters and the authored events."
+    "Records produced by the App handlers at generated virtual times; weekly visits written as published by the agency; actions after the seed clock are dropped."
   ],
   "expected_counts": {
-    "records": 50,
+    "records": 1253,
     "assets": 0
   },
   "quality_policy": {
@@ -42,6 +47,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Automated checks do not replace human review of realism, variation and reuse permissions."
+    "notes": "Automated checks do not replace human review of realism, variation and name collisions with real people, agencies or payers."
   }
 }

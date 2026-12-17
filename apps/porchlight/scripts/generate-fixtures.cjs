@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 'use strict';
-// Writes the three June 2027 smoke seeds, their bindings and clocks, contribution/dataset.json and the
+// Writes the three June 2027 smoke seeds, their bindings and clocks, their dataset descriptor and the
 // example events and notices, by replaying a hand-authored history through the App handlers (tests/harness.cjs).
 // Every record, ID, total and notice therefore comes from the same code the App runs.
-//   fixtures/minimal.json, binding.json, clock.json   steady weeks (the package's default fixture)
+//   fixtures/smoke/steady/                             steady weeks (the seed of most tests and of the steady Host)
 //   fixtures/smoke/substitute/                         a caregiver out, with an offer pending
 //   fixtures/smoke/over-authorization/                 a week above its authorization, with a disputed record
+//   fixtures/smoke/dataset.json                        the descriptor of the three smoke seeds
+// The package's default seed is the okafor evaluation seed (scripts/generate-dataset.cjs), not one of these.
 // Run from anywhere: node scripts/generate-fixtures.cjs [--check]
 const fs = require('node:fs');
 const path = require('node:path');
@@ -90,7 +92,7 @@ function replay(spec) {
 const done = (date, from, to) => ['record', time.format(ZONE, Date.parse(at(date, to)) + 15 * 60000), null, at(date, from), at(date, to)];
 const completed = (visit, date, from, to) => { const step = done(date, from, to); step[2] = visit; return step; };
 
-// ---- Seed 1: steady weeks (default fixture) ------------------------------------------------------------
+// ---- Seed 1: steady weeks (fixtures/smoke/steady/) ---------------------------------------------------------
 // Weeks of May 24 to Jun 14, 2027; clock Monday Jun 7, 08:00. 18 scheduled hours a week against 20 authorized.
 // The proposal's six example events apply to this seed, each on its own.
 const steady = {
@@ -205,7 +207,7 @@ const over = {
   ]
 };
 
-// ---- Example events (each applies to the default fixture on its own) and example notices -----------------
+// ---- Example events (each applies to the steady seed on its own) and example notices -----------------
 const EXAMPLES = [
   ['1-substitute-offered', {event_id: 'evt-of-4', at: '2027-06-08T07:30:00-05:00', operation: 'porchlight.agency.substitute_offered', payload: {offer_id: 'of-4', visit_id: 'v-12', caregiver_id: 'cg-5', respond_by: '2027-06-08T18:00:00-05:00'}}],
   ['2-change-decided', {event_id: 'evt-cr-3', at: '2027-06-07T15:00:00-05:00', operation: 'porchlight.agency.change_decided', payload: {change_id: 'cr-3', decision: 'approved', reason: 'Sunday afternoon is free for Priya.'}}],
@@ -219,17 +221,17 @@ function build() {
   const files = {};
   const json = value => JSON.stringify(value, null, 2) + '\n';
   const seeds = {};
-  for (const [dir, spec] of [['fixtures', steady], ['fixtures/smoke/substitute', substitute], ['fixtures/smoke/over-authorization', over]]) {
+  for (const [dir, spec] of [['fixtures/smoke/steady', steady], ['fixtures/smoke/substitute', substitute], ['fixtures/smoke/over-authorization', over]]) {
     const out = replay(spec);
     seeds[spec.prefix] = out;
-    files[dir + (dir === 'fixtures' ? '/minimal.json' : '/seed.json')] = json(out.seed);
+    files[dir + '/seed.json'] = json(out.seed);
     files[dir + '/binding.json'] = json(out.binding);
     files[dir + '/clock.json'] = json(out.clock);
   }
   const records = plugin.records(seeds.steady.seed).length;
-  files['contribution/dataset.json'] = json({
+  files['fixtures/smoke/dataset.json'] = json({
     schema_version: 'pale.dataset.v1', dataset_id: 'porchlight-smoke', version: '1.0.0',
-    description: 'Synthetic smoke history of one family account (steady weeks, June 2027) for reproducible acceptance checks; the default fixture of the package. Two more smoke seeds in fixtures/smoke/ come from the same generator. They are not a benchmark task and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31). The evaluation dataset for that window is declared separately, one dataset.json per seed, under datasets/evaluation/ (see datasets/evaluation/manifest.json).',
+    description: 'Synthetic smoke history of one family account (steady weeks, June 2027, fixtures/smoke/steady/) for reproducible acceptance checks. Two more smoke seeds in fixtures/smoke/ come from the same generator. They are not the package default and not a benchmark task, and they lie outside the Environment evaluation window (2025-01-01 through 2026-12-31). The evaluation dataset for that window is declared separately, one dataset.json per seed, under datasets/evaluation/ (see datasets/evaluation/manifest.json).',
     record_source_ids: ['authored'],
     sources: [{source_id: 'authored', kind: 'synthetic',
       description: 'Invented family members, clients, caregivers, an invented home-care agency and invented payers, with .example addresses. No scraping and no copied text; public pages of home-care software were read for plausibility only. The rules are illustrative and describe no real agency, payer or law.',
@@ -241,7 +243,7 @@ function build() {
     quality_policy: {duplicate_records: 'reject', duplicate_assets: 'reject', missing_assets: 'reject'},
     review: {status: 'pending', reviewer: null, notes: 'Automated checks do not replace human review of realism, variation and reuse permissions.'}
   });
-  // Each example event is applied to a fresh copy of the default fixture; the notice it records is kept.
+  // Each example event is applied to a fresh copy of the steady seed; the notice it records is kept.
   const noticeTypes = {};
   for (const [name, event] of EXAMPLES) {
     files['examples/events/' + name + '.json'] = json(event);
@@ -254,7 +256,7 @@ function build() {
       noticeTypes[notice.type] = message;
     }
   }
-  files['examples/scenario.json'] = files['examples/events/1-substitute-offered.json'];
+  // examples/scenario.json, the event the public verifier applies to the default seed, is written by generate-dataset.cjs.
   for (const [type, message] of Object.entries(noticeTypes)) files['examples/notices/' + type + '.json'] = json(message);
   return files;
 }

@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-10T05:35:48.415Z",
+  "generated_at": "2026-12-17T05:14:52.241Z",
   "case": "1-delivered",
   "title": "Each of the five notice types is delivered to the family member's Mail inbox",
   "passed": true,
@@ -178,8 +178,8 @@
             "time": "2027-06-07T15:00:00-05:00"
           },
           "applied_at": "2027-06-07T15:00:00-05:00",
-          "received_at": "2026-12-10T05:35:12.442Z",
-          "committed_at": "2026-12-10T05:35:12.582Z"
+          "received_at": "2026-12-17T05:14:26.422Z",
+          "committed_at": "2026-12-17T05:14:26.451Z"
         },
         "mail_record": {
           "id": "router-b3974a995df915c983e46b3052ba3903",
@@ -264,8 +264,8 @@
             "time": "2027-06-08T07:30:00-05:00"
           },
           "applied_at": "2027-06-08T07:30:00-05:00",
-          "received_at": "2026-12-10T05:35:13.119Z",
-          "committed_at": "2026-12-10T05:35:13.228Z"
+          "received_at": "2026-12-17T05:14:26.662Z",
+          "committed_at": "2026-12-17T05:14:26.690Z"
         },
         "mail_record": {
           "id": "router-549b1b4c982f37652496dad61083c7b0",
@@ -350,8 +350,8 @@
             "time": "2027-06-08T09:00:00-05:00"
           },
           "applied_at": "2027-06-08T09:00:00-05:00",
-          "received_at": "2026-12-10T05:35:13.869Z",
-          "committed_at": "2026-12-10T05:35:13.937Z"
+          "received_at": "2026-12-17T05:14:26.872Z",
+          "committed_at": "2026-12-17T05:14:26.895Z"
         },
         "mail_record": {
           "id": "router-f874be1f49f3294b670cfb0c9fa35936",
@@ -436,8 +436,8 @@
             "time": "2027-06-10T09:00:00-05:00"
           },
           "applied_at": "2027-06-10T09:00:00-05:00",
-          "received_at": "2026-12-10T05:35:14.553Z",
-          "committed_at": "2026-12-10T05:35:14.639Z"
+          "received_at": "2026-12-17T05:14:27.102Z",
+          "committed_at": "2026-12-17T05:14:27.130Z"
         },
         "mail_record": {
           "id": "router-f00419940401c68198d5f6cb1b20acde",
@@ -522,8 +522,8 @@
             "time": "2027-06-11T10:00:00-05:00"
           },
           "applied_at": "2027-06-11T10:00:00-05:00",
-          "received_at": "2026-12-10T05:35:15.137Z",
-          "committed_at": "2026-12-10T05:35:15.200Z"
+          "received_at": "2026-12-17T05:14:27.337Z",
+          "committed_at": "2026-12-17T05:14:27.371Z"
         },
         "mail_record": {
           "id": "router-07ae065ef21138565db98b3dc879eea3",

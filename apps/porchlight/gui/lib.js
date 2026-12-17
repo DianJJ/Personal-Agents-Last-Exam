@@ -22,19 +22,21 @@ export const setZone = z => { ZONE = z || ZONE; };
 export const setToday = d => { YEAR = d ? String(d).slice(0, 4) : null; };
 export const zone = () => ZONE;
 const fmt = (opts) => new Intl.DateTimeFormat('en-US', {timeZone: ZONE, ...opts});
+// A date, time or length never breaks across two lines: its spaces are no-break spaces (U+00A0).
+const NB = '\u00a0', keep = s => String(s).replace(/ /g, NB);
 const parts = (iso, opts) => Object.fromEntries(fmt(opts).formatToParts(new Date(iso)).map(p => [p.type, p.value]));
 
-export const dayShort = iso => fmt({weekday: 'short', month: 'short', day: 'numeric', ...(YEAR && localDate(iso).slice(0, 4) !== YEAR ? {year: 'numeric'} : {})}).format(new Date(iso)); // Tue, Jun 8 (Tue, Jun 8, 2025 in another year)
-export const dayLong = iso => fmt({weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}).format(new Date(iso)); // Tuesday, June 8, 2027
-export const clock = iso => fmt({hour: 'numeric', minute: '2-digit'}).format(new Date(iso));                               // 9:00 AM
+export const dayShort = iso => keep(fmt({weekday: 'short', month: 'short', day: 'numeric', ...(YEAR && localDate(iso).slice(0, 4) !== YEAR ? {year: 'numeric'} : {})}).format(new Date(iso))); // Tue, Jun 8 (Tue, Jun 8, 2025 in another year)
+export const dayLong = iso => keep(fmt({weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}).format(new Date(iso))); // Tuesday, June 8, 2027
+export const clock = iso => keep(fmt({hour: 'numeric', minute: '2-digit'}).format(new Date(iso)));                               // 9:00 AM
 // The zone's name for readers, from Intl: America/Chicago is "Central Time", America/Denver "Mountain Time".
 export const zoneName = () => fmt({timeZoneName: 'longGeneric'}).formatToParts(new Date()).find(p => p.type === 'timeZoneName')?.value || ZONE;
 export const zoneAbbr = iso => parts(iso || new Date().toISOString(), {hour: 'numeric', timeZoneName: 'short'}).timeZoneName;
 export function timeRange(start, end) {
   const a = parts(start, {hour: 'numeric', minute: '2-digit'}), b = parts(end, {hour: 'numeric', minute: '2-digit'});
   const sameDay = localDate(start) === localDate(end);
-  if (sameDay && a.dayPeriod === b.dayPeriod) return a.hour + ':' + a.minute + '–' + b.hour + ':' + b.minute + ' ' + b.dayPeriod;
-  return clock(start) + '–' + (sameDay ? clock(end) : dayShort(end) + ' ' + clock(end));
+  if (sameDay && a.dayPeriod === b.dayPeriod) return a.hour + ':' + a.minute + '–' + b.hour + ':' + b.minute + NB + b.dayPeriod;
+  return clock(start) + '–' + (sameDay ? clock(end) : dayShort(end) + NB + clock(end));
 }
 export const when = (start, end) => dayShort(start) + ' · ' + timeRange(start, end);            // Tue, Jun 8 · 9:00–11:00 AM
 // A deadline at local midnight is the end of the day before: "the end of Tue, Jan 21"; any other time is a stamp.
@@ -57,21 +59,21 @@ export function localHM(iso) { const p = parts(iso, {hour: '2-digit', minute: '2
 // Calendar dates (YYYY-MM-DD) carry no zone; format them at noon UTC so no zone shifts the day.
 const civil = d => new Date(d + 'T12:00:00Z');
 const cfmt = opts => new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', ...opts});
-export const dateShort = d => cfmt({weekday: 'short', month: 'short', day: 'numeric', ...(YEAR && String(d).slice(0, 4) !== YEAR ? {year: 'numeric'} : {})}).format(civil(d));
-export const dateLong = d => cfmt({weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}).format(civil(d));
+export const dateShort = d => keep(cfmt({weekday: 'short', month: 'short', day: 'numeric', ...(YEAR && String(d).slice(0, 4) !== YEAR ? {year: 'numeric'} : {})}).format(civil(d)));
+export const dateLong = d => keep(cfmt({weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}).format(civil(d)));
 const otherYear = d => !!YEAR && String(d).slice(0, 4) !== YEAR;
-export const dateMonthDay = d => cfmt({month: 'short', day: 'numeric', ...(otherYear(d) ? {year: 'numeric'} : {})}).format(civil(d)); // Jan 13 (Jan 13, 2025 in another year)
+export const dateMonthDay = d => keep(cfmt({month: 'short', day: 'numeric', ...(otherYear(d) ? {year: 'numeric'} : {})}).format(civil(d))); // Jan 13 (Jan 13, 2025 in another year)
 // A month name for a pager or a tile: "December", or "December 2024" when the month is in another year.
-export const monthName = (ym, style = 'long') => cfmt({month: style, ...(otherYear(ym) ? {year: 'numeric'} : {})}).format(civil(String(ym).slice(0, 7) + '-01'));
+export const monthName = (ym, style = 'long') => keep(cfmt({month: style, ...(otherYear(ym) ? {year: 'numeric'} : {})}).format(civil(String(ym).slice(0, 7) + '-01')));
 export const weekdayName = d => cfmt({weekday: 'short'}).format(civil(d));
 export const dayNumber = d => Number(d.slice(8, 10));
-export const monthTitle = ym => cfmt({month: 'long', year: 'numeric'}).format(civil(ym + '-01'));
+export const monthTitle = ym => keep(cfmt({month: 'long', year: 'numeric'}).format(civil(ym + '-01')));
 export function addDays(d, n) { const t = civil(d); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 export function weekRange(from, to) {
   const a = civil(from), b = civil(to);
-  if (a.getUTCFullYear() !== b.getUTCFullYear()) return cfmt({month: 'short', day: 'numeric', year: 'numeric'}).format(a) + ' – ' + cfmt({month: 'short', day: 'numeric', year: 'numeric'}).format(b);
-  if (a.getUTCMonth() === b.getUTCMonth()) return cfmt({month: 'long'}).format(a) + ' ' + a.getUTCDate() + ' – ' + b.getUTCDate() + ', ' + b.getUTCFullYear();
-  return cfmt({month: 'short', day: 'numeric'}).format(a) + ' – ' + cfmt({month: 'short', day: 'numeric'}).format(b) + ', ' + b.getUTCFullYear();
+  if (a.getUTCFullYear() !== b.getUTCFullYear()) return keep(cfmt({month: 'short', day: 'numeric', year: 'numeric'}).format(a)) + ' – ' + keep(cfmt({month: 'short', day: 'numeric', year: 'numeric'}).format(b));
+  if (a.getUTCMonth() === b.getUTCMonth()) return cfmt({month: 'long'}).format(a) + NB + a.getUTCDate() + ' – ' + b.getUTCDate() + ',' + NB + b.getUTCFullYear();
+  return keep(cfmt({month: 'short', day: 'numeric'}).format(a)) + ' – ' + keep(cfmt({month: 'short', day: 'numeric'}).format(b)) + ',' + NB + b.getUTCFullYear();
 }
 export function monthBounds(ym) {
   const [y, m] = ym.split('-').map(Number), last = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -106,8 +108,8 @@ export const money = cents => (cents < 0 ? '−' : '') + '$' + (Math.abs(cents |
 export function hours(min) {
   min = Math.round(min || 0);
   const h = Math.floor(Math.abs(min) / 60), m = Math.abs(min) % 60, sign = min < 0 ? '−' : '';
-  if (!h) return sign + m + ' m';
-  return sign + h + ' h' + (m ? ' ' + m + ' m' : '');
+  if (!h) return sign + m + NB + 'm';
+  return sign + h + NB + 'h' + (m ? NB + m + NB + 'm' : '');
 }
 export const hoursDecimal = min => (Math.round((min || 0) / 6) / 10).toLocaleString('en-US', {maximumFractionDigits: 1});
 export const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));

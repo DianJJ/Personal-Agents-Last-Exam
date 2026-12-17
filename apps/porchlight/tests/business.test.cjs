@@ -41,7 +41,15 @@ test('package declares the 19 tools and six events of the approved design', () =
   assert.deepEqual(contribution.messaging.publishes, [{channel: 'channel.email', schema_id: 'urn:pale:email-message:2', schema_ref: 'schemas/router-message.schema.json',
     status: 'implemented', event_type: 'org.pale.mail.notification.v1', payload_schema_id: 'urn:pale:email-payload:1'}]);
   assert.deepEqual(require('../contribution/assets.catalog.json').assets, []);
-  assert.equal(require('../contribution/dataset.json').expected_counts.records, plugin.records(SEED).length);
+  // The package's default seed is an evaluation seed inside the dataset window, not a smoke fixture.
+  const app = require('../app.json'), evaluation = require('../datasets/evaluation/manifest.json');
+  assert.equal(app.fixtures.seed, 'datasets/evaluation/okafor/seed.json');
+  assert.equal(app.fixtures.binding, 'datasets/evaluation/okafor/binding.json');
+  assert.equal(require('../fixtures/clock.json').initial_time, evaluation.state_as_of);
+  assert.equal(require('../porchlight.registry.json').initial_time, evaluation.state_as_of, 'the Web Host registry starts at the default seed\'s clock');
+  assert.equal(require('../contribution/dataset.json').dataset_id, 'porchlight-evaluation-okafor');
+  assert.equal(require('../contribution/dataset.json').expected_counts.records, plugin.records(require('../' + app.fixtures.seed)).length);
+  assert.equal(require('../fixtures/smoke/dataset.json').expected_counts.records, plugin.records(SEED).length);
 });
 test('generated tools, schemas and fixtures match their generators', () => {
   execFileSync(process.execPath, [path.join(root, 'scripts/generate-contracts.cjs'), '--check'], {encoding: 'utf8'});
@@ -92,8 +100,8 @@ test('the three smoke seeds load, and together hold every stored and derived sta
   const rules = require('../src/rules.cjs');
   const seen = {visit: new Set(), change: new Set(), offer: new Set(), record: new Set(), dispute: new Set()};
   let visits = 0;
-  for (const dir of ['fixtures', 'fixtures/smoke/substitute', 'fixtures/smoke/over-authorization']) {
-    const seed = require(path.join(root, dir, dir === 'fixtures' ? 'minimal.json' : 'seed.json'));
+  for (const dir of ['fixtures/smoke/steady', 'fixtures/smoke/substitute', 'fixtures/smoke/over-authorization']) {
+    const seed = require(path.join(root, dir, 'seed.json'));
     const f = fixture({seed, binding: require(path.join(root, dir, 'binding.json')), now: require(path.join(root, dir, 'clock.json')).initial_time});
     const data = f.data;
     visits += data.visits.length;
@@ -462,7 +470,7 @@ test('outbound: notices are stable CloudEvents in Mail\'s wire format, five type
 });
 
 // ---- Events and their rejections ---------------------------------------------------------------------
-test('each example event is valid, commits on the default fixture and records the expected effect', () => {
+test('each example event is valid, commits on the steady smoke seed and records the expected effect', () => {
   const effects = {
     '1-substitute-offered': f => f.call('porchlight.visit.get', {id: 'v-12'}).visit.status === 'awaiting_substitute',
     '2-change-decided': f => f.call('porchlight.visit.get', {id: 'v-14'}).visit.start === '2027-06-13T13:00:00-05:00',
@@ -482,7 +490,12 @@ test('each example event is valid, commits on the default fixture and records th
     assert.equal(f.event(event).duplicate, true, 'the same event again is a duplicate');
     rejects(f, () => f.event({...event, at: '2099-01-01T00:00:00Z'}), 'idempotency_conflict');
   }
-  assert.deepEqual(require('../examples/scenario.json'), exampleEvent('1-substitute-offered'));
+  // examples/scenario.json is the event the public verifier applies to the package's default seed (app.json).
+  const app = require('../app.json'), scenario = require('../examples/scenario.json');
+  const onDefault = fixture({seed: require('../' + app.fixtures.seed), binding: require('../' + app.fixtures.binding), now: require('../fixtures/clock.json').initial_time});
+  assert.equal(scenario.operation, 'porchlight.agency.substitute_offered');
+  assert.equal(onDefault.event(scenario).status, 'committed');
+  assert.equal(onDefault.data.offers.find(o => o.id === scenario.payload.offer_id).status, 'pending');
 });
 test('rejected events: every "Rejected when" of the design, with nothing changed', () => {
   const f = steady();

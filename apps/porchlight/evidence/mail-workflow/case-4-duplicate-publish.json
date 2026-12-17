@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-10T05:35:48.415Z",
+  "generated_at": "2026-12-17T05:14:52.241Z",
   "case": "4-duplicate-publish",
   "title": "A repeated publish returns the first receipt and delivers once",
   "passed": true,
@@ -49,8 +49,8 @@
         "time": "2027-06-07T15:00:00-05:00"
       },
       "applied_at": "2027-06-07T15:00:00-05:00",
-      "received_at": "2026-12-10T05:35:26.780Z",
-      "committed_at": "2026-12-10T05:35:26.858Z"
+      "received_at": "2026-12-17T05:14:36.282Z",
+      "committed_at": "2026-12-17T05:14:36.323Z"
     },
     "retry_same_request_id": {
       "status": "committed",
@@ -71,8 +71,8 @@
         "time": "2027-06-07T15:00:00-05:00"
       },
       "applied_at": "2027-06-07T15:00:00-05:00",
-      "received_at": "2026-12-10T05:35:26.780Z",
-      "committed_at": "2026-12-10T05:35:26.858Z"
+      "received_at": "2026-12-17T05:14:36.282Z",
+      "committed_at": "2026-12-17T05:14:36.323Z"
     },
     "retry_new_request_id": {
       "status": "committed",
@@ -93,11 +93,11 @@
         "time": "2027-06-07T15:00:00-05:00"
       },
       "applied_at": "2027-06-07T15:00:00-05:00",
-      "received_at": "2026-12-10T05:35:26.780Z",
-      "committed_at": "2026-12-10T05:35:26.858Z"
+      "received_at": "2026-12-17T05:14:36.282Z",
+      "committed_at": "2026-12-17T05:14:36.323Z"
     },
     "changed_content": {
-      "received_at": "2026-12-10T05:35:27.563Z",
+      "received_at": "2026-12-17T05:14:36.779Z",
       "status": "rejected",
       "code": "idempotency_conflict"
     },

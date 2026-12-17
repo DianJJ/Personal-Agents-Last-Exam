@@ -5,15 +5,15 @@ const {fixture} = require('./harness.cjs');
 const time = require('../src/time.cjs');
 
 const ZONE = 'America/Chicago';
-const SEED = require('../fixtures/minimal.json');
-const BINDING = require('../fixtures/binding.json');
-const CLOCK = require('../fixtures/clock.json').initial_time;
+const SEED = require('../fixtures/smoke/steady/seed.json');
+const BINDING = require('../fixtures/smoke/steady/binding.json');
+const CLOCK = require('../fixtures/smoke/steady/clock.json').initial_time;
 const seedCopy = () => structuredClone(SEED);
 const at = (date, hhmm) => time.format(ZONE, time.atLocal(ZONE, date, hhmm));
 let counter = 0;
 const ev = (when, operation, payload) => ({event_id: 'test-evt-' + (++counter), at: when, operation: 'porchlight.' + operation, payload});
 
-// The default fixture (steady weeks, clock Monday Jun 7 2027 08:00 Chicago), optionally changed first.
+// The steady smoke seed (fixtures/smoke/steady/: steady weeks, clock Monday Jun 7 2027 08:00 Chicago), optionally changed first.
 function steady({role, now, change} = {}) {
   const seed = seedCopy();
   if (role) seed.account.role = role;

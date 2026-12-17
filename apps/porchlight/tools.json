@@ -1341,6 +1341,16 @@
               "minimum": 0,
               "maximum": 100000000
             },
+            "private_pay_agreed_cents": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            "private_pay_not_agreed_cents": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000000
+            },
             "amount_due_cents": {
               "type": "integer",
               "minimum": 0,
@@ -1753,6 +1763,8 @@
             "late_cancellation_fee_minutes",
             "late_cancellation_fees_cents",
             "private_pay_cents",
+            "private_pay_agreed_cents",
+            "private_pay_not_agreed_cents",
             "amount_due_cents",
             "time_zone",
             "hourly_rate_cents",

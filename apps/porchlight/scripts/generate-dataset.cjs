@@ -22,6 +22,10 @@
 //
 // Everything is invented: people, the agencies, the payers and all texts. All addresses use .example domains.
 //
+// The okafor seed is also the package's default seed (app.json fixtures.seed and fixtures.binding point at it), so this
+// script writes its dataset descriptor and asset catalog to contribution/ and its clock to fixtures/clock.json, where
+// the runtime and the contribution declaration look for them. The copies are byte-identical to the seed's own files.
+//
 //   node scripts/generate-dataset.cjs           rewrite datasets/evaluation/<account>/ and manifest.json
 //   node scripts/generate-dataset.cjs --check   regenerate in memory and compare byte for byte with the files
 const fs = require('node:fs');
@@ -41,6 +45,8 @@ const TOOL_VERSION = '1.0.0';
 const DATASET_VERSION = '1.0.0';
 const CLOCK = '2026-12-28T08:00:00-06:00';
 const CLOCK_MS = Date.parse(CLOCK);
+// The package's default seed (app.json): its descriptor, catalog and clock are also written to contribution/ and fixtures/.
+const DEFAULT_SLUG = 'okafor';
 const MINUTE = 60000, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
 const MAX_LOAD_BYTES = 1800 * 1024;   // Core's MCP server refuses a request line above 2 MiB
 
@@ -686,6 +692,30 @@ function verify(built) {
   return {visits: visits.length, perMonth, dated: all.length};
 }
 
+// The incoming event the public verifier applies to the package's default seed (examples/scenario.json): the agency
+// offers a substitute for the first scheduled visit that starts at least a day after the seed clock. The substitute is
+// the caregiver, other than the visit's own and not marked do_not_send, with the most visits in the four weeks before
+// the clock; the family answers by 15 hours before the visit. The event is applied here, on a copy of the seed, and
+// must commit.
+function scenarioEvent({seed, binding}) {
+  const visit = seed.visits.filter(v => v.status === 'scheduled' && Date.parse(v.start) >= CLOCK_MS + DAY)
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
+  const recent = new Map();
+  for (const v of seed.visits) {
+    if (v.caregiver_id && Date.parse(v.start) < CLOCK_MS && Date.parse(v.start) >= CLOCK_MS - 28 * DAY) recent.set(v.caregiver_id, (recent.get(v.caregiver_id) || 0) + 1);
+  }
+  const substitute = seed.caregivers.filter(c => c.id !== visit.caregiver_id && c.mark !== 'do_not_send' && recent.has(c.id))
+    .sort((a, b) => recent.get(b.id) - recent.get(a.id) || a.id.localeCompare(b.id))[0];
+  const offerId = 'of-' + (Math.max(0, ...seed.offers.map(o => Number(o.id.slice(3)))) + 1);
+  const zone = seed.agency.time_zone, fmt = ms => time.format(zone, ms);
+  const event = {event_id: 'evt-' + offerId, at: fmt(CLOCK_MS + 30 * MINUTE), operation: 'porchlight.agency.substitute_offered',
+    payload: {offer_id: offerId, visit_id: visit.id, caregiver_id: substitute.id, respond_by: fmt(Date.parse(visit.start) - 15 * HOUR)}};
+  const {fixture} = require('../tests/harness.cjs');
+  const f = fixture({seed: structuredClone(seed), binding: structuredClone(binding), now: CLOCK});
+  assert.equal(f.event(event).status, 'committed', 'examples/scenario.json does not commit on the default seed');
+  return event;
+}
+
 function main() {
   const built = ACCOUNTS.map(build), summary = verify(built), outputs = new Map();
   for (const {account, files} of built) for (const [name, bytes] of files) outputs.set(account.slug + '/' + name, bytes);
@@ -702,6 +732,13 @@ function main() {
     }))
   }, null, 2) + '\n'));
 
+  // The package default (see the header): copies of the default seed's descriptor, catalog and clock.
+  const defaultFiles = built.find(b => b.account.slug === DEFAULT_SLUG).files, pkgRoot = path.resolve(__dirname, '..');
+  const pkgOutputs = new Map([['contribution/dataset.json', defaultFiles.get('dataset.json')],
+    ['contribution/assets.catalog.json', defaultFiles.get('catalog.json')], ['fixtures/clock.json', defaultFiles.get('clock.json')]]);
+
+  pkgOutputs.set('examples/scenario.json', Buffer.from(JSON.stringify(scenarioEvent(built.find(b => b.account.slug === DEFAULT_SLUG)), null, 2) + '\n'));
+
   const seedDirs = ACCOUNTS.map(a => a.slug);
   if (process.argv.includes('--check')) {
     const problems = [];
@@ -710,12 +747,17 @@ function main() {
       if (!fs.existsSync(file)) problems.push('missing: ' + name);
       else if (!fs.readFileSync(file).equals(bytes)) problems.push('differs: ' + name);
     }
+    for (const [name, bytes] of pkgOutputs) {
+      const file = path.join(pkgRoot, name);
+      if (!fs.existsSync(file)) problems.push('missing: ' + name);
+      else if (!fs.readFileSync(file).equals(bytes)) problems.push('differs: ' + name);
+    }
     for (const slug of seedDirs) {
       const dir = path.join(lib.DATASET_DIR, slug);
       for (const name of fs.existsSync(dir) ? fs.readdirSync(dir) : []) if (!outputs.has(slug + '/' + name)) problems.push('not generated: ' + slug + '/' + name);
     }
     if (problems.length) { console.error(problems.join('\n')); console.error('Dataset check FAILED: ' + problems.length + ' file(s) differ from the generator output.'); process.exitCode = 1; return; }
-    console.log('Dataset check passed: ' + outputs.size + ' files are byte-identical to the generator output (seed ' + SEED + ').');
+    console.log('Dataset check passed: ' + (outputs.size + pkgOutputs.size) + ' files are byte-identical to the generator output (seed ' + SEED + ').');
     return;
   }
   for (const slug of seedDirs) fs.rmSync(path.join(lib.DATASET_DIR, slug), {recursive: true, force: true});
@@ -724,6 +766,7 @@ function main() {
     fs.mkdirSync(path.dirname(file), {recursive: true});
     fs.writeFileSync(file, bytes);
   }
+  for (const [name, bytes] of pkgOutputs) fs.writeFileSync(path.join(pkgRoot, name), bytes);
   for (const {account, counts, seed, loadBytes} of built) {
     console.log(account.slug + ': ' + seed.visits.length + ' visits, ' + counts.records + ' records (' + lib.datedRecords(seed).length + ' dated), load_seed request ' + loadBytes + ' bytes');
   }

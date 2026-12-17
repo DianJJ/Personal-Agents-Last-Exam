@@ -7,7 +7,8 @@
 //
 // Ignored: generated_at everywhere, and the router's and Mail's wall-clock stamps (committed_at, wall_time,
 // processed_at, received_at) wherever they are not part of a Mail record. Inside a Mail record, received_at is
-// the virtual clock and is compared. Everything else, including notice IDs, event IDs, hashes and the list of
+// the virtual clock and is compared. Also ignored: versions.node, the Node version the evidence was recorded with, which
+// is kept as a record of the author's run and differs on any other Node. Everything else, including notice IDs, event IDs, hashes and the list of
 // checks, must be equal. The scratch directory is created under the system temporary directory (TMPDIR).
 const fs = require('node:fs');
 const os = require('node:os');
@@ -24,6 +25,7 @@ function diff(a, b, at, out) {
   if (a && typeof a === 'object') {
     for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
       if (WALL_CLOCK.has(key) && !(key === 'received_at' && VIRTUAL_INSIDE.some(name => at.includes('/' + name)))) continue;
+      if (key === 'node' && at.endsWith('/versions')) continue;
       diff(a[key], b[key], at + '/' + key, out);
     }
     return;

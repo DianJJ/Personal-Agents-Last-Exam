@@ -23,10 +23,10 @@ const output = new Map(tools.map(t => [t.name, compile(t.outputSchema, root)]));
 const fail = (code, message) => { throw Object.assign(new Error(message), {code}); };
 
 function fixture({seed, binding, now, logging = false} = {}) {
-  let data = structuredClone(seed || require('../fixtures/minimal.json'));
+  let data = structuredClone(seed || require('../fixtures/smoke/steady/seed.json'));
   const logs = [];
-  const ctx = {app_id: 'porchlight', run_id: 'local', role: 'agent', virtual_now: now || require('../fixtures/clock.json').initial_time,
-    binding: structuredClone(binding || require('../fixtures/binding.json'))};
+  const ctx = {app_id: 'porchlight', run_id: 'local', role: 'agent', virtual_now: now || require('../fixtures/smoke/steady/clock.json').initial_time,
+    binding: structuredClone(binding || require('../fixtures/smoke/steady/binding.json'))};
   if (logging) ctx.log = (step, details = {}) => logs.push({step, details: structuredClone(details)});
   function validate(value) {
     if (!seedValid(value)) fail('invalid_seed', 'Data does not match schemas/seed.schema.json');

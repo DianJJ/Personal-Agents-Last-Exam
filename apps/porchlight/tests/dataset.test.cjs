@@ -47,6 +47,21 @@ test('the coverage report covers every month of 2025-01 .. 2026-12 with the prom
   for (const [kind, tally] of Object.entries(coverage.statuses_at_clock)) for (const [status, n] of Object.entries(tally)) assert.ok(n >= 1, kind + ' ' + status);
 });
 
+test('each week\'s charges add up: agreed and not-agreed private pay are priced separately and with the fees make the amount due', () => {
+  let weeks = 0, notAgreed = 0;
+  for (const reported of coverage.seeds) {
+    const seed = lib.loadSeed(reported.slug);
+    for (const week of reported.weeks) {
+      const t = rules.weekTotals(seed.data, week.week_start, coverage.state_as_of), rate = seed.data.agency.hourly_rate_cents;
+      assert.equal(t.private_pay_agreed_cents, rules.amountCents(t.private_pay_agreed_minutes, rate), reported.slug + ' ' + week.week_start);
+      assert.equal(t.private_pay_not_agreed_cents, rules.amountCents(t.private_pay_not_agreed_minutes, rate), reported.slug + ' ' + week.week_start);
+      assert.equal(t.private_pay_agreed_cents + t.private_pay_not_agreed_cents + t.late_cancellation_fees_cents, t.amount_due_cents, reported.slug + ' ' + week.week_start);
+      weeks++; if (t.private_pay_not_agreed_minutes) notAgreed++;
+    }
+  }
+  assert.ok(weeks > 300 && notAgreed > 0, weeks + ' weeks, ' + notAgreed + ' with not-agreed time');
+});
+
 test('the seeds keep the App\'s rules: they validate, store no derived status and reproduce their weekly totals', () => {
   const plugin = require('../plugin.cjs');
   for (const reported of coverage.seeds) {

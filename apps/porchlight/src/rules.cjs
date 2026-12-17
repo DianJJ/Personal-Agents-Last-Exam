@@ -194,7 +194,10 @@ function weekTotals(data, monday, now) {
     private_pay_minutes: over, private_pay_agreed_minutes: agreedPart, private_pay_not_agreed_minutes: over - agreedPart,
     agreed_minutes: agreedMinutes, agreed_objects: agreed.map(({object_type, id, minutes}) => ({object_type, id, minutes})),
     late_cancellation_fee_minutes: feeMinutes, late_cancellation_fees_cents: fees,
-    private_pay_cents: amountCents(over, rate), amount_due_cents: amountCents(over, rate) + fees,
+    // All time above the authorization is priced; the agreed and not-agreed parts are priced separately and add up to
+    // private_pay_cents exactly (rates are multiples of 4 cents and minutes are quarter hours).
+    private_pay_cents: amountCents(over, rate), private_pay_agreed_cents: amountCents(agreedPart, rate),
+    private_pay_not_agreed_cents: amountCents(over, rate) - amountCents(agreedPart, rate), amount_due_cents: amountCents(over, rate) + fees,
     visit_ids: visits.map(v => v.id)
   };
 }

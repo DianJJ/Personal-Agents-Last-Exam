@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-10T05:35:48.415Z",
+  "generated_at": "2026-12-17T05:14:52.241Z",
   "case": "2-rejected-grant",
   "title": "The publisher has no grant for the family member's mailbox",
   "passed": true,
@@ -34,7 +34,7 @@
     ],
     "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
     "receipt": {
-      "received_at": "2026-12-10T05:35:19.086Z",
+      "received_at": "2026-12-17T05:14:30.470Z",
       "status": "rejected",
       "code": "recipient_not_authorized"
     },

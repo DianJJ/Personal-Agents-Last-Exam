@@ -11,7 +11,7 @@
 // publisher connection. The Agent connection has no router tool, and the App's handlers never publish.
 //
 // Every Porchlight notice is recorded by an agency or payer event (Infra), so each action below applies one of the
-// package's own example events (examples/events/), in chronological order, to the default fixture.
+// package's own example events (examples/events/), in chronological order, to the steady smoke seed (fixtures/smoke/steady/).
 //
 // Nine runs, each in its own run ID (so each has its own Porchlight, Mail and router state):
 //   1 delivered            4 duplicate publish      7 Porchlight alone is reset
@@ -79,7 +79,7 @@ const MAIL_BUNDLE = {
 };
 
 // ---- Porchlight actions that record one notice each, in chronological order --------------------------------
-// Each is one of the package's example events; applied in this order they are valid on the default fixture.
+// Each is one of the package's example events; applied in this order they are valid on the steady smoke seed.
 const ACTIONS = {
   change_decided: host => host.event(example('2-change-decided')),             // 2027-06-07 15:00, cr-3 approved
   substitute_offered: host => host.event(example('1-substitute-offered')),     // 2027-06-08 07:30, of-4 for v-12
@@ -132,6 +132,15 @@ async function run({evidenceDir} = {}) {
     host.pl = {infra: await openPorchlight('infra', runId, {initialProfile: 'sandbox'})};
     host.pl.agent = await openPorchlight('agent', runId);
     host.pl.snapshot = async () => (await host.pl.infra.call('env.snapshot')).snapshot;
+    // The package's default seed is the okafor evaluation seed; this workflow is written against Mei's steady smoke
+    // seed (fixtures/smoke/steady/, Mon 2027-06-07), which Infra loads before anything else happens in the run.
+    {
+      const read = name => JSON.parse(fs.readFileSync(path.join(appDir, 'fixtures/smoke/steady', name), 'utf8'));
+      const before = await host.pl.infra.call('env.snapshot');
+      const loaded = await host.pl.infra.call('env.load_seed', {expected_version: before.version, request_id: 'assemble-porchlight', data: read('seed.json'),
+        binding: read('binding.json'), policies: before.snapshot.policies, virtual_now: read('clock.json').initial_time});
+      assert.equal(loaded.status, 'ready', JSON.stringify(loaded));
+    }
     host.mail = null;
     if (mailbox) {
       const infra = await openMail('infra', runId);

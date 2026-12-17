@@ -24,7 +24,9 @@ const wire = compile(require('../schemas/router-message.schema.json'), path.join
 const example = name => structuredClone(require('../examples/events/' + name + '.json'));
 
 // One prepared copy of the package and one run per test, each with its own Infra and Agent connections.
-async function session(t, {profile = 'sandbox'} = {}) {
+// A run on the public runtime. The package's default seed is the okafor evaluation seed; these tests are written
+// against the steady smoke seed, which is loaded through Infra (env.load_seed) before the test starts.
+async function session(t, {profile = 'sandbox', seed = 'fixtures/smoke/steady'} = {}) {
   const {prepare} = require(path.join(runtime, 'prepare.cjs')), {Client} = require(path.join(runtime, 'client.cjs'));
   const prepared = prepare(appDir), clients = [];
   const connect = async (role, options = {}) => {
@@ -35,6 +37,12 @@ async function session(t, {profile = 'sandbox'} = {}) {
   };
   t.after(async () => { await Promise.allSettled(clients.map(c => c.close())); prepared.cleanup(); });
   const infra = await connect('infra', {initialProfile: profile}), agent = await connect('agent');
+  if (seed) {
+    const read = name => JSON.parse(fs.readFileSync(path.join(appDir, seed, name), 'utf8')), start = await infra.call('env.snapshot');
+    const loaded = await infra.call('env.load_seed', {expected_version: start.version, request_id: 'load-' + seed, data: read('seed.json'),
+      binding: read('binding.json'), policies: start.snapshot.policies, virtual_now: read('clock.json').initial_time});
+    assert.equal(loaded.status, 'ready', seed + ': ' + loaded.message);
+  }
   let n = 0;
   const s = {infra, agent,
     state: async () => infra.call('env.snapshot'),
@@ -142,7 +150,7 @@ test('real Core: rejected events roll back data and clock; advance_time runs no 
 test('real Core: the three smoke seeds load with their binding and clock; a stored derived status is rejected', options, async t => {
   const s = await session(t);
   const policies = (await s.snapshot()).policies;
-  for (const [dir, file, account] of [['fixtures/smoke/substitute', 'seed.json', 'porchlight-joaquin'], ['fixtures/smoke/over-authorization', 'seed.json', 'porchlight-greta'], ['fixtures', 'minimal.json', 'porchlight-mei']]) {
+  for (const [dir, file, account] of [['fixtures/smoke/substitute', 'seed.json', 'porchlight-joaquin'], ['fixtures/smoke/over-authorization', 'seed.json', 'porchlight-greta'], ['fixtures/smoke/steady', 'seed.json', 'porchlight-mei']]) {
     const read = name => JSON.parse(fs.readFileSync(path.join(appDir, dir, name), 'utf8'));
     const loaded = await s.infra.call('env.load_seed', {expected_version: await s.version(), request_id: 'load-' + account, data: read(file), binding: read('binding.json'),
       policies, virtual_now: read('clock.json').initial_time});

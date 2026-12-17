@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-10T05:35:48.415Z",
+  "generated_at": "2026-12-17T05:14:52.241Z",
   "case": "6a-unknown-after-commit",
   "title": "Mail commits, the acknowledgement is lost: unknown result, run stopped, Mail holds the notice",
   "passed": true,
@@ -34,7 +34,7 @@
     "mechanism": "in-process router (runtime/messaging/src/router.cjs create), answer of the receiver's env.apply_event dropped after Mail persisted it; same method as runtime/messaging/tests/test_time_trace.cjs",
     "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
     "receipt": {
-      "received_at": "2026-12-10T05:35:33.095Z",
+      "received_at": "2026-12-17T05:14:41.796Z",
       "status": "unknown",
       "code": "receiver_unconfirmed",
       "run_id": "pl-mail-lost-ack",
@@ -61,10 +61,10 @@
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-07T15:00:00-05:00"
           },
-          "received_at": "2026-12-10T05:35:33.133Z",
+          "received_at": "2026-12-17T05:14:41.812Z",
           "virtual_received_at": "2027-06-07T15:00:00-05:00",
           "applied_at": "2027-06-07T15:00:00-05:00",
-          "processed_at": "2026-12-10T05:35:33.138Z"
+          "processed_at": "2026-12-17T05:14:41.816Z"
         }
       },
       "mail_records_for_notice": [
@@ -102,7 +102,7 @@
     },
     "capabilities_halted": true,
     "later_publish": {
-      "received_at": "2026-12-10T05:35:33.871Z",
+      "received_at": "2026-12-17T05:14:42.155Z",
       "status": "halted",
       "code": "run_halted",
       "stop_run": true
@@ -112,8 +112,8 @@
       {
         "seq": 1,
         "run_id": "pl-mail-lost-ack",
-        "received_at": "2026-12-10T05:35:33.095Z",
-        "wall_time": "2026-12-10T05:35:33.246Z",
+        "received_at": "2026-12-17T05:14:41.796Z",
+        "wall_time": "2026-12-17T05:14:41.828Z",
         "request_id": "publish:porchlight-607602f7b1589b26991e1adc16599f12",
         "cloud_event": {
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
@@ -122,7 +122,7 @@
           "time": "2027-06-07T15:00:00-05:00"
         },
         "result": {
-          "received_at": "2026-12-10T05:35:33.095Z",
+          "received_at": "2026-12-17T05:14:41.796Z",
           "status": "unknown",
           "code": "receiver_unconfirmed",
           "run_id": "pl-mail-lost-ack",
@@ -133,8 +133,8 @@
       {
         "seq": 2,
         "run_id": "pl-mail-lost-ack",
-        "received_at": "2026-12-10T05:35:33.871Z",
-        "wall_time": "2026-12-10T05:35:33.872Z",
+        "received_at": "2026-12-17T05:14:42.155Z",
+        "wall_time": "2026-12-17T05:14:42.155Z",
         "request_id": "after-halt:porchlight-607602f7b1589b26991e1adc16599f12",
         "cloud_event": {
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
@@ -143,7 +143,7 @@
           "time": "2027-06-07T15:00:00-05:00"
         },
         "result": {
-          "received_at": "2026-12-10T05:35:33.871Z",
+          "received_at": "2026-12-17T05:14:42.155Z",
           "status": "halted",
           "code": "run_halted",
           "stop_run": true

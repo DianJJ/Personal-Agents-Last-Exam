@@ -5,7 +5,7 @@ $ npm run dataset:check
 > @pale/app-porchlight@1.0.0 dataset:check
 > node scripts/generate-dataset.cjs --check
 
-Dataset check passed: 16 files are byte-identical to the generator output (seed 20250101).
+Dataset check passed: 20 files are byte-identical to the generator output (seed 20250101).
 [exit code 0]
 
 $ npm run dataset:report:check

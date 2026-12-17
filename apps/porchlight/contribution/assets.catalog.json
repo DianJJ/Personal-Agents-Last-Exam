@@ -1,6 +1,6 @@
 {
   "schema_version": "pale.asset-catalog.v1",
-  "catalog_id": "porchlight-assets",
+  "catalog_id": "porchlight-evaluation-okafor-assets",
   "app_id": "porchlight",
   "dataset_ref": "dataset.json",
   "assets": [],

@@ -4,8 +4,9 @@
 //
 //   node scripts/gui-host.cjs [--run RUN] [--profile sandbox|scenario] [--seed SEED] [--state-dir DIR] [--port PORT]
 //
-// SEED is one of: minimal (the package fixture, default), substitute, over-authorization (the smoke fixtures),
-// okafor, brandt, quintero (the evaluation seeds in datasets/evaluation/). A seed other than minimal is loaded
+// SEED is one of: okafor (default; the package's default seed, app.json), brandt, quintero (the evaluation seeds in
+// datasets/evaluation/), steady, substitute, over-authorization (the smoke seeds in fixtures/smoke/). A seed other than
+// okafor is loaded
 // through the Infra connection (env.load_seed) before the business listener starts, and only into a run that is
 // still at its first revision: an existing run is never reset or reloaded. State defaults to
 // <checkout>/.artifacts/porchlight-web/state. The Host prints its access link; stop it with Ctrl-C or SIGTERM.
@@ -21,10 +22,11 @@ function findRoot() {
   throw Error('The public runtime (runtime/web/server.cjs) was not found above this package; set PALE_RUNTIME_ROOT.');
 }
 const SEEDS = {
-  minimal: null,
+  okafor: null,
+  steady: {dir: 'fixtures/smoke/steady'},
   substitute: {dir: 'fixtures/smoke/substitute'},
   'over-authorization': {dir: 'fixtures/smoke/over-authorization'},
-  okafor: {dataset: 'okafor'}, brandt: {dataset: 'brandt'}, quintero: {dataset: 'quintero'}
+  brandt: {dataset: 'brandt'}, quintero: {dataset: 'quintero'}
 };
 const REGISTRY = path.join(appDir, 'porchlight.registry.json');
 
@@ -40,7 +42,7 @@ function seedPayload(name) {
 
 // Loads SEED into RUN through Infra when the run is new (revision 0 of its first epoch). Returns what it did.
 async function loadSeed({root, run, stateDir, profile, seed}) {
-  if (!seed || seed === 'minimal') return 'fixture';
+  if (!seed || seed === 'okafor') return 'fixture';
   const {Client} = require(path.join(root, 'runtime/client.cjs'));
   const infra = new Client('porchlight', 'infra', run, stateDir, 'porchlight-gui-launcher', {registry: REGISTRY, initialProfile: profile});
   try {
@@ -57,7 +59,7 @@ async function loadSeed({root, run, stateDir, profile, seed}) {
 
 async function start(options = {}) {
   const root = findRoot();
-  const run = options.run || 'porchlight-web', profile = options.profile || 'sandbox', seed = options.seed || 'minimal';
+  const run = options.run || 'porchlight-web', profile = options.profile || 'sandbox', seed = options.seed || 'okafor';
   if (!(seed in SEEDS)) throw Error('Unknown seed ' + seed + '; choose one of ' + Object.keys(SEEDS).join(', '));
   const stateDir = path.resolve(options.stateDir || path.join(root, '.artifacts/porchlight-web/state'));
   fs.mkdirSync(stateDir, {recursive: true});

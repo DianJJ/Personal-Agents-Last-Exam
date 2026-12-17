@@ -1,28 +1,38 @@
 // Porchlight family portal: session, Agent-tool transport, routing, page shell and dialogs.
 // Every value on screen comes from the App's Agent read tools at the moment the page is drawn; every change goes
 // through an Agent write tool with the version the page observed and a request ID that a retry reuses.
-import {el, setZone, setToday, dateLong, clock, zoneAbbr, zoneName, phone, avatar, ROLE, readable, hours} from './lib.js';
+import {el, setZone, setToday, dateLong, dateMonthDay, clock, hours, zoneAbbr, zoneName, phone, avatar, ROLE, readable, when, stamp, CHANGE_KIND} from './lib.js';
 import schedule from './pages/schedule.js';
 import visit from './pages/visit.js';
 import offers from './pages/offers.js';
 import hoursPage from './pages/hours.js';
 import caregivers from './pages/caregivers.js';
+import caregiverProfile from './pages/caregiver.js';
+import recipient from './pages/recipient.js';
 import policies from './pages/policies.js';
+import {requestChangePage, requestVisitPage} from './pages/request.js';
 
+// The family portal's pages. The side rail lists them in the order of the reference family portal (ShiftCare's
+// Timeline, Care Recipient Profile, Schedule, Staff, Shift Requests), followed by the agency's rules.
 const ROUTES = [
   {match: /^\/(?:schedule)?$/, page: schedule, nav: 'schedule'},
-  {match: /^\/visits\/([A-Za-z0-9_-]+)$/, page: visit, nav: 'schedule'},
+  {match: /^\/schedule\/new$/, page: requestVisitPage, nav: 'schedule', id: 'schedule-new'},
+  {match: /^\/visits\/([A-Za-z0-9_-]+)$/, page: visit, nav: 'schedule', id: 'schedule-visit'},
+  {match: /^\/visits\/([A-Za-z0-9_-]+)\/change$/, page: requestChangePage, nav: 'schedule', id: 'schedule-change'},
   {match: /^\/offers$/, page: offers, nav: 'offers'},
   {match: /^\/hours$/, page: hoursPage, nav: 'hours'},
   {match: /^\/caregivers$/, page: caregivers, nav: 'caregivers'},
+  {match: /^\/caregivers\/([A-Za-z0-9_-]+)$/, page: caregiverProfile, nav: 'caregivers', id: 'caregivers-profile'},
+  {match: /^\/recipient$/, page: recipient, nav: 'recipient'},
   {match: /^\/policies$/, page: policies, nav: 'policies'}
 ];
 const NAV = [
-  {id: 'schedule', label: 'Schedule', href: '/schedule'},
-  {id: 'offers', label: 'Substitute offers', href: '/offers'},
-  {id: 'hours', label: 'Hours & disputes', href: '/hours'},
-  {id: 'caregivers', label: 'Caregivers', href: '/caregivers'},
-  {id: 'policies', label: 'Care policies', href: '/policies'}
+  {id: 'hours', label: 'Hours & disputes', href: '/hours', icon: 'timeline'},
+  {id: 'recipient', label: 'Care recipient', href: '/recipient', icon: 'person'},
+  {id: 'schedule', label: 'Schedule', href: '/schedule', icon: 'calendar'},
+  {id: 'caregivers', label: 'Caregivers', href: '/caregivers', icon: 'team'},
+  {id: 'offers', label: 'Substitute offers', href: '/offers', icon: 'swap'},
+  {id: 'policies', label: 'Care policies', href: '/policies', icon: 'book'}
 ];
 
 // ---- Transport -----------------------------------------------------------------------------------
@@ -68,7 +78,7 @@ function makeContext(params, query) {
       ctx.version = result.version || ctx.version;
       return result;
     },
-    navigate, toast, confirmDialog, formDialog, refresh: () => render(),
+    navigate, toast, confirmDialog, formDialog, formPage, refresh: () => render(),
     denied: () => !tools.has('porchlight.visit.cancel') ? 'Your access in this session is view-only: you can read the portal but not make changes.' : null
   };
   return ctx;
@@ -81,6 +91,10 @@ function explain(error) {
   if (c === 'permission_denied') return 'Your access in this session does not allow this change.';
   if (c === 'session') return 'Your sign-in link has expired. Open the access link printed by the portal host.';
   if (c === 'host') return error.message;
+  // The tool's refusal above the authorization is worded for an agent ("Set accept_private_pay …"); say it for the form.
+  const over = c === 'over_authorization' && /week of (\d{4}-\d{2}-\d{2}) (\d+) minutes above its authorized (\d+) minutes.*?the other (\d+) minutes \(([^)]+)\)/.exec(error.message || '');
+  if (over) return 'This would put the week of ' + dateMonthDay(over[1]) + ' above its authorized ' + hours(Number(over[3])) + ' by ' + hours(Number(over[2])) +
+    ', counting requests still waiting. To send it, tick the agreement below; you would pay privately for ' + hours(Number(over[4])) + ' (' + over[5] + ').';
   return readable(error?.message || 'Something went wrong.');
 }
 
@@ -126,6 +140,43 @@ function formDialog({title, intro, body = [], confirmLabel = 'Confirm', danger =
   d.dialog.showModal();
   return d.dialog;
 }
+// A request form as a page of its own (the reference portal's "Request New Service" and "Update Service Details"):
+// a title row with Cancel and Send, then the form's card. Errors stay on the page; a stale version offers a reload.
+// On success the page goes to `after` and says `done`.
+const rows = list => list.filter(Boolean).map(x => el('div', {class: 'form-row'}, x));
+function formPage({title, crumb, intro, cardTitle, status, left = [], right = [], below = [], confirmLabel = 'Send request', cancelHref, onConfirm, done, after, testid}) {
+  const err = el('p', {class: 'form-error', role: 'alert', hidden: true, 'data-testid': 'form-error'});
+  const confirm = el('button', {type: 'submit', class: 'btn btn-primary', 'data-action': 'confirm'}, confirmLabel);
+  const form = el('form', {class: 'page page-form', novalidate: true, 'data-testid': testid || 'request-form'},
+    el('div', {class: 'page-head'},
+      el('div', {class: 'head-title'}, crumb || null, el('h1', {}, title), intro ? el('p', {class: 'head-note'}, intro) : null),
+      el('div', {class: 'head-actions'}, el('a', {href: cancelHref, 'data-link': true, class: 'btn btn-ghost', 'data-action': 'dismiss'}, 'Cancel'), confirm)),
+    err,
+    el('section', {class: 'card form-card'},
+      el('div', {class: 'card-head'}, el('h2', {}, cardTitle), status || null),
+      el('div', {class: 'field-box'}, el('div', {class: 'field-col'}, rows(left)), el('div', {class: 'field-col'}, rows(right)))),
+    below);
+  form.addEventListener('input', () => { if (err.dataset.code !== 'stale_version') err.hidden = true; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (e.submitter?.dataset.action === 'reload') return render();
+    err.hidden = true; confirm.disabled = true; confirm.classList.add('is-busy');
+    try {
+      const result = await onConfirm(form);
+      if (done) toast(typeof done === 'function' ? done(result) : done);
+      await navigate(typeof after === 'function' ? after(result) : after, {replace: true});
+    } catch (error) {
+      err.textContent = explain(error); err.hidden = false; err.dataset.code = error.code || 'error';
+      confirm.disabled = false; confirm.classList.remove('is-busy');
+      if (error.code === 'stale_version' && !form.querySelector('[data-action=reload]')) {
+        confirm.after(el('button', {type: 'submit', class: 'btn btn-primary', 'data-action': 'reload'}, 'Reload page'));
+        confirm.hidden = true;
+      }
+      err.scrollIntoView({block: 'center'});
+    }
+  });
+  return form;
+}
 function toast(text) {
   const region = document.querySelector('#toasts');
   region.replaceChildren();
@@ -136,39 +187,66 @@ function toast(text) {
 }
 
 // ---- Shell ---------------------------------------------------------------------------------------
-function header(ctx, navId, pendingOffers) {
-  const a = ctx.account, agency = a.agency, me = a.account, client = a.client;
-  return [
-    el('div', {class: 'utility'}, el('div', {class: 'wrap utility-row'},
-      el('span', {}, 'Care team ', el('a', {href: 'tel:' + agency.phone, class: 'quiet-link'}, phone(agency.phone)), ' · ', el('span', {}, agency.email)),
-      el('span', {class: 'utility-today', 'data-testid': 'today'}, 'Today is ' + dateLong(a.today) + ' · ' + clock(a.now) + ' ' + zoneAbbr(a.now)))),
-    el('header', {class: 'masthead'}, el('div', {class: 'wrap masthead-row'},
-      el('a', {href: '/schedule', class: 'brand', 'data-link': true},
-        el('img', {src: '/img/mark.png', alt: '', class: 'brand-mark', width: 40, height: 40}),
-        el('span', {class: 'brand-text'}, el('strong', {'data-testid': 'agency'}, agency.name), el('small', {}, 'Family Portal'))),
-      el('nav', {class: 'mainnav', 'aria-label': 'Portal'}, NAV.map(n => el('a', {href: n.href, 'data-link': true, 'data-nav': n.id, class: 'navlink' + (n.id === navId ? ' active' : ''), 'aria-current': n.id === navId ? 'page' : false},
-        n.label, n.id === 'offers' && pendingOffers ? el('span', {class: 'nav-badge', 'aria-label': pendingOffers + ' waiting'}, String(pendingOffers)) : null))),
-      el('div', {class: 'who', 'data-testid': 'signed-in'}, avatar({id: me.account_id, name: me.name}, 'sm'),
-        el('span', {class: 'who-text'}, el('strong', {}, me.name), el('small', {}, ROLE[me.role] || me.role))))),
-    el('div', {class: 'clientband'}, el('div', {class: 'wrap clientband-row'},
-      el('div', {class: 'client-id'}, avatar({id: client.person_id, name: client.name}, 'md'),
-        el('div', {}, el('span', {class: 'eyebrow'}, 'Care recipient'), el('strong', {class: 'client-name', 'data-testid': 'client'}, client.name), el('span', {class: 'muted'}, client.address))),
-      el('dl', {class: 'client-facts'},
-        el('div', {}, el('dt', {}, 'Your relationship'), el('dd', {}, cap(me.relationship) + ' · ' + (me.role === 'representative' ? 'Representative' : 'Scheduler'))),
-        el('div', {}, el('dt', {}, 'Payer'), el('dd', {}, a.authorization.payer)),
-        el('div', {}, el('dt', {}, 'Authorization'), el('dd', {}, a.authorization.current_weekly_minutes != null ? hours(a.authorization.current_weekly_minutes) + ' a week · ' + a.authorization.reference : 'None this week · ' + a.authorization.reference)))))];
+// The layout of the reference family portal: a side rail with the product name and the pages, a top bar with the
+// agency, the notifications bell and the signed-in family member, and the page below it.
+// Icons are PNG files drawn for this App (gui/img/icons); the portal shows no SVG.
+const icon = (name, size = 22) => el('img', {src: '/img/icons/' + name + '.png', alt: '', width: size, height: size, class: 'icon'});
+function rail(ctx, navId, pendingOffers) {
+  const ag = ctx.account.agency;
+  return el('aside', {class: 'rail', 'aria-label': 'Family Portal'}, el('div', {class: 'rail-inner'},
+    el('a', {href: '/schedule', class: 'brand', 'data-link': true},
+      el('img', {src: '/img/mark.png', alt: '', class: 'brand-mark', width: 40, height: 40}),
+      el('span', {class: 'brand-text'}, el('strong', {}, 'Porchlight'), el('small', {}, 'Family Portal'))),
+    el('nav', {class: 'mainnav', 'aria-label': 'Portal'}, NAV.map(n => el('a', {href: n.href, 'data-link': true, 'data-nav': n.id, class: 'navlink' + (n.id === navId ? ' active' : ''), 'aria-current': n.id === navId ? 'page' : false},
+      icon(n.icon), el('span', {class: 'navlabel'}, n.label), n.id === 'offers' && pendingOffers ? el('span', {class: 'nav-badge', 'aria-label': pendingOffers + ' waiting'}, String(pendingOffers)) : null))),
+    el('div', {class: 'rail-foot'},
+      el('p', {}, 'Care team ', el('a', {href: 'tel:' + ag.phone, class: 'quiet-link'}, phone(ag.phone))),
+      el('p', {class: 'rail-mail'}, ag.email),
+      el('p', {class: 'rail-fine'}, 'Family Portal by Porchlight. All people, places and records here are fictional.'))));
 }
-const cap = s => String(s || '').replace(/^./, c => c.toUpperCase());
+// Notifications: substitute offers waiting for an answer, and the agency's decisions on your requests in the last
+// seven days of the run's clock. The badge counts what needs your answer.
+function notifications(ctx, offers, changes) {
+  const now = Date.parse(ctx.account.now), week = 7 * 86400000;
+  const items = [
+    ...offers.map(o => ({at: o.created_at, id: 'offer-' + o.id, title: 'Substitute offered', text: o.caregiver.name + ' for ' + when(o.visit.start, o.visit.end),
+      sub: 'Answer by ' + stamp(o.respond_by), href: '/offers', link: 'Answer offer', tone: 'amber'})),
+    ...changes.filter(c => ['approved', 'declined'].includes(c.status) && c.decided_at && now - Date.parse(c.decided_at) <= week && Date.parse(c.decided_at) <= now)
+      .map(c => ({at: c.decided_at, id: 'change-' + c.id, title: 'Your ' + CHANGE_KIND[c.kind].toLowerCase() + ' request was ' + c.status,
+        text: when(c.start, c.end), sub: stamp(c.decided_at), href: '/visits/' + encodeURIComponent(c.result_visit_id || c.visit_id || ''), link: 'View visit',
+        tone: c.status === 'approved' ? 'green' : 'red', noLink: !(c.result_visit_id || c.visit_id)}))
+  ].sort((a, b) => b.at.localeCompare(a.at));
+  const panel = el('div', {class: 'notif-panel', id: 'notif-panel', role: 'region', 'aria-label': 'Notifications', hidden: true, 'data-testid': 'notifications'},
+    items.length ? el('ul', {class: 'notif-list'}, items.map(n => el('li', {class: 'notif tone-' + n.tone, 'data-notification': n.id},
+      el('strong', {}, n.title), el('span', {}, n.text), el('small', {class: 'muted'}, n.sub),
+      n.noLink ? null : el('a', {href: n.href, 'data-link': true, class: 'btn btn-small btn-ghost'}, n.link))))
+      : el('p', {class: 'notif-empty'}, 'No notifications at the moment'));
+  const bell = el('button', {type: 'button', class: 'bell', 'aria-label': offers.length ? 'Notifications, ' + offers.length + ' offer' + (offers.length > 1 ? 's' : '') + ' to answer' : 'Notifications', 'aria-expanded': 'false', 'aria-controls': 'notif-panel', 'data-testid': 'bell',
+    onclick: e => { e.stopPropagation(); const open = panel.hidden; panel.hidden = !open; bell.setAttribute('aria-expanded', String(open)); }},
+    icon('bell', 24), offers.length ? el('span', {class: 'bell-badge', 'data-testid': 'bell-count'}, String(offers.length)) : null);  // no badge at zero
+  return el('div', {class: 'bell-wrap'}, bell, panel);
+}
+document.addEventListener('click', e => {
+  const panel = document.getElementById('notif-panel');
+  if (panel && !panel.hidden && !e.target.closest('.bell-wrap, a')) { panel.hidden = true; document.querySelector('.bell')?.setAttribute('aria-expanded', 'false'); }
+});
+function topbar(ctx, offers, changes) {
+  const a = ctx.account, me = a.account;
+  return el('div', {class: 'topbar'},
+    el('div', {class: 'top-agency'}, el('strong', {'data-testid': 'agency'}, a.agency.name),
+      el('small', {'data-testid': 'today'}, 'Today is ' + dateLong(a.today) + ' · ' + clock(a.now) + ' ' + zoneAbbr(a.now))),
+    el('div', {class: 'top-right'}, notifications(ctx, offers, changes),
+      el('div', {class: 'who', 'data-testid': 'signed-in'}, avatar({id: me.account_id, name: me.name}, 'sm'),
+        el('span', {class: 'who-text'}, el('strong', {}, me.name),
+          el('small', {}, (ROLE[me.role] || me.role) + ' for ', el('span', {'data-testid': 'client'}, a.client.name))))));
+}
 function footer(ctx) {
-  const ag = ctx.account?.agency;
-  return el('footer', {class: 'site-foot'}, el('div', {class: 'wrap foot-grid'},
-    el('div', {class: 'foot-brand'}, el('img', {src: '/img/mark.png', alt: '', width: 32, height: 32}),
-      el('div', {}, el('strong', {}, ag ? ag.name : 'Porchlight'), el('p', {}, 'Questions about a visit or a bill? Call the care team at ' + (ag ? phone(ag.phone) : 'your agency') + ' or write to ' + (ag ? ag.email : 'your agency') + '.'))),
-    el('div', {}, el('h3', {}, 'Your care'), el('ul', {}, ...NAV.slice(0, 4).map(n => el('li', {}, el('a', {href: n.href, 'data-link': true}, n.label))))),
-    el('div', {}, el('h3', {}, 'Help'), el('ul', {}, el('li', {}, el('a', {href: '/policies', 'data-link': true}, 'Cancellation and change rules')),
-      el('li', {}, el('a', {href: '/policies#billing', 'data-link': true}, 'How hours are billed')), el('li', {}, el('a', {href: '/policies#roles', 'data-link': true}, 'Who can do what')))),
-    el('div', {class: 'foot-note'}, el('p', {}, 'Times are shown in the agency\'s time zone' + (ctx.account ? ', ' + zoneName() : '') + '.'),
-      el('p', {}, 'Family Portal by Porchlight. All people, places and records here are fictional.'))));
+  return el('footer', {class: 'site-foot'},
+    el('nav', {class: 'foot-links', 'aria-label': 'Help'},
+      el('a', {href: '/policies', 'data-link': true}, 'Cancellation and change rules'),
+      el('a', {href: '/policies#billing', 'data-link': true}, 'How hours are billed'),
+      el('a', {href: '/policies#roles', 'data-link': true}, 'Who can do what')),
+    el('p', {}, 'Times are shown in the agency\'s time zone' + (ctx.account ? ', ' + zoneName() : '') + '.'));
 }
 
 // ---- Router --------------------------------------------------------------------------------------
@@ -209,17 +287,17 @@ async function render() {
     const ctx = makeContext(params, query);
     const discovered = await request('/api/tools');
     tools = new Set(discovered.tools.map(t => t.name));
-    const [acc, open] = await ctx.read([['porchlight.account.get'], ['porchlight.offers.list', {status: 'pending'}]]);
+    const [acc, open, changes] = await ctx.read([['porchlight.account.get'], ['porchlight.offers.list', {status: 'pending'}], ['porchlight.changes.list']]);
     ctx.account = acc; setZone(acc.agency.time_zone); setToday(acc.today);
-    const view = route ? await route.page(ctx) : {title: 'Page not found', node: el('section', {class: 'wrap page'}, el('div', {class: 'empty big'},
+    const view = route ? await route.page(ctx) : {title: 'Page not found', node: el('section', {class: 'page'}, el('div', {class: 'empty big'},
       el('h1', {}, 'We could not find that page'), el('p', {}, 'The link may be out of date.'), el('a', {href: '/schedule', 'data-link': true, class: 'btn btn-primary'}, 'Go to the schedule')))};
     if (ticket !== renderTicket) return;
     document.title = view.title + ' · ' + acc.agency.name;
     const banner = ctx.denied();
-    root().replaceChildren(...[...header(ctx, route?.nav, open.items.length),
-      banner ? el('div', {class: 'viewonly', role: 'note', 'data-testid': 'view-only'}, el('div', {class: 'wrap'}, el('strong', {}, 'View only. '), banner)) : null,
-      el('main', {id: 'main', class: 'main', 'data-page': route ? route.nav + (path.startsWith('/visits/') ? '-visit' : '') : 'missing'}, view.node),
-      footer(ctx)].filter(Boolean));
+    root().replaceChildren(rail(ctx, route?.nav, open.items.length), el('div', {class: 'frame'}, ...[topbar(ctx, open.items, changes.items),
+      banner ? el('div', {class: 'viewonly', role: 'note', 'data-testid': 'view-only'}, el('strong', {}, 'View only. '), banner) : null,
+      el('main', {id: 'main', class: 'main', 'data-page': route ? route.id || route.nav : 'missing'}, view.node),
+      footer(ctx)].filter(Boolean)));
     if (location.hash.length > 1 && !location.hash.startsWith('#access=')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     else if (!history.state?.keepScroll) window.scrollTo(0, 0);
   } catch (error) {

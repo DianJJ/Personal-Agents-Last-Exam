@@ -1,12 +1,13 @@
 'use strict';
-// Runnable walkthrough without a host, on the default fixture (Monday Jun 7 2027, 08:00, America/Chicago).
+// Runnable walkthrough without a host, on the steady smoke seed (fixtures/smoke/steady/, Monday Jun 7 2027, 08:00,
+// America/Chicago).
 // The agency offers a substitute for Wednesday's visit who is marked "do not send"; the family declines,
 // the visit reads unfilled, and the family asks for a Sunday visit instead, which now fits the authorized hours.
 const assert = require('node:assert/strict');
 const {fixture} = require('../tests/harness.cjs');
 
 const f = fixture();
-f.event(require('./scenario.json'));
+f.event(require('./events/1-substitute-offered.json'));
 const offer = f.call('porchlight.offers.list').items[0];
 assert.equal(offer.caregiver.mark, 'do_not_send');
 const notice = f.call('porchlight.outbound').messages.at(-1);

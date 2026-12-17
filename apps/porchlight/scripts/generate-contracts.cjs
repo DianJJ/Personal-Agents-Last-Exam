@@ -135,8 +135,8 @@ const caregiverView = obj({...caregiver.properties, upcoming_visit_ids: arr(id, 
 const weekView = obj({week_start: date, week_end: date, authorized_minutes: minutes, counted_minutes: minutes, pending_change_minutes: int(-100000, 100000),
   projected_minutes: int(-100000, 100000), private_pay_minutes: minutes, private_pay_agreed_minutes: minutes, private_pay_not_agreed_minutes: minutes,
   agreed_minutes: minutes, agreed_objects: arr(obj({object_type: {enum: ['change', 'offer']}, id, minutes}), {maxItems: 200}),
-  late_cancellation_fee_minutes: minutes, late_cancellation_fees_cents: cents, private_pay_cents: cents, amount_due_cents: cents,
-  time_zone: timeZone, hourly_rate_cents: int(4, 100000), authorization_period_id: nullable(id), previous_week_start: date, next_week_start: date,
+  late_cancellation_fee_minutes: minutes, late_cancellation_fees_cents: cents, private_pay_cents: cents, private_pay_agreed_cents: cents, private_pay_not_agreed_cents: cents,
+  amount_due_cents: cents, time_zone: timeZone, hourly_rate_cents: int(4, 100000), authorization_period_id: nullable(id), previous_week_start: date, next_week_start: date,
   days: arr(obj({date, weekday: {enum: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']}, counted_minutes: minutes,
     visits: arr(visitView, {maxItems: 50})}), {minItems: 7, maxItems: 7})});
 const cloudEvent = JSON.parse(fs.readFileSync(path.join(root, 'schemas/router-message.schema.json'), 'utf8'));

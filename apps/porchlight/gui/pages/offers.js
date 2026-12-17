@@ -39,7 +39,7 @@ export default async function offersPage(ctx) {
           el('td', {}, stamp(o.created_at)),
           el('td', {}, chip(OFFER_STATUS, o.status), o.answered_at ? el('small', {class: 'muted block'}, 'Answered ' + stamp(o.answered_at)) : o.status === 'expired' ? el('small', {class: 'muted block'}, 'No answer by ' + stamp(o.respond_by)) : null))))));
 
-  return {title: 'Substitute offers', node: el('section', {class: 'wrap page'}, head, tabs, body)};
+  return {title: 'Substitute offers', node: el('section', {class: 'page'}, head, tabs, body)};
 }
 
 // The caregiver the visit had before the agency looked for a substitute.

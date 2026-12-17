@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-10T05:35:48.415Z",
+  "generated_at": "2026-12-17T05:14:52.241Z",
   "case": "7-porchlight-reset",
   "title": "Porchlight alone is reset: the notice committed in Mail is untouched, and the repeated notice is a duplicate",
   "passed": true,
@@ -40,7 +40,7 @@
     "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
     "first": {
       "porchlight_version": {
-        "epoch": 1,
+        "epoch": 2,
         "revision": 1
       },
       "event_id": "evt-cr-3",
@@ -65,19 +65,19 @@
           "time": "2027-06-07T15:00:00-05:00"
         },
         "applied_at": "2027-06-07T15:00:00-05:00",
-        "received_at": "2026-12-10T05:35:46.899Z",
-        "committed_at": "2026-12-10T05:35:46.986Z"
+        "received_at": "2026-12-17T05:14:51.831Z",
+        "committed_at": "2026-12-17T05:14:51.858Z"
       }
     },
     "porchlight_reset": {
       "status": "ready",
       "reset_scope": "porchlight",
       "version_before": {
-        "epoch": 1,
+        "epoch": 2,
         "revision": 1
       },
       "version_after": {
-        "epoch": 2,
+        "epoch": 3,
         "revision": 0
       },
       "notices_before": 8,
@@ -122,7 +122,7 @@
     },
     "repeated": {
       "porchlight_version": {
-        "epoch": 2,
+        "epoch": 3,
         "revision": 1
       },
       "event_id": "evt-cr-3",
@@ -149,8 +149,8 @@
           "time": "2027-06-07T15:00:00-05:00"
         },
         "applied_at": "2027-06-07T15:00:00-05:00",
-        "received_at": "2026-12-10T05:35:46.899Z",
-        "committed_at": "2026-12-10T05:35:46.986Z"
+        "received_at": "2026-12-17T05:14:51.831Z",
+        "committed_at": "2026-12-17T05:14:51.858Z"
       }
     },
     "mail_at_end": {

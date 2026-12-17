@@ -74,7 +74,7 @@ test('weekly hours: what counts, weeks outside the authorization, and authorizat
   ]};
   const table = [['2026-12-28', 0], ['2027-01-04', 1200], ['2027-06-07', 1200], ['2027-06-14', 960], ['2027-06-21', 960], ['2027-06-28', 0]];
   for (const [monday, minutes] of table) assert.equal(rules.authorizedMinutes(auth, monday), minutes, monday);
-  // Counted minutes by status (default fixture week of Jun 7 holds v-11..v-15 = 3+3+3+4+5 hours).
+  // Counted minutes by status (steady smoke seed, week of Jun 7 holds v-11..v-15 = 3+3+3+4+5 hours).
   const f = steady();
   const week = () => f.call('porchlight.week.get', {date: '2027-06-07'}).week.counted_minutes;
   assert.equal(week(), 1080);

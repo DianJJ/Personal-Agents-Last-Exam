@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-10T05:35:48.415Z",
+  "generated_at": "2026-12-17T05:14:52.241Z",
   "case": "6b-unknown-before-commit",
   "title": "The receiver answers env.snapshot and the answer is dropped before any delivery: unknown result, run stopped, no event ID, Mail unchanged",
   "passed": true,
@@ -31,7 +31,7 @@
     "mechanism": "in-process router; the receiver (Mail) answers the router's env.snapshot call and that answer is dropped, before any delivery",
     "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
     "receipt": {
-      "received_at": "2026-12-10T05:35:37.557Z",
+      "received_at": "2026-12-17T05:14:44.991Z",
       "status": "unknown",
       "code": "receiver_unconfirmed",
       "run_id": "pl-mail-lost-snapshot",
@@ -57,7 +57,7 @@
     },
     "capabilities_halted": true,
     "later_publish": {
-      "received_at": "2026-12-10T05:35:38.170Z",
+      "received_at": "2026-12-17T05:14:45.327Z",
       "status": "halted",
       "code": "run_halted",
       "stop_run": true

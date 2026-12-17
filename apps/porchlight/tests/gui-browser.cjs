@@ -28,8 +28,8 @@ const stateDir = path.join(outDir, 'browser-state-' + stamp);
 
 // One run per scenario. Each starts from its own seed and is only changed by the test.
 const SCENARIOS = [
-  {name: 'main', seed: 'minimal', profile: 'sandbox'},
-  {name: 'viewonly', seed: 'minimal', profile: 'scenario'},
+  {name: 'main', seed: 'steady', profile: 'sandbox'},
+  {name: 'viewonly', seed: 'steady', profile: 'scenario'},
   {name: 'substitute', seed: 'substitute', profile: 'sandbox'},
   {name: 'over', seed: 'over-authorization', profile: 'sandbox'},
   {name: 'okafor', seed: 'okafor', profile: 'sandbox'},

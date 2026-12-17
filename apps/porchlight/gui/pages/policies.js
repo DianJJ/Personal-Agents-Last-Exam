@@ -15,7 +15,7 @@ export default async function policiesPage(ctx) {
     p.rules.map(r => el('section', {class: 'policy', id: anchor(r.heading)}, el('h2', {}, r.heading), el('p', {}, readable(r.text, {minutes: false})))),
     el('section', {class: 'policy', id: 'roles'}, el('h2', {}, 'Who can do what'),
       el('dl', {class: 'roles'}, Object.entries(p.roles).map(([k, text]) => el('div', {}, el('dt', {}, k === 'representative' ? 'Authorized representative' : 'Scheduler'), el('dd', {}, text))))));
-  return {title: 'Care policies', node: el('section', {class: 'wrap page'},
+  return {title: 'Care policies', node: el('section', {class: 'page'},
     el('div', {class: 'page-head'}, el('div', {}, el('span', {class: 'eyebrow'}, p.agency), el('h1', {}, 'Care policies')),
       el('p', {class: 'head-note'}, 'How visits, changes, substitutes and billing work for your family. Times follow the agency\'s time zone; weeks run ' + p.week_starts_on + ' to Sunday.')),
     keyFacts, el('div', {class: 'policy-grid'}, toc, body))};
