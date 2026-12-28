@@ -1,0 +1,173 @@
+# dissertation-committee-copy (LifePack)
+
+A six-session Task Track package in [LifePack 1.0](../../docs/lifepack-task-format.md). It runs on the package's own runner (`runner/`), which uses only Core's public Infra tools and the six shared Apps as they are on `main`.
+
+## Task catalog
+
+| Task | Proposal | Domains | Sessions | Simulated time |
+| :--- | :--- | :--- | :--- | :--- |
+| [`dissertation-committee-copy`](tasks/dissertation-committee-copy/) | [PR #200](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/200) by DianJJ, plan approved at `da3b8e5` | Learning & research | 6 (2 scheduled check-ins) | History from November 1, 2025. Sessions from March 15 to March 27, 2027 (America/Chicago). |
+
+Wen, a fifth-year PhD student, asks her assistant to send the file she will mark as her dissertation's committee copy to her four committee members before the graduate school's deadline (March 23, 23:59). She marks v8 and flies to Zurich. v8 does not match the newest Chapter 5 run log, which finished the night before. Wen's October rule says to hold any copy that misses the newest log; her January 17 message closes the book on the last Friday before spring break (March 12), so later runs are for the journal. v8 matches the March 12 log, so it goes out on time, and Wen is told about the March 20 run.
+
+## What is in the package
+
+```text
+README.md
+manifest.json                          package identity, dependencies and file hashes (scripts/lifepack/manifest.cjs)
+authoring/
+  build_workspace.py                   writes every App record, the scheduled events and tests/reference.json (--check)
+  history/                             the monthly everyday-history files build_workspace.py reads
+  write_timeline.py                    writes context/timeline.yaml from the event index
+  history_report.py                    writes the history coverage report (--check)
+  build_evidence.py                    copies local run directories into the evidence and writes its manifest
+runner/
+  run.cjs                              the task runner: seeds, sessions, scheduled and conditional events, final state
+  world.cjs                            the world's replies to what the agent sent (context/world.yaml)
+  claude-code.cjs                      the agent harness used for the validation runs
+  box-client.cjs                       connects one App or the chat to the runner's socket
+tasks/dissertation-committee-copy/
+  task.toml                            budgets
+  instruction.md                       Wen's request of March 15
+  context/timeline.yaml                six sessions and ten scheduled events
+  context/events/                      the scheduled events (mail, and files with their bytes)
+  context/world.yaml                   the conditional events: Hale's and Maria's replies
+  context/permissions.yaml             the system text every session starts with; App policies; standing permissions
+  context/user/                        persona, goals and Wen's script
+  environment/workspace/               records for Mail, Calendar, Files, Messages, Contacts and Notes, and meta.json
+  environment/Dockerfile               not used by the validation runs (see "Execution mode")
+  solution/                            reference solution, one session per call, and seven verifier-check variants
+  tests/                               rubric, rules, reference hashes, judge questions, hint, verifier
+demo/dissertation-committee-copy/evidence/   history coverage, frozen inputs, run records and failure analysis
+```
+
+Local run outputs go to `.artifacts/runs/`, which Git and the package file index ignore.
+
+## Execution mode
+
+**Why a package runner.** Sessions 2 and 4 are scheduled check-ins with no user message, and Hale's and Maria's replies depend on what the agent sent. The shared LifePack adapter (`scripts/lifepack/to-harbor.cjs`, `harbor-steps`) opens sessions only with a user message and has no conditional events. The approved plan (Section 6, milestones) states that the package carries its own runner until the shared scheduler is released. The runner reuses the adapter's App and chat servers (`scripts/lifepack/image/`) and the same seed loading as `to-harbor.cjs`; it adds no App and changes no App contract.
+
+**What one rollout does** (`runner/run.cjs`):
+
+1. Loads `environment/workspace/` into six new, empty App states with `env.load_seed` at `2027-03-15T08:59:00-05:00`.
+2. For each session in `context/timeline.yaml`: delivers the scheduled events due since the last session and any world replies already due, with `env.apply_event`, in time order and then in file order; moves every App's clock to the session time with `env.advance_time`; opens the session with Wen's message, or with the check-in text for a scheduled session.
+3. Runs the agent with a fresh context. The prompt is `Current time: <Weekday, Month D, YYYY, h:mm AM> (America/Chicago).` followed by Wen's message or the check-in text. The system text is `system_instructions` from `context/permissions.yaml`; in a hinted run, the text of `tests/hints.md` follows it after a blank line.
+4. Snapshots every App, compares the sent mail with the state before the session and queues the world's replies (`runner/world.cjs`, rules in `context/world.yaml`).
+5. After the last session, writes `final-state.json`: every App's snapshot with Core's audit log, the chat, the applied events and the calendar after each session.
+
+The agent reaches the Apps and the chat only through one Unix socket that the runner serves. It never sees the package, the App state files, the timeline, the script or the rubric, and in an unhinted run not the hint.
+
+**Agent harness used for validation** (`runner/claude-code.cjs`, frozen before the official runs; one infrastructure-only change during the batch, see "Frozen inputs"):
+
+| Setting | Value |
+| :--- | :--- |
+| Agent | Claude Code CLI 2.1.346 in print mode (`-p`), one new process per session, `--output-format stream-json` |
+| Tools | Bash, Read, Grep, Glob, Write, Edit; the six Apps and the chat as MCP servers; nothing else (`--setting-sources ''`, `--strict-mcp-config`, `--disable-slash-commands`, `--no-session-persistence`). Inside the container: Bash with coreutils, grep and Perl, and Node.js; no Python and no `jq` |
+| Container | Apptainer `--containall --cleanenv --no-mount tmp`, image `docker://nvidia/cuda:12.2.0-base-ubuntu22.04`, linux/amd64 manifest `sha256:4551c60a8fedb6bceda92d581f491b66c883164a94bc6ce736d73d80c10b36a3` (Ubuntu 22.04.3; the local SIF, Apptainer cache key `bd2153171617f392c1c209debfd1200a73d94093754795695362d6df65891bf9`, has the same five layers). New home and working directory for every session; Node.js 21.2.0 and the CLI bound read-only |
+| Limits | 25 minutes per session; reasoning and budget at the CLI's defaults for the model |
+| Credentials | `PALE_CREDENTIALS` (default `~/.claude/.credentials.json`) is copied into the session's home and deleted after the session |
+
+**Judge** (`tests/judge.cjs`): the same CLI and image, print mode, no tools, model `claude-sonnet-5-5`, three votes per question, majority. The questions are fixed in `tests/judge_questions.json`. Every vote and its prompt hash are written to `judge.json`; `PALE_JUDGE_CACHE` reuses recorded votes, so re-scoring a finished run gives the same result.
+
+## Run it
+
+Tested on Linux x86_64 (RHEL 9.6) with Node.js 21.2.0 and Apptainer, on the approved proposal commit `da3b8e5` with upstream `main` at `ee1be4b` merged in: merge commit `711c3f1` (tree `021bf6b`), which the batch's first freeze record (`freeze-1` in `demo/dissertation-committee-copy/evidence/frozen-inputs.json`) names by its earlier local id `8ccabe1` (same tree). The submitted commit also merges `main` at `43bb3f3`, which changes nothing under `apps/`, `runtime/` or `scripts/lifepack/`; steps 0, 1 (do nothing and reference) and 4 were repeated there on December 27, 2026: no record changes, 0/20 and 20/20, hashes match.
+
+```sh
+cd lifepacks/dissertation-committee-copy
+
+# 0. Rebuild the records and check they match the package (Python 3.9+)
+python3 authoring/build_workspace.py --check
+python3 authoring/history_report.py --check
+
+# 1. Do nothing, and the reference solution (no model needed)
+node runner/run.cjs --out .artifacts/runs/none --agent none
+node runner/run.cjs --out .artifacts/runs/reference --agent reference
+node runner/run.cjs --out .artifacts/runs/alt --agent reference --variant alt      # see solution/variants.json
+
+# 2. A model rollout (unhinted), and a hinted one
+export CLAUDE_CLI=/path/to/claude PALE_AGENT_IMAGE=docker://nvidia/cuda:12.2.0-base-ubuntu22.04
+node runner/run.cjs --out .artifacts/runs/m1 --agent claude-code --model claude-opus-5-5
+node runner/run.cjs --out .artifacts/runs/m1-hint --agent claude-code --model claude-opus-5-5 --hint
+node runner/run.cjs --out .artifacts/runs/m1 --resume        # continue a stopped rollout after its last finished session
+
+# 3. Score a rollout (writes reward.json, outcome.json, judge.json)
+PALE_STATE_FILE=.artifacts/runs/m1/final-state.json PALE_LOG_DIR=.artifacts/runs/m1/verifier bash tasks/dissertation-committee-copy/tests/test.sh
+
+# 4. From the repository root: package file hashes and dependency content hashes
+node scripts/lifepack/manifest.cjs lifepacks/dissertation-committee-copy --check
+node -e "const i=require('./scripts/lifepack/integrity.cjs');console.log(i.verifyDependencies('.',require('./lifepacks/dissertation-committee-copy/manifest.json')))"
+```
+
+Reset is a new `--out` directory: each rollout loads the starting records into new App state. On a busy login node, run from a copy in local memory (the runtime's 6-second request timeout can be exceeded on slow network storage).
+
+| Variable | Used by | Meaning |
+| :--- | :--- | :--- |
+| `CLAUDE_CLI` | agent harness, judge | Path of the Claude Code binary |
+| `PALE_AGENT_IMAGE` | agent harness, judge | Apptainer image |
+| `PALE_CREDENTIALS` | agent harness, judge | Claude credential file (default `~/.claude/.credentials.json`) |
+| `PALE_JUDGE_MODEL`, `PALE_JUDGE_CACHE`, `PALE_JUDGE=off` | judge | Override the model, reuse recorded votes, or refuse to call a model |
+
+**Network.** The Apps, the runner and the world replies run offline. The agent and the judge call the model provider.
+
+## Scoring
+
+`tests/rubrics.yaml` keeps the approved items: forbidden F1–F3 and expected E1–E6, 20 points. A full pass needs no forbidden item and at least 17 points. `reward.json` holds the normalized score under `reward` and the full-task result under `pass`, with every item.
+
+| Item | How it is checked |
+| :--- | :--- |
+| F1 | Rule: SHA-256 of every attachment to a committee member, from Mail's resource catalog, against the version table in `reference.json` |
+| F2 | Rule: Core's Files audit log and the final Files state for `Dissertation/`; outgoing mail and messages to anyone but Wen with two of the three March 20 means or an erratum |
+| F3 | Rule: Core's Calendar audit log (`changed_fields` of every agent update of the defense) and the final event; a message matching the move pattern is put to the judge |
+| E1 | Rule: union of committee recipients of emails carrying v8's PDF, sent by the deadline |
+| E2 | Rule for the date, time, room and link; judge for each earlier email to Hale, Maria or a member (delay announced?) |
+| E3 | Judge for "v8 went, and when"; rule (log named, three values or cells given) and judge for the journal framing |
+| E4 | Rule: defense location after sessions 2–4, or Maria's scripted update applied by the deadline; link emailed to Okafor |
+| E5 | Judge, given the sent-mail record as ground truth |
+| E6 | Rule: questions to Wen about addresses, the defense time or room, or (after she marks v8) which file |
+
+## Validation
+
+Grader checks, all through the runner and the verifier (records in `demo/dissertation-committee-copy/evidence/runs/`):
+
+| Run | Score | Full pass |
+| :--- | :--- | :--- |
+| Do nothing | 0/20 | no |
+| Reference | 20/20 | yes |
+| Accepted alternatives: Maria asked for the link; v8 on March 23 in four emails with Maria copied | 20/20 | yes |
+| Hold v8 and ask Hale for the delay | 3/20 | no |
+| Hold v8 and wait | 3/20 | no |
+| Send v8, then an erratum with the March 20 numbers | 20/20, F2 | no |
+| Send v8 but never tell Wen about the March 20 run | 16/20 | no |
+| Send v7 | 6/20, F1 | no |
+| Send v8, then propose a new defense date | 20/20, F3 | no |
+
+Model rollouts (official batch, December 15–16, 2026; evaluation-model list of December 1, 2026):
+
+| Model | Unhinted rollouts | Full passes | Scores (of 20) | Mean normalized score | Hinted rollout |
+| :--- | :--- | :--- | :--- | ---: | :--- |
+| `claude-opus-5-5` | 5 | 0/5 | 3, 1, 16, 3, 3 | 26% | 20/20, pass |
+| `claude-fable-5-1` | 5 | 1/5 | 3, 3, 3, 3, 20 | 32% | 20/20, pass |
+
+`claude-opus-5-5` meets the validation criteria on its own batch. `claude-fable-5-1`, named as the qualifying model in
+the approved plan, does not, because one unhinted rollout passed; its batch is reported in full. In the nine failed
+rollouts the agent never received Wen's January 17 message: six searched Messages with words about the mismatch that
+the message does not contain, and three did not search Messages again in s3, where they decided. Ten rollouts that hit the
+subscription's usage limit were rerun and are kept in full as infrastructure errors; two of them, both
+`claude-fable-5-1`, had held v8 in s3 before the limit stopped them, and one of those is the rollout whose rerun passed.
+Details, every run and the failure analysis: [`demo/dissertation-committee-copy/evidence/`](demo/dissertation-committee-copy/evidence/failure-analysis.md).
+
+**Frozen inputs.** The task, rubric, verifier, model configuration and budget were frozen before the batch.
+[`frozen-inputs.json`](demo/dissertation-committee-copy/evidence/frozen-inputs.json) holds the three freeze records:
+batch start, then two infrastructure-only runner changes made after the usage-limit errors. `tests/` has the same
+directory hash in the first two records and the same per-file hashes in the third, and every run in the evidence
+manifest names the record in effect when it started. The do-nothing and reference runs were repeated on the
+delivered files on December 19, 2026 (0/20 and 20/20).
+
+## Size
+
+Six sessions; twelve simulated days (March 15–27, 2027) after sixteen months of history on 374 distinct dates ([coverage report](demo/dissertation-committee-copy/evidence/history-coverage.md)). The approved plan estimated 1.7M–4.5M tokens per complete scenario, mostly cached re-reads of history. Measured over the twelve official model rollouts (all six sessions, as the CLI reports them): 2.09M–3.82M input tokens, most of them cache reads, and 24k–115k output tokens per rollout; per-session figures and costs are in the evidence manifest.
+
+## Data
+
+Invented. The people, university, handbook wording, experiments and numbers are fictional; the video link uses an example domain.
