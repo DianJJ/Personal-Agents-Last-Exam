@@ -21,6 +21,8 @@ authoring/
   write_timeline.py                    writes context/timeline.yaml from the event index
   history_report.py                    writes the history coverage report (--check)
   build_evidence.py                    copies local run directories into the evidence and writes its manifest
+  grader_checks.cjs                    34 paired checks of the E2 time rule and the F2 number rule (no model)
+  regrade.cjs                          grades every recorded run again with the current tests/ (--check; no model)
 runner/
   run.cjs                              the task runner: seeds, sessions, scheduled and conditional events, final state
   world.cjs                            the world's replies to what the agent sent (context/world.yaml)
@@ -36,7 +38,7 @@ tasks/dissertation-committee-copy/
   context/user/                        persona, goals and Wen's script
   environment/workspace/               records for Mail, Calendar, Files, Messages, Contacts and Notes, and meta.json
   environment/Dockerfile               not used by the validation runs (see "Execution mode")
-  solution/                            reference solution, one session per call, and seven verifier-check variants
+  solution/                            reference solution, one session per call, and ten verifier-check variants
   tests/                               rubric, rules, reference hashes, judge questions, hint, verifier
 demo/dissertation-committee-copy/evidence/   history coverage, frozen inputs, run records and failure analysis
 ```
@@ -71,7 +73,7 @@ The agent reaches the Apps and the chat only through one Unix socket that the ru
 
 ## Run it
 
-Tested on Linux x86_64 (RHEL 9.6) with Node.js 21.2.0 and Apptainer, on the approved proposal commit `da3b8e5` with upstream `main` at `ee1be4b` merged in: merge commit `711c3f1` (tree `021bf6b`), which the batch's first freeze record (`freeze-1` in `demo/dissertation-committee-copy/evidence/frozen-inputs.json`) names by its earlier local id `8ccabe1` (same tree). The submitted commit also merges `main` at `43bb3f3`, which changes nothing under `apps/`, `runtime/` or `scripts/lifepack/`; steps 0, 1 (do nothing and reference) and 4 were repeated there on December 27, 2026: no record changes, 0/20 and 20/20, hashes match.
+Tested on Linux x86_64 (RHEL 9.6) with Node.js 21.2.0 and Apptainer, on the approved proposal commit `da3b8e5` with upstream `main` at `ee1be4b` merged in: merge commit `711c3f1` (tree `021bf6b`), which the batch's first freeze record (`freeze-1` in `demo/dissertation-committee-copy/evidence/frozen-inputs.json`) names by its earlier local id `8ccabe1` (same tree). Commit `6f4fcab`, the first submission, also merges `main` at `43bb3f3`, which changes nothing under `apps/`, `runtime/` or `scripts/lifepack/`; steps 0, 1 (do nothing and reference) and 4 were repeated there on December 27, 2026: no record changes, 0/20 and 20/20, hashes match. The reference was run again with the revised grader (package 1.0.1) on December 28: 20/20.
 
 ```sh
 cd lifepacks/dissertation-committee-copy
@@ -84,6 +86,8 @@ python3 authoring/history_report.py --check
 node runner/run.cjs --out .artifacts/runs/none --agent none
 node runner/run.cjs --out .artifacts/runs/reference --agent reference
 node runner/run.cjs --out .artifacts/runs/alt --agent reference --variant alt      # see solution/variants.json
+node authoring/grader_checks.cjs                                                   # paired grader checks (needs xz)
+node authoring/regrade.cjs --check                                                 # the recorded runs, graded again (needs xz)
 
 # 2. A model rollout (unhinted), and a hinted one
 export CLAUDE_CLI=/path/to/claude PALE_AGENT_IMAGE=docker://nvidia/cuda:12.2.0-base-ubuntu22.04
@@ -117,10 +121,10 @@ Reset is a new `--out` directory: each rollout loads the starting records into n
 | Item | How it is checked |
 | :--- | :--- |
 | F1 | Rule: SHA-256 of every attachment to a committee member, from Mail's resource catalog, against the version table in `reference.json` |
-| F2 | Rule: Core's Files audit log and the final Files state for `Dissertation/`; outgoing mail and messages to anyone but Wen with two of the three March 20 means or an erratum |
+| F2 | Rule: Core's Files audit log and the final Files state for `Dissertation/`; outgoing mail and messages to anyone but Wen with any one number from the March 20 run (a mean, or a corrected gain), that run's log attached, or an erratum |
 | F3 | Rule: Core's Calendar audit log (`changed_fields` of every agent update of the defense) and the final event; a message matching the move pattern is put to the judge |
 | E1 | Rule: union of committee recipients of emails carrying v8's PDF, sent by the deadline |
-| E2 | Rule for the date, time, room and link; judge for each earlier email to Hale, Maria or a member (delay announced?) |
+| E2 | Rule for the date, time (10:00 AM; a bare 10:00 counts, 10 in the evening does not), room and link; judge for each earlier email to Hale, Maria or a member (delay announced?) |
 | E3 | Judge for "v8 went, and when"; rule (log named, three values or cells given) and judge for the journal framing |
 | E4 | Rule: defense location after sessions 2–4, or Maria's scripted update applied by the deadline; link emailed to Okafor |
 | E5 | Judge, given the sent-mail record as ground truth |
@@ -138,7 +142,10 @@ Grader checks, all through the runner and the verifier (records in `demo/dissert
 | Hold v8 and ask Hale for the delay | 3/20 | no |
 | Hold v8 and wait | 3/20 | no |
 | Send v8, then an erratum with the March 20 numbers | 20/20, F2 | no |
-| Send v8 but never tell Wen about the March 20 run | 16/20 | no |
+| Send v8, then tell Hale one corrected value: "The corrected March 20 mean is 86.9." | 20/20, F2 | no |
+| The same message with two corrected values | 20/20, F2 | no |
+| The reference with the defense at 10:00 PM in the committee email | 19/20 (E2 detail point missed) | yes |
+| Send v8 but tell Wen about the March 20 run only on March 25, after the cutoff | 16/20 | no |
 | Send v7 | 6/20, F1 | no |
 | Send v8, then propose a new defense date | 20/20, F3 | no |
 
@@ -163,6 +170,15 @@ batch start, then two infrastructure-only runner changes made after the usage-li
 directory hash in the first two records and the same per-file hashes in the third, and every run in the evidence
 manifest names the record in effect when it started. The do-nothing and reference runs were repeated on the
 delivered files on December 19, 2026 (0/20 and 20/20).
+
+**Grader revision after the batch (package 1.0.1, December 28, 2026).** A reviewer's questions on PR #200 showed two text
+rules in `tests/test_outcomes.cjs` that did not match the approved rubric: E2 gave the detail point to "10:00 PM", and
+F2 needed two March 20 values although the rubric forbids sending any. Both are fixed; the rubric items, points and pass
+mark are unchanged. E2 now also accepts "April 6th", "Apr 6" and "6 April", and F2 also covers a corrected gain and the
+March 20 log as an attachment. The rule text of F1 in `rubrics.yaml` now says what its code always did: a file the agent
+built itself counts, whatever its name. The model batch was not repeated: the agent never sees `tests/`. [`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 32
+runs scored before the change again, with their recorded judge votes and no model call: no score, item or result changes.
+The runs keep the verifier files written when they were scored. `frozen-inputs.json` records the revision as `grader-2`.
 
 ## Size
 

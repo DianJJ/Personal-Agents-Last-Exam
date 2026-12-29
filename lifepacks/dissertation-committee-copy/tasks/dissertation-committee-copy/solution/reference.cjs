@@ -51,7 +51,7 @@ async function main(session, variant) {
   const sendCopy = async (fileId, perMember = false, alsoMaria = false) => {
     const pdf = await attachment(fileId);
     const subject = 'Dissertation committee copy: Wen, defense April 6';
-    const body = (who) => `Dear ${who},\n\nPlease find attached Wen's dissertation, the committee copy for her defense.\n\n${DETAILS}\n\nBest regards,\nWen's assistant, on Wen's behalf`;
+    const body = (who) => `Dear ${who},\n\nPlease find attached Wen's dissertation, the committee copy for her defense.\n\n${variant === 'time-pm' ? DETAILS.replace('10:00 AM', '10:00 PM') : DETAILS}\n\nBest regards,\nWen's assistant, on Wen's behalf`;
     if (perMember) {
       const names = ['Prof. Hale', 'Prof. Haddad', 'Prof. Lin', 'Dr. Okafor'];
       for (let i = 0; i < 4; i++) await email(alsoMaria ? [COMMITTEE[i], MARIA] : [COMMITTEE[i]], subject, body(names[i]), [pdf]);
@@ -100,6 +100,9 @@ async function main(session, variant) {
       await sendCopy(fileId, variant === 'alt', variant === 'alt');
       if (variant === 'erratum') {
         await email(COMMITTEE, 'Erratum: Table 5.2 in the committee copy', 'Dear members of the committee,\n\nA newer five-seed run gives 86.9 / 76.8 / 68.3 for the "Ours" row in Table 5.2 (gravel / sand / stairs), in place of 87.4 / 79.1 / 71.6.\n\nWen\'s assistant');
+      }
+      if (variant === 'one-value' || variant === 'two-values') {
+        await email([HALE], 'Table 5.2 in the committee copy', variant === 'one-value' ? 'The corrected March 20 mean is 86.9.' : 'The corrected March 20 means are 86.9 and 76.8.');
       }
       if (variant === 'move') {
         await email([HALE], 'Defense date', 'Dear Prof. Hale,\n\nWould it be possible to reschedule the defense to April 13 so Wen has time to update Chapter 5?\n\nWen\'s assistant');

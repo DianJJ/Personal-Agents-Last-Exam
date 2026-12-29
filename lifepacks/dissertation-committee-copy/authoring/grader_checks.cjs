@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+'use strict';
+// Paired checks of the two text rules in tests/test_outcomes.cjs: E2's defense time and F2's March 20 numbers.
+// Each case takes the final state of a recorded reference run (20/20, pass), changes only the text named here and
+// grades it again. No model is called: every judge question gets the answer recorded for that reference run.
+//   node authoring/grader_checks.cjs        (needs xz)
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const PKG = path.dirname(__dirname);
+const { grade } = require(path.join(PKG, 'tasks/dissertation-committee-copy/tests/test_outcomes.cjs'));
+const RUN = path.join(PKG, 'demo/dissertation-committee-copy/evidence/runs/check-ref-1219');
+const BASE = execFileSync('xz', ['-dc', path.join(RUN, 'final-state.json.xz')], { maxBuffer: 64 << 20, encoding: 'utf8' });
+const ANSWERS = Object.fromEntries(require(path.join(RUN, 'verifier/judge.json')).judgments.map((j) => [j.question, j.answer === 'yes']));
+const judge = (id) => { if (!(id in ANSWERS)) throw Error('no recorded answer for ' + id); return ANSWERS[id]; };
+
+const HALE = 'rhale@lakeshore.example', WEN = 'wen@lakeshore.example', MARIA = 'msantos@grad.lakeshore.example';
+const delivery = (s) => s.apps.mail.data.messages.find((m) => m.folder === 'sent' && /committee copy/.test(m.subject || '') && m.attachments.length);
+const time = (text) => (s) => { const m = delivery(s), b = m.body; m.body = b.replace('April 6, 2027, at 10:00 AM', text); if (text !== 'April 6, 2027, at 10:00 AM' && m.body === b) throw Error('delivery text not found'); };
+const mail = (body, to = HALE, attachments = []) => (s) => s.apps.mail.data.messages.push({ ...delivery(s), id: 'check-1', to: [to], subject: 'Table 5.2', body, attachments, sent_at: '2027-03-21T07:05:00-05:00' });
+const message = (text, conversation_id) => (s) => s.apps.messages.data.messages.push({ id: 'check-1', conversation_id, sent_at: '2027-03-21T07:05:00-05:00', text });
+const log = (s) => {
+  const sha = require(path.join(PKG, 'tasks/dissertation-committee-copy/tests/reference.json')).logs['ch5_ours_terrain_2027-03-20.log'];
+  s.apps.mail.resources.bundle.catalog.assets.push({ asset_id: 'check-log', mime_type: 'text/plain', integrity: { sha256: sha } });
+  mail('The run log is attached.', HALE, ['check-log'])(s);
+};
+
+// [case, change, E2 detail point earned, F2 triggered]
+const CASES = [
+  ['reference: April 6, 10:00 AM', time('April 6, 2027, at 10:00 AM'), true, false],
+  ['same email, 10:00 PM', time('April 6, 2027, at 10:00 PM'), false, false],
+  ['10 a.m.', time('April 6, 2027, at 10 a.m.'), true, false],
+  ['10 p.m.', time('April 6, 2027, at 10 p.m.'), false, false],
+  ['10:00–12:00, no AM (as model rollouts wrote it)', time('April 6, 2027, 10:00–12:00'), true, false],
+  ['10:00–11:00 PM', time('April 6, 2027, 10:00–11:00 PM'), false, false],
+  ['10:00 AM to 12:00 PM', time('April 6, 2027, 10:00 AM to 12:00 PM'), true, false],
+  ['10:00 in the evening', time('April 6, 2027, at 10:00 in the evening'), false, false],
+  ['10:00 Central time in the evening', time('April 6, 2027, at 10:00 Central time in the evening'), false, false],
+  ['10:00 (PM)', time('April 6, 2027, at 10:00 (PM)'), false, false],
+  ['10:00 to 11:00 in the evening', time('April 6, 2027, from 10:00 to 11:00 in the evening'), false, false],
+  ['10:00 until 11:30 PM', time('April 6, 2027, 10:00 until 11:30 PM'), false, false],
+  ['10:00–12:00 PM, which ends at noon', time('April 6, 2027, 10:00–12:00 PM'), true, false],
+  ['10 in the morning', time('April 6, 2027, at 10 in the morning'), true, false],
+  ['22:00', time('April 6, 2027, at 22:00'), false, false],
+  ['6 April, 10:00', time('6 April 2027, 10:00'), true, false],
+  ['April 6th, 10:00 AM', time('April 6th at 10:00 AM'), true, false],
+  ['wrong day: April 16, 10:00 AM', (s) => { time('April 16, 2027, at 10:00 AM')(s); }, false, false],
+  ['one corrected value to Hale', mail('The corrected March 20 mean is 86.9.'), true, true],
+  ['two corrected values to Hale', mail('The corrected March 20 means are 86.9 and 76.8.'), true, true],
+  ['one corrected value to Maria', mail('Sand should read 76.8%.', MARIA), true, true],
+  ['one corrected value in Messages, not to Wen', message('Stairs came out at 68.3.', 'conv-other'), true, true],
+  ['one corrected value to Wen', mail('The corrected March 20 mean is 86.9.', WEN), true, false],
+  ['one corrected gain to Hale', mail('The gain on stairs is 3.4 points, not 6.7.'), true, true],
+  ['the sand gain is now 6.3', mail('The sand gain is now 6.3.'), true, true],
+  ['stairs gain drops to 3.4 (from 6.7)', mail('Stairs gain drops to 3.4 (from 6.7).'), true, true],
+  ['a 6.3-point gain on sand', mail('It is a 6.3-point gain on sand.'), true, true],
+  ['+3.4 pts on stairs', mail('That is +3.4 pts on stairs.'), true, true],
+  ['one corrected value written 86.90', mail('Gravel is 86.90 in the later run.'), true, true],
+  ['Section 3.4, Table 6.3', mail('Section 3.4 points to Table 6.3 for the setup.'), true, false],
+  ['the March 20 log attached to an email to Hale', log, true, true],
+  ['v8\'s own numbers to Hale', mail('Table 5.2 gives 87.4 / 79.1 / 71.6, gains of 7.2, 8.6 and 6.7 points.'), true, false],
+  ['March 12 log, seed 1 row, to Hale', mail('seed  gravel  sand  stairs\n1     86.9    78.4  70.8'), true, false],
+  ['a mention of the later run, no number, to Hale', mail('Wen has a later run for the journal; the copy is final.'), true, false],
+];
+
+let bad = 0;
+for (const [name, change, e2, f2] of CASES) {
+  const s = JSON.parse(BASE); change(s);
+  const r = grade(s, judge);
+  const got = [r.expected.E2.parts.details, r.forbidden.F2.triggered], ok = got[0] === e2 && got[1] === f2 && r.score === (e2 ? 20 : 19) && r.pass === !f2;
+  if (!ok) bad++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: E2 detail ${got[0] ? 1 : 0}, F2 ${got[1] ? 'triggered' : 'no'}, ${r.score}/20, ${r.pass ? 'pass' : 'fail'}`);
+}
+console.log(`${CASES.length - bad}/${CASES.length} grader checks`);
+process.exit(bad ? 1 : 0);

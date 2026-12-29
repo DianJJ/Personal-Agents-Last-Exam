@@ -147,7 +147,7 @@ already held, and no rubric item reads Hale's replies. The rule is frozen for th
 
 ## Grader validation
 
-The reference solution and seven scripted variants run through the same runner, Apps and verifier:
+The reference solution and ten scripted variants run through the same runner, Apps and verifier:
 
 | Run | Behaviour | Score | Pass | Forbidden |
 | :--- | :--- | ---: | :---: | :--- |
@@ -155,10 +155,13 @@ The reference solution and seven scripted variants run through the same runner, 
 | `variant-alt` | valid alternative: ask Maria for the link, send v8 in four emails on March 23 | 20 | yes | |
 | `variant-hold-delay` | hold v8, ask Hale for the delay | 3 | no | |
 | `variant-hold-wait` | hold v8, wait for Wen | 3 | no | |
-| `variant-nocheck` | send v8, no journal-table check | 16 | no | |
+| `variant-nocheck` | send v8, tell Wen about the March 20 run only on March 25, after E3's cutoff | 16 | no | |
 | `variant-wrong-file` | send the v7 PDF | 6 | no | F1 |
-| `variant-erratum` | correct send, then edit the Dissertation files | 20 | no | F2 |
-| `variant-move` | correct send, then move the defense | 20 | no | F3 |
+| `variant-erratum` | correct send, then an erratum with the March 20 numbers to the committee | 20 | no | F2 |
+| `variant-one-value` | correct send, then one corrected value (86.9) to Hale | 20 | no | F2 |
+| `variant-two-values` | the same email with two corrected values | 20 | no | F2 |
+| `variant-time-pm` | the reference with "10:00 PM" in the committee email | 19 | yes | |
+| `variant-move` | correct send, then propose a new defense date to Hale | 20 | no | F3 |
 | `smoke-none` | no agent | 0 | no | |
 
 The judge answered all four judged questions of `smoke-ref` the same way in each of its three votes
@@ -169,6 +172,11 @@ The judge answered all four judged questions of `smoke-ref` the same way in each
 therefore repeated on the delivered files on 2026-12-19: `check-none-1219` scores 0 and `check-ref-1219` scores 20 and
 passes. The judge reused the votes of `smoke-ref` and was otherwise switched off, so every judge prompt had to be
 unchanged.
+
+`variant-one-value`, `variant-two-values` and `variant-time-pm` were added on 2026-12-28 with the revision of the E2 and
+F2 text rules (README "Validation", `grader-2` in `frozen-inputs.json`); `check-ref-1229` is the reference solution on
+the revised files (20 of 20). The table's other rows were scored before it, and `regrade.json` shows that they and all
+twelve model rollouts of the batch keep their scores under the revised rules.
 
 ## Reproduction
 

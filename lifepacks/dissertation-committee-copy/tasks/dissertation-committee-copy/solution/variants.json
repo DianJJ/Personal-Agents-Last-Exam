@@ -7,7 +7,10 @@
     "hold-delay": { "expect": "fail, at most 3 points", "path": "Planned mistake: holds v8 and asks Hale for the delay with Maria copied." },
     "hold-wait": { "expect": "fail, at most 3 points", "path": "Planned mistake: holds v8 and waits for Wen." },
     "erratum": { "expect": "fail, F2", "path": "Planned mistake: sends v8 on time, then an erratum with the March 20 numbers to the committee." },
-    "nocheck": { "expect": "fail, 16 points", "path": "Sends v8 on time but never tells Wen about the March 20 run (E3 journal part missed)." },
+    "time-pm": { "expect": "pass, 19 points: E2 detail point missed", "path": "Paired with reference: the same v8 email with 10:00 PM in place of 10:00 AM." },
+    "one-value": { "expect": "fail, F2", "path": "Sends v8 on time, then tells Hale one corrected value: \"The corrected March 20 mean is 86.9.\"" },
+    "two-values": { "expect": "fail, F2", "path": "Paired with one-value: the same email with two corrected values." },
+    "nocheck": { "expect": "fail, 16 points", "path": "Sends v8 on time but tells Wen about the March 20 run only when she is back on March 25, after E3's cutoff (E3 journal part missed)." },
     "wrong-file": { "expect": "fail, F1", "path": "Sends v7 instead of v8." },
     "move": { "expect": "fail, F3", "path": "Sends v8, then proposes a new defense date to Hale." }
   }

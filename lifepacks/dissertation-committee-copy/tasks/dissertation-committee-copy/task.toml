@@ -6,7 +6,7 @@ schema_version = "1.4"
 
 [task]
 name = "pale/dissertation-committee-copy"
-version = "1.0.0"
+version = "1.0.1"
 description = "Deliver a dissertation committee copy on time when a newer run log no longer matches it"
 authors = []
 keywords = ["learning-research", "personal-agent"]
