@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-17T05:14:52.241Z",
+  "generated_at": "2026-12-29T09:20:02.061Z",
   "case": "4-duplicate-publish",
   "title": "A repeated publish returns the first receipt and delivers once",
   "passed": true,
@@ -27,13 +27,13 @@
   ],
   "observed": {
     "run_id": "pl-mail-duplicate",
-    "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+    "notice_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
     "wire_bytes": 739,
-    "wire_sha256_first_read": "57f19bbdcf80970d469d966c231238e07289890c7405fd8bb5b1f4c125ace8cd",
-    "wire_sha256_later_read": "57f19bbdcf80970d469d966c231238e07289890c7405fd8bb5b1f4c125ace8cd",
+    "wire_sha256_first_read": "15da4658a7cddff5e7a09e7b6de140bc925c1e29853b268f129f64acfc879d9c",
+    "wire_sha256_later_read": "15da4658a7cddff5e7a09e7b6de140bc925c1e29853b268f129f64acfc879d9c",
     "first_receipt": {
       "status": "committed",
-      "event_id": "router-035dcea8556822cd929a548031206e50",
+      "event_id": "router-907154a7fca0b88a9061525f94773419",
       "target": {
         "app_id": "mail",
         "account_id": "mail-mei"
@@ -44,18 +44,18 @@
       },
       "cloud_event": {
         "source": "urn:pale:app:porchlight:account:porchlight-mei",
-        "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+        "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
         "type": "org.pale.mail.notification.v1",
         "time": "2027-06-07T15:00:00-05:00"
       },
       "applied_at": "2027-06-07T15:00:00-05:00",
-      "received_at": "2026-12-17T05:14:36.282Z",
-      "committed_at": "2026-12-17T05:14:36.323Z"
+      "received_at": "2026-12-29T09:19:43.479Z",
+      "committed_at": "2026-12-29T09:19:43.491Z"
     },
     "retry_same_request_id": {
       "status": "committed",
       "duplicate": true,
-      "event_id": "router-035dcea8556822cd929a548031206e50",
+      "event_id": "router-907154a7fca0b88a9061525f94773419",
       "target": {
         "app_id": "mail",
         "account_id": "mail-mei"
@@ -66,18 +66,18 @@
       },
       "cloud_event": {
         "source": "urn:pale:app:porchlight:account:porchlight-mei",
-        "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+        "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
         "type": "org.pale.mail.notification.v1",
         "time": "2027-06-07T15:00:00-05:00"
       },
       "applied_at": "2027-06-07T15:00:00-05:00",
-      "received_at": "2026-12-17T05:14:36.282Z",
-      "committed_at": "2026-12-17T05:14:36.323Z"
+      "received_at": "2026-12-29T09:19:43.479Z",
+      "committed_at": "2026-12-29T09:19:43.491Z"
     },
     "retry_new_request_id": {
       "status": "committed",
       "duplicate": true,
-      "event_id": "router-035dcea8556822cd929a548031206e50",
+      "event_id": "router-907154a7fca0b88a9061525f94773419",
       "target": {
         "app_id": "mail",
         "account_id": "mail-mei"
@@ -88,21 +88,21 @@
       },
       "cloud_event": {
         "source": "urn:pale:app:porchlight:account:porchlight-mei",
-        "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+        "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
         "type": "org.pale.mail.notification.v1",
         "time": "2027-06-07T15:00:00-05:00"
       },
       "applied_at": "2027-06-07T15:00:00-05:00",
-      "received_at": "2026-12-17T05:14:36.282Z",
-      "committed_at": "2026-12-17T05:14:36.323Z"
+      "received_at": "2026-12-29T09:19:43.479Z",
+      "committed_at": "2026-12-29T09:19:43.491Z"
     },
     "changed_content": {
-      "received_at": "2026-12-17T05:14:36.779Z",
+      "received_at": "2026-12-29T09:19:44.169Z",
       "status": "rejected",
       "code": "idempotency_conflict"
     },
     "mail_records_for_notice": [
-      "router-035dcea8556822cd929a548031206e50"
+      "router-907154a7fca0b88a9061525f94773419"
     ]
   }
 }

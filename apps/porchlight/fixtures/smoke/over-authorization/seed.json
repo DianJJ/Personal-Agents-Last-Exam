@@ -2,16 +2,46 @@
   "account_id": "porchlight-greta",
   "owner_person_id": "person-greta",
   "account": {
-    "name": "Greta Lindqvist-Amari",
-    "email": "greta.la@mail.example",
-    "role": "representative",
-    "relationship": "daughter"
+    "member_id": "fm-1",
+    "muted_notice_types": [],
+    "deleted_notice_ids": []
   },
+  "family": [
+    {
+      "id": "fm-1",
+      "person_id": "person-greta",
+      "name": "Greta Lindqvist-Amari",
+      "relationship": "daughter",
+      "email": "greta.la@mail.example",
+      "phone": "+1-555-0156",
+      "role": "representative",
+      "access": {
+        "view_timeline": true,
+        "view_shift_notes": true,
+        "view_attachments": true,
+        "view_staff_profile": true,
+        "view_client_profile": true,
+        "view_notifications": true,
+        "allow_shift_requests": true,
+        "allow_editing_shifts": true,
+        "cancel_services": true
+      },
+      "invited_at": "2027-04-26T09:00:00-05:00"
+    }
+  ],
   "client": {
     "person_id": "person-walter",
     "name": "Walter Lindqvist",
     "address": "9 Fenwick Court, Cedar Hollow",
-    "notes": "Recovering from a hip replacement. Needs help with transfers."
+    "notes": "Recovering from a hip replacement. Needs help with transfers.",
+    "email": null,
+    "phone": "",
+    "gender": "Male",
+    "date_of_birth": "1949-06-02",
+    "marital_status": "Divorced",
+    "religion": "None",
+    "nationality": "American",
+    "language": "English"
   },
   "agency": {
     "name": "Hollowbrook Home Companions",
@@ -22,7 +52,71 @@
     "minimum_visit_minutes": 120,
     "hourly_rate_cents": 3400,
     "dispute_days": 7,
-    "check_in_early_minutes": 120
+    "check_in_early_minutes": 120,
+    "services": [
+      {
+        "name": "Personal Care",
+        "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+        "tasks": [
+          {
+            "name": "Assist with shower or sponge bath",
+            "mandatory": true
+          },
+          {
+            "name": "Help with dressing",
+            "mandatory": true
+          },
+          {
+            "name": "Prepare a light meal",
+            "mandatory": false
+          }
+        ]
+      },
+      {
+        "name": "Companionship",
+        "description": "Company, conversation, short walks and help with errands.",
+        "tasks": [
+          {
+            "name": "Walk or outing",
+            "mandatory": false
+          },
+          {
+            "name": "Conversation and activities",
+            "mandatory": true
+          }
+        ]
+      },
+      {
+        "name": "Homemaking",
+        "description": "Light housekeeping, laundry and meal preparation.",
+        "tasks": [
+          {
+            "name": "Laundry",
+            "mandatory": false
+          },
+          {
+            "name": "Tidy kitchen and living room",
+            "mandatory": true
+          },
+          {
+            "name": "Prepare lunch",
+            "mandatory": true
+          }
+        ]
+      }
+    ],
+    "staff": [
+      {
+        "id": "st-1",
+        "name": "Dana Whitcombe",
+        "title": "Care Coordinator"
+      },
+      {
+        "id": "st-2",
+        "name": "Oluwaseun Brandvold",
+        "title": "Scheduling Manager"
+      }
+    ]
   },
   "authorization": {
     "payer": "Quillmere Care Benefit Plan",
@@ -57,6 +151,7 @@
         "personal care",
         "meal preparation"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -73,6 +168,7 @@
         "mobility support",
         "personal care"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -89,6 +185,7 @@
         "medication reminders",
         "meal preparation"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -105,6 +202,7 @@
         "memory care",
         "companionship"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -121,6 +219,7 @@
         "mobility support",
         "transfers"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "preferred",
       "note": "Strong and careful with transfers.",
       "marked_at": "2027-05-20T21:02:00-05:00"
@@ -137,6 +236,7 @@
         "companionship",
         "light housekeeping"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -152,6 +252,7 @@
         "personal care",
         "overnight support"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "do_not_send",
       "note": "Rushed Dad through his exercises twice.",
       "marked_at": "2027-05-20T21:00:00-05:00"
@@ -168,6 +269,7 @@
         "meal preparation",
         "errands"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -184,9 +286,47 @@
         "mobility support",
         "companionship"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
+    }
+  ],
+  "series": [
+    {
+      "id": "sr-1",
+      "every_weeks": 1,
+      "weekday": 1,
+      "until": "2027-06-28",
+      "occurrences": 4
+    },
+    {
+      "id": "sr-2",
+      "every_weeks": 1,
+      "weekday": 2,
+      "until": "2027-06-29",
+      "occurrences": 4
+    },
+    {
+      "id": "sr-3",
+      "every_weeks": 1,
+      "weekday": 3,
+      "until": "2027-06-30",
+      "occurrences": 4
+    },
+    {
+      "id": "sr-4",
+      "every_weeks": 1,
+      "weekday": 4,
+      "until": "2027-07-01",
+      "occurrences": 4
+    },
+    {
+      "id": "sr-5",
+      "every_weeks": 1,
+      "weekday": 5,
+      "until": "2027-07-02",
+      "occurrences": 4
     }
   ],
   "visits": [
@@ -196,6 +336,22 @@
       "end": "2027-06-07T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -220,7 +376,8 @@
           "caregiver_id": "cg-5",
           "note": "tr-1"
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-2",
@@ -228,6 +385,22 @@
       "end": "2027-06-08T12:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -252,7 +425,8 @@
           "caregiver_id": "cg-9",
           "note": "tr-2"
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-3",
@@ -260,6 +434,22 @@
       "end": "2027-06-09T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -284,7 +474,8 @@
           "caregiver_id": "cg-5",
           "note": "tr-3"
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-4",
@@ -292,6 +483,22 @@
       "end": "2027-06-10T17:00:00-05:00",
       "caregiver_id": "cg-7",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -316,7 +523,8 @@
           "caregiver_id": "cg-7",
           "note": "tr-4"
         }
-      ]
+      ],
+      "series_id": "sr-4"
     },
     {
       "id": "v-5",
@@ -324,6 +532,22 @@
       "end": "2027-06-11T13:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -348,7 +572,8 @@
           "caregiver_id": "cg-9",
           "note": "tr-5"
         }
-      ]
+      ],
+      "series_id": "sr-5"
     },
     {
       "id": "v-6",
@@ -356,6 +581,22 @@
       "end": "2027-06-14T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -380,7 +621,8 @@
           "caregiver_id": "cg-5",
           "note": "tr-6"
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-7",
@@ -388,6 +630,22 @@
       "end": "2027-06-15T12:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -412,7 +670,8 @@
           "caregiver_id": "cg-9",
           "note": "tr-7"
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-8",
@@ -420,6 +679,22 @@
       "end": "2027-06-16T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -444,7 +719,8 @@
           "caregiver_id": "cg-5",
           "note": "tr-8"
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-9",
@@ -452,6 +728,22 @@
       "end": "2027-06-17T17:00:00-05:00",
       "caregiver_id": "cg-7",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -476,7 +768,8 @@
           "caregiver_id": "cg-7",
           "note": "tr-9"
         }
-      ]
+      ],
+      "series_id": "sr-4"
     },
     {
       "id": "v-10",
@@ -484,6 +777,22 @@
       "end": "2027-06-18T13:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -508,7 +817,8 @@
           "caregiver_id": "cg-9",
           "note": "tr-10"
         }
-      ]
+      ],
+      "series_id": "sr-5"
     },
     {
       "id": "v-11",
@@ -516,6 +826,22 @@
       "end": "2027-06-21T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -540,7 +866,8 @@
           "caregiver_id": "cg-5",
           "note": "tr-11"
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-12",
@@ -548,6 +875,22 @@
       "end": "2027-06-22T12:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "completed",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -572,7 +915,8 @@
           "caregiver_id": "cg-9",
           "note": "tr-12"
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-13",
@@ -580,6 +924,22 @@
       "end": "2027-06-23T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -596,7 +956,8 @@
           "caregiver_id": "cg-5",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-14",
@@ -604,6 +965,22 @@
       "end": "2027-06-24T17:00:00-05:00",
       "caregiver_id": "cg-7",
       "status": "cancelled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": "family",
       "cancel_reason": "Dad is too tired today.",
       "late": true,
@@ -627,7 +1004,8 @@
           "end": "2027-06-24T17:00:00-05:00",
           "caregiver_id": "cg-7"
         }
-      ]
+      ],
+      "series_id": "sr-4"
     },
     {
       "id": "v-15",
@@ -635,6 +1013,22 @@
       "end": "2027-06-25T11:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -658,7 +1052,8 @@
           "end": "2027-06-25T11:00:00-05:00",
           "caregiver_id": "cg-9"
         }
-      ]
+      ],
+      "series_id": "sr-5"
     },
     {
       "id": "v-16",
@@ -666,6 +1061,22 @@
       "end": "2027-06-28T13:00:00-05:00",
       "caregiver_id": "cg-7",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -696,7 +1107,8 @@
           "end": "2027-06-28T13:00:00-05:00",
           "caregiver_id": "cg-7"
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-17",
@@ -704,6 +1116,22 @@
       "end": "2027-06-29T16:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -728,7 +1156,8 @@
           "caregiver_id": "cg-9",
           "note": "Request cr-3 approved."
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-18",
@@ -736,6 +1165,22 @@
       "end": "2027-06-30T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -752,7 +1197,8 @@
           "caregiver_id": "cg-5",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-19",
@@ -760,6 +1206,22 @@
       "end": "2027-07-01T17:00:00-05:00",
       "caregiver_id": "cg-7",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -776,7 +1238,8 @@
           "caregiver_id": "cg-7",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-4"
     },
     {
       "id": "v-20",
@@ -784,6 +1247,22 @@
       "end": "2027-07-02T13:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -800,7 +1279,8 @@
           "caregiver_id": "cg-9",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-5"
     },
     {
       "id": "v-21",
@@ -808,6 +1288,22 @@
       "end": "2027-06-26T13:00:00-05:00",
       "caregiver_id": "cg-5",
       "status": "scheduled",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -842,6 +1338,24 @@
       "status": "approved",
       "reason": null,
       "note": "Extra Saturday visit after the fall.",
+      "service": "Personal Care",
+      "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+      "tasks": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "mandatory": true
+        },
+        {
+          "name": "Help with dressing",
+          "mandatory": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "mandatory": false
+        }
+      ],
+      "caregiver_id": null,
+      "requested_by": "fm-1",
       "result_visit_id": "v-21",
       "decided_at": "2027-06-19T10:00:00-05:00",
       "created_at": "2027-06-17T19:00:00-05:00",
@@ -871,6 +1385,11 @@
       "status": "pending",
       "reason": null,
       "note": "Physio moved to Wednesday morning.",
+      "service": null,
+      "description": null,
+      "tasks": [],
+      "caregiver_id": null,
+      "requested_by": "fm-1",
       "result_visit_id": null,
       "decided_at": null,
       "created_at": "2027-06-21T08:00:00-05:00",
@@ -896,6 +1415,11 @@
       "status": "approved",
       "reason": null,
       "note": "",
+      "service": null,
+      "description": null,
+      "tasks": [],
+      "caregiver_id": null,
+      "requested_by": "fm-1",
       "result_visit_id": null,
       "decided_at": "2027-06-22T15:00:00-05:00",
       "created_at": "2027-06-22T08:30:00-05:00",
@@ -912,6 +1436,7 @@
       ]
     }
   ],
+  "plan_changes": [],
   "offers": [
     {
       "id": "of-1",
@@ -948,6 +1473,21 @@
       "dispute_until": "2027-06-15T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-07T13:15:00-05:00",
       "updated_at": "2027-06-07T13:15:00-05:00",
       "history": [
@@ -968,6 +1508,21 @@
       "dispute_until": "2027-06-16T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-08T12:15:00-05:00",
       "updated_at": "2027-06-08T12:15:00-05:00",
       "history": [
@@ -988,6 +1543,21 @@
       "dispute_until": "2027-06-17T00:00:00-05:00",
       "dispute_id": "dp-1",
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-09T13:35:00-05:00",
       "updated_at": "2027-06-14T15:00:00-05:00",
       "history": [
@@ -1018,6 +1588,21 @@
       "dispute_until": "2027-06-18T00:00:00-05:00",
       "dispute_id": "dp-2",
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-10T17:15:00-05:00",
       "updated_at": "2027-06-11T18:05:00-05:00",
       "history": [
@@ -1043,6 +1628,21 @@
       "dispute_until": "2027-06-19T00:00:00-05:00",
       "dispute_id": "dp-3",
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-11T13:15:00-05:00",
       "updated_at": "2027-06-11T18:10:00-05:00",
       "history": [
@@ -1068,6 +1668,21 @@
       "dispute_until": "2027-06-22T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-14T13:15:00-05:00",
       "updated_at": "2027-06-14T13:15:00-05:00",
       "history": [
@@ -1088,6 +1703,21 @@
       "dispute_until": "2027-06-23T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-15T12:15:00-05:00",
       "updated_at": "2027-06-15T12:15:00-05:00",
       "history": [
@@ -1108,6 +1738,21 @@
       "dispute_until": "2027-06-24T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-16T13:45:00-05:00",
       "updated_at": "2027-06-16T13:45:00-05:00",
       "history": [
@@ -1128,6 +1773,21 @@
       "dispute_until": "2027-06-25T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-17T17:15:00-05:00",
       "updated_at": "2027-06-17T17:15:00-05:00",
       "history": [
@@ -1148,6 +1808,21 @@
       "dispute_until": "2027-06-26T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-18T13:15:00-05:00",
       "updated_at": "2027-06-18T13:15:00-05:00",
       "history": [
@@ -1168,6 +1843,21 @@
       "dispute_until": "2027-06-29T00:00:00-05:00",
       "dispute_id": "dp-4",
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-21T13:55:00-05:00",
       "updated_at": "2027-06-21T18:00:00-05:00",
       "history": [
@@ -1193,6 +1883,21 @@
       "dispute_until": "2027-06-30T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Assist with shower or sponge bath",
+          "done": true
+        },
+        {
+          "name": "Help with dressing",
+          "done": true
+        },
+        {
+          "name": "Prepare a light meal",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-22T12:15:00-05:00",
       "updated_at": "2027-06-22T12:15:00-05:00",
       "history": [
@@ -1203,6 +1908,10 @@
       ]
     }
   ],
+  "notes": [],
+  "documents": [],
+  "messages": [],
+  "message_reads": [],
   "disputes": [
     {
       "id": "dp-1",
@@ -1303,7 +2012,7 @@
   ],
   "notices": [
     {
-      "id": "porchlight-58818d9aea13e36d676920d0dc3aa38b",
+      "id": "porchlight-mrrcrxstytchyhnxnqnsfbxbxwhtthrv",
       "type": "dispute_decided",
       "object_type": "dispute",
       "object_id": "dp-1",
@@ -1313,7 +2022,7 @@
       "text": "The agency upheld your dispute. The visit on Jun 9 is now billed 240 minutes instead of 270."
     },
     {
-      "id": "porchlight-4533ff292b1cbcbacdc81d7717a6af23",
+      "id": "porchlight-kmhhzzfsfvcwvwvtwxwrcxqqcqtntzfh",
       "type": "dispute_decided",
       "object_type": "dispute",
       "object_id": "dp-2",
@@ -1323,7 +2032,7 @@
       "text": "The agency rejected your dispute. The visit on Jun 10 stays billed at 180 minutes. Reason: The caregiver's phone check-out matches the visit log."
     },
     {
-      "id": "porchlight-6ebf9f9fcf5e28a346e173d571a1ada5",
+      "id": "porchlight-nyvzszszwzmyfrthknycqhxmqctctxtm",
       "type": "authorization_changed",
       "object_type": "authorization",
       "object_id": "au-2",
@@ -1333,17 +2042,17 @@
       "text": "The payer changed the authorization to 15 hours a week from the week of Jun 21, 2027. Earlier weeks keep their authorized hours."
     },
     {
-      "id": "porchlight-096420768cdaa0c53dbc1610bf573b7f",
+      "id": "porchlight-wxqvxtbykzwbfvhhkhhhzryvkzwvffmr",
       "type": "change_decided",
       "object_type": "change_request",
       "object_id": "cr-1",
       "sequence": 1,
       "at": "2027-06-19T10:00:00-05:00",
       "title": "Change request approved",
-      "text": "The agency approved your request to add a visit on Sat, Jun 26, 10:00-13:00. The new visit is v-21."
+      "text": "The agency approved your request to add a visit on Sat, Jun 26, 10:00-13:00. The visit is on your schedule."
     },
     {
-      "id": "porchlight-d43d19668041f880807acc397e04ba1d",
+      "id": "porchlight-xkhxcsnnrbkczrrbrbqtwwhsqybkvtcx",
       "type": "change_decided",
       "object_type": "change_request",
       "object_id": "cr-3",
@@ -1353,21 +2062,25 @@
       "text": "The agency approved your request to move the visit on Jun 29 to Tue, Jun 29, 13:00-16:00."
     },
     {
-      "id": "porchlight-6def9da144b793ca7852522927c159da",
+      "id": "porchlight-xhqbtfzhwyhbntszrtfvsnkkwmnzyzkw",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-1",
       "sequence": 1,
       "at": "2027-06-22T16:00:00-05:00",
       "title": "Substitute offered for Monday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 28. A substitute is offered; see the offer in the portal. Please accept or decline by 20:00 on Jun 23."
+      "text": "The scheduled caregiver cannot come on Jun 28. A substitute is offered. The offer is open until 20:00 on Jun 23."
     }
   ],
   "counters": {
     "visit": 21,
     "change": 3,
+    "plan_change": 0,
     "offer": 0,
     "record": 12,
+    "note": 0,
+    "document": 0,
+    "message": 0,
     "dispute": 4,
     "authorization": 2
   }

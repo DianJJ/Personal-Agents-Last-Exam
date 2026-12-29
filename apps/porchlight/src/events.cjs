@@ -1,12 +1,13 @@
 'use strict';
 // Infra events: what the agency's dispatcher, the caregivers and the payer do. The Task decides their timing;
 // Core applies them at event.at through env.apply_event, and a rejected event changes nothing, the clock included.
-const {fail, ms, allIds, nextId, find, touch, log} = require('./util.cjs');
+const {fail, ms, allIds, nextId, find, touch, log, setOptional, markRead, react} = require('./util.cjs');
 const rules = require('./rules.cjs');
 const time = require('./time.cjs');
 const views = require('./views.cjs');
 const notices = require('./notices.cjs');
 const checks = require('./checks.cjs');
+const {store} = require('./files.cjs');
 
 const visitEntry = visit => ({start: visit.start, end: visit.end, caregiver_id: visit.caregiver_id});
 function unusedId(data, id) {
@@ -18,6 +19,11 @@ function closePending(ctx, data, visit, why) {
   if (offer) { offer.status = 'withdrawn'; touch(ctx, offer, 'withdrawn', {note: why}); }
   if (change) { change.status = 'superseded'; touch(ctx, change, 'superseded', {note: why}); }
   return {offer, change};
+}
+function serviceOf(data, name) {
+  const service = name === undefined ? data.agency.services[0] : data.agency.services.find(s => s.name === name);
+  if (!service) fail('invalid_value', 'The agency offers ' + data.agency.services.map(s => s.name).join(', ') + '; not ' + name + '.');
+  return service;
 }
 function startsAfterEvent(ctx, value, what) {
   if (!(ms(value) > ms(ctx.virtual_now))) fail('invalid_value', what + ' must be after the event time ' + ctx.virtual_now + '.');
@@ -50,7 +56,10 @@ const handlers = {
     const day = time.localDate(policy.time_zone, visit.start);
     notices.record(ctx, data, 'substitute_offered', offer.id, 'Substitute offered for ' + time.dayName(day) + '\'s visit',
       (hadCaregiver ? 'The scheduled caregiver cannot come on ' + time.shortDate(day) + '. ' : 'The visit on ' + time.shortDate(day) + ' has no caregiver. ') +
-      'A substitute is offered; see the offer in the portal. Please accept or decline by ' + time.clock(policy.time_zone, offer.respond_by) + ' on ' + checks.dayOf(policy, offer.respond_by) + '.');
+      // ShiftCare's family portal has no page for an offer, and neither has Porchlight: the notice states the offer and how long
+      // it stays open, without asking for an answer in the portal (the family answers through porchlight.offer.respond). As in
+      // the design's example, it does not name the substitute: who it is, and the family's mark on them, are in the offer.
+      'A substitute is offered. The offer is open until ' + time.clock(policy.time_zone, offer.respond_by) + ' on ' + checks.dayOf(policy, offer.respond_by) + '.');
   },
 
   'porchlight.agency.change_decided'(ctx, data, payload) {
@@ -67,7 +76,10 @@ const handlers = {
         find(data, 'caregivers', payload.caregiver_id, 'Caregiver');
         checks.noOverlap(data, change.start, change.end, null);
         visit = {id: nextId(data, 'visit'), start: change.start, end: change.end, caregiver_id: payload.caregiver_id, status: 'scheduled',
+          service: change.service, description: change.description, tasks: structuredClone(change.tasks),
           cancelled_by: null, cancel_reason: null, late: false, fee_minutes: 0, fee_cents: 0, created_at: now, updated_at: now, history: []};
+        setOptional(visit, 'shift_name', change.shift_name);
+        setOptional(visit, 'address', change.address);
         data.visits.push(visit);
         touch(ctx, visit, 'created', {...visitEntry(visit), note: 'Added on request ' + change.id + '.'});
         change.result_visit_id = visit.id;
@@ -90,7 +102,7 @@ const handlers = {
         : 'move the visit on ' + checks.dayOf(policy, change.previous_start) + ' to ' + checks.visitLabel(policy, change.start, change.end);
     notices.record(ctx, data, 'change_decided', change.id, 'Change request ' + payload.decision,
       'The agency ' + payload.decision + ' your request to ' + what + '.' + (payload.reason ? ' Reason: ' + payload.reason : '') +
-      (approved && change.kind === 'add' ? ' The new visit is ' + visit.id + '.' : ''));
+      (approved && change.kind === 'add' ? ' The visit is on your schedule.' : ''));
   },
 
   'porchlight.agency.visit_changed'(ctx, data, payload) {
@@ -102,8 +114,22 @@ const handlers = {
       checks.visitTimes(payload.start, payload.end);
       startsAfterEvent(ctx, payload.start, 'A new visit');
       checks.noOverlap(data, payload.start, payload.end, null);
+      const service = serviceOf(data, payload.service);
       visit = {id: payload.visit_id, start: time.format(zone, ms(payload.start)), end: time.format(zone, ms(payload.end)), caregiver_id: payload.caregiver_id,
-        status: 'scheduled', cancelled_by: null, cancel_reason: null, late: false, fee_minutes: 0, fee_cents: 0, created_at: now, updated_at: now, history: []};
+        status: 'scheduled', service: service.name, description: payload.description ?? service.description, tasks: structuredClone(payload.tasks ?? service.tasks),
+        cancelled_by: null, cancel_reason: null, late: false, fee_minutes: 0, fee_cents: 0, created_at: now, updated_at: now, history: []};
+      // The next visit of a repeating service the agency already runs: the series grows by one and ends no earlier than it.
+      if (payload.series_id !== undefined) {
+        const series = find(data, 'series', payload.series_id, 'Repeating service');
+        const day = time.localDate(zone, visit.start);
+        if (time.weekday(day) !== series.weekday) fail('invalid_value', 'Repeating service ' + series.id + ' is on ' + time.DAY_NAMES[series.weekday - 1] + 's; ' + day + ' is a ' + time.dayName(day) + '.');
+        visit.series_id = series.id;
+        series.occurrences++;
+        if (day > series.until) series.until = day;
+        delete series.cancelled_from;                       // the agency runs it again
+      }
+      setOptional(visit, 'shift_name', payload.shift_name);
+      setOptional(visit, 'address', payload.address === data.client.address ? null : payload.address);
       data.visits.push(visit);
       touch(ctx, visit, 'created', {...visitEntry(visit), note: 'Added by the agency.'});
       title = 'New visit on ' + checks.dayOf(policy, visit.start);
@@ -163,14 +189,89 @@ const handlers = {
     const billed = rules.billedMinutes(checkIn, checkOut);
     if (billed > rules.MAX_MINUTES) fail('invalid_value', 'The recorded time would bill ' + billed + ' minutes; a record covers at most ' + rules.MAX_MINUTES + ' minutes (48 hours).');
     // A pending request for the visit (possible only at the exact start instant) is closed: the visit is no longer scheduled.
+    // The care log: every task of the visit, done or not (default: all done), and the caregiver's note if any.
+    const done = payload.tasks_done ?? visit.tasks.map(t => ({name: t.name, done: true}));
+    const names = new Set(visit.tasks.map(t => t.name));
+    if (done.length !== names.size || done.some(t => !names.has(t.name)) || new Set(done.map(t => t.name)).size !== done.length) {
+      fail('invalid_value', 'tasks_done lists each task of the visit once: ' + [...names].join(', ') + '.');
+    }
     closePending(ctx, data, visit, 'Visit recorded as completed.');
     const record = {id: nextId(data, 'record'), visit_id: visit.id, check_in: time.format(zone, ms(checkIn)), check_out: time.format(zone, ms(checkOut)),
       recorded_minutes: rules.minutesBetween(checkIn, checkOut), billed_minutes: billed, original_billed_minutes: billed,
-      dispute_until: rules.disputeUntil(now, policy), dispute_id: null, status: 'recorded', created_at: now, updated_at: now, history: []};
+      dispute_until: rules.disputeUntil(now, policy), dispute_id: null, status: 'recorded', tasks_done: structuredClone(done), note_id: null,
+      created_at: now, updated_at: now, history: []};
     data.records.push(record);
     touch(ctx, record, 'recorded');
+    if (payload.note) {
+      const noteId = nextId(data, 'note'), uploads = payload.note.attachments ?? [];
+      const note = {id: noteId, visit_id: visit.id, caregiver_id: visit.caregiver_id, text: payload.note.text, shared: payload.note.shared,
+        attachments: store(ctx, 'note', noteId, uploads.map(u => u.file)).map((file, k) => ({asset_id: file.asset_id, title: uploads[k].title,
+          filename: file.filename, mime_type: file.mime_type, size_bytes: file.size_bytes})), created_at: now};
+      data.notes.push(note);
+      record.note_id = note.id;
+      if (note.shared) {
+        const caregiver = data.caregivers.find(c => c.id === visit.caregiver_id);
+        notices.record(ctx, data, 'care_note_shared', note.id, 'New care note from ' + views.displayName(caregiver.name),
+          views.displayName(caregiver.name) + ' left a note after the visit on ' + checks.visitLabel(policy, visit.start, visit.end) + ': ' + note.text.slice(0, 600) +
+          (note.attachments.length ? ' (' + note.attachments.length + (note.attachments.length === 1 ? ' attachment' : ' attachments') + ' in the portal)' : ''));
+      }
+    }
     visit.status = 'completed';
     touch(ctx, visit, 'completed', {...visitEntry(visit), note: record.id});
+  },
+
+  'porchlight.agency.plan_change_decided'(ctx, data, payload) {
+    const now = ctx.virtual_now;
+    const plan = find(data, 'plan_changes', payload.plan_change_id, 'Care plan request');
+    if (plan.status !== 'pending') fail('invalid_transition', 'Only a pending care plan request can be decided; ' + plan.id + ' is ' + plan.status + '.');
+    plan.status = payload.decision;
+    plan.reason = payload.reason ?? null;
+    plan.decided_at = now;
+    touch(ctx, plan, payload.decision);
+    notices.record(ctx, data, 'plan_change_decided', plan.id, 'Care plan request ' + payload.decision,
+      'The agency ' + payload.decision + ' your request: "' + plan.description.slice(0, 300) + '".' + (payload.reason ? ' ' + payload.reason : ''));
+  },
+
+  'porchlight.agency.document_shared'(ctx, data, payload) {
+    const now = ctx.virtual_now;
+    unusedId(data, payload.document_id);
+    if (payload.visit_id !== undefined) find(data, 'visits', payload.visit_id, 'Visit');
+    const [file] = store(ctx, 'document', payload.document_id, [payload.file]);
+    const document = {id: payload.document_id, title: payload.title, category: payload.category, asset_id: file.asset_id, filename: file.filename,
+      mime_type: file.mime_type, size_bytes: file.size_bytes, visit_id: payload.visit_id ?? null, created_at: now};
+    data.documents.push(document);
+    log(ctx, 'porchlight.document_shared', {record_id: document.id});
+    notices.record(ctx, data, 'document_shared', document.id, 'New document: ' + document.title,
+      data.agency.name + ' shared "' + document.title + '" with you. Open it from the Timeline in the portal.');
+  },
+
+  'porchlight.agency.message_sent'(ctx, data, payload) {
+    const now = ctx.virtual_now;
+    unusedId(data, payload.message_id);
+    const staff = data.agency.staff.find(s => s.id === payload.staff_id);
+    if (!staff) fail('not_found', 'Staff member ' + payload.staff_id + ' does not exist at this agency.');
+    // To one family member: the one named, or the one signed in to this account.
+    const to = payload.member_id ?? data.account.member_id;
+    find(data, 'family', to, 'Family member');
+    const message = {id: payload.message_id, staff_id: staff.id, sender: 'agency', member_id: to, text: payload.text, at: now};
+    const uploads = payload.attachments ?? [];
+    if (uploads.length) message.attachments = store(ctx, 'message', message.id, uploads);
+    data.messages.push(message);
+    markRead(ctx, data, staff.id, message);
+    log(ctx, 'porchlight.message_sent', {record_id: message.id});
+    // Notices are the signed-in member's; a message to another member is not told here.
+    if (to === data.account.member_id) notices.record(ctx, data, 'message_received', message.id, 'New message from ' + staff.name, staff.name + ' (' + staff.title + '): ' + payload.text.slice(0, 800) +
+      (uploads.length ? ' (' + uploads.length + (uploads.length === 1 ? ' attachment' : ' attachments') + ' in the portal)' : ''));
+  },
+
+  // The staff member of a conversation opens it and has read it up to this message, and may leave a reaction on it. The
+  // family sees both on the message; it is no notice.
+  'porchlight.agency.message_read'(ctx, data, payload) {
+    const message = find(data, 'messages', payload.message_id, 'Message');
+    const moved = markRead(ctx, data, message.staff_id, message);
+    if (payload.reaction !== undefined) react(ctx, message, message.staff_id, payload.reaction);
+    else if (!moved) fail('invalid_transition', 'Message ' + message.id + ' was already read by the office.');
+    log(ctx, 'porchlight.message_read', {record_id: message.id});
   },
 
   'porchlight.agency.dispute_decided'(ctx, data, payload) {

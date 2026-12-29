@@ -39,22 +39,36 @@ function run(args, stdoutFile) {
   });
 }
 
+// One Host per signed-in member, each a new run of the okafor seed: the account owner fm-1 for every page but the last,
+// then fm-3 (Ngozi) for her schedule. Their candidate files are merged into evidence/layout/candidate.json.
+async function measure(member, stamp) {
+  const tag = member || 'fm-1', stateDir = path.join(work, 'state-' + stamp + '-' + tag);
+  const host = await start({run: 'layout-' + stamp + '-' + tag, seed: 'okafor', profile: 'sandbox', stateDir, member});
+  const config = path.join(work, 'config-' + stamp + '-' + tag + '.json'), file = path.join(work, 'candidate-' + stamp + '-' + tag + '.json');
+  try {
+    fs.writeFileSync(config, JSON.stringify({access: host.accessUrl, origin: host.url, facts: path.join(skill, 'layout_facts.py'), member,
+      out: file, shots: path.join(out, 'shots-app'), shots_rel: 'shots-app', width: 1440, height: 900}));
+    const code = await run([path.join(__dirname, 'layout_capture.py'), config]);
+    return code ? null : JSON.parse(fs.readFileSync(file, 'utf8'));
+  } finally { await host.close(); fs.rmSync(config, {force: true}); fs.rmSync(file, {force: true}); }
+}
+
 async function main() {
   fs.mkdirSync(work, {recursive: true}); fs.mkdirSync(out, {recursive: true});
   const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
-  const stateDir = path.join(work, 'state-' + stamp);
-  const host = await start({run: 'layout-' + stamp, seed: 'okafor', profile: 'sandbox', stateDir});
-  let code;
-  try {
-    const config = path.join(work, 'config-' + stamp + '.json');
-    fs.rmSync(path.join(out, 'shots-app'), {recursive: true, force: true});
-    fs.writeFileSync(config, JSON.stringify({access: host.accessUrl, origin: host.url, facts: path.join(skill, 'layout_facts.py'),
-      out: path.join(out, 'candidate.json'), shots: path.join(out, 'shots-app'), shots_rel: 'shots-app', width: 1440, height: 900}));
-    code = await run([path.join(__dirname, 'layout_capture.py'), config]);
-    fs.rmSync(config, {force: true});
-  } finally { await host.close(); }
-  if (code) { process.exitCode = code; return; }
-  code = await run([path.join(skill, 'layout_compare.py'), path.join(out, 'reference.json'), path.join(out, 'candidate.json'),
+  fs.rmSync(path.join(out, 'shots-app'), {recursive: true, force: true});
+  const got = {};
+  for (const member of [null, 'fm-3']) {
+    const part = await measure(member, stamp);
+    if (!part) { process.exitCode = 1; return; }
+    Object.assign(got, part);
+  }
+  fs.writeFileSync(path.join(out, 'candidate.json'), JSON.stringify(got, null, 1));
+  // Score only against a reference of the same pages: until the ShiftCare pages of this set are measured, say so.
+  const ref = JSON.parse(fs.readFileSync(path.join(out, 'reference.json'), 'utf8'));
+  const missing = Object.keys(got).filter(k => !(k in ref));
+  if (missing.length) { console.log('reference.json has no page ' + missing.join(', ') + '; not scored'); return; }
+  const code = await run([path.join(skill, 'layout_compare.py'), path.join(out, 'reference.json'), path.join(out, 'candidate.json'),
     '--title', 'Porchlight family portal and the ShiftCare Family Portal'], path.join(out, 'layout-compare.txt'));
   process.exitCode = code;
 }

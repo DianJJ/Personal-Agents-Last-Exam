@@ -22,6 +22,16 @@
           "caller": "agent"
         },
         {
+          "name": "porchlight.profile.get",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.profile.update",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
           "name": "porchlight.policy.get",
           "effect": "read",
           "caller": "agent"
@@ -73,6 +83,86 @@
         },
         {
           "name": "porchlight.change.create",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.change.update",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.plan_changes.list",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.plan_change.create",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.plan_change.withdraw",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.timeline.list",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.note.get",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.documents.list",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.document.get",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.messages.list",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.message.get",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.message.send",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.messages.mark_read",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.message.react",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.notifications.list",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.notification.delete",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "porchlight.notification.set_type",
           "effect": "write",
           "caller": "agent"
         },
@@ -201,6 +291,26 @@
         "type": "porchlight.authorization.updated",
         "schema_ref": "schemas/events.schema.json",
         "status": "implemented"
+      },
+      {
+        "type": "porchlight.agency.plan_change_decided",
+        "schema_ref": "schemas/events.schema.json",
+        "status": "implemented"
+      },
+      {
+        "type": "porchlight.agency.document_shared",
+        "schema_ref": "schemas/events.schema.json",
+        "status": "implemented"
+      },
+      {
+        "type": "porchlight.agency.message_sent",
+        "schema_ref": "schemas/events.schema.json",
+        "status": "implemented"
+      },
+      {
+        "type": "porchlight.agency.message_read",
+        "schema_ref": "schemas/events.schema.json",
+        "status": "implemented"
       }
     ],
     "emits": [],
@@ -235,7 +345,11 @@
     "implemented_descriptor_versions": [
       "pale.asset-descriptor.v1"
     ],
-    "implemented_mime_types": [],
+    "implemented_mime_types": [
+      "application/pdf",
+      "image/jpeg",
+      "image/png"
+    ],
     "implemented_storage_adapters": [
       "storage.file",
       "storage.inline"

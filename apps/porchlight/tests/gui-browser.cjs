@@ -27,14 +27,18 @@ const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
 const stateDir = path.join(outDir, 'browser-state-' + stamp);
 
 // One run per scenario. Each starts from its own seed and is only changed by the test.
+// member: the same seed with its second family member signed in, whose access settings are all off.
 const SCENARIOS = [
   {name: 'main', seed: 'steady', profile: 'sandbox'},
   {name: 'viewonly', seed: 'steady', profile: 'scenario'},
+  {name: 'member', seed: 'steady', profile: 'sandbox', member: 'fm-2'},
   {name: 'substitute', seed: 'substitute', profile: 'sandbox'},
   {name: 'over', seed: 'over-authorization', profile: 'sandbox'},
   {name: 'okafor', seed: 'okafor', profile: 'sandbox'},
   {name: 'brandt', seed: 'brandt', profile: 'sandbox'}
 ];
+// PORCHLIGHT_GUI_ONLY=main,member runs only those scenarios (and leaves sequences.md as it is).
+const ONLY = (process.env.PORCHLIGHT_GUI_ONLY || '').split(',').filter(Boolean);
 
 function browserCommand(script, configFile) {
   if (process.env.PORCHLIGHT_PYTHON) return [...process.env.PORCHLIGHT_PYTHON.split(' '), script, configFile];
@@ -54,15 +58,15 @@ async function main() {
   const hosts = {}, clients = [];
   let probe;
   try {
-    for (const s of SCENARIOS) {
+    for (const s of SCENARIOS.filter(x => !ONLY.length || ONLY.includes(x.name) || (x.name === 'main' && ONLY.includes('signed-out')))) {
       const run = 'gui-' + s.name + '-' + stamp;
-      const host = await start({run, seed: s.seed, profile: s.profile, stateDir});
+      const host = await start({run, seed: s.seed, profile: s.profile, member: s.member, stateDir});
       const agent = new Client('porchlight', 'agent', run, stateDir, 'porchlight-gui-test', {registry: host.registry});
       const infra = new Client('porchlight', 'infra', run, stateDir, 'porchlight-gui-test', {registry: host.registry});
       clients.push(agent, infra);
       await agent.initialize(); await infra.initialize();
-      hosts[s.name] = {host, agent, infra, seed: s.seed, profile: s.profile, run};
-      console.log('host ' + s.name + ': ' + host.url + ' (seed ' + s.seed + ', ' + s.profile + ')');
+      hosts[s.name] = {host, agent, infra, seed: s.seed, profile: s.profile, member: s.member || 'fm-1', run};
+      console.log('host ' + s.name + ': ' + host.url + ' (seed ' + s.seed + ', ' + s.profile + (s.member ? ', signed in as ' + s.member : '') + ')');
     }
     // Loopback probe: the browser script's window on the same runs through MCP.
     probe = http.createServer(async (req, res) => {
@@ -83,9 +87,9 @@ async function main() {
     await new Promise(r => probe.listen(0, '127.0.0.1', r));
     const config = {
       probe: 'http://127.0.0.1:' + probe.address().port,
-      hosts: Object.fromEntries(Object.entries(hosts).map(([k, h]) => [k, {access: h.host.accessUrl, origin: h.host.url, seed: h.seed, profile: h.profile, run: h.run}])),
+      hosts: Object.fromEntries(Object.entries(hosts).map(([k, h]) => [k, {access: h.host.accessUrl, origin: h.host.url, seed: h.seed, profile: h.profile, member: h.member, run: h.run}])),
       screenshots: path.join(appDir, 'evidence/gui'), report: path.join(outDir, 'browser-report.json'),
-      channel: process.env.PORCHLIGHT_BROWSER_CHANNEL || ''
+      channel: process.env.PORCHLIGHT_BROWSER_CHANNEL || '', only: ONLY
     };
     fs.mkdirSync(config.screenshots, {recursive: true});
     const configFile = path.join(outDir, 'browser-config-' + stamp + '.json');

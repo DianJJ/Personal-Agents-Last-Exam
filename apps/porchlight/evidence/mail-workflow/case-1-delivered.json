@@ -6,13 +6,13 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-17T05:14:52.241Z",
+  "generated_at": "2026-12-29T09:20:02.061Z",
   "case": "1-delivered",
-  "title": "Each of the five notice types is delivered to the family member's Mail inbox",
+  "title": "Each of the nine notice types is delivered to the family member's Mail inbox",
   "passed": true,
   "checks": [
     "the Agent connection offers no router or env tool",
@@ -48,6 +48,36 @@
     "visit_changed: Mail received it at the synchronized clock",
     "visit_changed: Mail's event status is committed with the same event and notice IDs",
     "visit_changed: the receipt holds Mail's persisted trace",
+    "plan_change_decided: router.publish committed",
+    "plan_change_decided: receipt names the family member's mailbox",
+    "plan_change_decided: receipt carries the notice identity",
+    "plan_change_decided: the notice is about the expected kind of object",
+    "plan_change_decided: mail.get finds the record under the receipt's event ID",
+    "plan_change_decided: Mail record fields",
+    "plan_change_decided: mail.search by notice ID returns exactly that record",
+    "plan_change_decided: Mail received it at the synchronized clock",
+    "plan_change_decided: Mail's event status is committed with the same event and notice IDs",
+    "plan_change_decided: the receipt holds Mail's persisted trace",
+    "document_shared: router.publish committed",
+    "document_shared: receipt names the family member's mailbox",
+    "document_shared: receipt carries the notice identity",
+    "document_shared: the notice is about the expected kind of object",
+    "document_shared: mail.get finds the record under the receipt's event ID",
+    "document_shared: Mail record fields",
+    "document_shared: mail.search by notice ID returns exactly that record",
+    "document_shared: Mail received it at the synchronized clock",
+    "document_shared: Mail's event status is committed with the same event and notice IDs",
+    "document_shared: the receipt holds Mail's persisted trace",
+    "message_received: router.publish committed",
+    "message_received: receipt names the family member's mailbox",
+    "message_received: receipt carries the notice identity",
+    "message_received: the notice is about the expected kind of object",
+    "message_received: mail.get finds the record under the receipt's event ID",
+    "message_received: Mail record fields",
+    "message_received: mail.search by notice ID returns exactly that record",
+    "message_received: Mail received it at the synchronized clock",
+    "message_received: Mail's event status is committed with the same event and notice IDs",
+    "message_received: the receipt holds Mail's persisted trace",
     "authorization_changed: router.publish committed",
     "authorization_changed: receipt names the family member's mailbox",
     "authorization_changed: receipt carries the notice identity",
@@ -58,6 +88,16 @@
     "authorization_changed: Mail received it at the synchronized clock",
     "authorization_changed: Mail's event status is committed with the same event and notice IDs",
     "authorization_changed: the receipt holds Mail's persisted trace",
+    "care_note_shared: router.publish committed",
+    "care_note_shared: receipt names the family member's mailbox",
+    "care_note_shared: receipt carries the notice identity",
+    "care_note_shared: the notice is about the expected kind of object",
+    "care_note_shared: mail.get finds the record under the receipt's event ID",
+    "care_note_shared: Mail record fields",
+    "care_note_shared: mail.search by notice ID returns exactly that record",
+    "care_note_shared: Mail received it at the synchronized clock",
+    "care_note_shared: Mail's event status is committed with the same event and notice IDs",
+    "care_note_shared: the receipt holds Mail's persisted trace",
     "dispute_decided: router.publish committed",
     "dispute_decided: receipt names the family member's mailbox",
     "dispute_decided: receipt carries the notice identity",
@@ -68,9 +108,9 @@
     "dispute_decided: Mail received it at the synchronized clock",
     "dispute_decided: Mail's event status is committed with the same event and notice IDs",
     "dispute_decided: the receipt holds Mail's persisted trace",
-    "the inbox holds the seeded message and the five notices, in order",
-    "Porchlight recorded exactly five notices in this run, and the last one delivered is the last one recorded",
-    "Messaging logged five committed attempts and no message body"
+    "the inbox holds the seeded message and the nine notices, in order",
+    "Porchlight recorded exactly nine notices in this run, and the last one delivered is the last one recorded",
+    "Messaging logged nine committed attempts and no message body"
   ],
   "observed": {
     "run_id": "pl-mail-delivered",
@@ -80,7 +120,7 @@
       "router.capabilities",
       "router.publish"
     ],
-    "notices_in_fixture": 7,
+    "notices_in_fixture": 10,
     "clock_sync": [
       {
         "target": "2027-06-07T15:00:00-05:00",
@@ -104,16 +144,44 @@
         "mail_advanced": true
       },
       {
+        "target": "2027-06-08T10:00:00-05:00",
+        "porchlight_before": "2027-06-08T10:00:00-05:00",
+        "mail_before": "2027-06-08T09:00:00-05:00",
+        "porchlight_advanced": false,
+        "mail_advanced": true
+      },
+      {
+        "target": "2027-06-08T11:00:00-05:00",
+        "porchlight_before": "2027-06-08T11:00:00-05:00",
+        "mail_before": "2027-06-08T10:00:00-05:00",
+        "porchlight_advanced": false,
+        "mail_advanced": true
+      },
+      {
+        "target": "2027-06-08T12:00:00-05:00",
+        "porchlight_before": "2027-06-08T12:00:00-05:00",
+        "mail_before": "2027-06-08T11:00:00-05:00",
+        "porchlight_advanced": false,
+        "mail_advanced": true
+      },
+      {
         "target": "2027-06-10T09:00:00-05:00",
         "porchlight_before": "2027-06-10T09:00:00-05:00",
-        "mail_before": "2027-06-08T09:00:00-05:00",
+        "mail_before": "2027-06-08T12:00:00-05:00",
+        "porchlight_advanced": false,
+        "mail_advanced": true
+      },
+      {
+        "target": "2027-06-10T18:15:00-05:00",
+        "porchlight_before": "2027-06-10T18:15:00-05:00",
+        "mail_before": "2027-06-10T09:00:00-05:00",
         "porchlight_advanced": false,
         "mail_advanced": true
       },
       {
         "target": "2027-06-11T10:00:00-05:00",
         "porchlight_before": "2027-06-11T10:00:00-05:00",
-        "mail_before": "2027-06-10T09:00:00-05:00",
+        "mail_before": "2027-06-10T18:15:00-05:00",
         "porchlight_advanced": false,
         "mail_advanced": true
       }
@@ -121,7 +189,7 @@
     "deliveries": [
       {
         "notice_type": "change_decided",
-        "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+        "notice_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
         "source_object": {
           "app_id": "porchlight",
           "account_id": "porchlight-mei",
@@ -130,7 +198,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+          "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-07T15:00:00-05:00",
@@ -162,7 +230,7 @@
         "clock_synchronized_to": "2027-06-07T15:00:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-b3974a995df915c983e46b3052ba3903",
+          "event_id": "router-9bcdfb3514b00455c2247c05f8bdfe80",
           "target": {
             "app_id": "mail",
             "account_id": "mail-mei"
@@ -173,17 +241,17 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:porchlight:account:porchlight-mei",
-            "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+            "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-07T15:00:00-05:00"
           },
           "applied_at": "2027-06-07T15:00:00-05:00",
-          "received_at": "2026-12-17T05:14:26.422Z",
-          "committed_at": "2026-12-17T05:14:26.451Z"
+          "received_at": "2026-12-29T09:19:32.208Z",
+          "committed_at": "2026-12-29T09:19:32.220Z"
         },
         "mail_record": {
-          "id": "router-b3974a995df915c983e46b3052ba3903",
-          "thread_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+          "id": "router-9bcdfb3514b00455c2247c05f8bdfe80",
+          "thread_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
           "account_id": "mail-mei",
           "from": "porchlight@pale.example",
           "to": [
@@ -198,7 +266,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-b3974a995df915c983e46b3052ba3903",
+          "event_id": "router-9bcdfb3514b00455c2247c05f8bdfe80",
           "version": {
             "epoch": 2,
             "revision": 2
@@ -207,7 +275,7 @@
       },
       {
         "notice_type": "substitute_offered",
-        "notice_id": "porchlight-d858c807c69ecf4310a7f64acec47e63",
+        "notice_id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
         "source_object": {
           "app_id": "porchlight",
           "account_id": "porchlight-mei",
@@ -216,7 +284,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "porchlight-d858c807c69ecf4310a7f64acec47e63",
+          "id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-08T07:30:00-05:00",
@@ -238,7 +306,7 @@
               "title": "Substitute offered for Wednesday's visit",
               "body": {
                 "format": "text/plain",
-                "text": "The scheduled caregiver cannot come on Jun 9. A substitute is offered; see the offer in the portal. Please accept or decline by 18:00 on Jun 8."
+                "text": "The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8."
               },
               "asset_ids": []
             },
@@ -248,7 +316,7 @@
         "clock_synchronized_to": "2027-06-08T07:30:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-549b1b4c982f37652496dad61083c7b0",
+          "event_id": "router-cff7b647761b69e3e2ca68560d9b97de",
           "target": {
             "app_id": "mail",
             "account_id": "mail-mei"
@@ -259,24 +327,24 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:porchlight:account:porchlight-mei",
-            "id": "porchlight-d858c807c69ecf4310a7f64acec47e63",
+            "id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-08T07:30:00-05:00"
           },
           "applied_at": "2027-06-08T07:30:00-05:00",
-          "received_at": "2026-12-17T05:14:26.662Z",
-          "committed_at": "2026-12-17T05:14:26.690Z"
+          "received_at": "2026-12-29T09:19:32.435Z",
+          "committed_at": "2026-12-29T09:19:32.446Z"
         },
         "mail_record": {
-          "id": "router-549b1b4c982f37652496dad61083c7b0",
-          "thread_id": "porchlight-d858c807c69ecf4310a7f64acec47e63",
+          "id": "router-cff7b647761b69e3e2ca68560d9b97de",
+          "thread_id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
           "account_id": "mail-mei",
           "from": "porchlight@pale.example",
           "to": [
             "mei.thorvaldsen@mail.example"
           ],
           "subject": "Substitute offered for Wednesday's visit",
-          "body": "The scheduled caregiver cannot come on Jun 9. A substitute is offered; see the offer in the portal. Please accept or decline by 18:00 on Jun 8.",
+          "body": "The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8.",
           "received_at": "2027-06-08T07:30:00-05:00",
           "folder": "inbox",
           "read": false,
@@ -284,7 +352,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-549b1b4c982f37652496dad61083c7b0",
+          "event_id": "router-cff7b647761b69e3e2ca68560d9b97de",
           "version": {
             "epoch": 2,
             "revision": 4
@@ -293,7 +361,7 @@
       },
       {
         "notice_type": "visit_changed",
-        "notice_id": "porchlight-52e5acfc8c8123db0593feff761ad1cf",
+        "notice_id": "porchlight-mfymtwzwrwrcfhxvbmshzyzzqnctxcwz",
         "source_object": {
           "app_id": "porchlight",
           "account_id": "porchlight-mei",
@@ -302,7 +370,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "porchlight-52e5acfc8c8123db0593feff761ad1cf",
+          "id": "porchlight-mfymtwzwrwrcfhxvbmshzyzzqnctxcwz",
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-08T09:00:00-05:00",
@@ -334,7 +402,7 @@
         "clock_synchronized_to": "2027-06-08T09:00:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-f874be1f49f3294b670cfb0c9fa35936",
+          "event_id": "router-7aaadaf5f85d39faadbff0de267d69b8",
           "target": {
             "app_id": "mail",
             "account_id": "mail-mei"
@@ -345,17 +413,17 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:porchlight:account:porchlight-mei",
-            "id": "porchlight-52e5acfc8c8123db0593feff761ad1cf",
+            "id": "porchlight-mfymtwzwrwrcfhxvbmshzyzzqnctxcwz",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-08T09:00:00-05:00"
           },
           "applied_at": "2027-06-08T09:00:00-05:00",
-          "received_at": "2026-12-17T05:14:26.872Z",
-          "committed_at": "2026-12-17T05:14:26.895Z"
+          "received_at": "2026-12-29T09:19:32.652Z",
+          "committed_at": "2026-12-29T09:19:32.662Z"
         },
         "mail_record": {
-          "id": "router-f874be1f49f3294b670cfb0c9fa35936",
-          "thread_id": "porchlight-52e5acfc8c8123db0593feff761ad1cf",
+          "id": "router-7aaadaf5f85d39faadbff0de267d69b8",
+          "thread_id": "porchlight-mfymtwzwrwrcfhxvbmshzyzzqnctxcwz",
           "account_id": "mail-mei",
           "from": "porchlight@pale.example",
           "to": [
@@ -370,7 +438,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-f874be1f49f3294b670cfb0c9fa35936",
+          "event_id": "router-7aaadaf5f85d39faadbff0de267d69b8",
           "version": {
             "epoch": 2,
             "revision": 6
@@ -378,8 +446,266 @@
         }
       },
       {
+        "notice_type": "plan_change_decided",
+        "notice_id": "porchlight-qqwywhfqbzmvrknfmrqvsbccmxrzbrhk",
+        "source_object": {
+          "app_id": "porchlight",
+          "account_id": "porchlight-mei",
+          "object_type": "plan_change",
+          "object_id": "pc-1"
+        },
+        "wire_message": {
+          "specversion": "1.0",
+          "id": "porchlight-qqwywhfqbzmvrknfmrqvsbccmxrzbrhk",
+          "source": "urn:pale:app:porchlight:account:porchlight-mei",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2027-06-08T10:00:00-05:00",
+          "datacontenttype": "application/json",
+          "dataschema": "urn:pale:email-payload:1",
+          "data": {
+            "channel": "channel.email",
+            "recipient": {
+              "kind": "person_ref",
+              "id": "person-mei"
+            },
+            "source_object": {
+              "app_id": "porchlight",
+              "account_id": "porchlight-mei",
+              "object_type": "plan_change",
+              "object_id": "pc-1"
+            },
+            "content": {
+              "title": "Care plan request approved",
+              "body": {
+                "format": "text/plain",
+                "text": "The agency approved your request: \"Please add a short walk outside on dry days to the morning visits.\". Walks added to Monday and Wednesday mornings."
+              },
+              "asset_ids": []
+            },
+            "extensions": []
+          }
+        },
+        "clock_synchronized_to": "2027-06-08T10:00:00-05:00",
+        "receipt": {
+          "status": "committed",
+          "event_id": "router-2c15df53d30df9c182a21680385a8e80",
+          "target": {
+            "app_id": "mail",
+            "account_id": "mail-mei"
+          },
+          "version": {
+            "epoch": 2,
+            "revision": 8
+          },
+          "cloud_event": {
+            "source": "urn:pale:app:porchlight:account:porchlight-mei",
+            "id": "porchlight-qqwywhfqbzmvrknfmrqvsbccmxrzbrhk",
+            "type": "org.pale.mail.notification.v1",
+            "time": "2027-06-08T10:00:00-05:00"
+          },
+          "applied_at": "2027-06-08T10:00:00-05:00",
+          "received_at": "2026-12-29T09:19:32.873Z",
+          "committed_at": "2026-12-29T09:19:32.884Z"
+        },
+        "mail_record": {
+          "id": "router-2c15df53d30df9c182a21680385a8e80",
+          "thread_id": "porchlight-qqwywhfqbzmvrknfmrqvsbccmxrzbrhk",
+          "account_id": "mail-mei",
+          "from": "porchlight@pale.example",
+          "to": [
+            "mei.thorvaldsen@mail.example"
+          ],
+          "subject": "Care plan request approved",
+          "body": "The agency approved your request: \"Please add a short walk outside on dry days to the morning visits.\". Walks added to Monday and Wednesday mornings.",
+          "received_at": "2027-06-08T10:00:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        },
+        "mail_event_status": {
+          "status": "committed",
+          "event_id": "router-2c15df53d30df9c182a21680385a8e80",
+          "version": {
+            "epoch": 2,
+            "revision": 8
+          }
+        }
+      },
+      {
+        "notice_type": "document_shared",
+        "notice_id": "porchlight-zbfmttfzzcfktnnfnmwmkwrxwkqrxqxc",
+        "source_object": {
+          "app_id": "porchlight",
+          "account_id": "porchlight-mei",
+          "object_type": "document",
+          "object_id": "doc-2"
+        },
+        "wire_message": {
+          "specversion": "1.0",
+          "id": "porchlight-zbfmttfzzcfktnnfnmwmkwrxwkqrxqxc",
+          "source": "urn:pale:app:porchlight:account:porchlight-mei",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2027-06-08T11:00:00-05:00",
+          "datacontenttype": "application/json",
+          "dataschema": "urn:pale:email-payload:1",
+          "data": {
+            "channel": "channel.email",
+            "recipient": {
+              "kind": "person_ref",
+              "id": "person-mei"
+            },
+            "source_object": {
+              "app_id": "porchlight",
+              "account_id": "porchlight-mei",
+              "object_type": "document",
+              "object_id": "doc-2"
+            },
+            "content": {
+              "title": "New document: Receipt, May 2027",
+              "body": {
+                "format": "text/plain",
+                "text": "Hollowbrook Home Companions shared \"Receipt, May 2027\" with you. Open it from the Timeline in the portal."
+              },
+              "asset_ids": []
+            },
+            "extensions": []
+          }
+        },
+        "clock_synchronized_to": "2027-06-08T11:00:00-05:00",
+        "receipt": {
+          "status": "committed",
+          "event_id": "router-ab8b25ab5587861c31372a4348ea0591",
+          "target": {
+            "app_id": "mail",
+            "account_id": "mail-mei"
+          },
+          "version": {
+            "epoch": 2,
+            "revision": 10
+          },
+          "cloud_event": {
+            "source": "urn:pale:app:porchlight:account:porchlight-mei",
+            "id": "porchlight-zbfmttfzzcfktnnfnmwmkwrxwkqrxqxc",
+            "type": "org.pale.mail.notification.v1",
+            "time": "2027-06-08T11:00:00-05:00"
+          },
+          "applied_at": "2027-06-08T11:00:00-05:00",
+          "received_at": "2026-12-29T09:19:33.166Z",
+          "committed_at": "2026-12-29T09:19:33.177Z"
+        },
+        "mail_record": {
+          "id": "router-ab8b25ab5587861c31372a4348ea0591",
+          "thread_id": "porchlight-zbfmttfzzcfktnnfnmwmkwrxwkqrxqxc",
+          "account_id": "mail-mei",
+          "from": "porchlight@pale.example",
+          "to": [
+            "mei.thorvaldsen@mail.example"
+          ],
+          "subject": "New document: Receipt, May 2027",
+          "body": "Hollowbrook Home Companions shared \"Receipt, May 2027\" with you. Open it from the Timeline in the portal.",
+          "received_at": "2027-06-08T11:00:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        },
+        "mail_event_status": {
+          "status": "committed",
+          "event_id": "router-ab8b25ab5587861c31372a4348ea0591",
+          "version": {
+            "epoch": 2,
+            "revision": 10
+          }
+        }
+      },
+      {
+        "notice_type": "message_received",
+        "notice_id": "porchlight-nkfbmxkmcwvqsshncyfftnnfqscrkvyh",
+        "source_object": {
+          "app_id": "porchlight",
+          "account_id": "porchlight-mei",
+          "object_type": "message",
+          "object_id": "msg-a2"
+        },
+        "wire_message": {
+          "specversion": "1.0",
+          "id": "porchlight-nkfbmxkmcwvqsshncyfftnnfqscrkvyh",
+          "source": "urn:pale:app:porchlight:account:porchlight-mei",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2027-06-08T12:00:00-05:00",
+          "datacontenttype": "application/json",
+          "dataschema": "urn:pale:email-payload:1",
+          "data": {
+            "channel": "channel.email",
+            "recipient": {
+              "kind": "person_ref",
+              "id": "person-mei"
+            },
+            "source_object": {
+              "app_id": "porchlight",
+              "account_id": "porchlight-mei",
+              "object_type": "message",
+              "object_id": "msg-a2"
+            },
+            "content": {
+              "title": "New message from Oluwaseun Brandvold",
+              "body": {
+                "format": "text/plain",
+                "text": "Oluwaseun Brandvold (Scheduling Manager): Hana can take the Saturday visit on June 12 if you would like her again."
+              },
+              "asset_ids": []
+            },
+            "extensions": []
+          }
+        },
+        "clock_synchronized_to": "2027-06-08T12:00:00-05:00",
+        "receipt": {
+          "status": "committed",
+          "event_id": "router-5957c18ed178b3781c39aa904afd264e",
+          "target": {
+            "app_id": "mail",
+            "account_id": "mail-mei"
+          },
+          "version": {
+            "epoch": 2,
+            "revision": 12
+          },
+          "cloud_event": {
+            "source": "urn:pale:app:porchlight:account:porchlight-mei",
+            "id": "porchlight-nkfbmxkmcwvqsshncyfftnnfqscrkvyh",
+            "type": "org.pale.mail.notification.v1",
+            "time": "2027-06-08T12:00:00-05:00"
+          },
+          "applied_at": "2027-06-08T12:00:00-05:00",
+          "received_at": "2026-12-29T09:19:33.398Z",
+          "committed_at": "2026-12-29T09:19:33.410Z"
+        },
+        "mail_record": {
+          "id": "router-5957c18ed178b3781c39aa904afd264e",
+          "thread_id": "porchlight-nkfbmxkmcwvqsshncyfftnnfqscrkvyh",
+          "account_id": "mail-mei",
+          "from": "porchlight@pale.example",
+          "to": [
+            "mei.thorvaldsen@mail.example"
+          ],
+          "subject": "New message from Oluwaseun Brandvold",
+          "body": "Oluwaseun Brandvold (Scheduling Manager): Hana can take the Saturday visit on June 12 if you would like her again.",
+          "received_at": "2027-06-08T12:00:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        },
+        "mail_event_status": {
+          "status": "committed",
+          "event_id": "router-5957c18ed178b3781c39aa904afd264e",
+          "version": {
+            "epoch": 2,
+            "revision": 12
+          }
+        }
+      },
+      {
         "notice_type": "authorization_changed",
-        "notice_id": "porchlight-bbbfd0045c5ecd94c7a98d07948b2565",
+        "notice_id": "porchlight-vvvzxbbkmwmywxskwqtsrxbqskrvfmnm",
         "source_object": {
           "app_id": "porchlight",
           "account_id": "porchlight-mei",
@@ -388,7 +714,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "porchlight-bbbfd0045c5ecd94c7a98d07948b2565",
+          "id": "porchlight-vvvzxbbkmwmywxskwqtsrxbqskrvfmnm",
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-10T09:00:00-05:00",
@@ -420,28 +746,28 @@
         "clock_synchronized_to": "2027-06-10T09:00:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-f00419940401c68198d5f6cb1b20acde",
+          "event_id": "router-0263e089da49844a545391f5e619f57a",
           "target": {
             "app_id": "mail",
             "account_id": "mail-mei"
           },
           "version": {
             "epoch": 2,
-            "revision": 8
+            "revision": 14
           },
           "cloud_event": {
             "source": "urn:pale:app:porchlight:account:porchlight-mei",
-            "id": "porchlight-bbbfd0045c5ecd94c7a98d07948b2565",
+            "id": "porchlight-vvvzxbbkmwmywxskwqtsrxbqskrvfmnm",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-10T09:00:00-05:00"
           },
           "applied_at": "2027-06-10T09:00:00-05:00",
-          "received_at": "2026-12-17T05:14:27.102Z",
-          "committed_at": "2026-12-17T05:14:27.130Z"
+          "received_at": "2026-12-29T09:19:33.636Z",
+          "committed_at": "2026-12-29T09:19:33.647Z"
         },
         "mail_record": {
-          "id": "router-f00419940401c68198d5f6cb1b20acde",
-          "thread_id": "porchlight-bbbfd0045c5ecd94c7a98d07948b2565",
+          "id": "router-0263e089da49844a545391f5e619f57a",
+          "thread_id": "porchlight-vvvzxbbkmwmywxskwqtsrxbqskrvfmnm",
           "account_id": "mail-mei",
           "from": "porchlight@pale.example",
           "to": [
@@ -456,16 +782,102 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-f00419940401c68198d5f6cb1b20acde",
+          "event_id": "router-0263e089da49844a545391f5e619f57a",
           "version": {
             "epoch": 2,
-            "revision": 8
+            "revision": 14
+          }
+        }
+      },
+      {
+        "notice_type": "care_note_shared",
+        "notice_id": "porchlight-fzrkwffqwtywvtqtykhcykbthmrmxtnn",
+        "source_object": {
+          "app_id": "porchlight",
+          "account_id": "porchlight-mei",
+          "object_type": "note",
+          "object_id": "nt-3"
+        },
+        "wire_message": {
+          "specversion": "1.0",
+          "id": "porchlight-fzrkwffqwtywvtqtykhcykbthmrmxtnn",
+          "source": "urn:pale:app:porchlight:account:porchlight-mei",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2027-06-10T18:15:00-05:00",
+          "datacontenttype": "application/json",
+          "dataschema": "urn:pale:email-payload:1",
+          "data": {
+            "channel": "channel.email",
+            "recipient": {
+              "kind": "person_ref",
+              "id": "person-mei"
+            },
+            "source_object": {
+              "app_id": "porchlight",
+              "account_id": "porchlight-mei",
+              "object_type": "note",
+              "object_id": "nt-3"
+            },
+            "content": {
+              "title": "New care note from Priya V",
+              "body": {
+                "format": "text/plain",
+                "text": "Priya V left a note after the visit on Thu, Jun 10, 14:00-17:00: Arvid had a good morning and finished the crossword with me."
+              },
+              "asset_ids": []
+            },
+            "extensions": []
+          }
+        },
+        "clock_synchronized_to": "2027-06-10T18:15:00-05:00",
+        "receipt": {
+          "status": "committed",
+          "event_id": "router-aa7c12c61a89310a61e2704b53467a32",
+          "target": {
+            "app_id": "mail",
+            "account_id": "mail-mei"
+          },
+          "version": {
+            "epoch": 2,
+            "revision": 16
+          },
+          "cloud_event": {
+            "source": "urn:pale:app:porchlight:account:porchlight-mei",
+            "id": "porchlight-fzrkwffqwtywvtqtykhcykbthmrmxtnn",
+            "type": "org.pale.mail.notification.v1",
+            "time": "2027-06-10T18:15:00-05:00"
+          },
+          "applied_at": "2027-06-10T18:15:00-05:00",
+          "received_at": "2026-12-29T09:19:33.874Z",
+          "committed_at": "2026-12-29T09:19:33.888Z"
+        },
+        "mail_record": {
+          "id": "router-aa7c12c61a89310a61e2704b53467a32",
+          "thread_id": "porchlight-fzrkwffqwtywvtqtykhcykbthmrmxtnn",
+          "account_id": "mail-mei",
+          "from": "porchlight@pale.example",
+          "to": [
+            "mei.thorvaldsen@mail.example"
+          ],
+          "subject": "New care note from Priya V",
+          "body": "Priya V left a note after the visit on Thu, Jun 10, 14:00-17:00: Arvid had a good morning and finished the crossword with me.",
+          "received_at": "2027-06-10T18:15:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        },
+        "mail_event_status": {
+          "status": "committed",
+          "event_id": "router-aa7c12c61a89310a61e2704b53467a32",
+          "version": {
+            "epoch": 2,
+            "revision": 16
           }
         }
       },
       {
         "notice_type": "dispute_decided",
-        "notice_id": "porchlight-994777da75c2e8a350f9528c97487b1b",
+        "notice_id": "porchlight-sskqqqxtqmwfyrthmbzsmfrwsqkrqvcv",
         "source_object": {
           "app_id": "porchlight",
           "account_id": "porchlight-mei",
@@ -474,7 +886,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "porchlight-994777da75c2e8a350f9528c97487b1b",
+          "id": "porchlight-sskqqqxtqmwfyrthmbzsmfrwsqkrqvcv",
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-11T10:00:00-05:00",
@@ -506,28 +918,28 @@
         "clock_synchronized_to": "2027-06-11T10:00:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-07ae065ef21138565db98b3dc879eea3",
+          "event_id": "router-9b740eb6306cbd6f87bb9e0314087c13",
           "target": {
             "app_id": "mail",
             "account_id": "mail-mei"
           },
           "version": {
             "epoch": 2,
-            "revision": 10
+            "revision": 18
           },
           "cloud_event": {
             "source": "urn:pale:app:porchlight:account:porchlight-mei",
-            "id": "porchlight-994777da75c2e8a350f9528c97487b1b",
+            "id": "porchlight-sskqqqxtqmwfyrthmbzsmfrwsqkrqvcv",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-11T10:00:00-05:00"
           },
           "applied_at": "2027-06-11T10:00:00-05:00",
-          "received_at": "2026-12-17T05:14:27.337Z",
-          "committed_at": "2026-12-17T05:14:27.371Z"
+          "received_at": "2026-12-29T09:19:34.113Z",
+          "committed_at": "2026-12-29T09:19:34.127Z"
         },
         "mail_record": {
-          "id": "router-07ae065ef21138565db98b3dc879eea3",
-          "thread_id": "porchlight-994777da75c2e8a350f9528c97487b1b",
+          "id": "router-9b740eb6306cbd6f87bb9e0314087c13",
+          "thread_id": "porchlight-sskqqqxtqmwfyrthmbzsmfrwsqkrqvcv",
           "account_id": "mail-mei",
           "from": "porchlight@pale.example",
           "to": [
@@ -542,21 +954,25 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-07ae065ef21138565db98b3dc879eea3",
+          "event_id": "router-9b740eb6306cbd6f87bb9e0314087c13",
           "version": {
             "epoch": 2,
-            "revision": 10
+            "revision": 18
           }
         }
       }
     ],
     "inbox_ids": [
       "welcome",
-      "router-b3974a995df915c983e46b3052ba3903",
-      "router-549b1b4c982f37652496dad61083c7b0",
-      "router-f874be1f49f3294b670cfb0c9fa35936",
-      "router-f00419940401c68198d5f6cb1b20acde",
-      "router-07ae065ef21138565db98b3dc879eea3"
+      "router-9bcdfb3514b00455c2247c05f8bdfe80",
+      "router-cff7b647761b69e3e2ca68560d9b97de",
+      "router-7aaadaf5f85d39faadbff0de267d69b8",
+      "router-2c15df53d30df9c182a21680385a8e80",
+      "router-ab8b25ab5587861c31372a4348ea0591",
+      "router-5957c18ed178b3781c39aa904afd264e",
+      "router-0263e089da49844a545391f5e619f57a",
+      "router-aa7c12c61a89310a61e2704b53467a32",
+      "router-9b740eb6306cbd6f87bb9e0314087c13"
     ]
   }
 }

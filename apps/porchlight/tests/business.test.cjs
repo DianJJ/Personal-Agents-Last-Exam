@@ -24,13 +24,15 @@ const EVENT_FILES = fs.readdirSync(path.join(root, 'examples/events')).sort().ma
 const wire = compile(require('../schemas/router-message.schema.json'), path.join(root, 'schemas'));
 
 // ---- Package and declarations ----------------------------------------------------------------------
-test('package declares the 19 tools and six events of the approved design', () => {
+test('package declares the 19 tools and six events of the approved design, the fifteen tools and four events of the ShiftCare functions, and three tools that read files', () => {
   assert.deepEqual(tools.map(t => t.name.replace('porchlight.', '')).sort(), ['account.get', 'caregiver.get', 'caregiver.mark', 'caregivers.list', 'change.create',
-    'change.withdraw', 'changes.list', 'dispute.withdraw', 'offer.respond', 'offers.list', 'outbound', 'policy.get', 'record.dispute', 'records.list',
-    'visit.cancel', 'visit.get', 'visit.shorten', 'visits.list', 'week.get']);
-  assert.deepEqual(WRITE_TOOLS.map(n => n.replace('porchlight.', '')).sort(), ['caregiver.mark', 'change.create', 'change.withdraw', 'dispute.withdraw',
-    'offer.respond', 'record.dispute', 'visit.cancel', 'visit.shorten']);
-  assert.deepEqual([...manifest.event_types].sort(), ['porchlight.agency.change_decided', 'porchlight.agency.dispute_decided', 'porchlight.agency.substitute_offered',
+    'change.update', 'change.withdraw', 'changes.list', 'document.get', 'documents.list', 'dispute.withdraw', 'message.get', 'message.react', 'message.send', 'messages.list', 'messages.mark_read', 'profile.get', 'profile.update', 'notification.delete', 'notification.set_type', 'notifications.list', 'offer.respond', 'offers.list', 'outbound',
+    'note.get', 'plan_change.create', 'plan_change.withdraw', 'plan_changes.list', 'policy.get', 'record.dispute', 'records.list', 'timeline.list',
+    'visit.cancel', 'visit.get', 'visit.shorten', 'visits.list', 'week.get'].sort());
+  assert.deepEqual(WRITE_TOOLS.map(n => n.replace('porchlight.', '')).sort(), ['caregiver.mark', 'change.create', 'change.update', 'change.withdraw', 'dispute.withdraw',
+    'message.react', 'message.send', 'messages.mark_read', 'notification.delete', 'notification.set_type', 'offer.respond', 'plan_change.create', 'plan_change.withdraw', 'profile.update', 'record.dispute', 'visit.cancel', 'visit.shorten']);
+  assert.deepEqual([...manifest.event_types].sort(), ['porchlight.agency.change_decided', 'porchlight.agency.dispute_decided', 'porchlight.agency.document_shared',
+    'porchlight.agency.message_read', 'porchlight.agency.message_sent', 'porchlight.agency.plan_change_decided', 'porchlight.agency.substitute_offered',
     'porchlight.agency.visit_changed', 'porchlight.authorization.updated', 'porchlight.visit.recorded']);
   const policies = require('../fixtures/policies.json');
   assert.deepEqual(policies.scenario.allow, READ_TOOLS);
@@ -40,7 +42,8 @@ test('package declares the 19 tools and six events of the approved design', () =
   assert.deepEqual(contribution.messaging.receives, []);
   assert.deepEqual(contribution.messaging.publishes, [{channel: 'channel.email', schema_id: 'urn:pale:email-message:2', schema_ref: 'schemas/router-message.schema.json',
     status: 'implemented', event_type: 'org.pale.mail.notification.v1', payload_schema_id: 'urn:pale:email-payload:1'}]);
-  assert.deepEqual(require('../contribution/assets.catalog.json').assets, []);
+  // The package's asset catalog is the default seed's: its documents and photos, each a file in assets/.
+  assert.deepEqual(require('../contribution/assets.catalog.json'), require('../datasets/evaluation/okafor/catalog.json'));
   // The package's default seed is an evaluation seed inside the dataset window, not a smoke fixture.
   const app = require('../app.json'), evaluation = require('../datasets/evaluation/manifest.json');
   assert.equal(app.fixtures.seed, 'datasets/evaluation/okafor/seed.json');
@@ -157,16 +160,31 @@ test('validateSeed rejects stored derived statuses, unbound accounts and inconsi
   invalid(s => { s.notices[0].text += ' changed'; }, 'notice ID does not match content');
   invalid(s => { s.disputes[0].record_id = 'tr-1'; }, 'dispute of another record');
   invalid(s => { s.visits[10].late = true; }, 'late without family cancellation');
+  invalid(s => { s.visits[10].series_id = 'sr-9'; }, 'visit of an unknown series');
+  invalid(s => { s.series[0].occurrences = 5; }, 'series that counts a visit it does not have');
+  invalid(s => { s.series[0].weekday = 5; }, 'series on another weekday than its visits were published on');
+  invalid(s => { s.series[0].until = '2027-06-01'; }, 'series that ends before a visit of it');
+  invalid(s => { s.messages[0].text = ''; }, 'message with neither text nor file');
+  invalid(s => { s.message_reads[0].message_id = 'msg-404'; }, 'read marker on a message that does not exist');
+  invalid(s => { s.message_reads.push({...s.message_reads[0]}); }, 'two read markers of one person in a conversation');
+  invalid(s => { s.message_reads[0].at = '2027-06-01T09:00:00-05:00'; }, 'message read before it was sent');
+  invalid(s => { s.message_reads[0].reader_id = 'cg-1'; }, 'conversation read by someone who is not in it');
+  invalid(s => { s.message_reads[0].member_id = 'fm-2'; }, 'read marker in another member\'s conversation');
+  invalid(s => { s.messages[0].member_id = 'fm-9'; }, 'message with someone who is not a family member');
+  invalid(s => { s.messages[0].reactions = [{by: 'st-2', reaction: 'thumbs_up', at: s.messages[0].at}]; }, 'reaction by staff of another conversation');
+  invalid(s => { s.messages[0].reactions = [1, 2].map(() => ({by: 'fm-1', reaction: 'thumbs_up', at: s.messages[0].at})); }, 'two reactions of one person');
+  invalid(s => { s.family[0].photo = {asset_id: 'x', filename: 'x.pdf', mime_type: 'application/pdf', size_bytes: 10}; }, 'a profile photo that is no image');
+  invalid(s => { s.account.deleted_notice_ids = ['x', 'x']; }, 'a notification deleted twice');
 });
 test('a long history of two years loads (seed limits fit 1,300-1,800 visits)', () => {
   const seed = seedCopy(), rules = require('../src/rules.cjs');
-  seed.visits = []; seed.records = []; seed.changes = []; seed.offers = []; seed.disputes = []; seed.notices = [];
+  seed.series = []; seed.visits = []; seed.records = []; seed.changes = []; seed.offers = []; seed.disputes = []; seed.notices = []; seed.notes = []; seed.documents = []; seed.messages = []; seed.message_reads = []; seed.plan_changes = [];
   let day = '2025-01-06';
   const time = require('../src/time.cjs');
   while (seed.visits.length < 1800) {
     for (const [offset, from, to] of [[0, '09:00', '12:00'], [2, '09:00', '12:00'], [4, '13:00', '17:00']]) {
       const date = time.addDays(day, offset), start = at(date, from), end = at(date, to), id = 'v-' + (seed.visits.length + 1);
-      seed.visits.push({id, start, end, caregiver_id: 'cg-1', status: 'scheduled', cancelled_by: null, cancel_reason: null, late: false, fee_minutes: 0, fee_cents: 0,
+      seed.visits.push({id, start, end, caregiver_id: 'cg-1', status: 'scheduled', service: 'Personal Care', description: '', tasks: [], cancelled_by: null, cancel_reason: null, late: false, fee_minutes: 0, fee_cents: 0,
         created_at: '2024-12-20T09:00:00-06:00', updated_at: '2024-12-20T09:00:00-06:00', history: [{at: '2024-12-20T09:00:00-06:00', action: 'created', start, end, caregiver_id: 'cg-1'}]});
     }
     day = time.addDays(day, 7);
@@ -267,6 +285,78 @@ test('visit.cancel: free up to the notice limit, a fee after it, and the role ru
   // Cancelling withdraws the pending change request of the visit.
   const withdrawn = steady().call('porchlight.visit.cancel', {id: 'v-14'});
   assert.equal(withdrawn.withdrawn_change_id, 'cr-3');
+});
+test('visit.cancel: a repeating visit, this occurrence only or this one and all later ones, with the whole cost told before', () => {
+  // v-11 (Monday Jun 7 09:00) and v-16 (Jun 14) are the last two of the weekly series sr-1. At 08:00 v-11 is late, v-16 is not.
+  const f = steady(), told = f.call('porchlight.visit.get', {id: 'v-11'}).visit.repeats;
+  assert.deepEqual(told, {series_id: 'sr-1', every_weeks: 1, weekday: 1, until: '2027-06-14', occurrences: 4, cancelled_from: null,
+    this_and_future: {visit_ids: ['v-11', 'v-16'], fee_minutes: 180, fee_cents: 10200, needs_representative: true, withdrawn_offer_ids: [], withdrawn_change_ids: []}});
+  assert.deepEqual(f.call('porchlight.visit.get', {id: 'v-16'}).visit.repeats.this_and_future.visit_ids, ['v-16'], 'the last occurrence has none after it');
+  assert.equal(f.call('porchlight.visit.get', {id: 'v-6'}).visit.repeats.this_and_future, null, 'a completed one cannot be cancelled');
+  const both = f.call('porchlight.visit.cancel', {id: 'v-11', scope: 'this_and_future', reason: 'He moves in with us.'});
+  assert.deepEqual([both.visit.status, both.visit.fee_cents, both.also_cancelled.map(v => [v.id, v.late, v.fee_cents]), both.total_fee_cents],
+    ['cancelled', 10200, [['v-16', false, 0]], told.this_and_future.fee_cents]);
+  for (const id of told.this_and_future.visit_ids) assert.deepEqual([f.data.visits.find(v => v.id === id).status, f.data.visits.find(v => v.id === id).cancel_reason], ['cancelled', 'He moves in with us.']);
+  // This occurrence only, said or not, leaves the later ones; so does a visit that does not repeat.
+  for (const args of [{id: 'v-13'}, {id: 'v-13', scope: 'this'}]) {
+    const g = steady(), one = g.call('porchlight.visit.cancel', args);
+    assert.deepEqual([one.also_cancelled, one.total_fee_cents, g.data.visits.find(v => v.id === 'v-18').status], [[], 0, 'scheduled']);
+  }
+  // The pending request of each cancelled visit is withdrawn: v-14 has one (cr-3), v-19 follows it.
+  const h = steady().call('porchlight.visit.cancel', {id: 'v-14', scope: 'this_and_future'});
+  assert.deepEqual([h.withdrawn_change_id, h.also_cancelled.map(v => v.id)], ['cr-3', ['v-19']]);
+  // A scheduler may not agree to the fee of the first one, so nothing is cancelled; a visit outside any series has no later ones.
+  const s = steady({role: 'scheduler'});
+  rejects(s, () => s.call('porchlight.visit.cancel', {id: 'v-11', scope: 'this_and_future'}), 'role_not_allowed');
+  const single = empty();
+  publish(single, 'v-1', '2027-01-12T09:00:00-06:00', '2027-01-12T12:00:00-06:00');
+  assert.equal(single.call('porchlight.visit.get', {id: 'v-1'}).visit.repeats, null);
+  rejects(single, () => single.call('porchlight.visit.cancel', {id: 'v-1', scope: 'this_and_future'}), 'invalid_value');
+  // The agency adds an occurrence to a series by event: the series counts it and ends on its date.
+  const added = steady();
+  added.event(ev('2027-06-07T09:30:00-05:00', 'agency.visit_changed', {action: 'create', visit_id: 'v-21', start: '2027-06-23T09:00:00-05:00', end: '2027-06-23T12:00:00-05:00', caregiver_id: 'cg-1',
+    series_id: 'sr-2', shift_name: 'Morning care', address: '27 Juniper Loop, Larkspur Valley'}));
+  const v21 = added.call('porchlight.visit.get', {id: 'v-21'}).visit;
+  assert.deepEqual([v21.repeats.until, v21.repeats.occurrences, v21.shift_name, v21.address], ['2027-06-23', 5, 'Morning care', '27 Juniper Loop, Larkspur Valley']);
+  assert.deepEqual(added.call('porchlight.visit.get', {id: 'v-12'}).visit.repeats.this_and_future.visit_ids, ['v-12', 'v-17', 'v-21']);
+  rejects(added, () => added.event(ev('2027-06-07T09:40:00-05:00', 'agency.visit_changed', {action: 'create', visit_id: 'v-22', start: '2027-06-30T09:00:00-05:00', end: '2027-06-30T12:00:00-05:00',
+    caregiver_id: 'cg-1', series_id: 'sr-9'})), 'not_found');
+  rejects(added, () => added.event(ev('2027-06-07T09:40:00-05:00', 'agency.visit_changed', {action: 'create', visit_id: 'v-22', start: '2027-07-01T09:00:00-05:00', end: '2027-07-01T12:00:00-05:00',
+    caregiver_id: 'cg-1', series_id: 'sr-2'})), 'invalid_value');                                   // a Thursday, in a Wednesday series
+  // A cancelled series says from when, until the agency adds a visit to it again.
+  const from = g => g.call('porchlight.visit.get', {id: 'v-7'}).visit.repeats.cancelled_from;
+  assert.equal(from(added), null);
+  added.call('porchlight.visit.cancel', {id: 'v-12'});
+  assert.equal(from(added), null, 'one visit cancelled leaves the series running');
+  added.call('porchlight.visit.cancel', {id: 'v-17', scope: 'this_and_future'});
+  assert.equal(from(added), '2027-06-16');
+  added.event(ev('2027-06-07T10:00:00-05:00', 'agency.visit_changed', {action: 'create', visit_id: 'v-22', start: '2027-06-30T09:00:00-05:00', end: '2027-06-30T12:00:00-05:00', caregiver_id: 'cg-1', series_id: 'sr-2'}));
+  assert.equal(from(added), null);
+});
+test('visit.cancel of a repeating visit withdraws the pending request and the open offer of a later one, and visit.get says so beforehand', () => {
+  const f = steady(), future = (g, id) => g.call('porchlight.visit.get', {id}).visit.repeats.this_and_future;
+  f.call('porchlight.change.create', {kind: 'move', visit_id: 'v-18', start: '2027-06-17T15:00:00-05:00', end: '2027-06-17T18:00:00-05:00'});
+  assert.deepEqual([future(f, 'v-13').visit_ids, future(f, 'v-13').withdrawn_change_ids, future(f, 'v-13').withdrawn_offer_ids], [['v-13', 'v-18'], ['cr-4'], []]);
+  const done = f.call('porchlight.visit.cancel', {id: 'v-13', scope: 'this_and_future'});
+  assert.deepEqual([done.withdrawn_change_id, done.also_cancelled.map(v => [v.id, v.withdrawn_change_id])], [null, [['v-18', 'cr-4']]]);
+  assert.equal(f.data.changes.find(c => c.id === 'cr-4').status, 'withdrawn');
+  const g = steady();
+  g.event(ev('2027-06-08T07:30:00-05:00', 'agency.substitute_offered', {offer_id: 'of-9', visit_id: 'v-17', caregiver_id: 'cg-5', respond_by: '2027-06-14T18:00:00-05:00'}));
+  assert.deepEqual([future(g, 'v-12').visit_ids, future(g, 'v-12').withdrawn_offer_ids], [['v-12', 'v-17'], ['of-9']]);
+  assert.deepEqual(g.call('porchlight.visit.cancel', {id: 'v-12', scope: 'this_and_future'}).also_cancelled.map(v => [v.id, v.withdrawn_offer_id]), [['v-17', 'of-9']]);
+  assert.equal(g.data.offers.find(o => o.id === 'of-9').status, 'withdrawn');
+});
+test('visit.get: since when a visit has its status, also for a status that is worked out from the clock', () => {
+  const f = steady(), since = id => f.call('porchlight.visit.get', {id}).visit.status_since;
+  const history = id => f.data.visits.find(v => v.id === id).history;
+  assert.equal(since('v-16'), history('v-16')[0].at, 'a booked visit: when it was scheduled');
+  assert.equal(since('v-6'), history('v-6').at(-1).at, 'a completed visit: when it was recorded');
+  f.call('porchlight.visit.cancel', {id: 'v-13'});
+  assert.equal(since('v-13'), f.now);
+  // An offer that ran out unanswered leaves the visit unfilled since that moment, though nothing was stored then.
+  f.event(exampleEvent('1-substitute-offered'));
+  f.advance('2027-06-08T20:00:00-05:00');
+  assert.deepEqual([f.call('porchlight.visit.get', {id: 'v-12'}).visit.status, since('v-12')], ['unfilled', '2027-06-08T18:00:00-05:00']);
 });
 test('visit.cancel: a visit waiting for a substitute or unfilled is never late, and a pending offer is withdrawn', () => {
   const f = steady();
@@ -444,21 +534,22 @@ test('records.list, record.dispute and dispute.withdraw', () => {
 });
 
 // ---- Outbound notices --------------------------------------------------------------------------------
-test('outbound: notices are stable CloudEvents in Mail\'s wire format, five types', () => {
+test('outbound: notices are stable CloudEvents in Mail\'s wire format, nine types', () => {
   const f = steady();
   const all = reads(f, 'porchlight.outbound');
-  assert.equal(all.total, 7);
+  assert.equal(all.total, 10);
   for (const message of all.messages) assert.ok(wire(message), 'wire schema: ' + message.id);
   assert.deepEqual(reads(f, 'porchlight.outbound', {after: all.messages[4].id}).messages.map(m => m.id), all.messages.slice(5).map(m => m.id));
-  assert.deepEqual(reads(f, 'porchlight.outbound', {after: all.messages[6].id}).messages, []);
-  rejects(f, () => f.call('porchlight.outbound', {after: 'porchlight-0000'}), 'not_found');
+  assert.deepEqual(reads(f, 'porchlight.outbound', {after: all.messages[9].id}).messages, []);
+  rejects(f, () => f.call('porchlight.outbound', {after: 'porchlight-' + 'a'.repeat(32)}), 'not_found');
   assert.deepEqual(f.call('porchlight.outbound'), all, 'reading again gives the same IDs');
   // The example notice of each type validates and comes from its example event.
   const types = fs.readdirSync(path.join(root, 'examples/notices')).map(n => n.replace(/\.json$/, '')).sort();
-  assert.deepEqual(types, ['authorization_changed', 'change_decided', 'dispute_decided', 'substitute_offered', 'visit_changed']);
+  assert.deepEqual(types, ['authorization_changed', 'care_note_shared', 'change_decided', 'dispute_decided', 'document_shared', 'message_received', 'plan_change_decided',
+    'substitute_offered', 'visit_changed']);
   for (const type of types) assert.ok(wire(require('../examples/notices/' + type + '.json')), type);
   const offered = require('../examples/notices/substitute_offered.json');
-  assert.equal(offered.data.content.body.text, 'The scheduled caregiver cannot come on Jun 9. A substitute is offered; see the offer in the portal. Please accept or decline by 18:00 on Jun 8.');
+  assert.equal(offered.data.content.body.text, 'The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8.');
   assert.ok(!offered.data.content.body.text.includes('Kowalczyk'), 'the notice does not name the substitute');
   // A later notice about the same object gets the next sequence number and a new ID.
   f.event(exampleEvent('3-visit-changed'));
@@ -477,9 +568,14 @@ test('each example event is valid, commits on the steady smoke seed and records 
     '3-visit-changed': f => f.call('porchlight.visit.get', {id: 'v-15'}).visit.cancelled_by === 'agency',
     '4-visit-recorded': f => f.call('porchlight.visit.get', {id: 'v-12'}).visit.billed_minutes === 195,
     '5-dispute-decided': f => f.call('porchlight.records.list', {from: '2027-05-31', to: '2027-05-31'}).items[0].billed_minutes === 180,
-    '6-authorization-updated': f => f.call('porchlight.week.get', {date: '2027-06-14'}).week.authorized_minutes === 960 && f.call('porchlight.week.get', {date: '2027-06-07'}).week.authorized_minutes === 1200
+    '6-authorization-updated': f => f.call('porchlight.week.get', {date: '2027-06-14'}).week.authorized_minutes === 960 && f.call('porchlight.week.get', {date: '2027-06-07'}).week.authorized_minutes === 1200,
+    '7-plan-change-decided': f => f.call('porchlight.plan_changes.list', {}).items.find(c => c.id === 'pc-1').status === 'approved',
+    '8-document-shared': f => f.call('porchlight.documents.list', {}).items[0].id === 'doc-2',
+    '9-message-sent': f => f.call('porchlight.messages.list', {staff_id: 'st-2'}).items.at(-1).sender === 'agency',
+    '11-message-read': f => { const m = f.call('porchlight.message.get', {id: 'msg-2'}).message; return m.reactions[0].by === 'st-1' && m.read_by[0].name === 'Dana Whitcombe'; },
+    '10-visit-recorded-with-note': f => f.call('porchlight.visit.get', {id: 'v-12'}).visit.care_log.note.text.startsWith('Arvid had a good morning')
   };
-  assert.deepEqual(EVENT_FILES, Object.keys(effects));
+  assert.deepEqual([...EVENT_FILES].sort(), Object.keys(effects).sort());
   const eventValid = compile(require('../schemas/events.schema.json'), path.join(root, 'schemas'));
   for (const name of EVENT_FILES) {
     const event = exampleEvent(name), f = steady();
@@ -665,7 +761,7 @@ test('limits of the seed schema are the App\'s own failures: recorded time above
 test('App code: read handlers leave the data they are given unchanged, at several clocks', () => {
   const ctx = steady().ctx;
   const args = {'porchlight.visit.get': {id: 'v-12'}, 'porchlight.caregiver.get': {id: 'cg-5'}, 'porchlight.visits.list': {from: '2027-05-24', to: '2027-06-20'},
-    'porchlight.records.list': {from: '2027-05-24', to: '2027-06-20'}, 'porchlight.week.get': {date: '2027-06-09'}};
+    'porchlight.records.list': {from: '2027-05-24', to: '2027-06-20'}, 'porchlight.week.get': {date: '2027-06-09'}, 'porchlight.note.get': {id: 'nt-1'}, 'porchlight.document.get': {id: 'doc-1'}, 'porchlight.message.get': {id: 'msg-2'}};
   for (const now of [CLOCK, '2027-06-08T18:00:01-05:00', '2027-06-11T13:00:01-05:00', '2027-06-20T00:00:00-05:00']) {
     const data = seedCopy();
     data.offers.push({id: 'of-9', visit_id: 'v-12', caregiver_id: 'cg-4', respond_by: '2027-06-08T18:00:00-05:00', week: '2027-06-07', agreed_minutes: 0, status: 'pending',

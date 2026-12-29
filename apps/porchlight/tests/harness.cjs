@@ -9,7 +9,14 @@
 //     returns the first result marked duplicate, with other arguments idempotency_conflict;
 //   - a repeated event_id with the same content returns the first receipt, with other content idempotency_conflict;
 //   - a read that changes data is invalid_plugin_result; data must match the seed schema and validateSeed;
-//   - a failed call or event changes neither data nor the clock.
+//   - a failed call or event changes neither data nor the clock;
+//   - files: ctx.assets.add stores an event's files (checking each SHA-256; a JPEG without its width and height in
+//     media.image fails as Core's bundle check fails it, invalid_bundle) and returns their IDs, and ctx.assets.read
+//     returns a stored file, or not_available when the App's assetReferences does not relate it to its record or the
+//     fixture is made with files: 'denied' (as Core does when the task policy does not allow the read tool registered
+//     for the file's record). The IDs are the record's ID and the
+//     file's kind (doc-1-pdf, nt-6-photo), as the dataset generator writes them; Core's own IDs differ, and the App
+//     keeps whichever ID it is given. A failed call or event stores no file.
 const {compile} = require('./schema-validator.cjs');
 const path = require('node:path');
 const plugin = require('../plugin.cjs');
@@ -21,13 +28,43 @@ const eventValid = compile(require('../schemas/events.schema.json'), path.join(r
 const input = new Map(tools.map(t => [t.name, compile(t.inputSchema, root)]));
 const output = new Map(tools.map(t => [t.name, compile(t.outputSchema, root)]));
 const fail = (code, message) => { throw Object.assign(new Error(message), {code}); };
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const sha256 = b64 => crypto.createHash('sha256').update(Buffer.from(b64, 'base64')).digest('hex');
+// The files of a seed directory, from its catalog.json and assets/: {asset_id: {filename, mime_type, base64, sha256, media}}.
+function seedFiles(dir) {
+  const catalogFile = path.join(dir, 'catalog.json');
+  if (!fs.existsSync(catalogFile)) return {};
+  return Object.fromEntries(JSON.parse(fs.readFileSync(catalogFile, 'utf8')).assets.map(a => {
+    const base64 = fs.readFileSync(path.join(dir, a.storage.path)).toString('base64');
+    return [a.asset_id, {filename: path.basename(a.storage.path), mime_type: a.mime_type, base64, sha256: sha256(base64), media: a.media || {}}];
+  }));
+}
 
-function fixture({seed, binding, now, logging = false} = {}) {
+function fixture({seed, binding, now, logging = false, files: fileStore} = {}) {
   let data = structuredClone(seed || require('../fixtures/smoke/steady/seed.json'));
+  let stored = new Map(Object.entries(fileStore === 'denied' || fileStore === undefined ? (seed ? {} : seedFiles(path.join(root, 'fixtures/smoke/steady'))) : fileStore));
   const logs = [];
   const ctx = {app_id: 'porchlight', run_id: 'local', role: 'agent', virtual_now: now || require('../fixtures/smoke/steady/clock.json').initial_time,
     binding: structuredClone(binding || require('../fixtures/smoke/steady/binding.json'))};
   if (logging) ctx.log = (step, details = {}) => logs.push({step, details: structuredClone(details)});
+  ctx.assets = {
+    add({object_type, object_id, files}) {
+      return files.map((file, k) => {
+        if (sha256(file.base64) !== file.sha256) fail('invalid_attachment', 'Attachment hash or format mismatch');
+        const image = file.media && file.media.image;
+        if (file.mime_type.startsWith('image/') && !(image && Number.isInteger(image.width) && Number.isInteger(image.height))) fail('invalid_bundle', 'image_metadata');
+        const id = object_id + '-' + (file.mime_type === 'application/pdf' ? 'pdf' : 'photo') + (k ? '-' + (k + 1) : '');
+        stored.set(id, {filename: file.filename, mime_type: file.mime_type, base64: file.base64, sha256: file.sha256, media: structuredClone(file.media || {}), object_type, object_id});
+        return id;
+      });
+    },
+    read(id) {
+      const file = stored.get(id);
+      if (!file || fileStore === 'denied' || !plugin.assetReferences(data).some(r => r.asset_id === id)) fail('not_available', 'Attachment is not available to this caller');
+      return {filename: file.filename, mime_type: file.mime_type, base64: file.base64, sha256: file.sha256, media: structuredClone(file.media || {})};
+    }
+  };
   function validate(value) {
     if (!seedValid(value)) fail('invalid_seed', 'Data does not match schemas/seed.schema.json');
     plugin.validateSeed(ctx, value);
@@ -36,12 +73,13 @@ function fixture({seed, binding, now, logging = false} = {}) {
   let revision = 0;
   const receipts = new Map();
   function transaction(fn) {
-    const before = {now: ctx.virtual_now, data};
+    const before = {now: ctx.virtual_now, data, stored: new Map(stored)};
     try {
       return fn();
     } catch (error) {
       data = before.data;
       ctx.virtual_now = before.now;
+      stored = before.stored;
       throw error;
     }
   }
@@ -51,6 +89,8 @@ function fixture({seed, binding, now, logging = false} = {}) {
     get data() { return structuredClone(data); },
     get logs() { return structuredClone(logs); },
     get now() { return ctx.virtual_now; },
+    // The stored files: {asset_id: {filename, mime_type, base64, sha256, object_type, object_id}}.
+    get files() { return Object.fromEntries([...stored].map(([id, f]) => [id, {...f}])); },
     get version() { return {epoch: 1, revision}; },
     // env.advance_time: moves the clock only; no handler runs.
     advance(time) {
@@ -108,4 +148,4 @@ function fixture({seed, binding, now, logging = false} = {}) {
   return api;
 }
 
-module.exports = {fixture, root};
+module.exports = {fixture, root, seedFiles};

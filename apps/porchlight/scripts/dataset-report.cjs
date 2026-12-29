@@ -20,9 +20,10 @@ const path = require('node:path');
 const lib = require('./dataset-lib.cjs');
 const rules = require('../src/rules.cjs');
 const time = require('../src/time.cjs');
+const views = require('../src/views.cjs');
 
 const DAY = 86400000;
-const STATUS_KINDS = [['visit', 'visits'], ['change', 'changes'], ['offer', 'offers'], ['record', 'records'], ['dispute', 'disputes']];
+const STATUS_KINDS = [['visit', 'visits'], ['change', 'changes'], ['plan_change', 'plan_changes'], ['offer', 'offers'], ['record', 'records'], ['dispute', 'disputes']];
 const FIRST_MONDAY = '2024-12-30', LAST_MONDAY = '2026-12-28';
 
 function statusesAt(seed, now) {
@@ -64,7 +65,9 @@ function compute() {
       else records.push(record);
     }
     const weekly = weeks(seed, now);
-    seeds.push({slug: entry.slug, account_id: seed.account_id, family_member: seed.account.name, role: seed.account.role, relationship: seed.account.relationship, client: seed.client.name,
+    // The member signed in at the clock (the account's owner).
+    const me = seed.family.find(m => m.id === seed.account.member_id);
+    seeds.push({slug: entry.slug, account_id: seed.account_id, family_member: me.name, role: me.role, relationship: me.relationship, client: seed.client.name,
       agency: seed.agency.name, agency_time_zone: seed.agency.time_zone, payer: seed.authorization.payer,
       policy: {notice_hours: seed.agency.notice_hours, minimum_visit_minutes: seed.agency.minimum_visit_minutes, hourly_rate_cents: seed.agency.hourly_rate_cents,
         dispute_days: seed.agency.dispute_days, check_in_early_minutes: seed.agency.check_in_early_minutes},
@@ -82,6 +85,30 @@ function compute() {
       change_requests_by_kind: Object.fromEntries(['move', 'extend', 'add'].map(kind => [kind, seed.changes.filter(c => c.kind === kind).length])),
       requests_and_acceptances_with_agreed_private_pay: seed.changes.filter(c => c.agreed_minutes > 0).length + seed.offers.filter(o => o.agreed_minutes > 0).length,
       offers_naming_a_do_not_send_caregiver_at_the_clock: seed.offers.filter(o => seed.caregivers.find(c => c.id === o.caregiver_id).mark === 'do_not_send').length,
+      // What the reviewer asked for on PR #224 (12-23), per household.
+      family: seed.family.map(m => ({id: m.id, name: m.name, relationship: m.relationship, role: m.role, invited_at: m.invited_at,
+        access: Object.keys(m.access).filter(k => m.access[k])})),
+      care_log: (() => {
+        const completed = seed.visits.filter(v => rules.statusOf(seed, 'visit', v, now) === 'completed'), notes = new Map(seed.notes.map(n => [n.id, n]));
+        const logged = completed.map(v => seed.records.find(r => r.visit_id === v.id)).filter(r => r && r.tasks_done.length === seed.visits.find(v => v.id === r.visit_id).tasks.length);
+        const shared = logged.filter(r => r.note_id && notes.get(r.note_id).shared);
+        return {completed_visits: completed.length, with_care_log: logged.length, shared_notes: shared.length,
+          shared_note_share: Math.round(1000 * shared.length / completed.length) / 10, shared_with_photo: shared.filter(r => notes.get(r.note_id).attachments.length).length,
+          office_notes: logged.filter(r => r.note_id && !notes.get(r.note_id).shared).length,
+          tasks_left_undone: logged.reduce((n, r) => n + r.tasks_done.filter(t => !t.done).length, 0)};
+      })(),
+      documents_by_category: Object.fromEntries([...new Set(seed.documents.map(d => d.category))].sort().map(c => [c, seed.documents.filter(d => d.category === c).length])),
+      requests_by_year: Object.fromEntries(['2025', '2026'].map(year => [year, {
+        new_services: seed.changes.filter(c => c.kind === 'add' && lib.localDate(c.created_at).startsWith(year)).length,
+        care_plan_changes: seed.plan_changes.filter(c => lib.localDate(c.created_at).startsWith(year)).length}])),
+      new_service_requests_by_status: (list => Object.fromEntries([...new Set(list)].sort().map(st => [st, list.filter(x => x === st).length])))(
+        seed.changes.filter(c => c.kind === 'add').map(c => rules.statusOf(seed, 'change', c, now))),
+      // Repeating services, and what a visit or a message may carry besides (ShiftCare's Shift Name, another address, a file).
+      services: {series: seed.series.length, repeating_visits: seed.visits.filter(v => v.series_id).length, with_shift_name: seed.visits.filter(v => v.shift_name).length,
+        at_another_address: seed.visits.filter(v => v.address).length},
+      messages: {from_family: seed.messages.filter(m => m.sender === 'family').length, from_agency: seed.messages.filter(m => m.sender === 'agency').length, with_file: seed.messages.filter(m => m.attachments).length,
+        with_reaction: seed.messages.filter(m => m.reactions).length, unread_by_member: views.unread(seed, seed.account.member_id).reduce((n, u) => n + u.count, 0)},
+      notices_by_type: Object.fromEntries([...new Set(seed.notices.map(n => n.type))].sort().map(t => [t, seed.notices.filter(n => n.type === t).length])),
       weeks_summary: {
         weeks: weekly.length,
         weeks_above_authorization: weekly.filter(w => w.private_pay_minutes > 0).length,
@@ -128,7 +155,7 @@ function compute() {
     for (const seed of seeds) for (const [status, n] of Object.entries(seed.statuses_at_clock[kind])) statuses[kind][status] = (statuses[kind][status] || 0) + n;
   }
   return {
-    scope: 'Porchlight Environment evaluation dataset (all three seeds); not a Task history report',
+    scope: 'Porchlight Environment evaluation dataset (all ' + seeds.length + ' seeds); not a Task history report',
     dataset_id: manifest.dataset_id, version: manifest.version, generator: manifest.generator,
     window: lib.WINDOW, state_as_of: now, counting_zone: lib.COUNTING_ZONE,
     counting_rule: 'A visit is counted once, on the local date of its start in ' + lib.COUNTING_ZONE + '; every other record once, on the local date of its creation instant in the same zone.',
@@ -174,7 +201,7 @@ function markdown(report) {
   const money = cents => '$' + (cents / 100).toFixed(2);
   const now = report.state_as_of;
   // Representative content: one record of each kind, each from a different seed (the middle record of that kind),
-  // then the first notice of each of the five types, again from different seeds.
+  // then the first notice of each of the nine types, again from different seeds.
   const describe = {
     visit: (seed, r) => time.localTime(seed.agency.time_zone, r.start) + '-' + time.clock(seed.agency.time_zone, r.end) + ' (' + seed.agency.time_zone + ') with ' +
       (r.caregiver_id ? seed.caregivers.find(c => c.id === r.caregiver_id).name : 'no caregiver') + '; reads ' + rules.statusOf(seed, 'visit', r, now) +
@@ -188,11 +215,16 @@ function markdown(report) {
     dispute: (seed, r) => 'Record ' + r.record_id + ', claimed billed ' + r.claimed_billed_minutes + ' min of ' + r.billed_minutes_before + '; ' + r.status +
       (r.billed_minutes_after !== null ? ', billed after ' + r.billed_minutes_after : '') + '; reason: ' + r.reason,
     authorization: (seed, r) => (r.weekly_minutes / 60) + ' hours a week from ' + r.from + (r.until ? ' until ' + r.until : '') + ' (' + seed.authorization.payer + ')',
+    family_member: (seed, r) => r.name + ' (' + r.relationship + ', ' + r.role + '); access: ' + Object.keys(r.access).filter(k => r.access[k]).join(', '),
+    care_plan_request: (seed, r) => r.description + '; reads ' + rules.statusOf(seed, 'plan_change', r, now) + (r.reason ? '; agency: ' + r.reason : ''),
+    care_note: (seed, r) => (r.shared ? 'shared with the family' : 'kept for the office') + '; ' + r.text + (r.attachments.length ? '; photo: ' + r.attachments.map(a => a.title + ' (' + a.filename + ')').join(', ') : ''),
+    document: (seed, r) => r.category + ': ' + r.title + ' (' + r.filename + ', ' + r.size_bytes + ' bytes)',
+    message: (seed, r) => (r.sender === 'family' ? seed.family.find(m => m.id === r.member_id).name + ' to ' : 'from ') + seed.agency.staff.find(x => x.id === r.staff_id).name + ': ' + r.text,
     notice: (seed, r) => r.title + '. ' + r.text
   };
   const sample = kinds.map((kind, i) => {
-    // The next seed in turn that holds a record of this kind (the scheduler's seed has no dispute).
-    const slug = [0, 1, 2].map(k => slugs[(i + k) % slugs.length]).find(s => lib.collection(seedData[s], kind).length);
+    // The next seed in turn that holds a record of this kind (a scheduler's seed has no dispute).
+    const slug = slugs.map((_, k) => slugs[(i + k) % slugs.length]).find(s => lib.collection(seedData[s], kind).length);
     const seed = seedData[slug], list = lib.collection(seed, kind), record = list[Math.floor(list.length / 2)];
     return [kind, slug, '`' + record.id + '`', lib.DATE_FIELD[kind][2](record), cell(describe[kind](seed, record))];
   });
@@ -214,8 +246,8 @@ function markdown(report) {
     '- Scope: ' + report.scope + '.',
     '- Dataset `' + report.dataset_id + '` ' + report.version + ', written by `' + report.generator.tool + '` ' + report.generator.tool_version + ' with seed ' + report.generator.seed + '.',
     '- Window: ' + report.window.from + ' through ' + report.window.to + ', inclusive. Every seed is the account as it stands at its clock, ' + report.state_as_of + ' (Monday of the last week); nothing in a seed happened later. Visits of the last four days are still scheduled.',
-    '- Counting rule: ' + report.counting_rule + ' The counting zone is fixed; the agency of one seed works in America/Denver, and the generator asserts that every counted instant falls on the same date in both zones.',
-    '- Provenance: ' + report.provenance.synthetic + ' synthetic records, ' + report.provenance.real + ' real, ' + report.provenance.mixed + ' mixed. Nothing was collected.',
+    '- Counting rule: ' + report.counting_rule + ' The counting zone is fixed; ' + (z => z.length + ' seed' + (z.length === 1 ? '' : 's') + ' (' + z.map(s => s.slug).join(', ') + ') work in ' + [...new Set(z.map(s => s.agency_time_zone))].join(', '))(report.seeds.filter(s => s.agency_time_zone !== report.counting_zone)) + ', and the generator asserts that every counted instant of those seeds falls on the same date in both zones.',
+    '- Provenance: ' + report.provenance.synthetic + ' synthetic records, ' + report.provenance.real + ' real, ' + report.provenance.mixed + ' mixed. No records were collected; the photos attached to notes are reused CC0 photographs (`datasets/photos/index.json`).',
     '- Not counted: ' + report.exclusions.join('; ') + '.',
     '- Statuses below are read at the seed clock with `rules.statusOf`; weekly totals with `rules.weekTotals` (both in `src/rules.cjs`).',
     '',
@@ -243,6 +275,23 @@ function markdown(report) {
     '',
     left(table(['Seed', 'Period', 'Weekly hours', 'From', 'Until', 'Issued'], report.seeds.flatMap(s => s.authorization_periods.map(p => [s.slug, p.id, p.weekly_hours, p.from, p.until || '', p.created_at])))),
     '',
+    '## What each household holds',
+    '',
+    'The reviewer\'s targets (PR #224, 12-23): 2-4 family members with their own access; a care log for every completed visit; notes shared on about a third of visits, some with photos; 10-20 documents; 5-10 requests a year (new services and care plan changes), approved, declined and in review; notices including email.',
+    '',
+    left(table(['Seed', 'Family members (access)', 'Completed visits / with care log', 'Shared notes (share, with photo)', 'Office notes', 'Documents', 'Requests 2025 / 2026 (new services + care plan)', 'New services by status', 'Messages family / agency'],
+      report.seeds.map(s => [s.slug, s.family.map(m => m.name + ' (' + m.relationship + ': ' + m.access.length + ' of 9)').join('; '),
+        s.care_log.completed_visits + ' / ' + s.care_log.with_care_log, s.care_log.shared_notes + ' (' + s.care_log.shared_note_share + '%, ' + s.care_log.shared_with_photo + ')', s.care_log.office_notes,
+        Object.values(s.documents_by_category).reduce((a, b) => a + b, 0), ['2025', '2026'].map(y => (s.requests_by_year[y].new_services + s.requests_by_year[y].care_plan_changes) + ' (' + s.requests_by_year[y].new_services + ' + ' + s.requests_by_year[y].care_plan_changes + ')').join(' / '),
+        Object.entries(s.new_service_requests_by_status).map(([k, n]) => k + ' ' + n).join(', '), s.messages.from_family + ' / ' + s.messages.from_agency]))),
+    '',
+    left(table(['Seed', 'Repeating services (visits in them)', 'Visits with a shift name', 'Visits at another address', 'Messages with a file', 'Messages with a reaction', 'Unread by the signed-in member'],
+      report.seeds.map(s => [s.slug, s.services.series + ' (' + s.services.repeating_visits + ')', s.services.with_shift_name, s.services.at_another_address, s.messages.with_file, s.messages.with_reaction, s.messages.unread_by_member]))),
+    '',
+    'Every notice is recorded for the portal\'s bell and sent by e-mail to the signed-in family member (`porchlight.outbound`, CloudEvents in the Mail wire format), except a notice about a care note or a document that the member\'s access hides. Notices by type:',
+    '',
+    table(['Seed', ...[...new Set(report.seeds.flatMap(s => Object.keys(s.notices_by_type)))].sort()], report.seeds.map(s => [s.slug, ...[...new Set(report.seeds.flatMap(x => Object.keys(x.notices_by_type)))].sort().map(t => s.notices_by_type[t] || 0)])),
+    '',
     '## Visits per month',
     '',
     table(['Month', 'Visits', ...slugs], report.months.map(m => [m.month, m.visits, ...slugs.map(s => m.visits_by_seed[s])])),
@@ -259,7 +308,10 @@ function markdown(report) {
     '',
     table(['Kind', 'Status', 'All', ...slugs], statusRows),
     '',
-    'A scheduler cannot open a dispute, agree to private pay or cancel late, so `' + report.seeds.filter(s => s.role === 'scheduler').map(s => s.slug).join('`, `') + '` has none of these.',
+    (z => 'Disputes are opened by the account owner, and a scheduler cannot dispute; the owner of `' + z.map(s => s.slug).join('`, `') + '` is a scheduler, so ' + (z.length === 1 ? 'that seed has' : 'those seeds have') +
+      ' no dispute. A scheduler can neither agree to private pay nor cancel late, so in ' + (z.length === 1 ? 'that seed' : 'those seeds') +
+      ' the private pay was agreed, and the late cancellations made, by a family member who is a representative' +
+      ((n => n.length ? ' (' + n.map(s => '`' + s.slug + '`').join(', ') + ' ' + (n.length === 1 ? 'has' : 'have') + ' no late cancellation)' : '')(z.filter(s => !s.late_cancellations))) + '.')(report.seeds.filter(s => s.role === 'scheduler')),
     '',
     '## Weeks, hours and fees',
     '',
@@ -282,7 +334,7 @@ function markdown(report) {
       (report.gaps.longest_run_without_records.days ? ' (' + report.gaps.longest_run_without_records.from + ' to ' + report.gaps.longest_run_without_records.to + ')' : '') + '.',
     '- Days without a visit: ' + report.gaps.days_without_visits + '; longest run ' + days(report.gaps.longest_run_without_visits.days) +
       (report.gaps.longest_run_without_visits.days ? ' (' + report.gaps.longest_run_without_visits.from + ' to ' + report.gaps.longest_run_without_visits.to + ')' : '') + '.',
-    '- Change requests, offers and disputes are spread over the window but are not in every month (see the table by kind); authorization periods are issued about every six months.',
+    '- Change requests, offers and disputes are spread over the window but are not in every month (see the table by kind); authorization periods are issued 2.5 to 12 months apart.',
     '',
     '## Problems',
     '',

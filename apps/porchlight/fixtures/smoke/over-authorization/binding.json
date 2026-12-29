@@ -54,6 +54,7 @@
   ],
   "objects": {
     "porchlight": [
+      "fm-1",
       "cg-1",
       "cg-2",
       "cg-3",
@@ -63,6 +64,11 @@
       "cg-7",
       "cg-8",
       "cg-9",
+      "sr-1",
+      "sr-2",
+      "sr-3",
+      "sr-4",
+      "sr-5",
       "v-1",
       "v-2",
       "v-3",
@@ -104,12 +110,12 @@
       "dp-2",
       "dp-3",
       "dp-4",
-      "porchlight-58818d9aea13e36d676920d0dc3aa38b",
-      "porchlight-4533ff292b1cbcbacdc81d7717a6af23",
-      "porchlight-6ebf9f9fcf5e28a346e173d571a1ada5",
-      "porchlight-096420768cdaa0c53dbc1610bf573b7f",
-      "porchlight-d43d19668041f880807acc397e04ba1d",
-      "porchlight-6def9da144b793ca7852522927c159da",
+      "porchlight-mrrcrxstytchyhnxnqnsfbxbxwhtthrv",
+      "porchlight-kmhhzzfsfvcwvwvtwxwrcxqqcqtntzfh",
+      "porchlight-nyvzszszwzmyfrthknycqhxmqctctxtm",
+      "porchlight-wxqvxtbykzwbfvhhkhhhzryvkzwvffmr",
+      "porchlight-xkhxcsnnrbkczrrbrbqtwwhsqybkvtcx",
+      "porchlight-xhqbtfzhwyhbntszrtfvsnkkwmnzyzkw",
       "au-1",
       "au-2"
     ]

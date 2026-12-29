@@ -1,204 +1,231 @@
-Written by scripts/capture-logs.cjs with Node.js v21.2.0. Run from apps/porchlight; the checkout path is shown as <checkout>.
+Written by scripts/capture-logs.cjs with Node.js v22.24.0. Run from apps/porchlight; the checkout path is shown as <checkout>.
 
 $ npm run test:gui
 
 > @pale/app-porchlight@1.0.0 test:gui
 > node tests/gui-browser.cjs
 
-host main: http://127.0.0.1:45103 (seed steady, sandbox)
-host viewonly: http://127.0.0.1:38647 (seed steady, scenario)
-host substitute: http://127.0.0.1:38239 (seed substitute, sandbox)
-host over: http://127.0.0.1:37517 (seed over-authorization, sandbox)
-host okafor: http://127.0.0.1:42619 (seed okafor, sandbox)
-host brandt: http://127.0.0.1:37179 (seed brandt, sandbox)
-browser: apptainer exec --cleanenv --env PYTHONPATH=<container-dir>/pylib,PLAYWRIGHT_BROWSERS_PATH=/ms-playwright,HOME=<container-dir>/smoke,TMPDIR=<checkout>/.artifacts/porchlight-gui/tmp --bind <checkout>:<checkout> --bind <container-dir>:<container-dir> <container-dir>/playwright-python.sif python3 <checkout>/apps/porchlight/tests/gui_browser.py <checkout>/.artifacts/porchlight-gui/browser-config-20261217090514.json
-PASS main: access link lands on the week schedule
-PASS main: access token removed from the address bar
-PASS main: header shows agency, client, member and role
-PASS main: hours used against authorization match week.get
-PASS main: amount due matches week.get
-PASS main: every visit of the week is in the selected week of the calendar
-PASS main: the calendar shows the month of today in six weeks
-PASS main: no raw IDs or enum names on the schedule
-PASS main: header shows the run's current time from account.get
-PASS main: the bell shows no count badge when no offer waits
-PASS main: visit page opens by direct link before any write
-PASS main: the side rail lists the pages in the reference portal's order
-PASS main: nav "offers" opens its page
-PASS main: nav "hours" opens its page
-PASS main: nav "recipient" opens its page
-PASS main: nav "caregivers" opens its page
-PASS main: nav "policies" opens its page
-PASS main: nav "schedule" opens its page
-PASS main: brand opens the schedule
-PASS main: footer link /policies
-PASS main: footer link /policies#billing
-PASS main: footer link /policies#roles
-PASS main: footer anchor scrolls to its section
-PASS main: policy table of contents jumps to section
-PASS main: next week
-PASS main: previous week
-PASS main: reload keeps the same week
-PASS main: back returns to the earlier week
-PASS main: forward returns to the later page
-PASS main: direct visit gives the same week
-PASS main: this week
-PASS main: next month shows its calendar
-PASS main: previous month returns
-PASS main: "Request an extra visit" opens its own page
-PASS main: Cancel on the request page returns to the schedule and saves nothing
-PASS main: request page shows its deadline
-PASS sequence "Request an extra visit" step 1: the request page shows the chosen day, times and note and the deadline to ask by; nothing is saved yet
-PASS main: request above authorization without agreement is refused in words
-PASS sequence "Request an extra visit" step 2: the page stays on the form and says in words that the visit would go above the authorization; nothing is saved
-PASS main: a sent request returns to its week
-PASS main: extra visit request created through the tool
-PASS main: toast confirms the request
-PASS sequence "Request an extra visit" step 3: the schedule of that week shows the request waiting for the agency, with a withdraw button
-PASS main: request withdrawn through the tool
-PASS main: visit card opens the visit page
-PASS main: reload keeps the visit page
-PASS main: shorten changes the end through the tool
-PASS sequence "Request a change" step 1: the visit is scheduled, no change request is waiting, and the page offers "Request change"
-PASS main: "Request a change" opens its own page
-PASS sequence "Request a change" step 2: the change page of this visit shows the new times; nothing is saved yet
-PASS main: a sent change request returns to the visit
-PASS sequence "Request a change" step 3: the visit page shows the request to move the visit to 2:00 PM–5:00 PM waiting for the agency, with a withdraw button
-PASS main: move request created through the tool
-PASS main: visit page shows the pending request
-PASS main: shorten is blocked with its reason while a request waits
-PASS main: move request withdrawn
-PASS main: extend request created through the tool
-PASS main: closing a dialog with × changes nothing
-PASS main: "Keep visit" leaves the visit scheduled
-PASS main: cancel dialog shows the fee before confirming
-PASS main: cancel through the tool
-PASS main: cancelled visit page offers no actions
-PASS main: breadcrumb returns to the visit week
+host main: http://127.0.0.1:35185 (seed steady, sandbox)
+host viewonly: http://127.0.0.1:40579 (seed steady, scenario)
+host member: http://127.0.0.1:38207 (seed steady, sandbox, signed in as fm-2)
+host substitute: http://127.0.0.1:36721 (seed substitute, sandbox)
+host over: http://127.0.0.1:35587 (seed over-authorization, sandbox)
+host okafor: http://127.0.0.1:40747 (seed okafor, sandbox)
+host brandt: http://127.0.0.1:42811 (seed brandt, sandbox)
+browser: apptainer exec --cleanenv --env PYTHONPATH=<container-dir>/pylib,PLAYWRIGHT_BROWSERS_PATH=/ms-playwright,HOME=<container-dir>/smoke,TMPDIR=<checkout>/.artifacts/porchlight-gui/tmp --bind <checkout>:<checkout> --bind <container-dir>:<container-dir> <container-dir>/playwright-python.sif python3 <checkout>/apps/porchlight/tests/gui_browser.py <checkout>/.artifacts/porchlight-gui/browser-config-20261229092248.json
+PASS main: signed in as the account owner, all nine access settings on
+PASS main: home is the Timeline
+PASS main: navigation has Timeline, Care Recipient Profile, Schedule, Staff, Shift Requests
+PASS main: top bar names the member, relationship and role
+PASS main: bell badge counts the notices of the last 7 days
+PASS main: the message button shows how many messages are unread, in red
+PASS main: bell opens the notices, one row each, and says they are also emailed to the member
+PASS main: the notices include care notes, documents, messages, decided requests and changed services
+PASS main: "Open messages" on a message notice opens the docked Messaging panel at the conversation the message is in
+PASS main: opening the conversation marks it read: the red numbers go, and the message is read by the member
+PASS main: "Open messages" closes the notices, which would cover the conversation, and puts the focus in its box
+PASS sequence "Notifications: delete one, turn a type off and on" step 1: Delete Notification and Turn off this notification type offered; nothing changed yet
+PASS sequence "Notifications: delete one, turn a type off and on" step 2: It is gone from notifications.list and from the bell, which stays open
+PASS main: the account menu has Managed by with Switch, Care Recipient with View, View My Profile and Logout
+PASS main: Switch lists the one agency of this sign-in, and Proceed to Switch is not available
+PASS main: View opens the Care Recipient Profile, and View My Profile a page with the member's own details and access
+PASS sequence "Notifications: delete one, turn a type off and on" step 3: The type is in turned_off_types and its switch is off, the others on
+PASS sequence "Notifications: delete one, turn a type off and on" step 4: No type is turned off
+PASS main: Logout closes the portal, also over a reload, and "Log in again" opens it
+PASS main: Activity Timeline has one entry per timeline.list entry
+PASS main: every completed service in the feed shows its care log
+PASS main: every service in the feed shows its address
+PASS main: the "…" menu of a service in the feed has View Service Details
+PASS main: shared notes appear with the care log; the office-only note does not
+PASS main: the photo with a care note loads
+PASS main: a shared document is in the feed
+PASS main: the document link downloads the PDF
+PASS main: a care-note photo opens larger
+PASS main: Download Photo saves the photo
+PASS main: no file is served as a web page file; files come only through the App's read tools
+PASS main: the small calendar draws only the weeks that hold a day of the month
+PASS main: choosing a day in the month lists its services
+PASS main: "Request New Service" from the chosen day opens the form on that date
+PASS main: back returns to the Timeline on the chosen day
+PASS main: "Earlier activity" shows the four weeks before
+PASS main timeline: no internal IDs, null or undefined on the page
+PASS main: Care Recipient Profile is a demographic card
+PASS main: calendar entries name the staff as first name and initial ("Tamsin O")
+PASS main: calendar entries carry no status chip or flag, and nothing is struck through
+PASS main: the month calendar draws only the weeks that hold a day of the month
+PASS main: each state of a calendar entry has its own colour, and its accessible name ends with the state in words
+PASS main: a calendar entry shows its service and staff as visit.get gives them
+PASS main: the declined new-service request is on its day
+PASS main: Service Details shows the care log of a completed service
+PASS main: a completed service reads Approved, with the date and time of its approval
+PASS main: the Attachments card lists the files of the service
+PASS main: a photo opens from the Attachments card
+PASS main: a completed service keeps Cancel Service and Request Change in place; pressing one says why it cannot be done
+PASS main: Service Details lists the tasks
+PASS main service details: no internal IDs, null or undefined on the page
+PASS main: the staff name on Service Details opens the staff profile
+PASS main: a note the agency kept for the office is not shown
+PASS sequence "Request Change: extend a booked service, then withdraw" step 1: Cancel Service and Request Change offered
+PASS main: a repeating service says how it repeats, its number of occurrences and its shift name
+PASS main: a booked service reads Booked, with the date and time it came to that status
+PASS sequence "Request Change: extend a booked service, then withdraw" step 2: New end time offered; deadline line says when to ask by
+PASS sequence "Request Change: extend a booked service, then withdraw" step 3: The portal asks to confirm, with the times now and the times requested; nothing sent yet
+PASS main: Back in the confirmation returns to the form as it was, with nothing sent
+PASS sequence "Request Change: extend a booked service, then withdraw" step 4: A pending extend request in changes.list; the page shows it waiting
+PASS sequence "Request Change: extend a booked service, then withdraw" step 5: The request reads withdrawn; Request Change is offered again
+PASS main: Shift Requests tabs count new services, care plan changes and changes to services
+PASS main: another address left empty is asked for, and nothing is sent
+PASS sequence "Request New Service, change it, cancel it" step 1: Form with shift type, staff, date, time, address, description and tasks
+PASS sequence "Request New Service, change it, cancel it" step 2: One new pending request with the chosen service, time and the added task; the page is that request, Pending, with Cancel Service and Request Change
+PASS sequence "Request New Service, change it, cancel it" step 3: The request is on its day, blue as pending, with "No Staff"
+PASS sequence "Request New Service, change it, cancel it" step 4: The Update Service Details form opens with the request as sent
+PASS sequence "Request New Service, change it, cancel it" step 5: Same request, still pending, 2:00–4:00 PM with the new description, at the default address
+PASS sequence "Request New Service, change it, cancel it" step 6: The request reads withdrawn; Request Change stays in place and says the request is closed
+PASS sequence "Request a care plan change, then withdraw" step 1: The dialog with the text; nothing sent yet
+PASS main: a care plan request asks to confirm first, with its text
+PASS sequence "Request a care plan change, then withdraw" step 2: One new care plan request in plan_changes.list, listed Pending
+PASS sequence "Request a care plan change, then withdraw" step 3: The request reads withdrawn; no Withdraw any more
+PASS main: Cancel Service shows the fee as visit.get gives it
+PASS main: the service reads cancelled by the family, with the reason
+PASS main: "this and all future" says that a pending request of a later service would be withdrawn, "this occurrence only" does not
+PASS sequence "Cancel a repeating service and all later ones" step 1: "Cancel Recurring Shift?" with this occurrence only (chosen) and this and all future occurrences
+PASS sequence "Cancel a repeating service and all later ones" step 2: The cost of the whole choice as visit.get gives it; nothing saved yet
+PASS sequence "Cancel a repeating service and all later ones" step 3: Both services of the series read cancelled by the family with the reason
 PASS main: a stale version shows the conflict and saves nothing
-PASS main: conflict offers a reload
+PASS main: the conflict offers a reload
 PASS main: after reload the same cancel succeeds
-PASS main: fixture has a visit inside the notice limit
-PASS sequence "Late cancellation" step 1: the visit reads scheduled and the page says cancelling now costs $102.00
-PASS main: inside the notice limit the change request is closed, with its deadline
-PASS main: late cancel dialog shows the fee
-PASS sequence "Late cancellation" step 2: the dialog shows the $102.00 fee on its text and its button before anything is saved
-PASS main: late cancel recorded with its fee
-PASS sequence "Late cancellation" step 3: the visit reads cancelled, with a late cancellation fee of $102.00, and offers no action
-PASS main: week shows the late fee and amount due
-PASS sequence "Late cancellation" step 4: the week's charges list late cancellation fees of $102.00 and an amount due of $102.00 (week.get)
-PASS main: offers empty state
-PASS main: past offers tab
-PASS main: open offers tab
-PASS main: timesheet lists the month's records
-PASS main: previous month
-PASS main: next month
-PASS sequence "Dispute recorded hours" step 1: the record of 2027-06-02 is billed 3 h and can be disputed
-PASS main: dispute without a reason is refused in the dialog
-PASS main: dispute dialog shows the billed effect
-PASS sequence "Dispute recorded hours" step 2: the dialog shows the billed time the claim would give, 2 h 30 m, before anything is saved
-PASS main: dispute opened through the tool
-PASS main: the hours timeline shows the open dispute
-PASS sequence "Dispute recorded hours" step 3: the record shows an open dispute claiming check-out 11:30, with a withdraw button
-PASS main: dispute withdrawn through the tool
-PASS main: timesheet date opens the visit
-PASS main: visit record links back to hours
-PASS main: roster lists every caregiver
-PASS main: caregiver filter preferred
-PASS main: caregiver filter do_not_send
-PASS main: caregiver filter none
-PASS main: caregiver filter all
-PASS sequence "Mark a caregiver" step 1: Teodoro Villalba has no mark
-PASS sequence "Mark a caregiver" step 2: the dialog has "Preferred" chosen and the note filled in; nothing is saved yet
-PASS main: prefer with a note through the tool
-PASS sequence "Mark a caregiver" step 3: Teodoro Villalba reads Preferred with the note "Patient and kind with Dad"
-PASS main: edit note through the tool
-PASS main: clear mark through the tool
-PASS main: do-not-send dialog preselects the mark
-PASS main: do not send through the tool
-PASS main: caregiver's next visit opens its page
-PASS main: visit caregiver link opens the caregiver's profile
-PASS main: profile returns to the caregivers
-PASS main: "View profile" shows the caregiver's mark
-PASS main: care recipient page matches account.get
-PASS main: unknown visit shows a not-found state inside the portal
-PASS main: unknown page shows a not-found state
-PASS main: not-found page links to the schedule
+PASS main: today's service is inside the free cancellation time
+PASS sequence "Late cancellation" step 1: Request Change says when requests for it closed; Cancel Service offered
+PASS sequence "Late cancellation" step 2: The dialog shows the $102.00 fee on its text and its button; nothing saved yet
+PASS sequence "Late cancellation" step 3: The service reads cancelled with the $102.00 late fee; the next one of its series stays booked
+PASS sequence "Late cancellation" step 4: The week lists the late fee and the amount due as week.get gives them
+PASS main: Staff has one card per caregiver, each with Services Completed as caregivers.list gives it
+PASS main: staff cards name each caregiver as first name and initial
+PASS main: View more opens the staff profile
+PASS main: Messaging lists one conversation per office staff member
+PASS main: the conversation opens in its own window beside the conversation list, which stays open
+PASS sequence "Messaging: write to the office" step 1: The conversation shows as many messages as messages.list has with that staff member
+PASS sequence "Messaging: write to the office" step 2: The message is in messages.list, sent by the family, and at the end of the conversation
+PASS sequence "Messaging: send files" step 1: Upload File shows all three, the two images with their pictures; nothing sent yet
+PASS main: a file that is no PDF, PNG or JPEG is refused in the dialog
+PASS sequence "Messaging: send files" step 2: The message is in messages.list with the three files; message.get returns the same bytes
+PASS main: a file in a message is saved from the conversation
+PASS sequence "Messaging: send files" step 3: Every file of the conversation in messages.list, newest first, with who sent it and when
+PASS main: an image in Media and files opens in full
+PASS sequence "Messaging: read by and reactions" step 1: The message reads "Read by" the staff member, with the reaction
+PASS sequence "Messaging: read by and reactions" step 2: The five reactions of the reference portal
+PASS sequence "Messaging: read by and reactions" step 3: The reaction is on the message, in messages.list too
+PASS main: another reaction takes the place of the first, and pressing it takes it back
+PASS main: New message searches the office staff by name
+PASS main: New message sends to the chosen staff member and opens that conversation
+PASS main: Collapse inbox hides the list and keeps the conversation
+PASS main: after sending, the focus is back in the message box
+PASS main: unsent text stays with its own conversation and does not appear in another
+PASS main: a message written while something else changed is refused with its text kept, and goes out on the next Send
+PASS main: a refused message is also reported after its conversation was closed, and its text is there when it is opened again
+PASS main: Escape closes the conversation, keeps the list open and puts the focus on that conversation
+PASS main: Escape again closes Messaging and puts the focus on the Messaging button
+PASS main: closing Messaging also closes the open conversation
+PASS main: the message button in the top bar opens Messaging
+PASS sequence "Messaging: a new message" step 1: A red 1 on the message button and on that conversation
+PASS sequence "Messaging: a new message" step 2: Both numbers are gone; account.get says 0 unread
+PASS main: a form half filled in on the page survives reading and writing a message, and is sent
+PASS main: Edit My Profile opens with the member's details, and saving them unchanged says so
+PASS sequence "Edit My Profile" step 1: The dialog with the four changes; a PDF as the photo is refused; nothing saved yet
+PASS sequence "Edit My Profile" step 2: profile.get has the four changes, the photo byte for byte; My Profile and the top bar show them
+PASS main: the photo can be removed; the initials are back
+PASS main: back, forward and reload keep the page
+PASS main: a change request opens on its own page
+PASS main change request: no internal IDs, null or undefined on the page
+PASS main: an unknown service says so
+PASS main: an unknown request says so
+PASS main: the removed pages are gone (/hours, /offers, /caregivers, /policies are not found)
+PASS main: at 1280 wide no date, time or length is split across two lines on /timeline
+PASS main: at 1280 wide no date, time or length is split across two lines on /schedule
+PASS main: at 1280 wide no date, time or length is split across two lines on /recipient
+PASS main: at 1280 wide no date, time or length is split across two lines on /profile
+PASS main: at 1280 wide no date, time or length is split across two lines on /staff
+PASS main: at 1280 wide no date, time or length is split across two lines on /requests
+PASS main: at 1280 wide no date, time or length is split across two lines on /requests?tab=plan
+PASS main: at 1280 wide no date, time or length is split across two lines on /requests?tab=changes
+PASS main: at 1280 wide no date, time or length is split across two lines on /visits/v-6
+PASS main: at 1280 wide no date, time or length is split across two lines on /visits/v-16/change
+PASS main: at 1280 wide no date, time or length is split across two lines on /schedule/new
 PASS viewonly: scenario profile exposes read tools only
 PASS viewonly: banner says the session is view-only
-PASS viewonly: extra visit button disabled
-PASS viewonly: visit actions disabled with the reason
-PASS viewonly: mark buttons disabled
-PASS viewonly: dispute buttons disabled
+PASS viewonly: Request New Service disabled
+PASS viewonly: Cancel Service and Request Change say the session is view-only
+PASS viewonly: Request Care Plan Change disabled
+PASS viewonly: the new-service form is closed
+PASS viewonly: Send and Attach file in Messaging disabled, no New message
+PASS viewonly: messages stay unread and take no reaction
+PASS viewonly: Edit My Profile disabled
+PASS viewonly: the notifications have no choices that change anything
 PASS viewonly: state unchanged
-PASS substitute: scheduler shown as the role
-PASS substitute: nav badge counts open offers
-PASS substitute: the bell counts open offers
-PASS substitute: the bell lists each open offer with its deadline
-PASS substitute: a notification opens the offers
-PASS substitute: open offer shows the do-not-send mark
-PASS substitute: past offers listed with outcome
-PASS substitute: "Not now" leaves the offer pending
-PASS sequence "Accept a substitute" step 1: one open offer: Bertrand Kowalczyk for the visit of 2027-06-17, marked do not send
-PASS substitute: accept dialog warns about the do-not-send mark
-PASS sequence "Accept a substitute" step 2: the dialog warns that the family marked this caregiver do not send; nothing is saved yet
-PASS substitute: accept through the tool
-PASS substitute: empty state after answering
-PASS sequence "Accept a substitute" step 3: no open offer is left
-PASS sequence "Accept a substitute" step 4: the offer of Bertrand Kowalczyk is listed as accepted
-PASS sequence "Accept a substitute" step 5: the visit is scheduled with Bertrand Kowalczyk
-PASS substitute: agency offer injected through Infra
-PASS substitute: decline through the tool
-PASS substitute: scheduler sees why disputes are unavailable
-PASS over: agreed and not-agreed private pay and late fees shown in money, adding up to the amount due
-PASS over: disputes of every outcome are shown
-PASS over: a scheduled visit lies ahead for the clock check
+PASS member: signed in as the second family member, with no access settings on
+PASS sequence "A family member whose access settings are all off" step 1: Home is the Schedule, the only page in the menu; no bell and no Request New Service
+PASS member: a requested service, which does not link anywhere for this member, says its state in words
+PASS member: nothing on the Schedule links into Shift Requests, which this member cannot open (a requested service shows without a link)
+PASS sequence "A family member whose access settings are all off" step 2: Service Details without Cancel Service or Request Change; the staff name is not a link
+PASS member: a completed service shows no care log without the Timeline access
+PASS member: no Withdraw on the family's requests without the access to make them
+PASS sequence "A family member whose access settings are all off" step 3: Each page says it is not shared with this member (the picture is Shift Requests)
+PASS member: Care Recipient Profile not shared
+PASS substitute: a service waiting for a substitute lies ahead
+PASS substitute: its calendar entry reads "No Staff" in the colour of a service without staff, and names the state in its accessible name
+PASS substitute: each state of a calendar entry has its own colour, and its accessible name ends with the state in words
+PASS substitute: Service Details shows the status
+PASS substitute: the substitute offers are among the notices
+PASS over: agreed and not-agreed private pay and late fees shown, adding up to the amount due
+PASS sequence "Request New Service above the authorized hours" step 1: Refused: the week would be above its authorized hours; nothing sent
+PASS sequence "Request New Service above the authorized hours" step 2: Request sent with the private-pay agreement
+PASS over: a scheduled service lies ahead for the clock check
 PASS over: account.get gives the advanced instant in the agency's offset
 PASS over: header shows the run's current time
-PASS over: a visit under way is marked and offers no change, shorten or cancel
+PASS over: a service under way can no longer be cancelled or changed, and pressing the buttons says why
 PASS okafor: evaluation seed loaded, at its clock
-PASS okafor: week matches week.get
-PASS okafor: at 1280 wide every visit stays inside its day of the calendar
-PASS okafor: at 1280 wide no visit time is split across two lines
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /schedule
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /hours
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /hours?month=2026-11
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /offers
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /caregivers
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /recipient
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /policies
-PASS okafor: at 1280 wide no date, time or length is split across two lines on /visits/:id
+PASS okafor: navigation follows the signed-in member's access
+PASS okafor: the Timeline shows every entry and a care log for every completed service
+PASS okafor: care-note photos load (four weeks back x1)
+PASS okafor: the household has 10 to 20 documents
+PASS okafor: a shared document downloads from the Timeline as a PDF
+PASS okafor: the calendar shows the services visits.list gives for the weeks shown
 PASS okafor: week of Aug 31 2026: each charge row priced by its own hours, adding up to the amount due
-PASS okafor: November 2026 timesheet matches records.list
-PASS okafor: offers match offers.list
-PASS okafor: roster matches caregivers.list
-PASS okafor: visit page opens
-PASS okafor: no raw IDs on the visit page
-PASS okafor: an open dispute with its window still running exists
-PASS okafor: visit page shows the running window with the open dispute
-PASS okafor: hours page shows the running window with the open dispute
-PASS okafor: hours page shows an ended window as closed
+PASS okafor: Staff cards give Services Completed as caregivers.list does
+PASS okafor: Shift Requests counts match changes.list and plan_changes.list
+PASS okafor service details: no internal IDs, null or undefined on the page
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /timeline
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /schedule
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /recipient
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /staff
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /requests
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /requests?tab=plan
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /requests?tab=changes
+PASS okafor: at 1280 wide no date, time or length is split across two lines on /visits/:id
+PASS okafor: the notifications write times of day with AM or PM, as the pages do
+PASS okafor: the bell reminds of a coming service the family asked for
+PASS okafor: after its notice limit Request Change on a requested service says until when it could be changed
+PASS okafor: the Update Service form is closed after the notice limit
 PASS brandt: evaluation seed loaded, at its clock
-PASS brandt: week matches week.get
-PASS brandt: at 1280 wide every visit stays inside its day of the calendar
-PASS brandt: at 1280 wide no visit time is split across two lines
+PASS brandt: navigation follows the signed-in member's access
+PASS brandt: the Timeline shows every entry and a care log for every completed service
+PASS brandt: without access to attachments, no photo or document link and documents.list refuses
+PASS brandt: the calendar shows the services visits.list gives for the weeks shown
+PASS brandt: Staff cards give Services Completed as caregivers.list does
+PASS brandt: Shift Requests counts match changes.list and plan_changes.list
+PASS brandt service details: no internal IDs, null or undefined on the page
+PASS brandt: at 1280 wide no date, time or length is split across two lines on /timeline
 PASS brandt: at 1280 wide no date, time or length is split across two lines on /schedule
-PASS brandt: at 1280 wide no date, time or length is split across two lines on /hours
-PASS brandt: at 1280 wide no date, time or length is split across two lines on /hours?month=2026-11
-PASS brandt: at 1280 wide no date, time or length is split across two lines on /offers
-PASS brandt: at 1280 wide no date, time or length is split across two lines on /caregivers
 PASS brandt: at 1280 wide no date, time or length is split across two lines on /recipient
-PASS brandt: at 1280 wide no date, time or length is split across two lines on /policies
+PASS brandt: at 1280 wide no date, time or length is split across two lines on /staff
+PASS brandt: at 1280 wide no date, time or length is split across two lines on /requests
+PASS brandt: at 1280 wide no date, time or length is split across two lines on /requests?tab=plan
+PASS brandt: at 1280 wide no date, time or length is split across two lines on /requests?tab=changes
 PASS brandt: at 1280 wide no date, time or length is split across two lines on /visits/:id
-PASS brandt: November 2026 timesheet matches records.list
-PASS brandt: offers match offers.list
-PASS brandt: roster matches caregivers.list
-PASS brandt: visit page opens
-PASS brandt: no raw IDs on the visit page
-PASS brandt: scheduler cannot cancel late; reason shown
 PASS signed-out: direct visit without the access link shows sign-in required
+PASS no picture shows null, undefined, NaN, an object or an invalid date
 PASS no console errors, page errors or unexpected failed requests
-186/186 checks passed; report <checkout>/.artifacts/porchlight-gui/browser-report.json
+212/212 checks passed; report <checkout>/.artifacts/porchlight-gui/browser-report.json
 WARNING: Overriding HOME environment variable with APPTAINERENV_HOME is not permitted
 [exit code 0]
 

@@ -54,6 +54,7 @@
   ],
   "objects": {
     "porchlight": [
+      "fm-1",
       "cg-1",
       "cg-2",
       "cg-3",
@@ -63,6 +64,10 @@
       "cg-7",
       "cg-8",
       "cg-9",
+      "sr-1",
+      "sr-2",
+      "sr-3",
+      "sr-4",
       "v-1",
       "v-2",
       "v-3",
@@ -91,14 +96,14 @@
       "tr-2",
       "tr-3",
       "tr-4",
-      "porchlight-6b34b331b2662ff03e7e396c2014ef96",
-      "porchlight-f1c252c5be3c068faed5415b4b27c23b",
-      "porchlight-48883653e041fec671c043655b1b2029",
-      "porchlight-6ab674c209b63bb2dfd3b6e493912f05",
-      "porchlight-ce17c32212d9c1b332b20920a8117544",
-      "porchlight-29e410bd09afa16da6055d2ec3fd43c7",
-      "porchlight-0ccb098343c7920905451b56d33aafb3",
-      "porchlight-64032a59ee3704889c0d64b7129f1c22",
+      "porchlight-mwfmmywhwxkcnmbvqchtvnvqwxxkskcx",
+      "porchlight-wfbfvqkyztmqbqyhbhhfmqffvxtznfqt",
+      "porchlight-qqvyczncftrzcfmccyqtwcyfxmscckrr",
+      "porchlight-xbhczwbqnkcsfwzvhnxqtnffcvzrmfmh",
+      "porchlight-wmnknqbxtcyhsznfnshwnwkfyyqtvfmy",
+      "porchlight-znfwhsqsqcbwmqbnwqczhsvbzsxwstmb",
+      "porchlight-bwwvbsrhkhwqsfbsbmkmcvmnxhhttzvh",
+      "porchlight-nkbhftmsyyhqbkrrswbxnkvqcfszcwff",
       "au-1"
     ]
   }

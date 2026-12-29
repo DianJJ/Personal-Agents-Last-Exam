@@ -1,19 +1,21 @@
-// Request pages: move or extend a visit (/visits/:id/change) and ask for an extra visit (/schedule/new). Each is a
-// page of its own, as the reference portal's "Update Service Details" and "Request New Service" are: a title row with
-// Cancel and Send, and a card with the request on the left and the visit it concerns on the right. The agency
-// approves or declines each request; until then the schedule stays as it is.
-import {el, avatar, chip, markBadge, VISIT_STATUS, hours, money, stamp, clock, timeRange, localDate, localHM, instant, hmLabel, quarterHours,
-  minutesBetween, addDays, dayLong, dayShort, dateMonthDay, zoneAbbr, weekRange} from '../lib.js';
+// Request pages, each a page of its own as in the reference portal: "Request New Service" (/schedule/new), "Update
+// Service" on a service the family asked for that the agency has not decided yet (/requests/:id/edit), and "Request
+// Change" to move or extend a booked service (/visits/:id/change). A title row with Cancel and Submit, the Shift
+// Details card and, for a new service, the Tasks card. Submit first asks to confirm what the request says, as there. The agency approves or declines each request; until then the
+// schedule stays as it is. A request is made no later than the agency's notice hours before the start.
+import {el, chip, VISIT_STATUS, REQUEST_STATUS, hours, money, stamp, clock, timeRange, localDate, localHM, instant, hmLabel, quarterHours,
+  minutesBetween, addDays, dayLong, zoneAbbr, staffName} from '../lib.js';
 
 const field = (label, control, hint, cls = '') => el('label', {class: 'field ' + cls}, el('span', {class: 'field-label'}, label), control, hint ? el('span', {class: 'field-hint'}, hint) : null);
 const show = (label, value, sub) => el('div', {class: 'vfield'}, el('dt', {}, label), el('dd', {}, value, sub ? el('small', {}, sub) : null));
-const select = (name, options, value) => el('select', {name}, options.map(([v, label]) => el('option', {value: v, selected: v === value}, label)));
+const select = (name, options, value, attrs = {}) => el('select', {name, ...attrs}, options.map(([v, label]) => el('option', {value: v, selected: v === value}, label)));
 const fail = message => Object.assign(new Error(message), {code: 'invalid_input'});
 const plusQuarter = (hm, n) => { const [h, m] = hm.split(':').map(Number), t = h * 60 + m + 15 * n; return t > 23 * 60 + 45 ? null : String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const ANSWERED_LATER = 'The agency approves or declines it. Until then your schedule stays as it is.';
 const isRep = ctx => ctx.account.account.role === 'representative';
-function privatePayBox(ctx, rate) {
+function privatePayBox(ctx, rate, checked) {
   if (!isRep(ctx)) return el('p', {class: 'note-box'}, 'If this request would put the week above its authorized hours, only the representative can agree to private pay, and the portal will refuse it.');
-  return el('label', {class: 'check'}, el('input', {type: 'checkbox', name: 'accept_private_pay'}),
+  return el('label', {class: 'check'}, el('input', {type: 'checkbox', name: 'accept_private_pay', checked}),
     el('span', {}, 'If this puts the week above its authorized hours, I agree to pay ' + money(rate) + ' an hour privately for the extra time.'));
 }
 function closedPage(title, text, back, backLabel) {
@@ -21,106 +23,197 @@ function closedPage(title, text, back, backLabel) {
     el('div', {class: 'empty', 'data-testid': 'request-closed'}, el('h2', {}, 'This request cannot be made now'), el('p', {}, text),
       el('a', {href: back, 'data-link': true, class: 'btn btn-primary'}, backLabel)))};
 }
+const crumb = (href, label) => el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href, 'data-link': true}, '‹ ' + label));
+const TIMES = quarterHours('05:00', '23:45').map(t => [t, hmLabel(t)]);
 
-// The request's times, and a line with its deadline and new length that follows the form as it changes.
-function requestForm(ctx, {kind, visit, policy, defaultDate}) {
-  const today = ctx.account.today, notice = policy.notice_hours, min = policy.minimum_visit_minutes;
-  const times = quarterHours('05:00', '23:45').map(t => [t, hmLabel(t)]);
-  const kindBox = visit ? el('div', {class: 'segmented', role: 'radiogroup', 'aria-label': 'What do you want to change?'},
-    ['move', 'extend'].map(k => el('label', {class: 'seg'}, el('input', {type: 'radio', name: 'kind', value: k, checked: k === kind}), el('span', {}, k === 'move' ? 'Move to another time' : 'Extend this visit')))) : null;
-  const date = el('input', {type: 'date', name: 'date', value: defaultDate, min: today, required: true});
-  const start = select('start', times, visit ? localHM(visit.start) : '09:00');
-  const end = select('end', times, visit ? localHM(visit.end) : '12:00');
-  const extendEnd = visit ? select('extend_end', times.filter(([t]) => t > localHM(visit.end)), plusQuarter(localHM(visit.end), 4) || plusQuarter(localHM(visit.end), 1)) : null;
-  const note = el('textarea', {name: 'note', rows: 4, maxlength: 500, placeholder: kind === 'add' ? 'For example: an extra visit for the doctor\'s appointment' : 'Tell the agency why (optional)'});
-  const moveFields = el('div', {class: 'field-grid'}, field('Date', date), field('Start', start), field('End', end));
-  const extendFields = visit ? el('div', {class: 'field-grid'}, field('New end time', extendEnd, 'Currently ends at ' + clock(visit.end))) : null;
-  const deadline = el('p', {class: 'deadline-line', 'data-testid': 'request-deadline'});
-  function chosen(form) {
-    const k = visit ? form.querySelector('[name=kind]:checked').value : 'add';
-    if (k === 'extend') return {kind: k, start: visit.start, end: instant(localDate(visit.start), extendEnd.value)};
-    if (!date.value) return {kind: k};
-    const s = instant(date.value, start.value);
-    const e = end.value <= start.value ? instant(addDays(date.value, 1), end.value) : instant(date.value, end.value);
-    return {kind: k, start: s, end: e};
-  }
-  function update() {
-    const form = date.form; if (!form) return;
+// The line under the times: the request deadline and the visit's length, redrawn as the form changes.
+function deadlineLine(ctx, policy, chosen, currentStart) {
+  const line = el('p', {class: 'deadline-line', 'data-testid': 'request-deadline'});
+  line.update = form => {
     const c = chosen(form);
-    if (visit) { moveFields.hidden = c.kind !== 'move'; extendFields.hidden = c.kind !== 'extend'; }
-    if (!c.start) { deadline.textContent = 'Choose a date.'; return; }
-    const earlier = visit && Date.parse(visit.start) < Date.parse(c.start) ? visit.start : c.start;
-    const by = new Date(Date.parse(earlier) - notice * 3600000).toISOString();
+    if (!c.start) { line.textContent = 'Choose a date.'; return; }
+    const earlier = currentStart && Date.parse(currentStart) < Date.parse(c.start) ? currentStart : c.start;
+    const by = new Date(Date.parse(earlier) - policy.notice_hours * 3600000).toISOString();
     const len = minutesBetween(c.start, c.end), late = Date.parse(ctx.account.now) > Date.parse(by);
-    deadline.classList.toggle('is-late', late);
-    deadline.replaceChildren(el('strong', {}, (late ? 'Too late: requests for this time closed ' : 'Ask by ') + stamp(by)), ' · ' + notice + ' hours before ' + (visit && earlier === visit.start ? 'the visit\'s current start' : 'the new start') + '. ',
-      'New visit: ' + timeRange(c.start, c.end) + ' (' + hours(len) + ')' + (len < min ? ' — shorter than the ' + hours(min) + ' minimum' : '') + '.');
-  }
-  async function send(form) {
-    const c = chosen(form);
-    if (!c.start) throw fail('Choose a date for the visit.');
-    const args = {kind: c.kind};
-    if (visit) args.visit_id = visit.id;
-    if (c.kind !== 'extend') args.start = c.start;
-    args.end = c.end;
-    if (note.value.trim()) args.note = note.value.trim();
-    if (form.querySelector('[name=accept_private_pay]')?.checked) args.accept_private_pay = true;
-    return ctx.write('porchlight.change.create', args);
-  }
-  return {kindBox, moveFields, extendFields, note, deadline, update, send};
+    line.classList.toggle('is-late', late);
+    line.replaceChildren(el('strong', {}, (late ? 'Too late: requests for this time closed ' : 'Ask by ') + stamp(by)), ' · ' + policy.notice_hours + ' hours before ' +
+      (currentStart && earlier === currentStart ? 'the current start' : 'the start') + '. ', el('span', {class: 'nowrap'}, timeRange(c.start, c.end)), ' (' + hours(len) + ')' +
+      (len < policy.minimum_visit_minutes ? ', shorter than the ' + hours(policy.minimum_visit_minutes) + ' minimum' : '') + '.');
+  };
+  return line;
 }
-function wire(form, f) { form.addEventListener('change', f.update); form.addEventListener('input', f.update); f.update(); }
 
+// The Tasks card of a new service: one row per task with its name and whether it is mandatory, and "+ Task".
+function tasksCard(initial) {
+  const body = el('tbody', {});
+  const row = (t = {name: '', mandatory: false}) => {
+    const tr = el('tr', {class: 'task-row'},
+      el('td', {}, el('input', {type: 'text', name: 'task_name', value: t.name, maxlength: 120, placeholder: 'Enter task name', 'aria-label': 'Task name'})),
+      el('td', {}, el('label', {class: 'check'}, el('input', {type: 'checkbox', name: 'task_mandatory', checked: t.mandatory}), el('span', {}, 'Mandatory'))),
+      el('td', {class: 'task-remove'}, el('button', {type: 'button', class: 'btn btn-quiet btn-small', 'aria-label': 'Remove task', onclick: () => { tr.remove(); body.closest('form')?.dispatchEvent(new Event('input')); }}, '×')));
+    body.append(tr);
+  };
+  const fill = list => { body.replaceChildren(); (list.length ? list : [undefined]).forEach(row); };
+  fill(initial);
+  const card = el('section', {class: 'card tasks-card', 'data-testid': 'tasks'},
+    el('div', {class: 'card-head'}, el('h2', {}, 'Tasks'), el('button', {type: 'button', class: 'btn btn-primary btn-small', 'data-testid': 'add-task', onclick: () => row()}, '+ Task')),
+    el('table', {class: 'tasks-table'}, el('thead', {}, el('tr', {}, el('th', {}, 'Task Name'), el('th', {}, 'Mandatory'), el('th', {'aria-label': 'Remove'}))), body));
+  card.fill = fill;
+  card.value = () => [...body.querySelectorAll('tr')].map(tr => ({name: tr.querySelector('[name=task_name]').value.trim(), mandatory: tr.querySelector('[name=task_mandatory]').checked}))
+    .filter(t => t.name);
+  return card;
+}
+
+// The address of a new service: the care recipient's own, with Change to give another one, as the reference portal has it.
+function addressBox(own, current) {
+  const input = el('input', {type: 'text', name: 'address', maxlength: 300, placeholder: 'Enter the address of the service', 'aria-label': 'Address', value: current === own ? '' : current});
+  const swap = el('button', {type: 'button', class: 'btn btn-outline btn-small', 'data-testid': 'change-address', onclick: () => { other = !other; draw(); if (other) input.focus(); }});
+  const line = el('div', {class: 'address-line'}), label = el('span', {class: 'field-label'});
+  let other = current !== own;
+  const draw = () => { label.textContent = other ? 'Address' : 'Default Address'; swap.textContent = other ? 'Use default address' : 'Change'; line.replaceChildren(other ? input : el('strong', {}, own), swap); };
+  draw();
+  const box = el('div', {class: 'address-box', 'data-testid': 'address'}, label, line);
+  box.value = () => (other ? input.value.trim() : '');
+  box.missing = () => other && !input.value.trim();
+  return box;
+}
+
+// The Shift Details of a new service, for "Request New Service" and "Update Service Details" (Request Change on a requested service).
+async function serviceForm(ctx, {change, back, title, testid, after, done}) {
+  const access = ctx.account.account.access, services = ctx.account.agency.services;
+  const reads = [['porchlight.policy.get']];
+  if (access.view_staff_profile) reads.push(['porchlight.caregivers.list']);
+  const [policy, roster] = await ctx.read(reads);
+  const today = ctx.account.today;
+  const asked = /^\d{4}-\d{2}-\d{2}$/.test(ctx.query.get('date') || '') && ctx.query.get('date') >= today ? ctx.query.get('date') : null;
+  const svc = name => services.find(s => s.name === name) || services[0];
+  const first = change ? svc(change.service) : services[0];
+  const type = select('service', services.map(s => [s.name, s.name]), first.name, {'data-testid': 'shift-type'});
+  const staffOptions = [['', 'Any available staff'], ...(roster ? roster.items.map(c => [c.id, staffName(c)]) : [])];
+  if (change?.caregiver && !staffOptions.some(([v]) => v === change.caregiver.id)) staffOptions.push([change.caregiver.id, staffName(change.caregiver)]);
+  const staff = select('caregiver_id', staffOptions, change?.caregiver_id || '', {'data-testid': 'staff'});
+  const date = el('input', {type: 'date', name: 'date', value: change ? localDate(change.start) : asked || addDays(today, 3), min: today, required: true});
+  const start = select('start', TIMES, change ? localHM(change.start) : '09:00'), end = select('end', TIMES, change ? localHM(change.end) : '12:00');
+  const description = el('textarea', {name: 'description', rows: 6, maxlength: 600, placeholder: 'Enter Service Description', value: change ? change.description || '' : first.description || ''});
+  const shiftName = el('input', {type: 'text', name: 'shift_name', maxlength: 80, placeholder: 'Enter Shift Name', value: change ? change.shift_name : ''});
+  const address = addressBox(ctx.account.client.address, change ? change.address : ctx.account.client.address);
+  const note = el('textarea', {name: 'note', rows: 2, maxlength: 500, placeholder: 'For example: for the clinic appointment on Thursday (optional)', value: change ? change.note || '' : ''});
+  const tasks = tasksCard(change ? change.tasks : first.tasks);
+  // A new shift type brings its description and tasks, unless they were edited.
+  let edited = false;
+  description.addEventListener('input', () => { edited = true; });
+  tasks.addEventListener('input', () => { edited = true; });
+  type.addEventListener('change', () => { if (!edited) { description.value = svc(type.value).description || ''; tasks.fill(svc(type.value).tasks); } });
+  const chosen = () => {
+    if (!date.value) return {};
+    return {start: instant(date.value, start.value), end: end.value <= start.value ? instant(addDays(date.value, 1), end.value) : instant(date.value, end.value)};
+  };
+  const line = deadlineLine(ctx, policy, chosen, null);
+  const form = ctx.formPage({
+    title, testid, crumb: crumb(back, change ? 'Request' : 'Schedule'), cardTitle: 'Shift Details', status: change ? chip(REQUEST_STATUS, change.status) : null,
+    cancelHref: back,
+    left: [field('Shift Type', type), field('Staff', staff, roster ? null : 'The agency chooses the staff member.'), field('Shift Name (Optional)', shiftName),
+      field('Date', date), el('div', {class: 'field'}, el('span', {class: 'field-label'}, 'Time'), el('div', {class: 'time-pair'}, start, el('span', {'aria-hidden': 'true'}, '-'), end)), line],
+    right: [address,
+      field('Service Description', description), field('Note for the agency', note), privatePayBox(ctx, policy.hourly_rate_cents, change ? change.agreed_minutes > 0 : false)],
+    below: [tasks],
+    onConfirm: f => {
+      const c = chosen();
+      if (!c.start) throw fail('Choose a date for the service.');
+      if (address.missing()) throw fail('Enter the address of the service, or press "Use default address".');
+      const args = {start: c.start, end: c.end, service: type.value, description: description.value.trim(), tasks: tasks.value()};
+      if (shiftName.value.trim() || change) args.shift_name = shiftName.value.trim();
+      if (address.value()) args.address = address.value(); else if (change) args.address = null;
+      if (staff.value) args.caregiver_id = staff.value; else if (change) args.caregiver_id = null;
+      if (note.value.trim() || change) args.note = note.value.trim();
+      if (f.querySelector('[name=accept_private_pay]')?.checked) args.accept_private_pay = true;
+      return {
+        ask: {title: change ? 'Update this request?' : 'Send this request?', confirmLabel: change ? 'Confirm' : 'Confirm Request', intro: ANSWERED_LATER,
+          facts: [['Shift Type', type.value], ['Staff', staff.selectedOptions[0].textContent], ['Date', dayLong(c.start)], ['Time', timeRange(c.start, c.end) + ' (' + hours(minutesBetween(c.start, c.end)) + ')'],
+            ['Address', address.value() || ctx.account.client.address], ['Tasks', args.tasks.map(t => t.name).join(', ') || 'None'], ['Private pay', args.accept_private_pay ? 'Agreed for any time above the authorized hours' : null]]},
+        send: () => (change ? ctx.write('porchlight.change.update', {id: change.id, ...args}) : ctx.write('porchlight.change.create', {kind: 'add', ...args}))
+      };
+    },
+    done, after
+  });
+  const redraw = () => line.update(form);
+  form.addEventListener('change', redraw); form.addEventListener('input', redraw); redraw();
+  return form;
+}
+
+export async function requestVisitPage(ctx) {
+  const access = ctx.account.account.access, back = '/schedule';
+  if (!access.allow_shift_requests) return closedPage('Request New Service', 'Your family portal access does not include requesting new services.', back, 'Back to the schedule');
+  if (!ctx.can('porchlight.change.create')) return closedPage('Request New Service', 'Your access in this session is view-only.', back, 'Back to the schedule');
+  const form = await serviceForm(ctx, {back, title: 'Request New Service', testid: 'request-visit-form', done: 'Request sent to the agency',
+    after: r => '/requests/' + encodeURIComponent(r.change.id)});
+  return {title: 'Request New Service', node: form};
+}
+
+export async function updateServicePage(ctx) {
+  const id = ctx.params[0], back = '/requests/' + encodeURIComponent(id);
+  const [list] = await ctx.read([['porchlight.changes.list']]);
+  const change = list.items.find(c => c.id === id);
+  if (!change || change.kind !== 'add') return closedPage('Update Service Details', 'Only a new service you asked for can be updated here.', '/requests', 'Back to Shift Requests');
+  if (change.status !== 'pending') return closedPage('Update Service Details', 'The agency has already answered this request (' + REQUEST_STATUS[change.status][0].toLowerCase() + ').', back, 'Back to the request');
+  if (Date.parse(ctx.account.now) > Date.parse(change.request_by)) return closedPage('Update Service Details', 'Changes to this request could be made until ' + stamp(change.request_by) + '.', back, 'Back to the request');
+  if (!ctx.account.account.access.allow_editing_shifts || !ctx.can('porchlight.change.update')) return closedPage('Update Service Details', 'Your access does not include changing service requests.', back, 'Back to the request');
+  const form = await serviceForm(ctx, {change, back, title: 'Update Service Details', testid: 'update-service-form', done: 'Request updated', after: back});
+  return {title: 'Update Service Details', node: form};
+}
+
+// Request Change on a booked service: move it to another date and time or extend its end.
 export async function requestChangePage(ctx) {
   const id = ctx.params[0];
   const [vr, changes, policy] = await ctx.read([['porchlight.visit.get', {id}], ['porchlight.changes.list', {visit_id: id}], ['porchlight.policy.get']]);
   const v = vr.visit, back = '/visits/' + encodeURIComponent(v.id);
   const now = Date.parse(ctx.account.now), deadline = Date.parse(v.start) - policy.notice_hours * 3600000;
-  if (!ctx.can('porchlight.change.create')) return closedPage('Request a change', 'Your access in this session is view-only.', back, 'Back to the visit');
-  const blocked = v.final || v.status !== 'scheduled' ? 'Only a scheduled visit with its caregiver can be moved or extended.'
-    : now > Date.parse(v.start) ? 'This visit has started. Call the care team for a change today.'
-    : changes.items.some(c => c.status === 'pending') ? 'A request for this visit is already waiting for the agency.'
+  if (!ctx.account.account.access.allow_editing_shifts) return closedPage('Update Service Details', 'Your family portal access does not include changing services.', back, 'Back to the service');
+  if (!ctx.can('porchlight.change.create')) return closedPage('Update Service Details', 'Your access in this session is view-only.', back, 'Back to the service');
+  const blocked = v.final || v.status !== 'scheduled' ? 'Only a booked service with its staff member can be moved or extended.'
+    : now > Date.parse(v.start) ? 'This service has started. Call the care team for a change today.'
+    : changes.items.some(c => c.status === 'pending') ? 'A request for this service is already waiting for the agency.'
     : now > deadline ? 'Change requests closed ' + stamp(new Date(deadline).toISOString()) + '. Call the care team for a same-day change.' : null;
-  if (blocked) return closedPage('Request a change', blocked, back, 'Back to the visit');
-  const f = requestForm(ctx, {kind: ctx.query.get('kind') === 'extend' ? 'extend' : 'move', visit: v, policy, defaultDate: localDate(v.start)});
+  if (blocked) return closedPage('Update Service Details', blocked, back, 'Back to the service');
+  const kindBox = el('div', {class: 'segmented', role: 'radiogroup', 'aria-label': 'What do you want to change?'},
+    ['move', 'extend'].map(k => el('label', {class: 'seg'}, el('input', {type: 'radio', name: 'kind', value: k, checked: k === (ctx.query.get('kind') === 'extend' ? 'extend' : 'move')}),
+      el('span', {}, k === 'move' ? 'Move to another time' : 'Extend this service'))));
+  const date = el('input', {type: 'date', name: 'date', value: localDate(v.start), min: ctx.account.today, required: true});
+  const start = select('start', TIMES, localHM(v.start)), end = select('end', TIMES, localHM(v.end));
+  const extendEnd = select('extend_end', TIMES.filter(([t]) => t > localHM(v.end)), plusQuarter(localHM(v.end), 4) || plusQuarter(localHM(v.end), 1));
+  const note = el('textarea', {name: 'note', rows: 4, maxlength: 500, placeholder: 'Tell the agency why (optional)'});
+  const moveFields = el('div', {class: 'field-grid'}, field('Date', date), field('Start', start), field('End', end));
+  const extendFields = el('div', {class: 'field-grid'}, field('New end time', extendEnd, 'Currently ends at ' + clock(v.end)));
+  const kind = f => f.querySelector('[name=kind]:checked').value;
+  const chosen = f => kind(f) === 'extend' ? {start: v.start, end: instant(localDate(v.start), extendEnd.value)}
+    : !date.value ? {} : {start: instant(date.value, start.value), end: end.value <= start.value ? instant(addDays(date.value, 1), end.value) : instant(date.value, end.value)};
+  const line = deadlineLine(ctx, policy, chosen, v.start);
   const form = ctx.formPage({
-    title: 'Request a change', testid: 'request-change-form',
-    crumb: el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: back, 'data-link': true}, '‹ Visit on ' + dayShort(v.start))),
-    intro: 'The agency approves or declines each request. Until then your visit stays as it is.',
-    cardTitle: 'Visit details', status: chip(VISIT_STATUS, v.status), cancelHref: back,
-    left: [f.kindBox, f.moveFields, f.extendFields, field('Note for the agency', f.note), f.deadline, privatePayBox(ctx, policy.hourly_rate_cents)],
+    title: 'Update Service Details', testid: 'request-change-form', crumb: crumb(back, 'Service Details'),
+    intro: 'The agency approves or declines each request. Until then the service stays as it is.',
+    cardTitle: 'Shift Details', status: chip(VISIT_STATUS, v.status), cancelHref: back,
+    left: [kindBox, moveFields, extendFields, field('Note for the agency', note), line, privatePayBox(ctx, policy.hourly_rate_cents)],
     right: [el('dl', {class: 'field-list'},
-      show('Caregiver', v.caregiver ? el('span', {class: 'person'}, avatar(v.caregiver, 'xs'), v.caregiver.name, markBadge(v.caregiver.mark)) : 'Caregiver to be assigned'),
+      show('Shift Type', v.service), show('Staff', v.caregiver ? staffName(v.caregiver) : 'No Staff'),
       show('Date', dayLong(v.start)), show('Time now', timeRange(v.start, v.end) + ' ' + zoneAbbr(v.start), hours(v.length_minutes)),
-      show('Address', ctx.account.client.address))],
-    onConfirm: form => f.send(form), done: 'Request sent to the agency', after: back
+      show('Address', v.address))],
+    onConfirm: f => {
+      const c = chosen(f), k = kind(f);
+      if (!c.start) throw fail('Choose a date for the service.');
+      const args = {kind: k, visit_id: v.id, end: c.end};
+      if (k === 'move') args.start = c.start;
+      if (note.value.trim()) args.note = note.value.trim();
+      if (f.querySelector('[name=accept_private_pay]')?.checked) args.accept_private_pay = true;
+      return {
+        ask: {title: 'Request this change?', confirmLabel: 'Confirm Update', intro: ANSWERED_LATER,
+          facts: [['Service', v.service + (v.caregiver ? ' with ' + staffName(v.caregiver) : '')], ['Now', dayLong(v.start) + ', ' + timeRange(v.start, v.end)], ['Requested', dayLong(c.start) + ', ' + timeRange(c.start, c.end)],
+            ['Private pay', args.accept_private_pay ? 'Agreed for any time above the authorized hours' : null]]},
+        send: () => ctx.write('porchlight.change.create', args)
+      };
+    },
+    done: 'Request sent to the agency', after: back
   });
-  wire(form, f);
-  return {title: 'Request a change', node: form};
-}
-
-export async function requestVisitPage(ctx) {
-  const today = ctx.account.today;
-  const asked = /^\d{4}-\d{2}-\d{2}$/.test(ctx.query.get('week') || '') ? ctx.query.get('week') : today;
-  const [w, policy] = await ctx.read([['porchlight.week.get', {date: asked}], ['porchlight.policy.get']]);
-  const week = w.week, back = '/schedule' + (asked === today ? '' : '?week=' + week.week_start);
-  if (!ctx.can('porchlight.change.create')) return closedPage('Request an extra visit', 'Your access in this session is view-only.', back, 'Back to the schedule');
-  const f = requestForm(ctx, {kind: 'add', policy, defaultDate: week.week_start > today ? week.week_start : addDays(today, 2)});
-  const form = ctx.formPage({
-    title: 'Request an extra visit', testid: 'request-visit-form',
-    crumb: el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: back, 'data-link': true}, '‹ Schedule')),
-    intro: 'The agency approves or declines each request. Until then your schedule stays as it is.',
-    cardTitle: 'Visit details', cancelHref: back,
-    left: [f.moveFields, field('Note for the agency', f.note), f.deadline, privatePayBox(ctx, policy.hourly_rate_cents)],
-    right: [el('div', {class: 'address-box'}, el('span', {class: 'field-label'}, 'Address'), el('strong', {}, ctx.account.client.address),
-        el('span', {class: 'muted'}, 'Visits take place at ' + ctx.account.client.name + '\'s home.')),
-      el('dl', {class: 'field-list'},
-        show('Week shown', weekRange(week.week_start, week.week_end), week.authorized_minutes != null && week.authorization_period_id ? hours(week.projected_minutes) + ' planned of ' + hours(week.authorized_minutes) + ' authorized' : 'No authorization this week'),
-        show('Shortest visit', hours(policy.minimum_visit_minutes)),
-        show('Private pay rate', money(policy.hourly_rate_cents) + ' an hour', 'Only for time above the authorized hours that you agree to.'))],
-    onConfirm: form => f.send(form), done: 'Request sent to the agency',
-    after: r => '/schedule?week=' + (r.change?.week || week.week_start)
-  });
-  wire(form, f);
-  return {title: 'Request an extra visit', node: form};
+  const redraw = () => { moveFields.hidden = kind(form) !== 'move'; extendFields.hidden = kind(form) !== 'extend'; line.update(form); };
+  form.addEventListener('change', redraw); form.addEventListener('input', redraw); redraw();
+  return {title: 'Update Service Details', node: form};
 }

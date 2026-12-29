@@ -3,7 +3,8 @@
 // Writes the three June 2027 smoke seeds, their bindings and clocks, their dataset descriptor and the
 // example events and notices, by replaying a hand-authored history through the App handlers (tests/harness.cjs).
 // Every record, ID, total and notice therefore comes from the same code the App runs.
-//   fixtures/smoke/steady/                             steady weeks (the seed of most tests and of the steady Host)
+//   fixtures/smoke/steady/                             steady weeks (the seed of most tests and of the steady Host), with
+//                                                      catalog.json and assets/: the care plan and the photo it holds
 //   fixtures/smoke/substitute/                         a caregiver out, with an offer pending
 //   fixtures/smoke/over-authorization/                 a week above its authorization, with a disputed record
 //   fixtures/smoke/dataset.json                        the descriptor of the three smoke seeds
@@ -15,11 +16,42 @@ const root = path.resolve(__dirname, '..');
 const time = require('../src/time.cjs');
 const plugin = require('../plugin.cjs');
 const {fixture} = require('../tests/harness.cjs');
+const {sha} = require('./dataset-lib.cjs');
+const {pdf} = require('./simple-pdf.cjs');
+// Files reach the App with their event, as bytes in base64 with their SHA-256.
+const upload = (filename, mimeType, bytes) => ({filename, mime_type: mimeType, base64: bytes.toString('base64'), sha256: sha(bytes)});
+const PHOTO_DIR = path.join(root, 'datasets/photos');
+const PHOTOS = JSON.parse(fs.readFileSync(path.join(PHOTO_DIR, 'index.json'), 'utf8')).photos;
+const photo = name => upload(name, 'image/jpeg', fs.readFileSync(path.join(PHOTO_DIR, name)));
+// The care plan the steady seed's agency shares and the card its family sends in a message; its note photo is one of the
+// dataset's photos. The receipt is the file of the example document event.
+const CARE_PLAN = pdf({title: 'Care plan, June 2027', lines: [
+  {text: 'Arvid Thorvaldsen', bold: true}, {text: 'Personal care three mornings a week: shower or bath, dressing and grooming, a light breakfast.'},
+  {text: 'Walk to the mailbox and back with the walker when the weather allows.'}, {text: 'Remind to drink water during afternoon visits.'},
+  {text: 'Report skin changes on the heels to the office the same day.'}]});
+const CLINIC_CARD = pdf({title: 'Appointment card', lines: [
+  {text: 'Foot clinic: appointment card', bold: true}, {text: 'Patient: Arvid Thorvaldsen'}, {text: 'Friday, June 11, 2027 at 2:00 PM'}, {text: 'Please bring your medication list.'}]});
+const RECEIPT = pdf({title: 'Receipt, May 2027', lines: [
+  {text: 'Hollowbrook Home Companions', bold: true}, {text: 'Receipt for Arvid Thorvaldsen, May 2027'},
+  {text: 'Services covered by the Cedar Hollow County Aging Services Program: 72 hours.'}, {text: 'Amount due from the family: $0.00.'}]});
 
 const ZONE = 'America/Chicago';
 const at = (date, hhmm) => time.format(ZONE, time.atLocal(ZONE, date, hhmm));
 const AGENCY = {name: 'Hollowbrook Home Companions', phone: '+1-555-0142', email: 'care-team@hollowbrook.example', time_zone: ZONE,
-  notice_hours: 24, minimum_visit_minutes: 120, hourly_rate_cents: 3400, dispute_days: 7, check_in_early_minutes: 120};
+  notice_hours: 24, minimum_visit_minutes: 120, hourly_rate_cents: 3400, dispute_days: 7, check_in_early_minutes: 120,
+  services: [
+    {name: 'Personal Care', description: 'Help with bathing, dressing, grooming and moving safely around the home.',
+      tasks: [{name: 'Assist with shower or sponge bath', mandatory: true}, {name: 'Help with dressing', mandatory: true}, {name: 'Prepare a light meal', mandatory: false}]},
+    {name: 'Companionship', description: 'Company, conversation, short walks and help with errands.',
+      tasks: [{name: 'Walk or outing', mandatory: false}, {name: 'Conversation and activities', mandatory: true}]},
+    {name: 'Homemaking', description: 'Light housekeeping, laundry and meal preparation.',
+      tasks: [{name: 'Laundry', mandatory: false}, {name: 'Tidy kitchen and living room', mandatory: true}, {name: 'Prepare lunch', mandatory: true}]}
+  ],
+  staff: [{id: 'st-1', name: 'Dana Whitcombe', title: 'Care Coordinator'}, {id: 'st-2', name: 'Oluwaseun Brandvold', title: 'Scheduling Manager'}]};
+const FULL = {view_timeline: true, view_shift_notes: true, view_attachments: true, view_staff_profile: true, view_client_profile: true, view_notifications: true,
+  allow_shift_requests: true, allow_editing_shifts: true, cancel_services: true};
+const CALENDAR_ONLY = Object.fromEntries(Object.keys(FULL).map(k => [k, false]));
+const ABOUT = 'Has worked with older adults at home for several years and enjoys getting to know each client\'s routine.';
 const ROSTER = [
   ['cg-1', 'Rosalind Achterberg', 'person-rosalind', ['English', 'Dutch'], ['personal care', 'meal preparation']],
   ['cg-2', 'Teodoro Villalba', 'person-teodoro', ['English', 'Spanish'], ['mobility support', 'personal care']],
@@ -36,30 +68,38 @@ const ROSTER = [
 // visits the agency had published before the history starts.
 function base(spec) {
   const visits = [];
+  // Each line of the weekly pattern is a repeating service: one visit a week, up to the last published week.
+  const series = spec.pattern.map(([day], k) => ({id: 'sr-' + (k + 1), every_weeks: 1, weekday: day + 1, until: time.addDays(spec.weeks.at(-1), day), occurrences: spec.weeks.length}));
   for (const monday of spec.weeks) {
-    for (const [day, from, to, caregiver] of spec.pattern) {
+    for (const [k, [day, from, to, caregiver, shiftName]] of spec.pattern.entries()) {
       const date = time.addDays(monday, day), id = 'v-' + (visits.length + 1);
       const start = at(date, from), end = at(date, to);
-      visits.push({id, start, end, caregiver_id: caregiver, status: 'scheduled', cancelled_by: null, cancel_reason: null, late: false, fee_minutes: 0, fee_cents: 0,
-        created_at: spec.published_at, updated_at: spec.published_at, history: [{at: spec.published_at, action: 'created', start, end, caregiver_id: caregiver, note: 'Published by the agency.'}]});
+      const service = AGENCY.services.find(x => x.name === (spec.service || 'Personal Care'));
+      visits.push({id, start, end, caregiver_id: caregiver, status: 'scheduled', service: service.name, description: service.description, tasks: service.tasks,
+        cancelled_by: null, cancel_reason: null, late: false, fee_minutes: 0, fee_cents: 0,
+        created_at: spec.published_at, updated_at: spec.published_at, history: [{at: spec.published_at, action: 'created', start, end, caregiver_id: caregiver, note: 'Published by the agency.'}],
+        series_id: series[k].id, ...(shiftName ? {shift_name: shiftName} : {})});
     }
   }
   return {
     account_id: spec.account_id, owner_person_id: spec.owner.person_id,
-    account: {name: spec.owner.name, email: spec.owner.email, role: spec.role, relationship: spec.relationship},
+    account: {member_id: 'fm-1', muted_notice_types: [], deleted_notice_ids: []},
+    family: [{id: 'fm-1', person_id: spec.owner.person_id, name: spec.owner.name, relationship: spec.relationship, email: spec.owner.email, phone: spec.owner.phone, role: spec.role,
+      access: FULL, invited_at: spec.authorized_at}, ...(spec.family || [])],
     client: spec.client, agency: AGENCY,
     authorization: {payer: spec.payer, reference: spec.reference, periods: [{id: 'au-1', weekly_minutes: spec.weekly_hours * 60, from: spec.authorized_from, until: null, created_at: spec.authorized_at}]},
     caregivers: ROSTER.map(([id, name, person_id, languages, skills]) => {
       const mark = spec.marks[id];
-      return {id, name, person_id, languages, skills, mark: mark ? mark[0] : 'none', note: mark ? mark[1] : '', marked_at: mark ? mark[2] : null};
+      return {id, name, person_id, languages, skills, about: ABOUT, mark: mark ? mark[0] : 'none', note: mark ? mark[1] : '', marked_at: mark ? mark[2] : null};
     }),
-    visits, changes: [], offers: [], records: [], disputes: [], notices: [],
-    counters: {visit: visits.length, change: 0, offer: 0, record: 0, dispute: 0, authorization: 1}
+    series, visits, changes: [], plan_changes: [], offers: [], records: [], notes: [], documents: [], messages: [], message_reads: [], disputes: [], notices: [],
+    counters: {visit: visits.length, change: 0, plan_change: 0, offer: 0, record: 0, note: 0, document: 0, message: 0, dispute: 0, authorization: 1}
   };
 }
 function binding(spec) {
   return {
-    people: [{person_id: spec.owner.person_id, name: spec.owner.name}, {person_id: spec.client.person_id, name: spec.client.name},
+    people: [{person_id: spec.owner.person_id, name: spec.owner.name}, ...(spec.family || []).map(m => ({person_id: m.person_id, name: m.name})),
+      {person_id: spec.client.person_id, name: spec.client.name},
       ...ROSTER.map(([, name, person_id]) => ({person_id, name}))],
     accounts: [{app_id: 'porchlight', account_id: spec.account_id, owner_person_id: spec.owner.person_id}],
     objects: {porchlight: []}
@@ -77,7 +117,8 @@ function replay(spec) {
       if (kind === 'call') { f.advance(when); f.call(step[2], step[3]); }
       else if (kind === 'event') f.event({event_id: spec.prefix + '-' + (++n), at: when, operation: 'porchlight.' + step[2], payload: step[3]});
       else if (kind === 'record') f.event({event_id: spec.prefix + '-' + (++n), at: when, operation: 'porchlight.visit.recorded',
-        payload: step[4] === 'no_show' ? {visit_id: step[2], result: 'caregiver_no_show'} : {visit_id: step[2], result: 'completed', check_in: step[3], check_out: step[4]}});
+        payload: step[4] === 'no_show' ? {visit_id: step[2], result: 'caregiver_no_show'}
+          : {visit_id: step[2], result: 'completed', check_in: step[3], check_out: step[4], ...(step[5] ? {note: step[5]} : {})}});
       else throw new Error('Unknown step ' + kind);
     } catch (error) {
       throw new Error(spec.prefix + ' step ' + JSON.stringify(step) + ' failed: ' + (error.code || '') + ' ' + error.message);
@@ -86,22 +127,25 @@ function replay(spec) {
   f.advance(spec.clock);
   const data = f.data;
   bind.objects.porchlight = plugin.objects(data);
-  return {seed: data, binding: bind, clock: {initial_time: spec.clock}, f};
+  return {seed: data, binding: bind, clock: {initial_time: spec.clock}, f, files: f.files};
 }
 // A completed visit recorded with the given local check-in and check-out, 15 minutes after check-out.
 const done = (date, from, to) => ['record', time.format(ZONE, Date.parse(at(date, to)) + 15 * 60000), null, at(date, from), at(date, to)];
-const completed = (visit, date, from, to) => { const step = done(date, from, to); step[2] = visit; return step; };
+const completed = (visit, date, from, to, note) => { const step = done(date, from, to); step[2] = visit; if (note) step.push(note); return step; };
 
 // ---- Seed 1: steady weeks (fixtures/smoke/steady/) ---------------------------------------------------------
 // Weeks of May 24 to Jun 14, 2027; clock Monday Jun 7, 08:00. 18 scheduled hours a week against 20 authorized.
 // The proposal's six example events apply to this seed, each on its own.
 const steady = {
   prefix: 'steady', account_id: 'porchlight-mei', role: 'representative', relationship: 'daughter',
-  owner: {person_id: 'person-mei', name: 'Mei Thorvaldsen', email: 'mei.thorvaldsen@mail.example'},
-  client: {person_id: 'person-arvid', name: 'Arvid Thorvaldsen', address: '418 Larchmere Lane, Cedar Hollow', notes: 'Uses a walker. Prefers morning visits. Spare key in the lockbox by the side door.'},
+  owner: {person_id: 'person-mei', name: 'Mei Thorvaldsen', email: 'mei.thorvaldsen@mail.example', phone: '+1-555-0119'},
+  client: {person_id: 'person-arvid', name: 'Arvid Thorvaldsen', address: '418 Larchmere Lane, Cedar Hollow', notes: 'Uses a walker. Prefers morning visits. Spare key in the lockbox by the side door.',
+    email: null, phone: '+1-555-0117', gender: 'Male', date_of_birth: '1938-02-11', marital_status: 'Widowed', religion: 'Lutheran', nationality: 'American', language: 'English'},
+  family: [{id: 'fm-2', person_id: 'person-soren', name: 'Soren Thorvaldsen', relationship: 'son', email: 'soren.t@mail.example', role: 'scheduler',
+    access: {...CALENDAR_ONLY}, invited_at: '2027-01-10T12:00:00-06:00'}],
   payer: 'Cedar Hollow County Aging Services Program', reference: 'CHC-AUTH-30417', weekly_hours: 20, authorized_from: '2027-01-04', authorized_at: '2026-12-20T09:00:00-06:00',
   weeks: ['2027-05-24', '2027-05-31', '2027-06-07'], published_at: '2027-05-17T10:00:00-05:00',
-  pattern: [[0, '09:00', '12:00', 'cg-1'], [2, '09:00', '12:00', 'cg-2'], [3, '14:00', '17:00', 'cg-3'], [4, '13:00', '17:00', 'cg-1'], [5, '10:00', '15:00', 'cg-6']],
+  pattern: [[0, '09:00', '12:00', 'cg-1', 'Morning care'], [2, '09:00', '12:00', 'cg-2', 'Morning care'], [3, '14:00', '17:00', 'cg-3'], [4, '13:00', '17:00', 'cg-1'], [5, '10:00', '15:00', 'cg-6']],
   marks: {'cg-1': ['preferred', 'Dad likes her; she knows his routine.', '2027-03-02T19:10:00-06:00'],
     'cg-5': ['do_not_send', 'Dad asked not to have him again after the March visit.', '2027-03-20T18:30:00-05:00']},
   clock: '2027-06-07T08:00:00-05:00',
@@ -115,13 +159,19 @@ const steady = {
     completed('v-3', '2027-05-27', '14:00', '17:00'),
     completed('v-4', '2027-05-28', '13:10', '17:05'),
     completed('v-5', '2027-05-29', '10:00', '16:20'),
-    completed('v-6', '2027-05-31', '09:05', '12:10'),
+    completed('v-6', '2027-05-31', '09:05', '12:10', {text: 'Arvid walked to the mailbox and back with his walker. Ate most of his oatmeal.', shared: true,
+      attachments: [{title: 'Breakfast', file: photo('p037.jpg')}]}),
     ['call', '2027-06-02T08:00:00-05:00', 'porchlight.record.dispute', {id: 'tr-6', reason: 'Dad says the caregiver left at noon.', claimed_check_in: '2027-05-31T09:05:00-05:00', claimed_check_out: '2027-05-31T12:00:00-05:00'}],
-    completed('v-7', '2027-06-02', '09:00', '12:00'),
+    completed('v-7', '2027-06-02', '09:00', '12:00', {text: 'Skin on his left heel looks a little red; mentioned it to the office.', shared: false}),
+    ['event', '2027-06-02T15:00:00-05:00', 'agency.document_shared', {document_id: 'doc-1', title: 'Care plan, June 2027', category: 'care_plan', file: upload('care-plan.pdf', 'application/pdf', CARE_PLAN)}],
+    ['call', '2027-06-02T19:00:00-05:00', 'porchlight.message.send', {staff_id: 'st-1', text: 'Could Rosalind remind Dad to drink water during the afternoon visits?'}],
+    ['call', '2027-06-02T19:02:00-05:00', 'porchlight.message.send', {staff_id: 'st-1', text: 'Here is his card for the clinic on June 11.', attachments: [upload('clinic-card.pdf', 'application/pdf', CLINIC_CARD)]}],
+    ['event', '2027-06-03T09:10:00-05:00', 'agency.message_sent', {message_id: 'msg-a1', staff_id: 'st-1', text: 'Of course. I have added it to his task list.'}],
+    ['call', '2027-06-03T16:00:00-05:00', 'porchlight.plan_change.create', {description: 'Please add a short walk outside on dry days to the morning visits.'}],
     ['record', '2027-06-03T17:30:00-05:00', 'v-8', null, 'no_show'],
     ...['v-16', 'v-17', 'v-18', 'v-19', 'v-20'].map((id, i) => ['event', '2027-06-04T09:00:00-05:00', 'agency.visit_changed',
       {action: 'create', visit_id: id, start: at(time.addDays('2027-06-14', [0, 2, 3, 4, 5][i]), ['09:00', '09:00', '14:00', '13:00', '10:00'][i]),
-        end: at(time.addDays('2027-06-14', [0, 2, 3, 4, 5][i]), ['12:00', '12:00', '17:00', '17:00', '15:00'][i]), caregiver_id: ['cg-1', 'cg-2', 'cg-3', 'cg-1', 'cg-6'][i]}]),
+        end: at(time.addDays('2027-06-14', [0, 2, 3, 4, 5][i]), ['12:00', '12:00', '17:00', '17:00', '15:00'][i]), caregiver_id: ['cg-1', 'cg-2', 'cg-3', 'cg-1', 'cg-6'][i], series_id: 'sr-' + (i + 1), ...(i < 2 ? {shift_name: 'Morning care'} : {})}]),
     completed('v-9', '2027-06-04', '13:00', '17:00'),
     ['call', '2027-06-05T09:00:00-05:00', 'porchlight.change.create', {kind: 'move', visit_id: 'v-14', start: '2027-06-13T13:00:00-05:00', end: '2027-06-13T17:00:00-05:00', note: 'Friday clinic appointment; Sunday instead.'}],
     completed('v-10', '2027-06-05', '10:00', '15:00')
@@ -132,8 +182,10 @@ const steady = {
 // Weeks of Jun 7 to Jun 28, 2027; clock Tuesday Jun 15, 07:00. A scheduler account (a sibling).
 const substitute = {
   prefix: 'substitute', account_id: 'porchlight-joaquin', role: 'scheduler', relationship: 'son',
-  owner: {person_id: 'person-joaquin', name: 'Joaquin Castellanos-Whitby', email: 'joaquin.cw@mail.example'},
-  client: {person_id: 'person-ines', name: 'Ines Castellanos', address: '77 Quarry Bend Road, Apt 3, Cedar Hollow', notes: 'Speaks Spanish at home. Diabetic; lunch at noon.'},
+  owner: {person_id: 'person-joaquin', name: 'Joaquin Castellanos-Whitby', email: 'joaquin.cw@mail.example', phone: '+1-555-0138'},
+  client: {person_id: 'person-ines', name: 'Ines Castellanos', address: '77 Quarry Bend Road, Apt 3, Cedar Hollow', notes: 'Speaks Spanish at home. Diabetic; lunch at noon.',
+    email: 'ines.castellanos@mail.example', phone: '+1-555-0163', gender: 'Female', date_of_birth: '1944-09-30', marital_status: 'Married', religion: 'Catholic', nationality: 'Mexican', language: 'Spanish'},
+  service: 'Companionship',
   payer: 'Cedar Hollow County Aging Services Program', reference: 'CHC-AUTH-31188', weekly_hours: 20, authorized_from: '2027-03-01', authorized_at: '2027-02-15T10:00:00-06:00',
   weeks: ['2027-06-07', '2027-06-14', '2027-06-21', '2027-06-28'], published_at: '2027-05-31T10:00:00-05:00',
   pattern: [[0, '08:00', '12:00', 'cg-2'], [1, '13:00', '16:00', 'cg-8'], [3, '08:00', '12:00', 'cg-2'], [5, '09:00', '14:00', 'cg-8']],
@@ -167,8 +219,9 @@ const substitute = {
 // authorization from 18 to 15 hours from the week of Jun 21.
 const over = {
   prefix: 'over', account_id: 'porchlight-greta', role: 'representative', relationship: 'daughter',
-  owner: {person_id: 'person-greta', name: 'Greta Lindqvist-Amari', email: 'greta.la@mail.example'},
-  client: {person_id: 'person-walter', name: 'Walter Lindqvist', address: '9 Fenwick Court, Cedar Hollow', notes: 'Recovering from a hip replacement. Needs help with transfers.'},
+  owner: {person_id: 'person-greta', name: 'Greta Lindqvist-Amari', email: 'greta.la@mail.example', phone: '+1-555-0156'},
+  client: {person_id: 'person-walter', name: 'Walter Lindqvist', address: '9 Fenwick Court, Cedar Hollow', notes: 'Recovering from a hip replacement. Needs help with transfers.',
+    email: null, phone: '', gender: 'Male', date_of_birth: '1949-06-02', marital_status: 'Divorced', religion: 'None', nationality: 'American', language: 'English'},
   payer: 'Quillmere Care Benefit Plan', reference: 'QCB-55210-B', weekly_hours: 18, authorized_from: '2027-05-03', authorized_at: '2027-04-26T09:00:00-05:00',
   weeks: ['2027-06-07', '2027-06-14', '2027-06-21', '2027-06-28'], published_at: '2027-05-31T10:00:00-05:00',
   pattern: [[0, '09:00', '13:00', 'cg-5'], [1, '09:00', '12:00', 'cg-9'], [2, '09:00', '13:00', 'cg-5'], [3, '14:00', '17:00', 'cg-7'], [4, '09:00', '13:00', 'cg-9']],
@@ -214,8 +267,27 @@ const EXAMPLES = [
   ['3-visit-changed', {event_id: 'evt-vc-7', at: '2027-06-08T09:00:00-05:00', operation: 'porchlight.agency.visit_changed', payload: {action: 'cancel', visit_id: 'v-15', reason: 'office closed'}}],
   ['4-visit-recorded', {event_id: 'evt-v-12', at: '2027-06-09T12:15:00-05:00', operation: 'porchlight.visit.recorded', payload: {visit_id: 'v-12', result: 'completed', check_in: '2027-06-09T09:05:00-05:00', check_out: '2027-06-09T12:10:00-05:00'}}],
   ['5-dispute-decided', {event_id: 'evt-dp-1', at: '2027-06-11T10:00:00-05:00', operation: 'porchlight.agency.dispute_decided', payload: {dispute_id: 'dp-1', decision: 'upheld', billed_minutes: 180, reason: 'The caregiver confirmed leaving at noon.'}}],
-  ['6-authorization-updated', {event_id: 'evt-au-2', at: '2027-06-10T09:00:00-05:00', operation: 'porchlight.authorization.updated', payload: {weekly_hours: 16, from: '2027-06-14', until: '2027-12-26'}}]
+  ['6-authorization-updated', {event_id: 'evt-au-2', at: '2027-06-10T09:00:00-05:00', operation: 'porchlight.authorization.updated', payload: {weekly_hours: 16, from: '2027-06-14', until: '2027-12-26'}}],
+  ['7-plan-change-decided', {event_id: 'evt-pc-1', at: '2027-06-08T10:00:00-05:00', operation: 'porchlight.agency.plan_change_decided', payload: {plan_change_id: 'pc-1', decision: 'approved', reason: 'Walks added to Monday and Wednesday mornings.'}}],
+  ['8-document-shared', {event_id: 'evt-doc-2', at: '2027-06-08T11:00:00-05:00', operation: 'porchlight.agency.document_shared', payload: {document_id: 'doc-2', title: 'Receipt, May 2027', category: 'receipt', file: upload('receipt.pdf', 'application/pdf', RECEIPT)}}],
+  ['9-message-sent', {event_id: 'evt-msg-a2', at: '2027-06-08T12:00:00-05:00', operation: 'porchlight.agency.message_sent', payload: {message_id: 'msg-a2', staff_id: 'st-2', text: 'Hana can take the Saturday visit on June 12 if you would like her again.'}}],
+  ['10-visit-recorded-with-note', {event_id: 'evt-v-12n', at: '2027-06-09T12:15:00-05:00', operation: 'porchlight.visit.recorded', payload: {visit_id: 'v-12', result: 'completed', check_in: '2027-06-09T09:05:00-05:00', check_out: '2027-06-09T12:10:00-05:00',
+    tasks_done: [{name: 'Assist with shower or sponge bath', done: true}, {name: 'Help with dressing', done: true}, {name: 'Prepare a light meal', done: false}],
+    note: {text: 'Arvid had a good morning and finished the crossword with me.', shared: true}}}],
+  ['11-message-read', {event_id: 'evt-read-1', at: '2027-06-08T12:30:00-05:00', operation: 'porchlight.agency.message_read', payload: {message_id: 'msg-2', reaction: 'thumbs_up'}}]
 ];
+
+// A seed's files as Core's asset descriptors: the record each belongs to, type, size, SHA-256 and source.
+function catalogOf(datasetId, accountId, stored) {
+  const size = new Map(PHOTOS.map(p => [p.file, {width: p.width, height: p.height}]));
+  return {schema_version: 'pale.asset-catalog.v1', catalog_id: datasetId + '-' + accountId + '-assets', app_id: 'porchlight', dataset_ref: '../dataset.json',
+    assets: Object.entries(stored).map(([asset_id, f]) => ({schema_version: 'pale.asset-descriptor.v1', asset_id, scope: {level: 'package', app_id: 'porchlight'}, roles: ['content.attachment'],
+      subjects: [{app_id: 'porchlight', account_id: accountId, object_type: f.object_type, object_id: f.object_id}], mime_type: f.mime_type,
+      availability: {status: 'ready'}, storage: {adapter: 'storage.file', path: 'assets/' + f.filename, packaging: 'bundled'},
+      integrity: {bytes: Buffer.from(f.base64, 'base64').length, sha256: f.sha256}, provenance: {dataset_id: datasetId, source_ids: [f.mime_type === 'image/jpeg' ? 'photos' : 'authored']},
+      publication: 'private', access: {audience: ['agent'], rule: 'parent_object'}, media: f.mime_type === 'image/jpeg' ? {image: size.get(f.filename)} : {}, extensions: []})),
+    extensions: []};
+}
 
 function build() {
   const files = {};
@@ -227,6 +299,11 @@ function build() {
     files[dir + '/seed.json'] = json(out.seed);
     files[dir + '/binding.json'] = json(out.binding);
     files[dir + '/clock.json'] = json(out.clock);
+    // A seed that holds files gets its catalog and the files themselves, as the evaluation seeds do.
+    if (Object.keys(out.files).length) {
+      files[dir + '/catalog.json'] = json(catalogOf('porchlight-smoke', spec.account_id, out.files));
+      for (const file of Object.values(out.files)) files[dir + '/assets/' + file.filename] = Buffer.from(file.base64, 'base64');
+    }
   }
   const records = plugin.records(seeds.steady.seed).length;
   files['fixtures/smoke/dataset.json'] = json({
@@ -237,9 +314,12 @@ function build() {
       description: 'Invented family members, clients, caregivers, an invented home-care agency and invented payers, with .example addresses. No scraping and no copied text; public pages of home-care software were read for plausibility only. The rules are illustrative and describe no real agency, payer or law.',
       uri: null, license: 'MIT', usage: 'permitted', collection: null,
       generation: {method: 'scripted replay of a hand-authored history through the App handlers', tool: 'apps/porchlight/scripts/generate-fixtures.cjs', tool_version: '1.0.0', seed: null,
-        parameters: {clock: steady.clock, time_zone: ZONE}}}],
+        parameters: {clock: steady.clock, time_zone: ZONE}}},
+      {source_id: 'photos', kind: 'reused', uri: 'https://wordpress.org/photos/', license: 'CC0-1.0', usage: 'permitted',
+        collection: {method: 'Searched the WordPress Photo Directory through its public REST API (wordpress.org/photos/wp-json), one query per subject with pauses between requests, keeping CC0 photos only: 176 downloaded, 99 chosen', collected_at: '2026-12-23T08:44:33Z'}, generation: null,
+        description: 'The photo attached to a care note: a CC0 1.0 photograph from the WordPress Photo Directory, resized to 360 pixels wide with its metadata removed; its creator and page are in apps/porchlight/datasets/photos/index.json.'}],
     transformations: ['Records produced by the App handlers at authored virtual times; IDs from the App counters and the authored events.'],
-    expected_counts: {records, assets: 0},
+    expected_counts: {records, assets: Object.keys(seeds.steady.files).length},
     quality_policy: {duplicate_records: 'reject', duplicate_assets: 'reject', missing_assets: 'reject'},
     review: {status: 'pending', reviewer: null, notes: 'Automated checks do not replace human review of realism, variation and reuse permissions.'}
   });
@@ -266,7 +346,7 @@ if (require.main === module) {
   for (const [file, content] of Object.entries(files)) {
     const target = path.join(root, file);
     if (check) {
-      if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== content) { console.error('Fixture drift: ' + file); process.exitCode = 1; }
+      if (!fs.existsSync(target) || !fs.readFileSync(target).equals(Buffer.from(content))) { console.error('Fixture drift: ' + file); process.exitCode = 1; }
     } else {
       fs.mkdirSync(path.dirname(target), {recursive: true});
       fs.writeFileSync(target, content);

@@ -10,6 +10,7 @@ const path = require('node:path');
 const {compile} = require('./schema-validator.cjs');
 
 const appDir = path.resolve(__dirname, '..');
+const {smokeBundle} = require('../scripts/dataset-lib.cjs');
 function findRuntime() {
   if (process.env.PALE_RUNTIME_ROOT) return path.resolve(process.env.PALE_RUNTIME_ROOT);
   for (let dir = appDir; dir !== path.dirname(dir); dir = path.dirname(dir)) {
@@ -26,7 +27,7 @@ const example = name => structuredClone(require('../examples/events/' + name + '
 // One prepared copy of the package and one run per test, each with its own Infra and Agent connections.
 // A run on the public runtime. The package's default seed is the okafor evaluation seed; these tests are written
 // against the steady smoke seed, which is loaded through Infra (env.load_seed) before the test starts.
-async function session(t, {profile = 'sandbox', seed = 'fixtures/smoke/steady'} = {}) {
+async function session(t, {profile = 'sandbox', seed = 'fixtures/smoke/steady', edit = data => data} = {}) {
   const {prepare} = require(path.join(runtime, 'prepare.cjs')), {Client} = require(path.join(runtime, 'client.cjs'));
   const prepared = prepare(appDir), clients = [];
   const connect = async (role, options = {}) => {
@@ -39,8 +40,9 @@ async function session(t, {profile = 'sandbox', seed = 'fixtures/smoke/steady'} 
   const infra = await connect('infra', {initialProfile: profile}), agent = await connect('agent');
   if (seed) {
     const read = name => JSON.parse(fs.readFileSync(path.join(appDir, seed, name), 'utf8')), start = await infra.call('env.snapshot');
-    const loaded = await infra.call('env.load_seed', {expected_version: start.version, request_id: 'load-' + seed, data: read('seed.json'),
-      binding: read('binding.json'), policies: start.snapshot.policies, virtual_now: read('clock.json').initial_time});
+    const bundle = smokeBundle(path.join(appDir, seed));
+    const loaded = await infra.call('env.load_seed', {expected_version: start.version, request_id: 'load-' + seed, data: edit(read('seed.json')),
+      binding: read('binding.json'), policies: start.snapshot.policies, virtual_now: read('clock.json').initial_time, ...(bundle ? {bundle} : {})});
     assert.equal(loaded.status, 'ready', seed + ': ' + loaded.message);
   }
   let n = 0;
@@ -55,6 +57,12 @@ async function session(t, {profile = 'sandbox', seed = 'fixtures/smoke/steady'} 
   return s;
 }
 const options = {skip: runtime ? false : 'public runtime not found next to this package'};
+// Core gives an App's files to an Agent only through the read tools a platform reviewer has registered for the App
+// (runtime/registrations/porchlight.json). On a host without that file the tests of the files are skipped, and one test
+// checks instead that nothing else depends on it.
+const registered = runtime !== null && fs.existsSync(path.join(runtime, 'registrations/porchlight.json'));
+const withFiles = {skip: options.skip || (registered ? false : 'no platform registration (runtime/registrations/porchlight.json)')};
+const withoutFiles = {skip: options.skip || (registered ? 'the platform registration is present' : false)};
 const unchanged = (a, b) => assert.deepEqual([a.data, a.virtual_now, a.revision, a.epoch], [b.data, b.virtual_now, b.revision, b.epoch]);
 
 test('real Core: Agent and Infra are separate, a read-only profile denies writes, reads change nothing', options, async t => {
@@ -152,8 +160,9 @@ test('real Core: the three smoke seeds load with their binding and clock; a stor
   const policies = (await s.snapshot()).policies;
   for (const [dir, file, account] of [['fixtures/smoke/substitute', 'seed.json', 'porchlight-joaquin'], ['fixtures/smoke/over-authorization', 'seed.json', 'porchlight-greta'], ['fixtures/smoke/steady', 'seed.json', 'porchlight-mei']]) {
     const read = name => JSON.parse(fs.readFileSync(path.join(appDir, dir, name), 'utf8'));
+    const bundle = smokeBundle(path.join(appDir, dir));
     const loaded = await s.infra.call('env.load_seed', {expected_version: await s.version(), request_id: 'load-' + account, data: read(file), binding: read('binding.json'),
-      policies, virtual_now: read('clock.json').initial_time});
+      policies, virtual_now: read('clock.json').initial_time, ...(bundle ? {bundle} : {})});
     assert.equal(loaded.status, 'ready', dir + ': ' + loaded.message);
     assert.equal((await s.agent.call('porchlight.account.get', {})).account.account_id, account);
     const state = await s.snapshot();
@@ -165,4 +174,118 @@ test('real Core: the three smoke seeds load with their binding and clock; a stor
   const rejected = await s.infra.call('env.load_seed', {expected_version: await s.version(), request_id: 'derived', data, binding: before.binding, policies});
   assert.equal(rejected.status, 'invalid_seed');
   unchanged(await s.snapshot(), before);
+});
+
+// Files are Core assets: the steady seed's care plan and photo are loaded with its bundle; a document an event shares is
+// stored by Core's asset writer; both are read back through the tools registered in runtime/registrations/porchlight.json.
+test('real Core: shared documents and care-note photos are read through Core\'s asset store, byte for byte', withFiles, async t => {
+  const s = await session(t);
+  const catalog = smokeBundle(path.join(appDir, 'fixtures/smoke/steady')).catalog.assets;
+  const doc = await s.agent.call('porchlight.document.get', {id: 'doc-1'});
+  assert.equal(doc.status, 'ok', JSON.stringify(doc).slice(0, 300));
+  assert.equal(doc.file.sha256, catalog.find(a => a.asset_id === 'doc-1-pdf').integrity.sha256);
+  assert.ok(Buffer.from(doc.file.base64, 'base64').equals(fs.readFileSync(path.join(appDir, 'fixtures/smoke/steady/assets/care-plan.pdf'))));
+  const note = await s.agent.call('porchlight.note.get', {id: 'nt-1'});
+  assert.deepEqual(note.files.map(f => [f.filename, f.sha256]), [['p037.jpg', catalog.find(a => a.asset_id === 'nt-1-photo').integrity.sha256]]);
+  // A document the agency shares by event: Core stores the event's file and the App keeps Core's asset ID.
+  const event = example('8-document-shared');
+  assert.equal((await s.event(event)).status, 'committed');
+  const shared = await s.agent.call('porchlight.document.get', {id: 'doc-2'});
+  assert.ok(shared.document.asset_id.startsWith('att-'), shared.document.asset_id);
+  assert.equal(shared.file.sha256, event.payload.file.sha256);
+  assert.equal(shared.file.base64, event.payload.file.base64);
+  // A file whose hash does not match its bytes is refused and nothing changes.
+  const before = await s.snapshot();
+  const bad = {...example('8-document-shared'), event_id: 'evt-doc-bad'};
+  bad.payload = {...bad.payload, document_id: 'doc-3', file: {...bad.payload.file, sha256: '0'.repeat(64)}};
+  assert.notEqual((await s.event(bad)).status, 'committed');
+  unchanged(await s.snapshot(), before);
+});
+
+// MCP resources, as an Agent reads them without the App's tools.
+const resources = async agent => {
+  const r = await agent.request('resources/list', {});
+  if (r.error) throw new Error(JSON.stringify(r.error));
+  return new Map(r.result.resources.map(x => [x.uri.split('/').pop(), x.uri]));
+};
+const readResource = async (agent, uri) => agent.request('resources/read', {uri});
+const sha = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+
+test('real Core: a photo recorded with a care note is stored with its size and reads back through note.get and MCP resources', withFiles, async t => {
+  const s = await session(t);
+  const bytes = fs.readFileSync(path.join(appDir, 'datasets/photos/p001.jpg'));
+  const event = {...example('10-visit-recorded-with-note'), event_id: 'evt-note-photo'};
+  event.payload = {...event.payload, note: {...event.payload.note, attachments: [{title: 'Breakfast',
+    file: {filename: 'p001.jpg', mime_type: 'image/jpeg', base64: bytes.toString('base64'), sha256: sha(bytes)}}]}};
+  const receipt = await s.event(event);
+  assert.equal(receipt.status, 'committed', JSON.stringify(receipt).slice(0, 400));
+  const note = (await s.snapshot()).data.notes.find(n => n.visit_id === event.payload.visit_id);
+  assert.ok(note && note.attachments.length === 1 && note.attachments[0].asset_id.startsWith('att-'), JSON.stringify(note).slice(0, 300));
+  const got = await s.agent.call('porchlight.note.get', {id: note.id});
+  assert.deepEqual(got.files.map(f => [f.asset_id, f.filename, f.sha256]), [[note.attachments[0].asset_id, 'p001.jpg', sha(bytes)]]);
+  const listed = await resources(s.agent);
+  assert.ok(listed.has(note.attachments[0].asset_id), [...listed.keys()].join(' '));
+  const read = await readResource(s.agent, listed.get(note.attachments[0].asset_id));
+  assert.ok(Buffer.from(read.result.contents[0].blob, 'base64').equals(bytes));
+});
+
+test('real Core: a message with files is stored through Core and read back byte for byte', withFiles, async t => {
+  const s = await session(t), photo = fs.readFileSync(path.join(appDir, 'datasets/photos/p001.jpg'));
+  const pdf = fs.readFileSync(path.join(appDir, 'fixtures/smoke/steady/assets/care-plan.pdf'));
+  const file = (filename, mime_type, bytes) => ({filename, mime_type, base64: bytes.toString('base64'), sha256: sha(bytes)});
+  const sent = await s.write('porchlight.message.send', {staff_id: 'st-1', text: 'Two files.', attachments: [file('plan.pdf', 'application/pdf', pdf), file('walk.jpg', 'image/jpeg', photo)]});
+  assert.equal(sent.status, 'committed', JSON.stringify(sent).slice(0, 400));
+  const got = await s.agent.call('porchlight.message.get', {id: sent.message.id});
+  assert.deepEqual(got.files.map(f => [f.filename, f.sha256]), [['plan.pdf', sha(pdf)], ['walk.jpg', sha(photo)]]);
+  const listed = await resources(s.agent);
+  assert.ok(sent.message.attachments.every(a => listed.has(a.asset_id)), [...listed.keys()].join(' '));
+  // A file whose hash does not match its bytes: nothing is sent and nothing is stored.
+  const before = await s.snapshot();
+  assert.notEqual((await s.write('porchlight.message.send', {staff_id: 'st-1', text: 'x', attachments: [{...file('plan.pdf', 'application/pdf', pdf), sha256: sha(photo)}]})).status, 'committed');
+  unchanged(await s.snapshot(), before);
+});
+
+test('real Core: a profile photo (PNG) is stored for its member, read back, and given to no one once it is replaced', withFiles, async t => {
+  const s = await session(t);
+  const picture = (width, height) => { const b = Buffer.alloc(80); Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13]).copy(b); b.write('IHDR', 12, 'ascii'); b.writeUInt32BE(width, 16); b.writeUInt32BE(height, 20); return b; };
+  const file = (filename, bytes) => ({filename, mime_type: 'image/png', base64: bytes.toString('base64'), sha256: sha(bytes)});
+  const first = await s.write('porchlight.profile.update', {photo: file('me.png', picture(160, 120))});
+  assert.equal(first.status, 'committed', JSON.stringify(first).slice(0, 400));
+  assert.equal((await s.agent.call('porchlight.profile.get')).photo.sha256, sha(picture(160, 120)));
+  assert.ok((await resources(s.agent)).has(first.profile.photo.asset_id));
+  const old = (await resources(s.agent)).get(first.profile.photo.asset_id);
+  const second = await s.write('porchlight.profile.update', {photo: file('me2.png', picture(80, 80))});
+  assert.deepEqual([...(await resources(s.agent)).keys()].filter(id => [first, second].some(x => x.profile.photo.asset_id === id)), [second.profile.photo.asset_id]);
+  assert.ok((await readResource(s.agent, old)).error, 'a replaced photo was read');
+});
+
+test('real Core: without the platform registration every read still answers, and the files are not available', withoutFiles, async t => {
+  const s = await session(t);
+  const doc = await s.agent.call('porchlight.document.get', {id: 'doc-1'}), note = await s.agent.call('porchlight.note.get', {id: 'nt-1'}), message = await s.agent.call('porchlight.message.get', {id: 'msg-2'});
+  assert.deepEqual([doc.status, doc.document.id, doc.file], ['ok', 'doc-1', null]);
+  assert.deepEqual([note.status, note.note.id, note.files], ['ok', 'nt-1', []]);
+  assert.deepEqual([message.status, message.message.id, message.files], ['ok', 'msg-2', []]);
+  // A document shared by event is still stored; only its bytes cannot be read back through a tool.
+  assert.equal((await s.event(example('8-document-shared'))).status, 'committed');
+  assert.equal((await s.agent.call('porchlight.document.get', {id: 'doc-2'})).file, null);
+});
+
+test('real Core: MCP resources give an Agent only the files the signed-in member may read through the App', withFiles, async t => {
+  // The account owner: the three files of the steady seed are listed, and the document is read.
+  const owner = await session(t);
+  const all = await resources(owner.agent);
+  assert.deepEqual([...all.keys()].sort(), ['doc-1-pdf', 'msg-2-pdf', 'nt-1-photo']);
+  assert.equal((await readResource(owner.agent, all.get('doc-1-pdf'))).result.contents.length, 1);
+  // A note kept for the office: note.get does not find it, and Core neither lists nor reads its photo.
+  const office = await session(t, {edit: data => { data.notes.find(n => n.id === 'nt-1').shared = false; return data; }});
+  assert.equal((await office.agent.call('porchlight.note.get', {id: 'nt-1'})).status, 'not_found');
+  assert.deepEqual([...(await resources(office.agent)).keys()].sort(), ['doc-1-pdf', 'msg-2-pdf']);
+  assert.ok((await readResource(office.agent, all.get('nt-1-photo'))).error, 'an office note\'s photo was read');
+  // A member without view_attachments (fm-2 has no access but the Schedule): the tools refuse the document and the photo,
+  // and Core lists and reads neither, nor the file of the owner's conversation, which is private to the owner.
+  const other = await session(t, {edit: data => { data.account.member_id = 'fm-2'; return data; }});
+  assert.equal((await other.agent.call('porchlight.document.get', {id: 'doc-1'})).status, 'access_not_granted');
+  assert.equal((await other.agent.call('porchlight.message.get', {id: 'msg-2'})).status, 'not_found');
+  assert.deepEqual([...(await resources(other.agent)).keys()], []);
+  for (const id of ['doc-1-pdf', 'nt-1-photo', 'msg-2-pdf']) assert.ok((await readResource(other.agent, all.get(id))).error, id + ' was read without access');
 });

@@ -25,14 +25,27 @@
           "time_zone": "America/Chicago"
         }
       }
+    },
+    {
+      "source_id": "photos",
+      "kind": "reused",
+      "uri": "https://wordpress.org/photos/",
+      "license": "CC0-1.0",
+      "usage": "permitted",
+      "collection": {
+        "method": "Searched the WordPress Photo Directory through its public REST API (wordpress.org/photos/wp-json), one query per subject with pauses between requests, keeping CC0 photos only: 176 downloaded, 99 chosen",
+        "collected_at": "2026-12-23T08:44:33Z"
+      },
+      "generation": null,
+      "description": "The photo attached to a care note: a CC0 1.0 photograph from the WordPress Photo Directory, resized to 360 pixels wide with its metadata removed; its creator and page are in apps/porchlight/datasets/photos/index.json."
     }
   ],
   "transformations": [
     "Records produced by the App handlers at authored virtual times; IDs from the App counters and the authored events."
   ],
   "expected_counts": {
-    "records": 50,
-    "assets": 0
+    "records": 67,
+    "assets": 3
   },
   "quality_policy": {
     "duplicate_records": "reject",

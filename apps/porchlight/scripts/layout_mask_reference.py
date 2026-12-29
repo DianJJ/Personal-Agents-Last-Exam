@@ -1,8 +1,8 @@
-"""Mask the street address in the reference pictures of the GUI layout comparison, and keep only file names as URLs.
+"""Mask given texts in the reference pictures of the GUI layout comparison, and keep only file names as URLs.
 
-The reference pages are MHTML captures of the ShiftCare Family Portal (a free trial agency with made-up people). When
-the client was entered, ShiftCare's address search turned the made-up address into a street that may exist, so its
-pictures cover that text with a black box before they are committed. The facts are measured before masking
+The reference pages are MHTML captures of the ShiftCare Family Portal (a free trial agency with made-up people). The
+trial's administrator is a real person, whose name and initials some pages show, so their pictures cover that text
+with a black box before they are committed. The facts are measured before masking
 (layout_facts.py) and are not changed; the boxes are drawn over the text without moving anything.
 
   python3 layout_mask_reference.py <reference.json> <directory of the MHTML files> TEXT...

@@ -1,42 +1,51 @@
 // Porchlight family portal: session, Agent-tool transport, routing, page shell and dialogs.
 // Every value on screen comes from the App's Agent read tools at the moment the page is drawn; every change goes
 // through an Agent write tool with the version the page observed and a request ID that a retry reuses.
-import {el, setZone, setToday, dateLong, dateMonthDay, clock, hours, zoneAbbr, zoneName, phone, avatar, ROLE, readable, when, stamp, CHANGE_KIND} from './lib.js';
+import {el, setZone, setToday, dateLong, dateMonthDay, clock, hours, zoneAbbr, zoneName, phone, avatar, ROLE, readable, stamp, setFileReader, releasePhotos, ownPhoto, unreadBadge, unreadWords, age, moreMenu, closeMenus, NOTICE_TYPE} from './lib.js';
 import schedule from './pages/schedule.js';
 import visit from './pages/visit.js';
-import offers from './pages/offers.js';
-import hoursPage from './pages/hours.js';
-import caregivers from './pages/caregivers.js';
-import caregiverProfile from './pages/caregiver.js';
+import timeline from './pages/timeline.js';
+import {staffPage, staffProfile} from './pages/staff.js';
 import recipient from './pages/recipient.js';
-import policies from './pages/policies.js';
-import {requestChangePage, requestVisitPage} from './pages/request.js';
+import {requestsPage, requestPage} from './pages/requests.js';
+import {requestChangePage, requestVisitPage, updateServicePage} from './pages/request.js';
+import profile from './pages/profile.js';
+import {messagingDock, openMessage, openMessaging} from './pages/messaging.js';
 
-// The family portal's pages. The side rail lists them in the order of the reference family portal (ShiftCare's
-// Timeline, Care Recipient Profile, Schedule, Staff, Shift Requests), followed by the agency's rules.
+// The family portal's pages, in the order of the reference family portal's menu (ShiftCare's Timeline, Care
+// Recipient Profile, Schedule, Staff, Shift Requests). Each family member sees the pages their access settings
+// allow: a member with the calendar only sees the Schedule, and the home page is their first page.
+const ACCESS_NOTE = {view_timeline: 'the Timeline', view_staff_profile: 'staff profiles', view_client_profile: 'the care recipient profile',
+  requests: 'shift requests'};
+const canRequest = a => a.allow_shift_requests || a.allow_editing_shifts;
+const NAV = [
+  {id: 'timeline', label: 'Timeline', href: '/timeline', icon: 'timeline', allowed: a => a.view_timeline},
+  {id: 'recipient', label: 'Care Recipient Profile', href: '/recipient', icon: 'person', allowed: a => a.view_client_profile},
+  {id: 'schedule', label: 'Schedule', href: '/schedule', icon: 'calendar', allowed: () => true},
+  {id: 'staff', label: 'Staff', href: '/staff', icon: 'team', allowed: a => a.view_staff_profile},
+  {id: 'requests', label: 'Shift Requests', href: '/requests', icon: 'requests', allowed: canRequest}
+];
+const home = ctx => NAV.find(n => n.allowed(ctx.account.account.access));
 const ROUTES = [
-  {match: /^\/(?:schedule)?$/, page: schedule, nav: 'schedule'},
+  // Home is the Timeline when shared, otherwise the Schedule; the side menu marks the page that is drawn.
+  {match: /^\/$/, page: ctx => home(ctx).id === 'timeline' ? timeline(ctx) : schedule(ctx), nav: ctx => home(ctx).id === 'timeline' ? 'timeline' : 'schedule', id: 'home'},
+  {match: /^\/timeline$/, page: timeline, nav: 'timeline', needs: 'view_timeline'},
+  {match: /^\/recipient$/, page: recipient, nav: 'recipient'},
+  {match: /^\/profile$/, page: profile, id: 'profile'},
+  {match: /^\/schedule$/, page: schedule, nav: 'schedule'},
   {match: /^\/schedule\/new$/, page: requestVisitPage, nav: 'schedule', id: 'schedule-new'},
   {match: /^\/visits\/([A-Za-z0-9_-]+)$/, page: visit, nav: 'schedule', id: 'schedule-visit'},
   {match: /^\/visits\/([A-Za-z0-9_-]+)\/change$/, page: requestChangePage, nav: 'schedule', id: 'schedule-change'},
-  {match: /^\/offers$/, page: offers, nav: 'offers'},
-  {match: /^\/hours$/, page: hoursPage, nav: 'hours'},
-  {match: /^\/caregivers$/, page: caregivers, nav: 'caregivers'},
-  {match: /^\/caregivers\/([A-Za-z0-9_-]+)$/, page: caregiverProfile, nav: 'caregivers', id: 'caregivers-profile'},
-  {match: /^\/recipient$/, page: recipient, nav: 'recipient'},
-  {match: /^\/policies$/, page: policies, nav: 'policies'}
+  {match: /^\/staff$/, page: staffPage, nav: 'staff', needs: 'view_staff_profile'},
+  {match: /^\/staff\/([A-Za-z0-9_-]+)$/, page: staffProfile, nav: 'staff', id: 'staff-profile', needs: 'view_staff_profile'},
+  {match: /^\/requests$/, page: requestsPage, nav: 'requests', needs: 'requests'},
+  {match: /^\/requests\/([A-Za-z0-9_-]+)$/, page: requestPage, nav: 'requests', id: 'requests-detail', needs: 'requests'},
+  {match: /^\/requests\/([A-Za-z0-9_-]+)\/edit$/, page: updateServicePage, nav: 'requests', id: 'requests-edit', needs: 'requests'}
 ];
-const NAV = [
-  {id: 'hours', label: 'Hours & disputes', href: '/hours', icon: 'timeline'},
-  {id: 'recipient', label: 'Care recipient', href: '/recipient', icon: 'person'},
-  {id: 'schedule', label: 'Schedule', href: '/schedule', icon: 'calendar'},
-  {id: 'caregivers', label: 'Caregivers', href: '/caregivers', icon: 'team'},
-  {id: 'offers', label: 'Substitute offers', href: '/offers', icon: 'swap'},
-  {id: 'policies', label: 'Care policies', href: '/policies', icon: 'book'}
-];
+const allowed = (access, needs) => !needs || (needs === 'requests' ? canRequest(access) : access[needs]);
 
 // ---- Transport -----------------------------------------------------------------------------------
-let csrf = '', tools = new Set(), renderTicket = 0;
+let csrf = '', tools = new Set(), renderTicket = 0, signedInRole = null;
 const pendingWrites = new Map();
 class AppError extends Error { constructor(code, message, result) { super(message); this.code = code; this.result = result; } }
 
@@ -52,6 +61,7 @@ async function call(name, args = {}) {
   if (r.status !== 'ok' && r.status !== 'committed') throw new AppError(r.status, r.message || r.status, r);
   return r;
 }
+setFileReader(call);
 
 // ---- Page context --------------------------------------------------------------------------------
 function makeContext(params, query) {
@@ -78,7 +88,15 @@ function makeContext(params, query) {
       ctx.version = result.version || ctx.version;
       return result;
     },
-    navigate, toast, confirmDialog, formDialog, formPage, refresh: () => render(),
+    navigate, toast, confirmDialog, formDialog, formPage, pageButton, refresh: opts => render(opts),
+    // The number on the top bar's message button, after the messaging panel marked a conversation read.
+    setUnread(n) {
+      ctx.account.account.unread_messages = n;
+      const button = document.querySelector('[data-testid=open-messaging]');
+      button?.querySelector('.bell-badge')?.remove();
+      button?.append(...[unreadBadge(n)].filter(Boolean));
+      button?.setAttribute('aria-label', 'Open messaging' + unreadWords(n));
+    },
     denied: () => !tools.has('porchlight.visit.cancel') ? 'Your access in this session is view-only: you can read the portal but not make changes.' : null
   };
   return ctx;
@@ -88,13 +106,16 @@ function makeContext(params, query) {
 function explain(error) {
   const c = error?.code;
   if (c === 'stale_version') return 'Something changed in the portal after you opened this page, so nothing was saved. Reload to see the latest and try again.';
+  if (c === 'invalid_bundle') return 'This account has no room for these files (it holds at most 64 files and 1 MB in all), so nothing was sent. Send the message without them, or a smaller file.';
   if (c === 'permission_denied') return 'Your access in this session does not allow this change.';
   if (c === 'session') return 'Your sign-in link has expired. Open the access link printed by the portal host.';
   if (c === 'host') return error.message;
   // The tool's refusal above the authorization is worded for an agent ("Set accept_private_pay …"); say it for the form.
   const over = c === 'over_authorization' && /week of (\d{4}-\d{2}-\d{2}) (\d+) minutes above its authorized (\d+) minutes.*?the other (\d+) minutes \(([^)]+)\)/.exec(error.message || '');
   if (over) return 'This would put the week of ' + dateMonthDay(over[1]) + ' above its authorized ' + hours(Number(over[3])) + ' by ' + hours(Number(over[2])) +
-    ', counting requests still waiting. To send it, tick the agreement below; you would pay privately for ' + hours(Number(over[4])) + ' (' + over[5] + ').';
+    ', counting requests still waiting. ' + (signedInRole === 'representative'
+      ? 'To send it, tick the agreement below; you would pay privately for ' + hours(Number(over[4])) + ' (' + over[5] + ').'
+      : 'Only the representative can agree to pay privately for the extra ' + hours(Number(over[4])) + ' (' + over[5] + ').');
   return readable(error?.message || 'Something went wrong.');
 }
 
@@ -114,9 +135,25 @@ function baseDialog({title, intro, body, confirmLabel, danger, cancelLabel = 'Ke
   dialog.addEventListener('close', () => setTimeout(() => dialog.remove(), 0));
   return {dialog, form, err, confirm};
 }
-// Opens a dialog; onConfirm(form) runs the write. Errors stay in the dialog; a stale version offers a reload.
+// A button of a page's title row. One that cannot be used now stays in place, as in the reference portal: pressing it says why.
+function pageButton(label, {testid, act, blocked = null, primary = false}) {
+  return el('button', {type: 'button', class: 'btn ' + (primary ? 'btn-primary' : 'btn-outline') + (blocked ? ' is-blocked' : ''), 'data-testid': testid, 'aria-disabled': blocked ? 'true' : null, title: blocked,
+    onclick: () => (blocked ? toast(blocked, {failed: true}) : act())}, label);
+}
+// Asks before a request goes to the agency, with what it says: Back returns to the form as it was, the other button sends.
+// Resolves to whether it was confirmed.
+function askFirst({title, intro, facts, confirmLabel}) {
+  const d = baseDialog({title, intro, confirmLabel, cancelLabel: 'Back',
+    body: el('dl', {class: 'ask-facts', 'data-testid': 'ask-first'}, facts.filter(([, value]) => value).map(([label, value]) => el('div', {}, el('dt', {}, label), el('dd', {}, value))))});
+  d.form.addEventListener('submit', e => { e.preventDefault(); d.dialog.close('confirmed'); });
+  d.dialog.showModal();
+  d.confirm.focus();
+  return new Promise(resolve => d.dialog.addEventListener('close', () => resolve(d.dialog.returnValue === 'confirmed')));
+}
+// Opens a dialog; onConfirm(form) runs the write; ask(form), if given, checks the form and says what askFirst shows before it. Errors stay in the dialog; a stale version offers a reload. The page is
+// read again afterwards, unless the dialog changed nothing in the App (redraw: false).
 function confirmDialog(opts) { return formDialog(opts); }
-function formDialog({title, intro, body = [], confirmLabel = 'Confirm', danger = false, cancelLabel, onConfirm, done}) {
+function formDialog({title, intro, body = [], confirmLabel = 'Confirm', danger = false, cancelLabel, ask, onConfirm, done, redraw = true}) {
   const d = baseDialog({title, intro, body, confirmLabel, danger, cancelLabel});
   d.form.addEventListener('input', () => { if (d.err.dataset.code !== 'stale_version') d.err.hidden = true; });
   d.form.addEventListener('submit', async e => {
@@ -124,10 +161,12 @@ function formDialog({title, intro, body = [], confirmLabel = 'Confirm', danger =
     if (e.submitter?.dataset.action === 'reload') { d.dialog.close(); return render(); }
     d.err.hidden = true; d.confirm.disabled = true; d.confirm.classList.add('is-busy');
     try {
+      if (ask && !await askFirst(ask(d.form))) { d.confirm.disabled = false; d.confirm.classList.remove('is-busy'); return; }
       const result = await onConfirm(d.form);
       d.dialog.close('done');
-      if (done) toast(typeof done === 'function' ? done(result) : done);
-      await render();
+      const said = typeof done === 'function' ? done(result) : done;
+      if (said) toast(said);
+      if (redraw) await render();
     } catch (error) {
       d.err.textContent = explain(error); d.err.hidden = false; d.err.dataset.code = error.code || 'error';
       d.confirm.disabled = false; d.confirm.classList.remove('is-busy');
@@ -142,9 +181,10 @@ function formDialog({title, intro, body = [], confirmLabel = 'Confirm', danger =
 }
 // A request form as a page of its own (the reference portal's "Request New Service" and "Update Service Details"):
 // a title row with Cancel and Send, then the form's card. Errors stay on the page; a stale version offers a reload.
-// On success the page goes to `after` and says `done`.
+// onConfirm(form) checks the form and gives what to ask first (askFirst) and how to send it. On success the page goes to
+// `after` and says `done`.
 const rows = list => list.filter(Boolean).map(x => el('div', {class: 'form-row'}, x));
-function formPage({title, crumb, intro, cardTitle, status, left = [], right = [], below = [], confirmLabel = 'Send request', cancelHref, onConfirm, done, after, testid}) {
+function formPage({title, crumb, intro, cardTitle, status, left = [], right = [], below = [], confirmLabel = 'Submit', cancelHref, onConfirm, done, after, testid}) {
   const err = el('p', {class: 'form-error', role: 'alert', hidden: true, 'data-testid': 'form-error'});
   const confirm = el('button', {type: 'submit', class: 'btn btn-primary', 'data-action': 'confirm'}, confirmLabel);
   const form = el('form', {class: 'page page-form', novalidate: true, 'data-testid': testid || 'request-form'},
@@ -162,7 +202,9 @@ function formPage({title, crumb, intro, cardTitle, status, left = [], right = []
     if (e.submitter?.dataset.action === 'reload') return render();
     err.hidden = true; confirm.disabled = true; confirm.classList.add('is-busy');
     try {
-      const result = await onConfirm(form);
+      const {ask, send} = onConfirm(form);
+      if (!await askFirst(ask)) { confirm.disabled = false; confirm.classList.remove('is-busy'); return; }
+      const result = await send();
       if (done) toast(typeof done === 'function' ? done(result) : done);
       await navigate(typeof after === 'function' ? after(result) : after, {replace: true});
     } catch (error) {
@@ -177,10 +219,10 @@ function formPage({title, crumb, intro, cardTitle, status, left = [], right = []
   });
   return form;
 }
-function toast(text) {
+function toast(text, {failed = false} = {}) {
   const region = document.querySelector('#toasts');
   region.replaceChildren();
-  const t = el('div', {class: 'toast', role: 'status'}, el('span', {class: 'toast-icon', 'aria-hidden': 'true'}, '✓'), text);
+  const t = el('div', {class: 'toast', role: failed ? 'alert' : 'status'}, el('span', {class: 'toast-icon', 'aria-hidden': 'true'}, failed ? '!' : '✓'), text);
   region.append(t);
   setTimeout(() => t.classList.add('leaving'), 3800);
   setTimeout(() => t.remove(), 4300);
@@ -191,66 +233,121 @@ function toast(text) {
 // agency, the notifications bell and the signed-in family member, and the page below it.
 // Icons are PNG files drawn for this App (gui/img/icons); the portal shows no SVG.
 const icon = (name, size = 22) => el('img', {src: '/img/icons/' + name + '.png', alt: '', width: size, height: size, class: 'icon'});
-function rail(ctx, navId, pendingOffers) {
-  const ag = ctx.account.agency;
+function rail(ctx, navId) {
+  const ag = ctx.account.agency, access = ctx.account.account.access;
   return el('aside', {class: 'rail', 'aria-label': 'Family Portal'}, el('div', {class: 'rail-inner'},
-    el('a', {href: '/schedule', class: 'brand', 'data-link': true},
+    el('a', {href: '/', class: 'brand', 'data-link': true},
       el('img', {src: '/img/mark.png', alt: '', class: 'brand-mark', width: 40, height: 40}),
       el('span', {class: 'brand-text'}, el('strong', {}, 'Porchlight'), el('small', {}, 'Family Portal'))),
-    el('nav', {class: 'mainnav', 'aria-label': 'Portal'}, NAV.map(n => el('a', {href: n.href, 'data-link': true, 'data-nav': n.id, class: 'navlink' + (n.id === navId ? ' active' : ''), 'aria-current': n.id === navId ? 'page' : false},
-      icon(n.icon), el('span', {class: 'navlabel'}, n.label), n.id === 'offers' && pendingOffers ? el('span', {class: 'nav-badge', 'aria-label': pendingOffers + ' waiting'}, String(pendingOffers)) : null))),
+    el('nav', {class: 'mainnav', 'aria-label': 'Portal'}, NAV.filter(n => n.allowed(access)).map(n => el('a', {href: n.href, 'data-link': true, 'data-nav': n.id, class: 'navlink' + (n.id === navId ? ' active' : ''), 'aria-current': n.id === navId ? 'page' : false},
+      icon(n.icon), el('span', {class: 'navlabel'}, n.label)))),
     el('div', {class: 'rail-foot'},
       el('p', {}, 'Care team ', el('a', {href: 'tel:' + ag.phone, class: 'quiet-link'}, phone(ag.phone))),
       el('p', {class: 'rail-mail'}, ag.email),
       el('p', {class: 'rail-fine'}, 'Family Portal by Porchlight. All people, places and records here are fictional.'))));
 }
-// Notifications: substitute offers waiting for an answer, and the agency's decisions on your requests in the last
-// seven days of the run's clock. The badge counts what needs your answer.
-function notifications(ctx, offers, changes) {
-  const now = Date.parse(ctx.account.now), week = 7 * 86400000;
-  const items = [
-    ...offers.map(o => ({at: o.created_at, id: 'offer-' + o.id, title: 'Substitute offered', text: o.caregiver.name + ' for ' + when(o.visit.start, o.visit.end),
-      sub: 'Answer by ' + stamp(o.respond_by), href: '/offers', link: 'Answer offer', tone: 'amber'})),
-    ...changes.filter(c => ['approved', 'declined'].includes(c.status) && c.decided_at && now - Date.parse(c.decided_at) <= week && Date.parse(c.decided_at) <= now)
-      .map(c => ({at: c.decided_at, id: 'change-' + c.id, title: 'Your ' + CHANGE_KIND[c.kind].toLowerCase() + ' request was ' + c.status,
-        text: when(c.start, c.end), sub: stamp(c.decided_at), href: '/visits/' + encodeURIComponent(c.result_visit_id || c.visit_id || ''), link: 'View visit',
-        tone: c.status === 'approved' ? 'green' : 'red', noLink: !(c.result_visit_id || c.visit_id)}))
-  ].sort((a, b) => b.at.localeCompare(a.at));
-  const panel = el('div', {class: 'notif-panel', id: 'notif-panel', role: 'region', 'aria-label': 'Notifications', hidden: true, 'data-testid': 'notifications'},
-    items.length ? el('ul', {class: 'notif-list'}, items.map(n => el('li', {class: 'notif tone-' + n.tone, 'data-notification': n.id},
-      el('strong', {}, n.title), el('span', {}, n.text), el('small', {class: 'muted'}, n.sub),
-      n.noLink ? null : el('a', {href: n.href, 'data-link': true, class: 'btn btn-small btn-ghost'}, n.link))))
-      : el('p', {class: 'notif-empty'}, 'No notifications at the moment'));
-  const bell = el('button', {type: 'button', class: 'bell', 'aria-label': offers.length ? 'Notifications, ' + offers.length + ' offer' + (offers.length > 1 ? 's' : '') + ' to answer' : 'Notifications', 'aria-expanded': 'false', 'aria-controls': 'notif-panel', 'data-testid': 'bell',
-    onclick: e => { e.stopPropagation(); const open = panel.hidden; panel.hidden = !open; bell.setAttribute('aria-expanded', String(open)); }},
-    icon('bell', 24), offers.length ? el('span', {class: 'bell-badge', 'data-testid': 'bell-count'}, String(offers.length)) : null);  // no badge at zero
+// Notifications: the portal's bell lists the agency's notices to this family, newest first (porchlight.notifications.list);
+// each is also sent by email to the signed-in member. A reminder of a coming service the family asked for is on the bell
+// only. Each entry has a "…" menu that deletes it or turns its type off. The badge counts the entries of the last seven
+// days of the run's clock and is not drawn at zero. Needs the view_notifications access.
+const NOTICE_LINK = {
+  change_request: id => ['/requests/' + encodeURIComponent(id), 'View request'], plan_change: id => ['/requests/' + encodeURIComponent(id), 'View request'],
+  visit: id => ['/visits/' + encodeURIComponent(id), 'View service'], note: () => ['/timeline', 'View timeline'], document: () => ['/timeline', 'View timeline']
+};
+const NOTICE_TONE = {upcoming_service: 'blue', change_decided: 'blue', plan_change_decided: 'blue', visit_changed: 'amber', substitute_offered: 'amber', care_note_shared: 'green',
+  document_shared: 'green', message_received: 'blue', dispute_decided: 'grey', authorization_changed: 'grey'};
+let noticesOpen = false;                                    // kept across page draws, so the panel stays open after a deletion
+function notifications(ctx, list) {
+  const a = ctx.account, now = Date.parse(a.now), week = 7 * 86400000;
+  const recent = list ? list.items.filter(n => now - Date.parse(n.at) <= week).length : 0;
+  const access = a.account.access, items = list ? list.items : [];
+  const panel = el('div', {class: 'notif-panel', id: 'notif-panel', role: 'region', 'aria-label': 'Notifications', hidden: !noticesOpen, 'data-testid': 'notifications'},
+    el('div', {class: 'notif-head'}, el('strong', {}, 'Notifications'), el('small', {class: 'muted', 'data-testid': 'notif-email'}, 'Notices from the agency are also sent by email to ' + a.account.email)),
+    items.length ? el('ul', {class: 'notif-list'}, items.map(n => {
+      const [href, label] = (NOTICE_LINK[n.object_type] || (() => []))(n.object_id);
+      const usable = href && (n.object_type === 'note' || n.object_type === 'document' ? access.view_timeline
+        : ['change_request', 'plan_change'].includes(n.object_type) ? canRequest(access) : true);
+      return el('li', {class: 'notif tone-' + (NOTICE_TONE[n.type] || 'grey'), 'data-notification': n.id, 'data-type': n.type},
+        el('div', {class: 'notif-top'}, el('strong', {}, n.title), el('small', {class: 'muted', title: stamp(n.at)}, age(n.at, a.now)),
+          ctx.can('porchlight.notification.delete') ? moreMenu('Choices for the notification: ' + n.title, [['Delete Notification', () => change('porchlight.notification.delete', {id: n.id}, 'Notification deleted'), 'delete-notification'],
+            list.turned_off_types.includes(n.type) ? null : ['Turn off this notification type', () => change('porchlight.notification.set_type', {type: n.type, on: false}, 'Notifications turned off: ' + NOTICE_TYPE[n.type] + '. Turn them on again in View My Profile.'), 'turn-off-type']].filter(Boolean), 'notification-menu') : null),
+        el('span', {}, readable(n.text)),
+        n.type === 'message_received' ? el('button', {type: 'button', class: 'btn btn-small btn-ghost', onclick: () => { closeNotices(); openMessage(n.object_id); }}, 'Open messages')
+          : usable ? el('a', {href, 'data-link': true, class: 'btn btn-small btn-ghost'}, label) : null);
+    })) : el('p', {class: 'notif-empty'}, 'No notifications at the moment'));
+  async function change(name, args, said) {
+    try { await ctx.write(name, args); toast(said); } catch (error) { toast(explain(error), {failed: true}); }
+    await render({keepScroll: true});
+    document.querySelector('.bell-wrap .bell')?.focus();
+  }
+  const bell = el('button', {type: 'button', class: 'bell', 'aria-label': recent ? 'Notifications, ' + recent + ' in the last 7 days' : 'Notifications', 'aria-expanded': String(noticesOpen), 'aria-controls': 'notif-panel', 'data-testid': 'bell',
+    onclick: () => { noticesOpen = panel.hidden; panel.hidden = !noticesOpen; bell.setAttribute('aria-expanded', String(noticesOpen)); }},
+    icon('bell', 24), recent ? el('span', {class: 'bell-badge', 'data-testid': 'bell-count'}, String(recent)) : null);
   return el('div', {class: 'bell-wrap'}, bell, panel);
 }
-document.addEventListener('click', e => {
+function closeNotices() {
+  noticesOpen = false;
   const panel = document.getElementById('notif-panel');
-  if (panel && !panel.hidden && !e.target.closest('.bell-wrap, a')) { panel.hidden = true; document.querySelector('.bell')?.setAttribute('aria-expanded', 'false'); }
-});
-function topbar(ctx, offers, changes) {
+  if (panel && !panel.hidden) { panel.hidden = true; document.querySelector('.bell-wrap .bell')?.setAttribute('aria-expanded', 'false'); }
+}
+// A press anywhere else closes what is open. (An entry's own choices leave the panel open.)
+document.addEventListener('click', e => { if (!e.target.closest('.bell-wrap, a')) closeNotices(); if (!e.target.closest('.account-wrap')) closeAccount(); closeMenus(e.target); });
+
+// The account menu under the member's name, as in the reference portal: who manages the care, with Switch; the care
+// recipient, with View; View My Profile; and Logout.
+function closeAccount() {
+  const menu = document.getElementById('account-menu');
+  if (menu && !menu.hidden) { menu.hidden = true; document.querySelector('.who')?.setAttribute('aria-expanded', 'false'); }
+}
+function accountMenu(ctx) {
   const a = ctx.account, me = a.account;
+  const menu = el('div', {class: 'account-menu', id: 'account-menu', role: 'region', 'aria-label': 'Account', hidden: true, 'data-testid': 'account-menu'},
+    el('div', {class: 'account-row'}, el('div', {}, el('small', {class: 'muted'}, 'Managed by'), el('strong', {}, a.agency.name)),
+      el('button', {type: 'button', class: 'btn btn-outline btn-small', 'data-testid': 'switch-agency', onclick: () => { closeAccount(); switchAgency(a.agency); }}, 'Switch')),
+    el('div', {class: 'account-row'}, avatar({id: a.client.person_id, name: a.client.name}, 'sm'), el('div', {}, el('small', {class: 'muted'}, 'Care Recipient'), el('strong', {}, a.client.name)),
+      me.access.view_client_profile ? el('a', {href: '/recipient', 'data-link': true, class: 'btn btn-outline btn-small', 'data-testid': 'view-recipient'}, 'View') : null),
+    el('a', {href: '/profile', 'data-link': true, class: 'account-link', 'data-testid': 'view-profile'}, 'View My Profile'),
+    el('button', {type: 'button', class: 'account-link', 'data-testid': 'logout', onclick: () => { sessionStorage.setItem(SIGNED_OUT, '1'); render(); }}, 'Logout'));
+  const button = el('button', {type: 'button', class: 'who', 'aria-expanded': 'false', 'aria-controls': 'account-menu', 'data-testid': 'signed-in',
+    onclick: () => { const open = menu.hidden; menu.hidden = !open; button.setAttribute('aria-expanded', String(open)); }}, avatar({id: me.account_id, member: me.member_id, name: me.name}, 'sm'),
+    el('span', {class: 'who-text'}, el('strong', {}, me.name),
+      el('small', {}, me.relationship + ' · ' + (ROLE[me.role] || me.role) + ' for ', el('span', {'data-testid': 'client'}, a.client.name))), el('span', {class: 'caret', 'aria-hidden': 'true'}));
+  const wrap = el('div', {class: 'account-wrap'}, button, menu);
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); closeAccount(); button.focus(); } });
+  return wrap;
+}
+// Each account belongs to one agency, so the list has one entry and there is none to switch to.
+function switchAgency(agency) {
+  const d = baseDialog({title: 'Switch Agency', confirmLabel: 'Proceed to Switch', cancelLabel: 'Cancel',
+    body: [el('label', {class: 'choice'}, el('input', {type: 'radio', name: 'agency', checked: true}), el('span', {}, el('strong', {}, agency.name), el('span', {class: 'choice-text'}, 'Current agency'))),
+      el('p', {class: 'muted'}, 'Your sign-in has no other agency.')]});
+  d.confirm.disabled = true;
+  d.dialog.showModal();
+}
+// Logout closes the portal in this browser tab. The portal host has no log-out request, so the page itself keeps the mark
+// (also over a reload) until the member logs in again or opens a new access link.
+const SIGNED_OUT = 'porchlight-signed-out';
+function signedOutPage() {
+  const page = statePage('You have logged out', 'The family portal is closed in this browser tab.', 'signed-out');
+  page.querySelector('.state-card').append(el('button', {type: 'button', class: 'btn btn-primary', 'data-testid': 'login', onclick: () => { sessionStorage.removeItem(SIGNED_OUT); render(); }}, 'Log in again'));
+  return page;
+}
+function topbar(ctx, notices) {
+  const a = ctx.account;
   return el('div', {class: 'topbar'},
     el('div', {class: 'top-agency'}, el('strong', {'data-testid': 'agency'}, a.agency.name),
       el('small', {'data-testid': 'today'}, 'Today is ' + dateLong(a.today) + ' · ' + clock(a.now) + ' ' + zoneAbbr(a.now))),
-    el('div', {class: 'top-right'}, notifications(ctx, offers, changes),
-      el('div', {class: 'who', 'data-testid': 'signed-in'}, avatar({id: me.account_id, name: me.name}, 'sm'),
-        el('span', {class: 'who-text'}, el('strong', {}, me.name),
-          el('small', {}, (ROLE[me.role] || me.role) + ' for ', el('span', {'data-testid': 'client'}, a.client.name))))));
+    el('div', {class: 'top-right'}, el('button', {type: 'button', class: 'bell', 'aria-label': 'Open messaging' + unreadWords(a.account.unread_messages), 'data-testid': 'open-messaging', onclick: () => openMessaging()}, icon('chat', 24), unreadBadge(a.account.unread_messages)),
+      a.account.access.view_notifications ? notifications(ctx, notices) : null, accountMenu(ctx)));
 }
 function footer(ctx) {
   return el('footer', {class: 'site-foot'},
-    el('nav', {class: 'foot-links', 'aria-label': 'Help'},
-      el('a', {href: '/policies', 'data-link': true}, 'Cancellation and change rules'),
-      el('a', {href: '/policies#billing', 'data-link': true}, 'How hours are billed'),
-      el('a', {href: '/policies#roles', 'data-link': true}, 'Who can do what')),
     el('p', {}, 'Times are shown in the agency\'s time zone' + (ctx.account ? ', ' + zoneName() : '') + '.'));
 }
 
 // ---- Router --------------------------------------------------------------------------------------
 function navigate(href, {replace = false} = {}) {
+  noticesOpen = false;
   const u = new URL(href, location.origin);
   if (u.pathname + u.search === location.pathname + location.search && !replace) {
     if (u.hash && u.hash !== location.hash) { history.pushState(null, '', u.pathname + u.search + u.hash); document.getElementById(u.hash.slice(1))?.scrollIntoView(); return; }
@@ -272,46 +369,69 @@ window.addEventListener('popstate', () => {
 });
 
 const root = () => document.querySelector('#app');
+// The message panel writes outside a page's reads, at the version its own read observed. When the page on screen was read at
+// that version too, it moves on with the write: nothing else changed in between, and no page shows the messages. So a form
+// half filled in on the page stays, and can still be sent.
+async function dockWrite(ctx, name, args, version) {
+  if (!tools.has(name)) throw new AppError('permission_denied', 'This session cannot send messages.');
+  try {
+    const result = await call(name, {...args, expected_version: version, request_id: 'web-' + crypto.randomUUID()});
+    if (JSON.stringify(ctx.version) === JSON.stringify(version)) ctx.version = result.version;
+    return result;
+  }
+  catch (error) { throw new AppError(error.code, explain(error)); }
+}
 function statePage(title, text, kind) {
   return el('div', {class: 'state-page ' + (kind || '')}, el('div', {class: 'state-card'},
     el('img', {src: '/img/mark.png', alt: '', width: 56, height: 56}), el('h1', {}, title), el('p', {}, text)));
 }
-async function render() {
+async function render({keepScroll = false} = {}) {
   const ticket = ++renderTicket;
+  if (sessionStorage.getItem(SIGNED_OUT)) { document.title = 'Family Portal'; root().replaceChildren(signedOutPage()); root().setAttribute('aria-busy', 'false'); return; }
   const path = location.pathname, query = new URLSearchParams(location.search);
   rendered = path + location.search;
   const route = ROUTES.find(r => r.match.test(path));
   root().setAttribute('aria-busy', 'true');
+  const release = releasePhotos();
   try {
     const params = route ? route.match.exec(path).slice(1).map(decodeURIComponent) : [];
     const ctx = makeContext(params, query);
     const discovered = await request('/api/tools');
     tools = new Set(discovered.tools.map(t => t.name));
-    const [acc, open, changes] = await ctx.read([['porchlight.account.get'], ['porchlight.offers.list', {status: 'pending'}], ['porchlight.changes.list']]);
-    ctx.account = acc; setZone(acc.agency.time_zone); setToday(acc.today);
-    const view = route ? await route.page(ctx) : {title: 'Page not found', node: el('section', {class: 'page'}, el('div', {class: 'empty big'},
-      el('h1', {}, 'We could not find that page'), el('p', {}, 'The link may be out of date.'), el('a', {href: '/schedule', 'data-link': true, class: 'btn btn-primary'}, 'Go to the schedule')))};
+    const [acc] = await ctx.read([['porchlight.account.get']]);
+    ctx.account = acc; signedInRole = acc.account.role; setZone(acc.agency.time_zone); setToday(acc.today);
+    await ownPhoto(acc.account).catch(() => {});            // without it the initials are shown
+    const access = acc.account.access;
+    const notices = access.view_notifications ? await call('porchlight.notifications.list', {limit: 30}) : null;
+    const nav = typeof route?.nav === 'function' ? route.nav(ctx) : route?.nav;
+    const view = !route ? {title: 'Page not found', node: el('section', {class: 'page'}, el('div', {class: 'empty big'},
+      el('h1', {}, 'We could not find that page'), el('p', {}, 'The link may be out of date.'), el('a', {href: '/', 'data-link': true, class: 'btn btn-primary'}, 'Go to the home page')))}
+      : !allowed(access, route.needs) ? {title: 'Not shared with you', node: el('section', {class: 'page'}, el('div', {class: 'empty big', 'data-testid': 'not-shared'},
+        el('h1', {}, 'Not shared with you'), el('p', {}, 'Your family portal access does not include ' + ACCESS_NOTE[route.needs] + '. The account owner can ask the agency to change it.'),
+        el('a', {href: '/', 'data-link': true, class: 'btn btn-primary'}, 'Go to the home page')))}
+        : await route.page(ctx);
     if (ticket !== renderTicket) return;
     document.title = view.title + ' · ' + acc.agency.name;
     const banner = ctx.denied();
-    root().replaceChildren(rail(ctx, route?.nav, open.items.length), el('div', {class: 'frame'}, ...[topbar(ctx, open.items, changes.items),
+    root().replaceChildren(rail(ctx, nav), el('div', {class: 'frame'}, ...[topbar(ctx, notices),
       banner ? el('div', {class: 'viewonly', role: 'note', 'data-testid': 'view-only'}, el('strong', {}, 'View only. '), banner) : null,
-      el('main', {id: 'main', class: 'main', 'data-page': route ? route.id || route.nav : 'missing'}, view.node),
-      footer(ctx)].filter(Boolean)));
+      el('main', {id: 'main', class: 'main', 'data-page': route ? route.id || nav : 'missing'}, view.node),
+      footer(ctx)].filter(Boolean)), messagingDock(ctx, {call, write: (name, args, version) => dockWrite(ctx, name, args, version)}));
+    if (keepScroll) return;
     if (location.hash.length > 1 && !location.hash.startsWith('#access=')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     else if (!history.state?.keepScroll) window.scrollTo(0, 0);
   } catch (error) {
     if (ticket !== renderTicket) return;
     if (error.code === 'session') root().replaceChildren(statePage('Sign-in link required', 'This family portal opens from the access link the portal host prints when it starts. Open that link to continue.', 'denied'));
-    else if (error.code === 'not_found') root().replaceChildren(statePage('Not found', 'That visit does not exist in this account.', 'missing'), footer({}));
+    else if (error.code === 'not_found') root().replaceChildren(statePage('Not found', 'That service or request does not exist in this account.', 'missing'), footer({}));
     else root().replaceChildren(statePage('The portal could not load this page', explain(error), 'error'));
-  } finally { if (ticket === renderTicket) root().setAttribute('aria-busy', 'false'); }
+  } finally { release(); if (ticket === renderTicket) root().setAttribute('aria-busy', 'false'); }
 }
 
 async function boot() {
   const token = new URLSearchParams(location.hash.slice(1)).get('access');
   try {
-    if (token) { history.replaceState(null, '', location.pathname + location.search); ({csrf} = await request('/session', 'POST', {token})); }
+    if (token) { sessionStorage.removeItem(SIGNED_OUT); history.replaceState(null, '', location.pathname + location.search); ({csrf} = await request('/session', 'POST', {token})); }
     else ({csrf} = await request('/session'));
   } catch (error) {
     root().replaceChildren(statePage('Sign-in link required', 'This family portal opens from the access link the portal host prints when it starts. Open that link to continue.', 'denied'));

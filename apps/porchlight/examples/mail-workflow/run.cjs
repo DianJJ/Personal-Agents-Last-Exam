@@ -80,14 +80,27 @@ const MAIL_BUNDLE = {
 
 // ---- Porchlight actions that record one notice each, in chronological order --------------------------------
 // Each is one of the package's example events; applied in this order they are valid on the steady smoke seed.
+// The care note is the example 10-visit-recorded-with-note moved to v-13 (Thu Jun 10, 2:00-5:00 PM): its own visit, v-12,
+// waits for a substitute from the offer above and cannot be recorded in this run.
+const noteOnV13 = () => {
+  const e = example('10-visit-recorded-with-note');
+  return {...e, event_id: 'evt-v-13n', at: '2027-06-10T18:15:00-05:00',
+    payload: {...e.payload, visit_id: 'v-13', check_in: '2027-06-10T13:58:00-05:00', check_out: '2027-06-10T17:05:00-05:00'}};
+};
 const ACTIONS = {
   change_decided: host => host.event(example('2-change-decided')),             // 2027-06-07 15:00, cr-3 approved
   substitute_offered: host => host.event(example('1-substitute-offered')),     // 2027-06-08 07:30, of-4 for v-12
   visit_changed: host => host.event(example('3-visit-changed')),               // 2027-06-08 09:00, v-15 cancelled by the agency
+  plan_change_decided: host => host.event(example('7-plan-change-decided')),   // 2027-06-08 10:00, pc-1 decided
+  document_shared: host => host.event(example('8-document-shared')),           // 2027-06-08 11:00, a document shared
+  message_received: host => host.event(example('9-message-sent')),             // 2027-06-08 12:00, a message from the office
   authorization_changed: host => host.event(example('6-authorization-updated')), // 2027-06-10 09:00, au-2
+  care_note_shared: host => host.event(noteOnV13()),                           // 2027-06-10 18:15, v-13 recorded with a shared note
   dispute_decided: host => host.event(example('5-dispute-decided'))           // 2027-06-11 10:00, dp-1 upheld
 };
-const OBJECT_TYPES = {change_decided: 'change_request', substitute_offered: 'offer', visit_changed: 'visit', authorization_changed: 'authorization', dispute_decided: 'dispute'};
+const OBJECT_TYPES = {change_decided: 'change_request', substitute_offered: 'offer', visit_changed: 'visit', plan_change_decided: 'plan_change', document_shared: 'document',
+  message_received: 'message', authorization_changed: 'authorization', care_note_shared: 'note', dispute_decided: 'dispute'};
+const N = Object.keys(ACTIONS).length;
 
 async function run({evidenceDir} = {}) {
   if (!runtime) throw new Error('Public runtime not found. Run from the public checkout or set PALE_RUNTIME_ROOT.');
@@ -138,7 +151,8 @@ async function run({evidenceDir} = {}) {
       const read = name => JSON.parse(fs.readFileSync(path.join(appDir, 'fixtures/smoke/steady', name), 'utf8'));
       const before = await host.pl.infra.call('env.snapshot');
       const loaded = await host.pl.infra.call('env.load_seed', {expected_version: before.version, request_id: 'assemble-porchlight', data: read('seed.json'),
-        binding: read('binding.json'), policies: before.snapshot.policies, virtual_now: read('clock.json').initial_time});
+        binding: read('binding.json'), policies: before.snapshot.policies, virtual_now: read('clock.json').initial_time,
+        bundle: require('../../scripts/dataset-lib.cjs').smokeBundle(path.join(appDir, 'fixtures/smoke/steady'))});
       assert.equal(loaded.status, 'ready', JSON.stringify(loaded));
     }
     host.mail = null;
@@ -250,8 +264,8 @@ async function run({evidenceDir} = {}) {
   };
 
   try {
-    // ---- 1. Delivered: each of the five notice types arrives in Mail ------------------------------------
-    await scenario('1-delivered', 'Each of the five notice types is delivered to the family member\'s Mail inbox', async ({check, equal}) => {
+    // ---- 1. Delivered: each of the nine notice types arrives in Mail ------------------------------------
+    await scenario('1-delivered', 'Each of the nine notice types is delivered to the family member\'s Mail inbox', async ({check, equal}) => {
       const host = await assemble('pl-mail-delivered');
       const agentTools = (await host.pl.agent.request('tools/list')).result.tools.map(t => t.name);
       const routerTools = (await host.router.request('tools/list')).result.tools.map(t => t.name);
@@ -282,11 +296,11 @@ async function run({evidenceDir} = {}) {
           receipt: brief(receipt), mail_record: mail, mail_event_status: {status: status.status, event_id: status.event_id, version: status.version}});
       }
       const inbox = await host.mail.inbox();
-      equal('the inbox holds the seeded message and the five notices, in order', inbox.map(m => m.id), ['welcome', ...deliveries.map(d => d.receipt.event_id)]);
+      equal('the inbox holds the seeded message and the nine notices, in order', inbox.map(m => m.id), ['welcome', ...deliveries.map(d => d.receipt.event_id)]);
       const outbound = await host.pl.agent.call('porchlight.outbound', {});
-      equal('Porchlight recorded exactly five notices in this run, and the last one delivered is the last one recorded', [outbound.total - host.seeded, outbound.messages.at(-1).id], [5, host.after]);
+      equal('Porchlight recorded exactly nine notices in this run, and the last one delivered is the last one recorded', [outbound.total - host.seeded, outbound.messages.at(-1).id], [N, host.after]);
       const log = fs.readFileSync(path.join(state, host.runId, 'messaging.receipts.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
-      equal('Messaging logged five committed attempts and no message body', [log.length, log.every(row => row.result.status === 'committed'), JSON.stringify(log).includes('Sunday afternoon')], [5, true, false]);
+      equal('Messaging logged nine committed attempts and no message body', [log.length, log.every(row => row.result.status === 'committed'), JSON.stringify(log).includes('Sunday afternoon')], [N, true, false]);
       return {run_id: host.runId, router_config: 'examples/mail-workflow/router-config.json', agent_tools_include_router: false, publisher_tools: routerTools,
         notices_in_fixture: host.seeded, clock_sync: host.clock_sync, deliveries, inbox_ids: inbox.map(m => m.id)};
     });
@@ -360,7 +374,7 @@ async function run({evidenceDir} = {}) {
       const startAfter = host.after, entries = [];
       for (const type of Object.keys(ACTIONS)) entries.push((await host.act(type)).entry);
       const outbound = await host.pl.agent.call('porchlight.outbound', {after: startAfter});
-      equal('Porchlight recorded the five notices', outbound.messages.map(m => m.id), entries.map(e => e.notice_id));
+      equal('Porchlight recorded the nine notices', outbound.messages.map(m => m.id), entries.map(e => e.notice_id));
       equal('the host published none of them', entries.map(e => [e.published, 'receipt' in e]), entries.map(() => [false, false]));
       const files = fs.readdirSync(path.join(state, host.runId)).sort();
       check('the run has Porchlight state only: no Mail state, no router session, no Messaging log', files.every(name => name.startsWith('porchlight.')) && files.includes('porchlight.json'));

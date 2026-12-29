@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-17T05:14:52.241Z",
+  "generated_at": "2026-12-29T09:20:02.061Z",
   "case": "6c-unknown-audit-failure",
   "title": "Real stdio router: Mail commits, the router cannot write its receipt log: unknown result, run stopped",
   "passed": true,
@@ -29,21 +29,21 @@
   "observed": {
     "run_id": "pl-mail-audit-failure",
     "mechanism": "unmodified router service over MCP stdio; <state>/<run>/messaging.receipts.jsonl replaced by a directory before the publish",
-    "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+    "notice_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
     "receipt": {
       "status": "unknown",
       "code": "receipt_audit_failed",
       "run_id": "pl-mail-audit-failure",
       "stop_run": true,
-      "received_at": "2026-12-17T05:14:48.389Z",
-      "event_id": "router-71827ce5fce53e47b463db1f1f93b136"
+      "received_at": "2026-12-29T09:19:58.133Z",
+      "event_id": "router-4f6d26df839f48e0e1e22e176158303f"
     },
     "inspection": {
-      "attempted_event_id": "router-71827ce5fce53e47b463db1f1f93b136",
+      "attempted_event_id": "router-4f6d26df839f48e0e1e22e176158303f",
       "event_status_queried": true,
       "receiver_event_status": {
         "status": "committed",
-        "event_id": "router-71827ce5fce53e47b463db1f1f93b136",
+        "event_id": "router-4f6d26df839f48e0e1e22e176158303f",
         "version": {
           "epoch": 2,
           "revision": 2
@@ -51,23 +51,23 @@
         "trace": {
           "run_id": "pl-mail-audit-failure",
           "app_id": "mail",
-          "event_id": "router-71827ce5fce53e47b463db1f1f93b136",
+          "event_id": "router-4f6d26df839f48e0e1e22e176158303f",
           "cloud_event": {
             "source": "urn:pale:app:porchlight:account:porchlight-mei",
-            "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+            "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-07T15:00:00-05:00"
           },
-          "received_at": "2026-12-17T05:14:48.408Z",
+          "received_at": "2026-12-29T09:19:58.140Z",
           "virtual_received_at": "2027-06-07T15:00:00-05:00",
           "applied_at": "2027-06-07T15:00:00-05:00",
-          "processed_at": "2026-12-17T05:14:48.414Z"
+          "processed_at": "2026-12-29T09:19:58.143Z"
         }
       },
       "mail_records_for_notice": [
         {
-          "id": "router-71827ce5fce53e47b463db1f1f93b136",
-          "thread_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+          "id": "router-4f6d26df839f48e0e1e22e176158303f",
+          "thread_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
           "account_id": "mail-mei",
           "from": "porchlight@pale.example",
           "to": [
@@ -88,7 +88,7 @@
       "code": "receipt_audit_failed",
       "run_id": "pl-mail-audit-failure",
       "stop_run": true,
-      "received_at": "2026-12-17T05:14:48.765Z"
+      "received_at": "2026-12-29T09:19:58.303Z"
     },
     "later_publish_note": "Not part of the host logic: an extra router.publish made by the script after the halt."
   }

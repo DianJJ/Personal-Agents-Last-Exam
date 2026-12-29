@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-17T05:14:52.241Z",
+  "generated_at": "2026-12-29T09:20:02.061Z",
   "case": "7-porchlight-reset",
   "title": "Porchlight alone is reset: the notice committed in Mail is untouched, and the repeated notice is a duplicate",
   "passed": true,
@@ -37,7 +37,7 @@
   ],
   "observed": {
     "run_id": "pl-mail-porchlight-reset",
-    "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+    "notice_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
     "first": {
       "porchlight_version": {
         "epoch": 2,
@@ -45,11 +45,11 @@
       },
       "event_id": "evt-cr-3",
       "wire_bytes": 739,
-      "wire_sha256": "57f19bbdcf80970d469d966c231238e07289890c7405fd8bb5b1f4c125ace8cd",
-      "publish_request_id": "publish:porchlight-607602f7b1589b26991e1adc16599f12",
+      "wire_sha256": "15da4658a7cddff5e7a09e7b6de140bc925c1e29853b268f129f64acfc879d9c",
+      "publish_request_id": "publish:porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
       "receipt": {
         "status": "committed",
-        "event_id": "router-2e596feac74b01344e1191f6ef270266",
+        "event_id": "router-01d8b4e686b88407be1106a0163a48af",
         "target": {
           "app_id": "mail",
           "account_id": "mail-mei"
@@ -60,13 +60,13 @@
         },
         "cloud_event": {
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
-          "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+          "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-07T15:00:00-05:00"
         },
         "applied_at": "2027-06-07T15:00:00-05:00",
-        "received_at": "2026-12-17T05:14:51.831Z",
-        "committed_at": "2026-12-17T05:14:51.858Z"
+        "received_at": "2026-12-29T09:20:01.750Z",
+        "committed_at": "2026-12-29T09:20:01.762Z"
       }
     },
     "porchlight_reset": {
@@ -80,8 +80,8 @@
         "epoch": 3,
         "revision": 0
       },
-      "notices_before": 8,
-      "notices_after": 7,
+      "notices_before": 11,
+      "notices_after": 10,
       "change_after_reset": {
         "change_id": "cr-3",
         "status": "pending",
@@ -101,8 +101,8 @@
       },
       "data_unchanged": true,
       "mail_get": {
-        "id": "router-2e596feac74b01344e1191f6ef270266",
-        "thread_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+        "id": "router-01d8b4e686b88407be1106a0163a48af",
+        "thread_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
         "account_id": "mail-mei",
         "from": "porchlight@pale.example",
         "to": [
@@ -117,7 +117,7 @@
       },
       "inbox_ids": [
         "welcome",
-        "router-2e596feac74b01344e1191f6ef270266"
+        "router-01d8b4e686b88407be1106a0163a48af"
       ]
     },
     "repeated": {
@@ -126,14 +126,14 @@
         "revision": 1
       },
       "event_id": "evt-cr-3",
-      "notice_id": "porchlight-607602f7b1589b26991e1adc16599f12",
+      "notice_id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
       "wire_bytes": 739,
-      "wire_sha256": "57f19bbdcf80970d469d966c231238e07289890c7405fd8bb5b1f4c125ace8cd",
-      "publish_request_id": "publish:porchlight-607602f7b1589b26991e1adc16599f12",
+      "wire_sha256": "15da4658a7cddff5e7a09e7b6de140bc925c1e29853b268f129f64acfc879d9c",
+      "publish_request_id": "publish:porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
       "receipt": {
         "status": "committed",
         "duplicate": true,
-        "event_id": "router-2e596feac74b01344e1191f6ef270266",
+        "event_id": "router-01d8b4e686b88407be1106a0163a48af",
         "target": {
           "app_id": "mail",
           "account_id": "mail-mei"
@@ -144,13 +144,13 @@
         },
         "cloud_event": {
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
-          "id": "porchlight-607602f7b1589b26991e1adc16599f12",
+          "id": "porchlight-nbqnbfzqvcmrsvfnsscyctxwcnmsszcf",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-07T15:00:00-05:00"
         },
         "applied_at": "2027-06-07T15:00:00-05:00",
-        "received_at": "2026-12-17T05:14:51.831Z",
-        "committed_at": "2026-12-17T05:14:51.858Z"
+        "received_at": "2026-12-29T09:20:01.750Z",
+        "committed_at": "2026-12-29T09:20:01.762Z"
       }
     },
     "mail_at_end": {
@@ -159,11 +159,11 @@
         "revision": 2
       },
       "records_for_notice": [
-        "router-2e596feac74b01344e1191f6ef270266"
+        "router-01d8b4e686b88407be1106a0163a48af"
       ],
       "inbox_ids": [
         "welcome",
-        "router-2e596feac74b01344e1191f6ef270266"
+        "router-01d8b4e686b88407be1106a0163a48af"
       ]
     }
   }

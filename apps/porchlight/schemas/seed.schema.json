@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:pale:porchlight:seed:1",
   "title": "Porchlight account history",
-  "description": "One family account of one home-care client and one agency: role, client, agency policy, authorization periods, caregiver roster with the family's marks, visits, change requests, substitute offers, time records, disputes, recorded notices and the per-kind ID counters. Only stored statuses; lapsed, expired, unfilled and final are derived on read.",
+  "description": "The family portal of one home-care client at one agency, as one invited family member sees it: the family members and their access, the client's profile, the agency's services, staff and policy, authorization periods, the caregiver roster with the family's marks, repeating services, visits with their services and tasks, change requests, care plan requests, substitute offers, time records with their care logs, care notes, shared documents, messages with their reactions and how far each person has read them, disputes, recorded notices and the per-kind ID counters. Only stored statuses; lapsed, expired, unfilled and final are derived on read.",
   "type": "object",
   "properties": {
     "account_id": {
@@ -16,35 +16,204 @@
     "account": {
       "type": "object",
       "properties": {
-        "name": {
+        "member_id": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 120
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
         },
-        "email": {
-          "type": "string",
-          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
-          "maxLength": 254
+        "muted_notice_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "substitute_offered",
+              "change_decided",
+              "visit_changed",
+              "dispute_decided",
+              "authorization_changed",
+              "plan_change_decided",
+              "care_note_shared",
+              "document_shared",
+              "message_received",
+              "upcoming_service"
+            ]
+          },
+          "maxItems": 10
         },
-        "role": {
-          "enum": [
-            "representative",
-            "scheduler"
-          ]
-        },
-        "relationship": {
-          "type": "string",
-          "minLength": 0,
-          "maxLength": 120
+        "deleted_notice_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(porchlight-[bcfhkmnqrstvwxyz]{32}|upcoming-[A-Za-z0-9][A-Za-z0-9_.:-]{0,99})$"
+          },
+          "maxItems": 8000
         }
       },
       "required": [
-        "name",
-        "email",
-        "role",
-        "relationship"
+        "member_id",
+        "muted_notice_types",
+        "deleted_notice_ids"
       ],
       "additionalProperties": false
+    },
+    "family": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "person_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "relationship": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+            "maxLength": 254
+          },
+          "role": {
+            "enum": [
+              "representative",
+              "scheduler"
+            ]
+          },
+          "access": {
+            "type": "object",
+            "properties": {
+              "view_timeline": {
+                "type": "boolean"
+              },
+              "view_shift_notes": {
+                "type": "boolean"
+              },
+              "view_attachments": {
+                "type": "boolean"
+              },
+              "view_staff_profile": {
+                "type": "boolean"
+              },
+              "view_client_profile": {
+                "type": "boolean"
+              },
+              "view_notifications": {
+                "type": "boolean"
+              },
+              "allow_shift_requests": {
+                "type": "boolean"
+              },
+              "allow_editing_shifts": {
+                "type": "boolean"
+              },
+              "cancel_services": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "view_timeline",
+              "view_shift_notes",
+              "view_attachments",
+              "view_staff_profile",
+              "view_client_profile",
+              "view_notifications",
+              "allow_shift_requests",
+              "allow_editing_shifts",
+              "cancel_services"
+            ],
+            "additionalProperties": false
+          },
+          "invited_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^[0-9+() .x-]{0,40}$",
+            "description": "Contact number; empty when there is none."
+          },
+          "photo": {
+            "type": "object",
+            "properties": {
+              "asset_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "filename": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_.-]{0,150}\\.(pdf|jpg|png)$"
+              },
+              "mime_type": {
+                "enum": [
+                  "image/jpeg",
+                  "image/png"
+                ]
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 262144
+              }
+            },
+            "required": [
+              "asset_id",
+              "filename",
+              "mime_type",
+              "size_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "replaced_photos": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "files",
+              "size_bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "person_id",
+          "name",
+          "relationship",
+          "email",
+          "role",
+          "access",
+          "invited_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 8
     },
     "client": {
       "type": "object",
@@ -74,13 +243,68 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 1000
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "maxLength": 254
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "gender": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "date_of_birth": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Calendar date YYYY-MM-DD in the agency time zone."
+        },
+        "marital_status": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "religion": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "nationality": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "language": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
         }
       },
       "required": [
         "person_id",
         "name",
         "address",
-        "notes"
+        "notes",
+        "email",
+        "phone",
+        "gender",
+        "date_of_birth",
+        "marital_status",
+        "religion",
+        "nationality",
+        "language"
       ],
       "additionalProperties": false
     },
@@ -132,6 +356,83 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 720
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "description": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 600
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "mandatory": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "mandatory"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 30
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "tasks"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "staff": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20
         }
       },
       "required": [
@@ -143,7 +444,9 @@
         "minimum_visit_minutes",
         "hourly_rate_cents",
         "dispute_days",
-        "check_in_early_minutes"
+        "check_in_early_minutes",
+        "services",
+        "staff"
       ],
       "additionalProperties": false
     },
@@ -259,6 +562,11 @@
             },
             "maxItems": 20
           },
+          "about": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 800
+          },
           "mark": {
             "enum": [
               "preferred",
@@ -289,6 +597,7 @@
           "person_id",
           "languages",
           "skills",
+          "about",
           "mark",
           "note",
           "marked_at"
@@ -296,6 +605,52 @@
         "additionalProperties": false
       },
       "maxItems": 200
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "every_weeks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52
+          },
+          "weekday": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "until": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Calendar date YYYY-MM-DD in the agency time zone."
+          },
+          "occurrences": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "cancelled_from": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Calendar date YYYY-MM-DD in the agency time zone."
+          }
+        },
+        "required": [
+          "id",
+          "every_weeks",
+          "weekday",
+          "until",
+          "occurrences"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 2000
     },
     "visits": {
       "type": "array",
@@ -330,6 +685,38 @@
             "minLength": 1,
             "maxLength": 40,
             "description": "Stored status: scheduled, awaiting_substitute, cancelled, completed, caregiver_no_show. Derived statuses are never stored."
+          },
+          "service": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 600
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "mandatory": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "mandatory"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 30
           },
           "cancelled_by": {
             "anyOf": [
@@ -427,6 +814,20 @@
             },
             "minItems": 1,
             "maxItems": 200
+          },
+          "shift_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "series_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
           }
         },
         "required": [
@@ -435,6 +836,9 @@
           "end",
           "caregiver_id",
           "status",
+          "service",
+          "description",
+          "tasks",
           "cancelled_by",
           "cancel_reason",
           "late",
@@ -542,6 +946,67 @@
             "minLength": 0,
             "maxLength": 500
           },
+          "service": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 600
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "mandatory": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "mandatory"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 30
+          },
+          "caregiver_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requested_by": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
           "result_visit_id": {
             "anyOf": [
               {
@@ -599,6 +1064,16 @@
               "additionalProperties": false
             },
             "maxItems": 200
+          },
+          "shift_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
           }
         },
         "required": [
@@ -615,6 +1090,11 @@
           "status",
           "reason",
           "note",
+          "service",
+          "description",
+          "tasks",
+          "caregiver_id",
+          "requested_by",
           "result_visit_id",
           "decided_at",
           "created_at",
@@ -624,6 +1104,105 @@
         "additionalProperties": false
       },
       "maxItems": 2000
+    },
+    "plan_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "requested_by": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Stored status: pending, approved, declined, withdrawn. Derived statuses are never stored."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "action": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "at",
+                "action"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "requested_by",
+          "status",
+          "reason",
+          "decided_at",
+          "created_at",
+          "updated_at",
+          "history"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 500
     },
     "offers": {
       "type": "array",
@@ -784,6 +1363,39 @@
             "maxLength": 40,
             "description": "Stored status: recorded. Derived statuses are never stored."
           },
+          "tasks_done": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "done": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "done"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 30
+          },
+          "note_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -832,6 +1444,8 @@
           "dispute_until",
           "dispute_id",
           "status",
+          "tasks_done",
+          "note_id",
           "created_at",
           "updated_at",
           "history"
@@ -839,6 +1453,319 @@
         "additionalProperties": false
       },
       "maxItems": 5000
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "visit_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "caregiver_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "asset_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "filename": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_.-]{0,150}\\.(pdf|jpg|png)$"
+                },
+                "mime_type": {
+                  "enum": [
+                    "application/pdf",
+                    "image/jpeg",
+                    "image/png"
+                  ]
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 262144
+                }
+              },
+              "required": [
+                "asset_id",
+                "title",
+                "filename",
+                "mime_type",
+                "size_bytes"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "visit_id",
+          "caregiver_id",
+          "text",
+          "shared",
+          "attachments",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 5000
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "category": {
+            "enum": [
+              "care_plan",
+              "assessment",
+              "consent",
+              "receipt",
+              "medication_list",
+              "visit_summary",
+              "letter"
+            ]
+          },
+          "asset_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "filename": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,150}\\.(pdf|jpg|png)$"
+          },
+          "mime_type": {
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 262144
+          },
+          "visit_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "asset_id",
+          "filename",
+          "mime_type",
+          "size_bytes",
+          "visit_id",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "staff_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "sender": {
+            "enum": [
+              "family",
+              "agency"
+            ]
+          },
+          "member_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "asset_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                "filename": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_.-]{0,150}\\.(pdf|jpg|png)$"
+                },
+                "mime_type": {
+                  "enum": [
+                    "application/pdf",
+                    "image/jpeg",
+                    "image/png"
+                  ]
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 262144
+                }
+              },
+              "required": [
+                "asset_id",
+                "filename",
+                "mime_type",
+                "size_bytes"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "reactions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "by": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                "reaction": {
+                  "enum": [
+                    "thumbs_up",
+                    "heart_eyes",
+                    "laughing",
+                    "star_struck",
+                    "thumbs_down"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "by",
+                "reaction",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "id",
+          "staff_id",
+          "sender",
+          "member_id",
+          "text",
+          "at"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 2000
+    },
+    "message_reads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "staff_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "member_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "reader_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "message_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "staff_id",
+          "member_id",
+          "reader_id",
+          "message_id",
+          "at"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 320
     },
     "disputes": {
       "type": "array",
@@ -981,7 +1908,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^porchlight-[a-f0-9]{8,64}$"
+            "pattern": "^porchlight-[bcfhkmnqrstvwxyz]{32}$"
           },
           "type": {
             "enum": [
@@ -989,7 +1916,11 @@
               "change_decided",
               "visit_changed",
               "dispute_decided",
-              "authorization_changed"
+              "authorization_changed",
+              "plan_change_decided",
+              "care_note_shared",
+              "document_shared",
+              "message_received"
             ]
           },
           "object_type": {
@@ -998,7 +1929,11 @@
               "change_request",
               "visit",
               "dispute",
-              "authorization"
+              "authorization",
+              "plan_change",
+              "note",
+              "document",
+              "message"
             ]
           },
           "object_id": {
@@ -1037,7 +1972,7 @@
         ],
         "additionalProperties": false
       },
-      "maxItems": 5000
+      "maxItems": 8000
     },
     "counters": {
       "type": "object",
@@ -1052,12 +1987,32 @@
           "minimum": 0,
           "maximum": 1000000
         },
+        "plan_change": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
         "offer": {
           "type": "integer",
           "minimum": 0,
           "maximum": 1000000
         },
         "record": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "note": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "document": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "message": {
           "type": "integer",
           "minimum": 0,
           "maximum": 1000000
@@ -1076,8 +2031,12 @@
       "required": [
         "visit",
         "change",
+        "plan_change",
         "offer",
         "record",
+        "note",
+        "document",
+        "message",
         "dispute",
         "authorization"
       ],
@@ -1088,14 +2047,21 @@
     "account_id",
     "owner_person_id",
     "account",
+    "family",
     "client",
     "agency",
     "authorization",
     "caregivers",
+    "series",
     "visits",
     "changes",
+    "plan_changes",
     "offers",
     "records",
+    "notes",
+    "documents",
+    "messages",
+    "message_reads",
     "disputes",
     "notices",
     "counters"

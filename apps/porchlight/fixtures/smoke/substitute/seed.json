@@ -2,16 +2,46 @@
   "account_id": "porchlight-joaquin",
   "owner_person_id": "person-joaquin",
   "account": {
-    "name": "Joaquin Castellanos-Whitby",
-    "email": "joaquin.cw@mail.example",
-    "role": "scheduler",
-    "relationship": "son"
+    "member_id": "fm-1",
+    "muted_notice_types": [],
+    "deleted_notice_ids": []
   },
+  "family": [
+    {
+      "id": "fm-1",
+      "person_id": "person-joaquin",
+      "name": "Joaquin Castellanos-Whitby",
+      "relationship": "son",
+      "email": "joaquin.cw@mail.example",
+      "phone": "+1-555-0138",
+      "role": "scheduler",
+      "access": {
+        "view_timeline": true,
+        "view_shift_notes": true,
+        "view_attachments": true,
+        "view_staff_profile": true,
+        "view_client_profile": true,
+        "view_notifications": true,
+        "allow_shift_requests": true,
+        "allow_editing_shifts": true,
+        "cancel_services": true
+      },
+      "invited_at": "2027-02-15T10:00:00-06:00"
+    }
+  ],
   "client": {
     "person_id": "person-ines",
     "name": "Ines Castellanos",
     "address": "77 Quarry Bend Road, Apt 3, Cedar Hollow",
-    "notes": "Speaks Spanish at home. Diabetic; lunch at noon."
+    "notes": "Speaks Spanish at home. Diabetic; lunch at noon.",
+    "email": "ines.castellanos@mail.example",
+    "phone": "+1-555-0163",
+    "gender": "Female",
+    "date_of_birth": "1944-09-30",
+    "marital_status": "Married",
+    "religion": "Catholic",
+    "nationality": "Mexican",
+    "language": "Spanish"
   },
   "agency": {
     "name": "Hollowbrook Home Companions",
@@ -22,7 +52,71 @@
     "minimum_visit_minutes": 120,
     "hourly_rate_cents": 3400,
     "dispute_days": 7,
-    "check_in_early_minutes": 120
+    "check_in_early_minutes": 120,
+    "services": [
+      {
+        "name": "Personal Care",
+        "description": "Help with bathing, dressing, grooming and moving safely around the home.",
+        "tasks": [
+          {
+            "name": "Assist with shower or sponge bath",
+            "mandatory": true
+          },
+          {
+            "name": "Help with dressing",
+            "mandatory": true
+          },
+          {
+            "name": "Prepare a light meal",
+            "mandatory": false
+          }
+        ]
+      },
+      {
+        "name": "Companionship",
+        "description": "Company, conversation, short walks and help with errands.",
+        "tasks": [
+          {
+            "name": "Walk or outing",
+            "mandatory": false
+          },
+          {
+            "name": "Conversation and activities",
+            "mandatory": true
+          }
+        ]
+      },
+      {
+        "name": "Homemaking",
+        "description": "Light housekeeping, laundry and meal preparation.",
+        "tasks": [
+          {
+            "name": "Laundry",
+            "mandatory": false
+          },
+          {
+            "name": "Tidy kitchen and living room",
+            "mandatory": true
+          },
+          {
+            "name": "Prepare lunch",
+            "mandatory": true
+          }
+        ]
+      }
+    ],
+    "staff": [
+      {
+        "id": "st-1",
+        "name": "Dana Whitcombe",
+        "title": "Care Coordinator"
+      },
+      {
+        "id": "st-2",
+        "name": "Oluwaseun Brandvold",
+        "title": "Scheduling Manager"
+      }
+    ]
   },
   "authorization": {
     "payer": "Cedar Hollow County Aging Services Program",
@@ -50,6 +144,7 @@
         "personal care",
         "meal preparation"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -66,6 +161,7 @@
         "mobility support",
         "personal care"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "preferred",
       "note": "Mom is comfortable with him and he speaks Spanish.",
       "marked_at": "2027-04-11T20:00:00-05:00"
@@ -82,6 +178,7 @@
         "medication reminders",
         "meal preparation"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -98,6 +195,7 @@
         "memory care",
         "companionship"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -114,6 +212,7 @@
         "mobility support",
         "transfers"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "do_not_send",
       "note": "Mom asked never to see him again.",
       "marked_at": "2027-05-02T09:15:00-05:00"
@@ -130,6 +229,7 @@
         "companionship",
         "light housekeeping"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -145,6 +245,7 @@
         "personal care",
         "overnight support"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -161,6 +262,7 @@
         "meal preparation",
         "errands"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
@@ -177,9 +279,40 @@
         "mobility support",
         "companionship"
       ],
+      "about": "Has worked with older adults at home for several years and enjoys getting to know each client's routine.",
       "mark": "none",
       "note": "",
       "marked_at": null
+    }
+  ],
+  "series": [
+    {
+      "id": "sr-1",
+      "every_weeks": 1,
+      "weekday": 1,
+      "until": "2027-06-28",
+      "occurrences": 4
+    },
+    {
+      "id": "sr-2",
+      "every_weeks": 1,
+      "weekday": 2,
+      "until": "2027-06-29",
+      "occurrences": 4
+    },
+    {
+      "id": "sr-3",
+      "every_weeks": 1,
+      "weekday": 4,
+      "until": "2027-07-01",
+      "occurrences": 4
+    },
+    {
+      "id": "sr-4",
+      "every_weeks": 1,
+      "weekday": 6,
+      "until": "2027-07-03",
+      "occurrences": 4
     }
   ],
   "visits": [
@@ -189,6 +322,18 @@
       "end": "2027-06-07T12:00:00-05:00",
       "caregiver_id": "cg-2",
       "status": "completed",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -213,7 +358,8 @@
           "caregiver_id": "cg-2",
           "note": "tr-1"
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-2",
@@ -221,6 +367,18 @@
       "end": "2027-06-08T16:00:00-05:00",
       "caregiver_id": "cg-8",
       "status": "completed",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -245,7 +403,8 @@
           "caregiver_id": "cg-8",
           "note": "tr-2"
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-3",
@@ -253,6 +412,18 @@
       "end": "2027-06-10T12:00:00-05:00",
       "caregiver_id": "cg-9",
       "status": "completed",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -291,7 +462,8 @@
           "caregiver_id": "cg-9",
           "note": "tr-3"
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-4",
@@ -299,6 +471,18 @@
       "end": "2027-06-12T14:00:00-05:00",
       "caregiver_id": null,
       "status": "awaiting_substitute",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -322,7 +506,8 @@
           "end": "2027-06-12T14:00:00-05:00",
           "caregiver_id": null
         }
-      ]
+      ],
+      "series_id": "sr-4"
     },
     {
       "id": "v-5",
@@ -330,6 +515,18 @@
       "end": "2027-06-14T12:00:00-05:00",
       "caregiver_id": "cg-2",
       "status": "completed",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -354,7 +551,8 @@
           "caregiver_id": "cg-2",
           "note": "tr-4"
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-6",
@@ -362,6 +560,18 @@
       "end": "2027-06-15T16:00:00-05:00",
       "caregiver_id": null,
       "status": "awaiting_substitute",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -385,7 +595,8 @@
           "end": "2027-06-15T16:00:00-05:00",
           "caregiver_id": null
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-7",
@@ -393,6 +604,18 @@
       "end": "2027-06-17T12:00:00-05:00",
       "caregiver_id": null,
       "status": "awaiting_substitute",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -416,7 +639,8 @@
           "end": "2027-06-17T12:00:00-05:00",
           "caregiver_id": null
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-8",
@@ -424,6 +648,18 @@
       "end": "2027-06-19T14:00:00-05:00",
       "caregiver_id": null,
       "status": "awaiting_substitute",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -447,7 +683,8 @@
           "end": "2027-06-19T14:00:00-05:00",
           "caregiver_id": null
         }
-      ]
+      ],
+      "series_id": "sr-4"
     },
     {
       "id": "v-9",
@@ -455,6 +692,18 @@
       "end": "2027-06-21T12:00:00-05:00",
       "caregiver_id": "cg-2",
       "status": "scheduled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -471,7 +720,8 @@
           "caregiver_id": "cg-2",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-10",
@@ -479,6 +729,18 @@
       "end": "2027-06-22T16:00:00-05:00",
       "caregiver_id": "cg-8",
       "status": "scheduled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -509,7 +771,8 @@
           "end": "2027-06-22T16:00:00-05:00",
           "caregiver_id": "cg-8"
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-11",
@@ -517,6 +780,18 @@
       "end": "2027-06-24T12:00:00-05:00",
       "caregiver_id": "cg-2",
       "status": "scheduled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -533,7 +808,8 @@
           "caregiver_id": "cg-2",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-12",
@@ -541,6 +817,18 @@
       "end": "2027-06-26T14:00:00-05:00",
       "caregiver_id": "cg-8",
       "status": "cancelled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": "family",
       "cancel_reason": "Family visiting that weekend.",
       "late": false,
@@ -564,7 +852,8 @@
           "end": "2027-06-26T14:00:00-05:00",
           "caregiver_id": "cg-8"
         }
-      ]
+      ],
+      "series_id": "sr-4"
     },
     {
       "id": "v-13",
@@ -572,6 +861,18 @@
       "end": "2027-06-28T12:00:00-05:00",
       "caregiver_id": "cg-2",
       "status": "scheduled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -588,7 +889,8 @@
           "caregiver_id": "cg-2",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-1"
     },
     {
       "id": "v-14",
@@ -596,6 +898,18 @@
       "end": "2027-06-29T16:00:00-05:00",
       "caregiver_id": "cg-8",
       "status": "scheduled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -612,7 +926,8 @@
           "caregiver_id": "cg-8",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-2"
     },
     {
       "id": "v-15",
@@ -620,6 +935,18 @@
       "end": "2027-07-01T12:00:00-05:00",
       "caregiver_id": "cg-2",
       "status": "scheduled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": null,
       "cancel_reason": null,
       "late": false,
@@ -636,7 +963,8 @@
           "caregiver_id": "cg-2",
           "note": "Published by the agency."
         }
-      ]
+      ],
+      "series_id": "sr-3"
     },
     {
       "id": "v-16",
@@ -644,6 +972,18 @@
       "end": "2027-07-03T14:00:00-05:00",
       "caregiver_id": "cg-8",
       "status": "cancelled",
+      "service": "Companionship",
+      "description": "Company, conversation, short walks and help with errands.",
+      "tasks": [
+        {
+          "name": "Walk or outing",
+          "mandatory": false
+        },
+        {
+          "name": "Conversation and activities",
+          "mandatory": true
+        }
+      ],
       "cancelled_by": "agency",
       "cancel_reason": "Office closed for the holiday weekend.",
       "late": false,
@@ -668,7 +1008,8 @@
           "caregiver_id": "cg-8",
           "note": "Office closed for the holiday weekend."
         }
-      ]
+      ],
+      "series_id": "sr-4"
     }
   ],
   "changes": [
@@ -686,6 +1027,11 @@
       "status": "superseded",
       "reason": null,
       "note": "Morning would suit Mom better.",
+      "service": null,
+      "description": null,
+      "tasks": [],
+      "caregiver_id": null,
+      "requested_by": "fm-1",
       "result_visit_id": null,
       "decided_at": null,
       "created_at": "2027-06-10T08:30:00-05:00",
@@ -716,6 +1062,11 @@
       "status": "withdrawn",
       "reason": null,
       "note": "",
+      "service": null,
+      "description": null,
+      "tasks": [],
+      "caregiver_id": null,
+      "requested_by": "fm-1",
       "result_visit_id": null,
       "decided_at": null,
       "created_at": "2027-06-11T10:00:00-05:00",
@@ -732,6 +1083,7 @@
       ]
     }
   ],
+  "plan_changes": [],
   "offers": [
     {
       "id": "of-1",
@@ -867,6 +1219,17 @@
       "dispute_until": "2027-06-15T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Walk or outing",
+          "done": true
+        },
+        {
+          "name": "Conversation and activities",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-07T12:15:00-05:00",
       "updated_at": "2027-06-07T12:15:00-05:00",
       "history": [
@@ -887,6 +1250,17 @@
       "dispute_until": "2027-06-16T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Walk or outing",
+          "done": true
+        },
+        {
+          "name": "Conversation and activities",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-08T16:15:00-05:00",
       "updated_at": "2027-06-08T16:15:00-05:00",
       "history": [
@@ -907,6 +1281,17 @@
       "dispute_until": "2027-06-18T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Walk or outing",
+          "done": true
+        },
+        {
+          "name": "Conversation and activities",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-10T12:05:00-05:00",
       "updated_at": "2027-06-10T12:05:00-05:00",
       "history": [
@@ -927,6 +1312,17 @@
       "dispute_until": "2027-06-22T00:00:00-05:00",
       "dispute_id": null,
       "status": "recorded",
+      "tasks_done": [
+        {
+          "name": "Walk or outing",
+          "done": true
+        },
+        {
+          "name": "Conversation and activities",
+          "done": true
+        }
+      ],
+      "note_id": null,
       "created_at": "2027-06-14T12:15:00-05:00",
       "updated_at": "2027-06-14T12:15:00-05:00",
       "history": [
@@ -937,70 +1333,74 @@
       ]
     }
   ],
+  "notes": [],
+  "documents": [],
+  "messages": [],
+  "message_reads": [],
   "disputes": [],
   "notices": [
     {
-      "id": "porchlight-6b34b331b2662ff03e7e396c2014ef96",
+      "id": "porchlight-mwfmmywhwxkcnmbvqchtvnvqwxxkskcx",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-1",
       "sequence": 1,
       "at": "2027-06-08T15:00:00-05:00",
       "title": "Substitute offered for Thursday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 10. A substitute is offered; see the offer in the portal. Please accept or decline by 12:00 on Jun 9."
+      "text": "The scheduled caregiver cannot come on Jun 10. A substitute is offered. The offer is open until 12:00 on Jun 9."
     },
     {
-      "id": "porchlight-f1c252c5be3c068faed5415b4b27c23b",
+      "id": "porchlight-wfbfvqkyztmqbqyhbhhfmqffvxtznfqt",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-2",
       "sequence": 1,
       "at": "2027-06-11T09:00:00-05:00",
       "title": "Substitute offered for Saturday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 12. A substitute is offered; see the offer in the portal. Please accept or decline by 17:00 on Jun 11."
+      "text": "The scheduled caregiver cannot come on Jun 12. A substitute is offered. The offer is open until 17:00 on Jun 11."
     },
     {
-      "id": "porchlight-48883653e041fec671c043655b1b2029",
+      "id": "porchlight-qqvyczncftrzcfmccyqtwcyfxmscckrr",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-3",
       "sequence": 1,
       "at": "2027-06-14T08:00:00-05:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 15. A substitute is offered; see the offer in the portal. Please accept or decline by 20:00 on Jun 14."
+      "text": "The scheduled caregiver cannot come on Jun 15. A substitute is offered. The offer is open until 20:00 on Jun 14."
     },
     {
-      "id": "porchlight-6ab674c209b63bb2dfd3b6e493912f05",
+      "id": "porchlight-xbhczwbqnkcsfwzvhnxqtnffcvzrmfmh",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-4",
       "sequence": 1,
       "at": "2027-06-14T09:00:00-05:00",
       "title": "Substitute offered for Thursday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 17. A substitute is offered; see the offer in the portal. Please accept or decline by 12:00 on Jun 16."
+      "text": "The scheduled caregiver cannot come on Jun 17. A substitute is offered. The offer is open until 12:00 on Jun 16."
     },
     {
-      "id": "porchlight-ce17c32212d9c1b332b20920a8117544",
+      "id": "porchlight-wmnknqbxtcyhsznfnshwnwkfyyqtvfmy",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-5",
       "sequence": 1,
       "at": "2027-06-14T10:00:00-05:00",
       "title": "Substitute offered for Saturday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 19. A substitute is offered; see the offer in the portal. Please accept or decline by 18:00 on Jun 17."
+      "text": "The scheduled caregiver cannot come on Jun 19. A substitute is offered. The offer is open until 18:00 on Jun 17."
     },
     {
-      "id": "porchlight-29e410bd09afa16da6055d2ec3fd43c7",
+      "id": "porchlight-znfwhsqsqcbwmqbnwqczhsvbzsxwstmb",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-6",
       "sequence": 1,
       "at": "2027-06-14T11:00:00-05:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 22. A substitute is offered; see the offer in the portal. Please accept or decline by 12:00 on Jun 18."
+      "text": "The scheduled caregiver cannot come on Jun 22. A substitute is offered. The offer is open until 12:00 on Jun 18."
     },
     {
-      "id": "porchlight-0ccb098343c7920905451b56d33aafb3",
+      "id": "porchlight-bwwvbsrhkhwqsfbsbmkmcvmnxhhttzvh",
       "type": "visit_changed",
       "object_type": "visit",
       "object_id": "v-16",
@@ -1010,7 +1410,7 @@
       "text": "The agency cancelled the visit on Sat, Jul 3, 09:00-14:00. Reason: Office closed for the holiday weekend.. You are not charged for it."
     },
     {
-      "id": "porchlight-64032a59ee3704889c0d64b7129f1c22",
+      "id": "porchlight-nkbhftmsyyhqbkrrswbxnkvqcfszcwff",
       "type": "visit_changed",
       "object_type": "visit",
       "object_id": "v-10",
@@ -1023,8 +1423,12 @@
   "counters": {
     "visit": 16,
     "change": 2,
+    "plan_change": 0,
     "offer": 0,
     "record": 4,
+    "note": 0,
+    "document": 0,
+    "message": 0,
     "dispute": 0,
     "authorization": 1
   }

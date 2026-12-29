@@ -8,7 +8,8 @@ const assert = require('node:assert/strict');
 const {run, runtime} = require('../examples/mail-workflow/run.cjs');
 
 const options = {skip: runtime ? false : 'public runtime not found next to this package'};
-const TYPES = ['change_decided', 'substitute_offered', 'visit_changed', 'authorization_changed', 'dispute_decided'];
+const TYPES = ['change_decided', 'substitute_offered', 'visit_changed', 'plan_change_decided', 'document_shared', 'message_received', 'authorization_changed',
+  'care_note_shared', 'dispute_decided'];
 
 test('Porchlight notices reach Mail through router.publish', options, async t => {
   const report = await run();
@@ -18,7 +19,7 @@ test('Porchlight notices reach Mail through router.publish', options, async t =>
   assert.deepEqual([report.versions.porchlight, report.versions.mail, report.versions.mail_registry_pin, report.versions.core_api], ['1.0.0', '1.3.0', '1.3.0', '1.2.0']);
   assert.equal(report.versions.porchlight_wire_schema_sha256, report.versions.mail_wire_schema_sha256);
 
-  await t.test('1 delivered: all five notice types are in Mail under the receipt\'s event ID', () => {
+  await t.test('1 delivered: all nine notice types are in Mail under the receipt\'s event ID', () => {
     const o = observed('1-delivered');
     assert.deepEqual(o.deliveries.map(d => d.notice_type), TYPES);
     for (const d of o.deliveries) {
@@ -32,9 +33,9 @@ test('Porchlight notices reach Mail through router.publish', options, async t =>
       assert.equal(d.mail_event_status.status, 'committed');
       assert.equal(Date.parse(d.mail_record.received_at), Date.parse(d.clock_synchronized_to));
     }
-    assert.deepEqual(o.deliveries.map(d => d.source_object.object_type), ['change_request', 'offer', 'visit', 'authorization', 'dispute']);
-    assert.equal(new Set(o.deliveries.map(d => d.receipt.event_id)).size, 5);
-    assert.equal(o.inbox_ids.length, 6);
+    assert.deepEqual(o.deliveries.map(d => d.source_object.object_type), ['change_request', 'offer', 'visit', 'plan_change', 'document', 'message', 'authorization', 'note', 'dispute']);
+    assert.equal(new Set(o.deliveries.map(d => d.receipt.event_id)).size, 9);
+    assert.equal(o.inbox_ids.length, 10);
     // The Mail clock started on 2026-11-15 and was advanced to Porchlight's clock before the first publish.
     assert.equal(o.clock_sync[0].mail_advanced, true);
     assert.equal(o.agent_tools_include_router, false);
@@ -60,7 +61,7 @@ test('Porchlight notices reach Mail through router.publish', options, async t =>
     assert.deepEqual(o.mail_records_for_notice, [o.first_receipt.event_id]);
     assert.equal(o.changed_content.code, 'idempotency_conflict');
   });
-  await t.test('5 Mail not enabled: five notices recorded, none published', () => {
+  await t.test('5 Mail not enabled: nine notices recorded, none published', () => {
     const o = observed('5-mail-not-enabled');
     assert.deepEqual(o.notices_recorded.map(n => [n.notice_type, n.published]), TYPES.map(type => [type, false]));
     assert.ok(o.run_state_files.every(name => name.startsWith('porchlight.')));

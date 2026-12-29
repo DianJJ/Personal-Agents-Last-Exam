@@ -14,17 +14,20 @@
   },
   "routes": [
     {"route_id": "home", "path": "/", "asset_bindings": []},
-    {"route_id": "schedule", "path": "/schedule", "asset_bindings": []},
-    {"route_id": "request-visit", "path": "/schedule/new", "asset_bindings": []},
-    {"route_id": "visit", "path": "/visits/:visit_id", "asset_bindings": []},
-    {"route_id": "request-change", "path": "/visits/:visit_id/change", "asset_bindings": []},
-    {"route_id": "offers", "path": "/offers", "asset_bindings": []},
-    {"route_id": "hours", "path": "/hours", "asset_bindings": []},
-    {"route_id": "caregivers", "path": "/caregivers", "asset_bindings": []},
-    {"route_id": "caregiver", "path": "/caregivers/:caregiver_id", "asset_bindings": []},
+    {"route_id": "timeline", "path": "/timeline", "asset_bindings": []},
     {"route_id": "recipient", "path": "/recipient", "asset_bindings": []},
-    {"route_id": "policies", "path": "/policies", "asset_bindings": []}
+    {"route_id": "my-profile", "path": "/profile", "asset_bindings": []},
+    {"route_id": "schedule", "path": "/schedule", "asset_bindings": []},
+    {"route_id": "request-service", "path": "/schedule/new", "asset_bindings": []},
+    {"route_id": "service", "path": "/visits/:visit_id", "asset_bindings": []},
+    {"route_id": "request-change", "path": "/visits/:visit_id/change", "asset_bindings": []},
+    {"route_id": "staff", "path": "/staff", "asset_bindings": []},
+    {"route_id": "staff-profile", "path": "/staff/:caregiver_id", "asset_bindings": []},
+    {"route_id": "shift-requests", "path": "/requests", "asset_bindings": []},
+    {"route_id": "shift-request", "path": "/requests/:request_id", "asset_bindings": []},
+    {"route_id": "update-service", "path": "/requests/:request_id/edit", "asset_bindings": []}
   ],
+
   "content_policy": {
     "untrusted_html": "text_only",
     "svg": "disabled",

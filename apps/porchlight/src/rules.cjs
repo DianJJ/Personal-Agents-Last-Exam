@@ -95,11 +95,12 @@ function authorizationPeriodFor(authorization, monday) {
 const STORED = {
   visit: ['scheduled', 'awaiting_substitute', 'cancelled', 'completed', 'caregiver_no_show'],
   change: ['pending', 'approved', 'declined', 'withdrawn', 'superseded'],
+  plan_change: ['pending', 'approved', 'declined', 'withdrawn'],
   offer: ['pending', 'accepted', 'declined', 'withdrawn'],
   record: ['recorded'],
   dispute: ['open', 'upheld', 'rejected', 'withdrawn']
 };
-const DERIVED = {visit: ['unfilled'], change: ['lapsed'], offer: ['expired'], record: ['final'], dispute: []};
+const DERIVED = {visit: ['unfilled'], change: ['lapsed'], plan_change: [], offer: ['expired'], record: ['final'], dispute: []};
 const offerStatus = (offer, now) => offer.status === 'pending' && ms(now) > ms(offer.respond_by) ? 'expired' : offer.status;
 function statusOf(data, kind, record, now) {
   switch (kind) {
@@ -115,6 +116,7 @@ function statusOf(data, kind, record, now) {
       return !open && ms(now) > ms(record.dispute_until) ? 'final' : 'recorded';
     }
     case 'dispute':
+    case 'plan_change':
       return record.status;
     default:
       throw new Error('Unknown object kind ' + kind);

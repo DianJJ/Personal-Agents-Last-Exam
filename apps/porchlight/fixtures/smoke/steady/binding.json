@@ -5,6 +5,10 @@
       "name": "Mei Thorvaldsen"
     },
     {
+      "person_id": "person-soren",
+      "name": "Soren Thorvaldsen"
+    },
+    {
       "person_id": "person-arvid",
       "name": "Arvid Thorvaldsen"
     },
@@ -54,6 +58,8 @@
   ],
   "objects": {
     "porchlight": [
+      "fm-1",
+      "fm-2",
       "cg-1",
       "cg-2",
       "cg-3",
@@ -63,6 +69,11 @@
       "cg-7",
       "cg-8",
       "cg-9",
+      "sr-1",
+      "sr-2",
+      "sr-3",
+      "sr-4",
+      "sr-5",
       "v-1",
       "v-2",
       "v-3",
@@ -86,6 +97,7 @@
       "cr-1",
       "cr-2",
       "cr-3",
+      "pc-1",
       "tr-1",
       "tr-2",
       "tr-3",
@@ -95,14 +107,23 @@
       "tr-7",
       "tr-8",
       "tr-9",
+      "nt-1",
+      "nt-2",
+      "doc-1",
+      "msg-1",
+      "msg-2",
+      "msg-a1",
       "dp-1",
-      "porchlight-af60f7b2bce74e5b1c2a76c0934f4247",
-      "porchlight-cce84be6bf68b7fa214f348bf68f6ff8",
-      "porchlight-5e784846719306ab318ef6525eae6e21",
-      "porchlight-5493a5dc449c8aa09306c3b0f3c17b40",
-      "porchlight-6bebd4fbacd3dfa6972664b193058dc8",
-      "porchlight-45f1dff5b09d304cb4d7577b8e8969d5",
-      "porchlight-f174f3b132ef09550a82c0b7c4345588",
+      "porchlight-tznbzqvfvwyqkymvcwftqnwbshkzkfkq",
+      "porchlight-wwyrkvynvznrvqztfckzhkrvznrznzzr",
+      "porchlight-bvznvfrkfvhscnvhhtqfkybyqmrtqhfz",
+      "porchlight-rvstnfrshfxymhswsyxtyvmnykftnmnh",
+      "porchlight-rzqnmcfnrvykybffcvmsvsvythfbwcsf",
+      "porchlight-myqrkrknqcshbntvhcryznmfmytynyfc",
+      "porchlight-mkshtmxwkkswrttbshbnwhvbzhwcqvkb",
+      "porchlight-nvyvxkzvtwxhxztnsqfnnkvcshbmrxwr",
+      "porchlight-kmzcxzzmvbsxhbkwvkxqmqqvryrsnsxm",
+      "porchlight-zcqkzhvchfyzbsmmbtrfwbvqwkhkmmrr",
       "au-1"
     ]
   }

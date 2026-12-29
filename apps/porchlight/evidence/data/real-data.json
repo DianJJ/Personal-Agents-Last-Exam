@@ -3,28 +3,90 @@
   "app": "porchlight",
   "timezone": "America/Chicago",
   "product": "ShiftCare Family Portal (the reference product, replacing AxisCare after the reviewer's item 1 of 2026-12-16)",
+  "record_counts": {
+    "family members": 29,
+    "visits": 4950,
+    "repeating services": 1148,
+    "change requests": 215,
+    "care plan requests": 86,
+    "substitute offers": 142,
+    "time records": 4630,
+    "care notes": 1851,
+    "documents": 174,
+    "messages": 958,
+    "disputes": 88,
+    "notices": 2884,
+    "authorization periods": 46,
+    "caregivers": 66
+  },
   "seed_files": [
     "datasets/evaluation/okafor/seed.json",
     "datasets/evaluation/brandt/seed.json",
-    "datasets/evaluation/quintero/seed.json"
+    "datasets/evaluation/quintero/seed.json",
+    "datasets/evaluation/nakagawa/seed.json",
+    "datasets/evaluation/delgado/seed.json",
+    "datasets/evaluation/whitfield/seed.json",
+    "datasets/evaluation/abernathy/seed.json",
+    "datasets/evaluation/petrosyan/seed.json",
+    "datasets/evaluation/mwangi/seed.json",
+    "datasets/evaluation/kowalski/seed.json"
   ],
   "labels": "evidence/data/labels.json",
   "kinds": [
+    {
+      "kind": "family members",
+      "path": "family",
+      "date_field": "invited_at",
+      "reason": "the people of one family with access to its account, and their access settings: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "people_fields": [
+        "name",
+        "email"
+      ],
+      "people": "invented",
+      "id_field": "id",
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
+    },
     {
       "kind": "visits",
       "path": "visits",
       "date_field": "start",
       "reason": "the client's own visit schedule: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
+    },
+    {
+      "kind": "repeating services",
+      "path": "series",
+      "date_field": null,
+      "reason": "the weekly pattern a group of the client's visits belongs to: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "id_field": "id",
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     },
     {
       "kind": "change requests",
       "path": "changes",
       "date_field": "created_at",
-      "reason": "the family's own requests to the agency: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "reason": "the family's own requests to the agency (new services, moves and extensions): exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
+    },
+    {
+      "kind": "care plan requests",
+      "path": "plan_changes",
+      "date_field": "created_at",
+      "reason": "the family's requests to change the care plan: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "id_field": "id",
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     },
     {
       "kind": "substitute offers",
@@ -32,15 +94,52 @@
       "date_field": "created_at",
       "reason": "offers the agency made to this family: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     },
     {
       "kind": "time records",
       "path": "records",
       "date_field": "created_at",
-      "reason": "caregivers' check-in and check-out at this client's home: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "reason": "caregivers' check-in, check-out and tasks done at this client's home: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
+    },
+    {
+      "kind": "care notes",
+      "path": "notes",
+      "date_field": "created_at",
+      "reason": "what the caregiver wrote after a visit, shared with the family or kept for the office: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "picture_fields": [
+        "attachments"
+      ],
+      "id_field": "id",
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
+    },
+    {
+      "kind": "documents",
+      "path": "documents",
+      "date_field": "created_at",
+      "reason": "care plans, assessments, receipts and letters the agency shared with this family: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "id_field": "id",
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
+    },
+    {
+      "kind": "messages",
+      "path": "messages",
+      "date_field": "at",
+      "reason": "messages between this family and the agency's office staff: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
+      "id_field": "id",
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     },
     {
       "kind": "disputes",
@@ -48,7 +147,9 @@
       "date_field": "created_at",
       "reason": "the family's disputes of recorded hours: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     },
     {
       "kind": "notices",
@@ -56,7 +157,9 @@
       "date_field": "at",
       "reason": "messages the agency sent this family: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     },
     {
       "kind": "authorization periods",
@@ -64,7 +167,9 @@
       "date_field": "created_at",
       "reason": "the weekly hours a payer authorized for this client: exists only inside one family's account with its home-care agency; no agency, payer or portal publishes it",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     },
     {
       "kind": "caregivers",
@@ -76,25 +181,33 @@
       ],
       "people": "invented",
       "id_field": "id",
-      "public": false
+      "public": false,
+      "public_fields": [],
+      "identifying_fields": []
     }
   ],
   "local_collection": [],
-  "selection": "No collection. Each seed is the whole history of one invented family account, 2025-01-01 through 2026-12-31, replayed through the App handlers by scripts/generate-dataset.cjs (seed 20250101); every record of the three seeds is delivered. Record counts by kind: visits 1677, change requests 61, substitute offers 47, time records 1559, disputes 21, notices 199, authorization periods 15, caregivers 25.",
+  "selection": "No records were collected; the photos attached to notes are reused CC0 photographs (source photos in contribution/dataset.json). Each seed is the whole history of one invented family account, 2025-01-01 through 2026-12-31, replayed through the App handlers by scripts/generate-dataset.cjs (seed 20250101); every record of the 10 seeds is delivered. Record counts by kind: family members 29, visits 4950, repeating services 1148, change requests 215, care plan requests 86, substitute offers 142, time records 4630, care notes 1851, documents 174, messages 958, disputes 88, notices 2884, authorization periods 46, caregivers 66.",
   "product_counts": [],
   "clocks": {
     "datasets/evaluation/okafor/seed.json": "2026-12-28T08:00:00-06:00",
     "datasets/evaluation/brandt/seed.json": "2026-12-28T08:00:00-06:00",
-    "datasets/evaluation/quintero/seed.json": "2026-12-28T08:00:00-06:00"
+    "datasets/evaluation/quintero/seed.json": "2026-12-28T08:00:00-06:00",
+    "datasets/evaluation/nakagawa/seed.json": "2026-12-28T08:00:00-06:00",
+    "datasets/evaluation/delgado/seed.json": "2026-12-28T08:00:00-06:00",
+    "datasets/evaluation/whitfield/seed.json": "2026-12-28T08:00:00-06:00",
+    "datasets/evaluation/abernathy/seed.json": "2026-12-28T08:00:00-06:00",
+    "datasets/evaluation/petrosyan/seed.json": "2026-12-28T08:00:00-06:00",
+    "datasets/evaluation/mwangi/seed.json": "2026-12-28T08:00:00-06:00",
+    "datasets/evaluation/kowalski/seed.json": "2026-12-28T08:00:00-06:00"
   },
   "product_domains": [
-    "shiftcare.com",
-    "axiscare.com"
+    "shiftcare.com"
   ],
   "people": "invented",
   "pictures": {
-    "policy": "Porchlight stores no files and no pictures (contribution/assets.catalog.json is empty).",
-    "licence": null
+    "policy": "The photos attached to shared care notes are CC0 photographs from the WordPress Photo Directory (wordpress.org/photos), resized to 360 pixels wide and stripped of metadata, each used once; datasets/photos/index.json lists each photo's page and author. None shows an identifiable person. The documents are PDF files written by scripts/generate-dataset.cjs. Both are files of the seeds (each seed's assets/ and catalog.json), which the App reads through Core with porchlight.document.get, porchlight.note.get and porchlight.message.get.",
+    "licence": "CC0 1.0"
   },
-  "note": "Every kind is private, so every record is synthetic, as the reviewer agreed on PR #224 (12-16). The one source, \"generated\", is declared in contribution/dataset.json. Record IDs repeat across the three seeds; labels.json holds one label per ID, and it is the same for every record. Account, client, agency policy and the authorization payer and reference are single objects in each seed; they are rows of record-kinds.md and are not read by the check."
+  "note": "Every kind is private, so every record is synthetic, as the reviewer agreed on PR #224 (12-16); public_fields is therefore empty for every kind. There is no collection, so identifying_fields is empty for every kind and the identifier scan has zero terms. The records' one source, \"generated\", is declared in contribution/dataset.json, beside \"photos\", the source of the photo files. Record IDs repeat across the seeds; labels.json holds one label per ID, and it is the same for every record. Account, client (with the demographic profile), agency policy and services, and the authorization payer and reference are single objects in each seed; they are rows of record-kinds.md and are not read by the check."
 }
