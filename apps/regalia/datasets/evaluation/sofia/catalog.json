@@ -661,6 +661,100 @@
       },
       "media": {},
       "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "supplemental-doc-2",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-sofia",
+          "object_type": "document",
+          "object_id": "doc-2"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/ferry_licenses_index.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 134,
+        "sha256": "7142a3e8840033be8b853b1a9cb582ec16e6029c2a7bf063a70c8d14b804aff3"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-sofia",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "feedback-v12",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-sofia",
+          "object_type": "document",
+          "object_id": "doc-3"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/Format_review_Sofia_Marquez_Lind_v12.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 949,
+        "sha256": "c22e956981be255d2a99b71df5663ee52f8b86489b231317786fd17b47817239"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-sofia",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
     }
   ],
   "extensions": []

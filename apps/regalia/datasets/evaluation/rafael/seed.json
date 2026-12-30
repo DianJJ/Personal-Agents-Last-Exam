@@ -317,6 +317,60 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "doc-2",
+      "title": "specimen_list.txt",
+      "kind": "supplemental",
+      "created_at": "2026-04-08T08:12:00-05:00",
+      "updated_at": "2026-04-08T08:12:00-05:00",
+      "history": [
+        {
+          "at": "2026-04-08T08:12:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-2.v1",
+          "number": 1,
+          "asset_id": "supplemental-doc-2",
+          "filename": "specimen_list.txt",
+          "mime_type": "text/plain",
+          "bytes": 183,
+          "sha256": "45f620e1e64e2b651f69e7f037b2b61547d550560b621f11a02858170479630b",
+          "at": "2026-04-08T08:12:00-05:00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "doc-3",
+      "title": "Format_review_Rafael_Quintana_v11.pdf",
+      "kind": "feedback",
+      "created_at": "2026-10-26T09:57:00-05:00",
+      "updated_at": "2026-10-26T09:57:00-05:00",
+      "history": [
+        {
+          "at": "2026-10-26T09:57:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-3.v1",
+          "number": 1,
+          "asset_id": "feedback-v11",
+          "filename": "Format_review_Rafael_Quintana_v11.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 935,
+          "sha256": "7567ce5cca86488277796af976de0502bdedc7b3bdb5088809b5446c8af851cc",
+          "at": "2026-10-26T09:57:00-05:00",
+          "available": true
+        }
+      ]
     }
   ],
   "proposals": [
@@ -695,6 +749,105 @@
     }
   ],
   "deposits": [],
+  "application": {
+    "id": "app-1",
+    "created_at": "2026-04-06T22:10:00-05:00",
+    "updated_at": "2026-12-15T09:29:00-06:00",
+    "submitted_at": "2026-04-08T13:00:00-05:00",
+    "history": [
+      {
+        "at": "2026-04-06T22:10:00-05:00",
+        "action": "created"
+      },
+      {
+        "at": "2026-04-08T13:00:00-05:00",
+        "action": "submitted",
+        "note": "Version 4"
+      },
+      {
+        "at": "2026-07-01T09:49:00-05:00",
+        "action": "submitted",
+        "note": "Version 7"
+      },
+      {
+        "at": "2026-09-23T15:10:00-05:00",
+        "action": "submitted",
+        "note": "Version 10"
+      },
+      {
+        "at": "2026-10-21T13:24:00-05:00",
+        "action": "submitted",
+        "note": "Version 11"
+      },
+      {
+        "at": "2026-12-15T09:29:00-06:00",
+        "action": "submitted",
+        "note": "Version 13"
+      }
+    ],
+    "personal": {
+      "first_name": "Rafael",
+      "middle_name": "",
+      "last_name": "Quintana",
+      "orcid": "",
+      "school": "",
+      "college": "College of Engineering",
+      "program": "PhD in Mechanical Engineering",
+      "department": "Mechanical Engineering",
+      "degree": "Doctor of Philosophy",
+      "major": "Mechanical Engineering",
+      "permanent_phone": "312-555-0176",
+      "permanent_address": "9 Foundry Row, Harrow Mills, IL 60998",
+      "permanent_email": "rafael.quintana@mail.example",
+      "current_phone": "",
+      "current_address": ""
+    },
+    "licenses": {
+      "repository": "2026-04-06T22:31:00-05:00",
+      "database": "2026-04-06T22:31:00-05:00"
+    },
+    "information": {
+      "title": "Fatigue Life of Additively Manufactured Lattice Structures",
+      "semester": "Spring 2027",
+      "type": "Dissertation",
+      "abstract": "Metal lattices printed layer by layer are light and stiff, but they crack early under repeated load. This dissertation tests 210 titanium lattice specimens and links their fatigue life to the roughness of the lowest strut faces. A chemical polish of 40 seconds triples the life without a measurable loss of stiffness.",
+      "keywords": [
+        "additive manufacturing",
+        "fatigue",
+        "lattice structures",
+        "titanium"
+      ],
+      "subjects": [
+        "Engineering, Mechanical",
+        "Engineering, Materials Science"
+      ],
+      "language": "English",
+      "previously_published": "",
+      "embargo_months": 6
+    },
+    "attachments": [
+      {
+        "document_id": "doc-2",
+        "type": "supplemental",
+        "at": "2026-04-08T08:12:00-05:00",
+        "removed_at": null,
+        "submission_id": null
+      },
+      {
+        "document_id": "doc-3",
+        "type": "feedback",
+        "at": "2026-10-26T09:57:00-05:00",
+        "removed_at": null,
+        "submission_id": "sub-4"
+      }
+    ],
+    "messages": [
+      {
+        "at": "2026-10-21T08:26:00-05:00",
+        "text": "The table of contents stops at the third level now."
+      }
+    ]
+  },
   "notices": [
     {
       "id": "regalia-aa6107e065de10d51535b2d65c161b1a",
@@ -768,7 +921,7 @@
     }
   ],
   "counters": {
-    "document": 1,
+    "document": 3,
     "proposal": 3,
     "defense": 1,
     "submission": 5,

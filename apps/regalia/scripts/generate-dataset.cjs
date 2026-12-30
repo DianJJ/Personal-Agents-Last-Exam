@@ -14,6 +14,7 @@ const rules = require('../src/rules.cjs');
 const plugin = require('../plugin.cjs');
 const {pdf} = require('./pdf.cjs');
 const lib = require('./dataset-lib.cjs');
+const APPLICATIONS = require('./applications.cjs');
 
 const ZONE = 'America/Chicago';
 const CLOCK = '2027-01-04T09:00:00-06:00';
@@ -178,15 +179,28 @@ function plan(spec) {
   // Format reviews: each listed version is submitted a few days after it was added and reviewed three to nine business
   // days later (the committee copy three to six, so that it is decided before the defense);
   // 'copy' is the committee-copy version (approved), 'pending' is still in review at the end.
-  const formats = [];
+  // The application is started and filled in on the business days before its first submission. A round goes through the
+  // application when the version is the latest manuscript then, and through the format tool otherwise.
+  const formats = [], form = APPLICATIONS[spec.slug], words = spec.name.split(' ');
+  const send = (when, n, label) => call(when, versions.filter(v => v.at <= when).at(-1).number === n ? 'application.submit' : 'format.submit', {version_id: 'doc-1.v' + n}, label);
   spec.format.forEach((entry, i) => {
     const n = entry === 'copy' || entry === 'pending' ? copyNumber : entry, label = 'fmt' + i;
     const submitted = add(versionAt(n).slice(0, 10), entry === 'copy' || entry === 'pending' ? 4 : 2);
-    call(at(weekday(submitted), clock(9, 17)), 'format.submit', {version_id: 'doc-1.v' + n}, label);
+    const day = weekday(submitted);
+    if (i === 0) {
+      const opened = add(versionAt(n).slice(0, 10), 0);
+      call(at(opened, '22:10'), 'application.update', {personal: {first_name: words[0], last_name: words.slice(1).join(' '), college: form.college, school: form.school, major: spec.program.replace('PhD in ', ''),
+        permanent_phone: form.phone, permanent_address: form.address, permanent_email: form.mail}});
+      call(at(opened, '22:31'), 'application.update', {licenses: {repository: true, database: true}, information: {abstract: form.abstract, keywords: form.keywords, subjects: form.subjects,
+        previously_published: form.published || '', embargo_months: form.embargo}});
+      if (form.extra) call(at(day, '08:12'), 'application.add_file', {type: form.extra[0], file: attachment(form.extra[1], form.extra[2])});
+    }
+    if (form.message[0] === i - 1) call(at(day, '08:' + pad(20 + spec.slug.length)), 'application.message', {text: form.message[1]});
+    send(at(day, clock(9, 17)), n, label);
     if (entry !== 'pending') {
       const approved = entry === 'copy' || i === spec.format.length - 1 && !spec.revisions;
       event(at(officeDay(weekday(submitted), entry === 'copy' ? days(3, 6) : days(3, 9)), clock(9, 17)), 'format.reviewed', {submission_id: ref(label), result: approved ? 'approved' : 'changes_required',
-        changes: approved ? [] : spec.reviews[i]});
+        changes: approved ? [] : spec.reviews[i], ...(!approved && !spec.revision_review && i === spec.reviews.length - 1 ? {feedback: feedback(spec, n, spec.reviews[i])} : {})});
     }
     formats.push({n, label});
   });
@@ -233,8 +247,9 @@ function plan(spec) {
   if (spec.revisions) {
     const n = versions.length, submitted = officeDay(versionAt(n).slice(0, 10), 1);
     revisionDecided = officeDay(submitted, days(2, 4));
-    call(at(submitted, clock(9, 17)), 'format.submit', {version_id: 'doc-1.v' + n}, 'fmt-rev');
-    event(at(revisionDecided, clock(9, 17)), 'format.reviewed', {submission_id: ref('fmt-rev'), result: spec.revision_review ? 'changes_required' : 'approved', changes: spec.revision_review || []});
+    send(at(submitted, clock(9, 17)), n, 'fmt-rev');
+    event(at(revisionDecided, clock(9, 17)), 'format.reviewed', {submission_id: ref('fmt-rev'), result: spec.revision_review ? 'changes_required' : 'approved', changes: spec.revision_review || [],
+      ...(spec.revision_review ? {feedback: feedback(spec, n, spec.revision_review)} : {})});
   }
   if (spec.deposit) {
     const n = spec.deposit.version === 'copy' ? copyNumber : versions.length;
@@ -244,6 +259,22 @@ function plan(spec) {
 
   steps.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   return {person, account, faculty, versions, steps};
+}
+// Files that enter during the replay, by SHA-256, so that their bytes can be written beside the dissertation versions.
+const FILES = new Map();
+function keep(filename, mime_type, bytes) { const hash = sha(bytes); FILES.set(hash, {filename, mime_type, bytes}); return hash; }
+function attachment(filename, text) {
+  const bytes = Buffer.from(text, 'utf8');
+  return {filename, mime_type: 'text/plain', base64: bytes.toString('base64'), sha256: keep(filename, 'text/plain', bytes)};
+}
+// The reviewer's file: the notes of one review on a page, as the office would send them back.
+function feedback(spec, n, notes) {
+  const filename = 'Format_review_' + spec.name.replace(/[^A-Za-z]+/g, '_') + '_v' + n + '.pdf';
+  for (let build = 1; ; build++) {
+    const bytes = Buffer.from(pdf('Format review notes', ['Student: ' + spec.name, 'Version reviewed: ' + n, '', ...notes.map((x, i) => (i + 1) + '. ' + x), '',
+      'Calderwood Graduate College. This file is synthetic.' + (build > 1 ? ' Build ' + build + '.' : '')]));
+    if (!/(?<!\d)1?\d{10}(?!\d)/.test(sha(bytes))) return {asset_id: 'feedback-v' + n, filename, mime_type: 'application/pdf', bytes: bytes.length, sha256: keep(filename, 'application/pdf', bytes)};
+  }
 }
 // A reference to the ID a labelled call created, resolved at replay.
 function ref(label) { return {$ref: label}; }
@@ -257,7 +288,7 @@ function resolve(value, refs) {
 }
 
 function build() {
-  const {fixture} = require('../tests/harness.cjs');
+  const {fixture, versionsAsOf} = require('../tests/harness.cjs');
   const files = {}, json = value => JSON.stringify(value, null, 2) + '\n', seeds = [];
   for (const spec of STUDENTS) {
     const p = plan(spec), datasetId = 'regalia-evaluation-' + spec.slug;
@@ -281,7 +312,7 @@ function build() {
     const termName = spec.term, seed = {account_id: p.account, owner_person_id: p.person,
       student: {name: spec.name, email, program: spec.program, department: spec.department, degree: 'PhD'}, university: UNIVERSITY,
       term: {name: termName, deposit_deadline: at(TERMS[termName], '17:00'), closure_days: CLOSURES, updated_at: null},
-      people: p.faculty, documents: [doc], proposals: [], defenses: [], submissions: [], delays: [], deposits: [], notices: [],
+      people: p.faculty, documents: [doc], proposals: [], defenses: [], submissions: [], delays: [], deposits: [], application: null, notices: [],
       counters: {document: 1, proposal: 0, defense: 0, submission: 0, delay: 0, deposit: 0}};
     const binding = {people: [{person_id: p.person, name: spec.name}, ...p.faculty.map(f => ({person_id: f.person_id, name: f.name}))],
       accounts: [{app_id: 'regalia', account_id: p.account, owner_person_id: p.person}], objects: {regalia: []}};
@@ -293,10 +324,11 @@ function build() {
       extensions: []};
     const blobs = Object.fromEntries(assets.map(a => ['diss-v' + a.v.number, a.bytes.toString('base64')]));
     const f = fixture({seed, binding, now: '2025-01-01T00:00:00-06:00', assets: {catalog, blobs}});
-    const refs = {};
+    const refs = {}, everything = structuredClone(seed.documents);
     let n = 0;
     for (const step of p.steps) {
       try {
+        versionsAsOf(f, everything, step.at);
         if (step.kind === 'call') {
           f.advance(step.at);
           const result = f.call('regalia.' + step.op, resolve(step.args, refs));
@@ -307,7 +339,16 @@ function build() {
       }
     }
     f.advance(CLOCK);
-    const data = f.data, dir = 'datasets/evaluation/' + spec.slug;
+    versionsAsOf(f, everything, CLOCK);
+    const data = f.data, extraFiles = [];
+    // Files added on the way: short asset IDs in place of the platform's hashes, and a catalog entry each.
+    for (const d of data.documents.slice(1)) for (const v of d.versions) {
+      const kept = FILES.get(v.sha256), asset_id = d.kind === 'feedback' ? v.asset_id : d.kind + '-' + d.id;
+      v.asset_id = asset_id; extraFiles.push(kept);
+      catalog.assets.push({...structuredClone(catalog.assets[0]), asset_id, subjects: [{app_id: 'regalia', account_id: p.account, object_type: 'document', object_id: d.id}], mime_type: kept.mime_type,
+        storage: {adapter: 'storage.file', path: 'assets/' + kept.filename, packaging: 'bundled'}, integrity: {bytes: kept.bytes.length, sha256: v.sha256}});
+    }
+    const dir = 'datasets/evaluation/' + spec.slug;
     files[dir + '/seed.json'] = json(data);
     files[dir + '/binding.json'] = json(binding);
     files[dir + '/clock.json'] = json({initial_time: CLOCK});
@@ -324,14 +365,14 @@ function build() {
       expected_counts: {records: plugin.records(data).length, assets: catalog.assets.length},
       quality_policy: {duplicate_records: 'reject', duplicate_assets: 'reject', missing_assets: 'reject'},
       review: {status: 'pending', reviewer: null, notes: 'Automated checks do not replace human review of realism, variation and reuse permissions.'}});
-    for (const a of assets) files[dir + '/assets/' + a.filename] = a.bytes;
+    for (const a of [...assets, ...extraFiles]) files[dir + '/assets/' + a.filename] = a.bytes;
     if (spec.slug === DEFAULT) {   // the same history as the package's own seed: app.json names its seed and binding above
       // The example event the public verifier applies to that seed: the graduate office extends the deposit deadline.
       files['examples/scenario.json'] = json({event_id: 'evt-term-spring', at: at('2027-01-05', '10:00'), operation: 'regalia.term.updated', payload: {deposit_deadline: at('2027-05-14', '17:00')}});
       files['fixtures/clock.json'] = files[dir + '/clock.json'];
       files['contribution/dataset.json'] = files[dir + '/dataset.json'];
       files['contribution/assets.catalog.json'] = files[dir + '/catalog.json'];
-      for (const a of assets) files['assets/' + a.filename] = a.bytes;
+      for (const a of [...assets, ...extraFiles]) files['assets/' + a.filename] = a.bytes;
     }
     seeds.push({slug: spec.slug, student: spec.name, program: spec.program, term: termName, defenses: spec.defenses.map(d => ({date: d.date, result: d.result})), path: dir});
   }

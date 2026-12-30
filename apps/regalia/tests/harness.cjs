@@ -97,6 +97,7 @@ function fixture({seed, binding, now, assets, logging = true, missing = []} = {}
   return {
     ctx,
     get data() { return structuredClone(data); },
+    patch(fn) { const next = structuredClone(data); fn(next); data = next; },   // generators only: no check, no revision
     get logs() { return structuredClone(logs); },
     get now() { return ctx.virtual_now; },
     // Test-side view of stored bytes, used to prove that no tool output contains them.
@@ -138,4 +139,9 @@ function fixture({seed, binding, now, assets, logging = true, missing = []} = {}
   };
 }
 
-module.exports = {fixture, root, sha, smokeAssets};
+// For the generators, which hold a document's whole file list from the start: show only the versions that exist at `when`.
+function versionsAsOf(f, all, when) {
+  f.patch(data => { data.documents.forEach(d => { const full = all.find(x => x.id === d.id); if (full) d.versions = full.versions.filter(v => Date.parse(v.at) <= Date.parse(when)); }); });
+}
+
+module.exports = {versionsAsOf, fixture, root, sha, smokeAssets};

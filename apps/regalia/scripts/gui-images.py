@@ -52,4 +52,12 @@ crest(96).save(os.path.join(OUT, 'crest.png'), optimize=True)
 fav = Image.new('RGBA', (64, 64), (0, 0, 0, 0)); c = crest(56); fav.paste(c, ((64 - c.width) // 2, 0), c)
 fav.save(os.path.join(OUT, 'favicon.png'), optimize=True)
 pdf_icon(32).save(os.path.join(OUT, 'pdf.png'), optimize=True)
-print('Wrote crest.png, favicon.png and pdf.png in gui/img/')
+# The same sheet in slate for a plain text file.
+txt = Image.open(os.path.join(OUT, 'pdf.png')).convert('RGBA')
+for y in range(txt.height):
+    for x in range(txt.width):
+        r, g, b, a = txt.getpixel((x, y))
+        if r > 120 and g < 90 and b < 90:
+            txt.putpixel((x, y), (70, 92, 120, a))
+txt.save(os.path.join(OUT, 'txt.png'), optimize=True)
+print('Wrote crest.png, favicon.png, pdf.png and txt.png in gui/img/')

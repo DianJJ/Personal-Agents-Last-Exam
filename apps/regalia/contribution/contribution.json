@@ -102,6 +102,36 @@
           "caller": "agent"
         },
         {
+          "name": "regalia.application.get",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "regalia.application.update",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "regalia.application.add_file",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "regalia.application.remove_file",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "regalia.application.submit",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "regalia.application.message",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
           "name": "regalia.deposit.submit",
           "effect": "write",
           "caller": "agent"

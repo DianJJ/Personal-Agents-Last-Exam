@@ -317,6 +317,60 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "doc-2",
+      "title": "permission_statement.txt",
+      "kind": "administrative",
+      "created_at": "2025-03-05T08:12:00-06:00",
+      "updated_at": "2025-03-05T08:12:00-06:00",
+      "history": [
+        {
+          "at": "2025-03-05T08:12:00-06:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-2.v1",
+          "number": 1,
+          "asset_id": "administrative-doc-2",
+          "filename": "permission_statement.txt",
+          "mime_type": "text/plain",
+          "bytes": 169,
+          "sha256": "3a47e7d81d49977da145a9128eb8694cab602aab3cb3e31ac2e7bd56e17081f4",
+          "at": "2025-03-05T08:12:00-06:00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "doc-3",
+      "title": "Format_review_Lukas_Brenner_v10.pdf",
+      "kind": "feedback",
+      "created_at": "2025-06-18T13:24:00-05:00",
+      "updated_at": "2025-06-18T13:24:00-05:00",
+      "history": [
+        {
+          "at": "2025-06-18T13:24:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-3.v1",
+          "number": 1,
+          "asset_id": "feedback-v10",
+          "filename": "Format_review_Lukas_Brenner_v10.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 895,
+          "sha256": "186837fc2631354a149d205695b34b11df67ba5a07ba80bc9fd29fcde9fe6d0f",
+          "at": "2025-06-18T13:24:00-05:00",
+          "available": true
+        }
+      ]
     }
   ],
   "proposals": [
@@ -638,6 +692,95 @@
       "created_at": "2025-08-07T14:11:00-05:00"
     }
   ],
+  "application": {
+    "id": "app-1",
+    "created_at": "2025-03-03T22:10:00-06:00",
+    "updated_at": "2025-07-31T13:21:00-05:00",
+    "submitted_at": "2025-03-05T14:52:00-06:00",
+    "history": [
+      {
+        "at": "2025-03-03T22:10:00-06:00",
+        "action": "created"
+      },
+      {
+        "at": "2025-03-05T14:52:00-06:00",
+        "action": "submitted",
+        "note": "Version 4"
+      },
+      {
+        "at": "2025-05-07T13:35:00-05:00",
+        "action": "submitted",
+        "note": "Version 8"
+      },
+      {
+        "at": "2025-06-06T12:51:00-05:00",
+        "action": "submitted",
+        "note": "Version 10"
+      },
+      {
+        "at": "2025-07-31T13:21:00-05:00",
+        "action": "submitted",
+        "note": "Version 13"
+      }
+    ],
+    "personal": {
+      "first_name": "Lukas",
+      "middle_name": "",
+      "last_name": "Brenner",
+      "orcid": "",
+      "school": "",
+      "college": "College of Science",
+      "program": "PhD in Physics",
+      "department": "Physics",
+      "degree": "Doctor of Philosophy",
+      "major": "Physics",
+      "permanent_phone": "312-555-0127",
+      "permanent_address": "5 Prism Court, Apt 2B, Fairmont, IL 60999",
+      "permanent_email": "l.brenner@mail.example",
+      "current_phone": "",
+      "current_address": ""
+    },
+    "licenses": {
+      "repository": "2025-03-03T22:31:00-06:00",
+      "database": "2025-03-03T22:31:00-06:00"
+    },
+    "information": {
+      "title": "Edge States in Driven Photonic Lattices",
+      "semester": "Summer 2025",
+      "type": "Dissertation",
+      "abstract": "Light in a lattice of coupled waveguides can be guided along the edge without scattering. This dissertation drives such lattices periodically and measures edge states that have no static counterpart. Interferometry on 46 samples gives their dispersion, and a tight-binding model with one fitted parameter reproduces it within four percent.",
+      "keywords": [
+        "photonic lattices",
+        "edge states",
+        "periodic driving",
+        "waveguides"
+      ],
+      "subjects": [
+        "Physics, Optics",
+        "Physics, Condensed Matter"
+      ],
+      "language": "English",
+      "previously_published": "Chapter 3 contains material from a journal article of which I am the first author.",
+      "embargo_months": 12
+    },
+    "attachments": [
+      {
+        "document_id": "doc-2",
+        "type": "administrative",
+        "at": "2025-03-05T08:12:00-06:00",
+        "removed_at": null,
+        "submission_id": null
+      },
+      {
+        "document_id": "doc-3",
+        "type": "feedback",
+        "at": "2025-06-18T13:24:00-05:00",
+        "removed_at": null,
+        "submission_id": "sub-3"
+      }
+    ],
+    "messages": []
+  },
   "notices": [
     {
       "id": "regalia-9b798f9ec880c21a678c3d1043268b62",
@@ -711,7 +854,7 @@
     }
   ],
   "counters": {
-    "document": 1,
+    "document": 3,
     "proposal": 2,
     "defense": 1,
     "submission": 5,

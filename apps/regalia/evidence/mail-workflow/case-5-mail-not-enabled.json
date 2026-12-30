@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "regalia_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-30T05:28:01.215Z",
+  "generated_at": "2026-12-30T06:17:56.493Z",
   "case": "5-mail-not-enabled",
   "title": "Without Mail in the run the notices are recorded and nothing is published",
   "passed": true,

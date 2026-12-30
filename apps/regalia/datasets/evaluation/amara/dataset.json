@@ -36,8 +36,8 @@
     "Records produced by the App handlers at planned virtual times; IDs from the App counters."
   ],
   "expected_counts": {
-    "records": 27,
-    "assets": 12
+    "records": 32,
+    "assets": 14
   },
   "quality_policy": {
     "duplicate_records": "reject",

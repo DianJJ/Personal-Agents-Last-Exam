@@ -1,7 +1,7 @@
 {
   "passed": true,
   "workflow": "regalia-notices-to-mail",
-  "generated_at": "2026-12-30T05:28:01.215Z",
+  "generated_at": "2026-12-30T06:17:56.493Z",
   "versions": {
     "regalia": "1.0.0",
     "mail": "1.3.0",

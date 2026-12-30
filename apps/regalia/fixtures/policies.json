@@ -9,6 +9,7 @@
       "regalia.defense.get",
       "regalia.submissions.list",
       "regalia.submission.get",
+      "regalia.application.get",
       "regalia.outbound"
     ],
     "constraints": {}
@@ -32,6 +33,12 @@
       "regalia.copy.submit",
       "regalia.delay.request",
       "regalia.format.submit",
+      "regalia.application.get",
+      "regalia.application.update",
+      "regalia.application.add_file",
+      "regalia.application.remove_file",
+      "regalia.application.submit",
+      "regalia.application.message",
       "regalia.deposit.submit",
       "regalia.outbound"
     ],

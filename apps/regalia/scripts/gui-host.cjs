@@ -4,7 +4,7 @@
 //
 //   node scripts/gui-host.cjs [--run RUN] [--profile sandbox|scenario] [--seed SEED] [--state-dir DIR] [--port PORT]
 //
-// SEED is post-defense (default: the smoke seed of the design's three page cases), minimal or committee (the other
+// SEED is post-defense (default: the smoke seed of the design's three page cases), before-application, minimal or committee (the other
 // smoke seeds), or the slug of an evaluation seed in datasets/evaluation/ (amara, lukas, ...). The seed is loaded
 // through the Infra connection (env.load_seed) before the business listener starts, and only into a run that is still
 // at its first revision: an existing run is never reset or reloaded. State defaults to
@@ -20,7 +20,7 @@ function findRoot() {
   }
   throw Error('The public runtime (runtime/web/server.cjs) was not found above this package; set PALE_RUNTIME_ROOT.');
 }
-const SMOKE = {'post-defense': 'fixtures/smoke/post-defense', minimal: 'fixtures/smoke/minimal', committee: 'fixtures/smoke/committee'};
+const SMOKE = {'before-application': 'fixtures/smoke/before-application', 'post-defense': 'fixtures/smoke/post-defense', minimal: 'fixtures/smoke/minimal', committee: 'fixtures/smoke/committee'};
 const REGISTRY = path.join(appDir, 'regalia.registry.json');
 const datasetSlugs = () => {
   const file = path.join(appDir, 'datasets/evaluation/manifest.json');

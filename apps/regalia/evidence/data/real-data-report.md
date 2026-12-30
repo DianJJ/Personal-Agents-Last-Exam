@@ -5,7 +5,7 @@ Collected sources (dataset.json): none
 | Record kind | Month | real | mixed | filled | synthetic | Check |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | people | all | 0 | 0 | 0 | 48 | private |
-| documents | all | 0 | 0 | 0 | 8 | private |
+| documents | all | 0 | 0 | 0 | 21 | private |
 | committee proposals | all | 0 | 0 | 0 | 15 | private |
 | defenses | all | 0 | 0 | 0 | 10 | private |
 | submissions | all | 0 | 0 | 0 | 47 | private |

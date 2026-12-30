@@ -301,6 +301,60 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "doc-2",
+      "title": "flume_test_runs.txt",
+      "kind": "supplemental",
+      "created_at": "2025-01-23T08:12:00-06:00",
+      "updated_at": "2025-01-23T08:12:00-06:00",
+      "history": [
+        {
+          "at": "2025-01-23T08:12:00-06:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-2.v1",
+          "number": 1,
+          "asset_id": "supplemental-doc-2",
+          "filename": "flume_test_runs.txt",
+          "mime_type": "text/plain",
+          "bytes": 174,
+          "sha256": "bdbca0ed1c8d98edfdf49ada0a9e3c5a9d6abbeb144fcf60af4ba93b897fe5f0",
+          "at": "2025-01-23T08:12:00-06:00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "doc-3",
+      "title": "Format_review_Amara_Nwosu_v9.pdf",
+      "kind": "feedback",
+      "created_at": "2025-03-17T14:55:00-05:00",
+      "updated_at": "2025-03-17T14:55:00-05:00",
+      "history": [
+        {
+          "at": "2025-03-17T14:55:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-3.v1",
+          "number": 1,
+          "asset_id": "feedback-v9",
+          "filename": "Format_review_Amara_Nwosu_v9.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 923,
+          "sha256": "a3e26f8e1798d987e99810e2fd5b51c730e03798a59337ac4d73b12410922f6d",
+          "at": "2025-03-17T14:55:00-05:00",
+          "available": true
+        }
+      ]
     }
   ],
   "proposals": [
@@ -555,6 +609,99 @@
       "created_at": "2025-04-28T10:10:00-05:00"
     }
   ],
+  "application": {
+    "id": "app-1",
+    "created_at": "2025-01-21T22:10:00-06:00",
+    "updated_at": "2025-04-04T09:41:00-05:00",
+    "submitted_at": "2025-01-23T14:02:00-06:00",
+    "history": [
+      {
+        "at": "2025-01-21T22:10:00-06:00",
+        "action": "created"
+      },
+      {
+        "at": "2025-01-23T14:02:00-06:00",
+        "action": "submitted",
+        "note": "Version 3"
+      },
+      {
+        "at": "2025-02-14T09:26:00-06:00",
+        "action": "submitted",
+        "note": "Version 6"
+      },
+      {
+        "at": "2025-03-10T14:24:00-05:00",
+        "action": "submitted",
+        "note": "Version 9"
+      },
+      {
+        "at": "2025-04-04T09:41:00-05:00",
+        "action": "submitted",
+        "note": "Version 12"
+      }
+    ],
+    "personal": {
+      "first_name": "Amara",
+      "middle_name": "",
+      "last_name": "Nwosu",
+      "orcid": "",
+      "school": "School of the Built Environment",
+      "college": "College of Engineering",
+      "program": "PhD in Civil Engineering",
+      "department": "Civil and Environmental Engineering",
+      "degree": "Doctor of Philosophy",
+      "major": "Civil Engineering",
+      "permanent_phone": "312-555-0112",
+      "permanent_address": "77 Culvert Lane, Harrow Mills, IL 60998",
+      "permanent_email": "amara.nwosu@mail.example",
+      "current_phone": "",
+      "current_address": ""
+    },
+    "licenses": {
+      "repository": "2025-01-21T22:31:00-06:00",
+      "database": "2025-01-21T22:31:00-06:00"
+    },
+    "information": {
+      "title": "Scour Prediction at Bridge Piers under Changing Flood Regimes",
+      "semester": "Spring 2025",
+      "type": "Dissertation",
+      "abstract": "Bridge piers fail when a flood removes the bed around them. This dissertation combines 31 years of gauge records from nine rivers with flume tests at two scales and shows that scour depth follows the length of a flood more closely than its peak. A design rule based on flood duration is proposed and checked against 14 inspected bridges.",
+      "keywords": [
+        "bridge scour",
+        "flood duration",
+        "sediment transport"
+      ],
+      "subjects": [
+        "Engineering, Civil",
+        "Hydrology"
+      ],
+      "language": "English",
+      "previously_published": "",
+      "embargo_months": 0
+    },
+    "attachments": [
+      {
+        "document_id": "doc-2",
+        "type": "supplemental",
+        "at": "2025-01-23T08:12:00-06:00",
+        "removed_at": null,
+        "submission_id": null
+      },
+      {
+        "document_id": "doc-3",
+        "type": "feedback",
+        "at": "2025-03-17T14:55:00-05:00",
+        "removed_at": null,
+        "submission_id": "sub-3"
+      }
+    ],
+    "messages": [
+      {
+        "at": "2025-03-10T08:25:00-05:00",
+        "text": "The flood maps are now split over facing pages. The list of tables was rebuilt from the headings."
+      }
+    ]
+  },
   "notices": [
     {
       "id": "regalia-19a9439fdc786c964878806f2083eb53",
@@ -618,7 +765,7 @@
     }
   ],
   "counters": {
-    "document": 1,
+    "document": 3,
     "proposal": 1,
     "defense": 1,
     "submission": 5,

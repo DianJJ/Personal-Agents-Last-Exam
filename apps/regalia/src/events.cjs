@@ -1,7 +1,7 @@
 'use strict';
 // Infra events: what committee members, the Graduate Office, the chair and the format reviewer do. The Task decides
 // their timing; Core applies them at event.at through env.apply_event, and a rejected event changes nothing, the clock included.
-const {fail, ms, find, touch, log} = require('./util.cjs');
+const {fail, ms, find, touch, nextId, log} = require('./util.cjs');
 const rules = require('./rules.cjs');
 const time = require('./time.cjs');
 const views = require('./views.cjs');
@@ -77,6 +77,14 @@ const handlers = {
     submission.status = payload.result;
     submission.review = {result: payload.result, changes: [...payload.changes], at: ctx.virtual_now};
     touch(ctx, submission, payload.result);
+    if (payload.feedback) {   // the reviewer's file; its bytes come with the event's bundle
+      if (!data.application) fail('invalid_input', 'A feedback file needs an application to belong to.');
+      const f = payload.feedback, now = ctx.virtual_now, id = nextId(data, 'document');
+      data.documents.push({id, title: f.filename, kind: 'feedback', created_at: now, updated_at: now, history: [{at: now, action: 'created', note: 'Version 1'}],
+        versions: [{id: id + '.v1', number: 1, asset_id: f.asset_id, filename: f.filename, mime_type: f.mime_type, bytes: f.bytes, sha256: f.sha256, at: now, available: true}]});
+      data.application.attachments.push({document_id: id, type: 'feedback', at: now, removed_at: null, submission_id: submission.id});
+      data.application.updated_at = now;
+    }
     const label = 'version ' + submission.version_number + ' of ' + find(data, 'documents', submission.document_id, 'Document').title;
     notices.record(ctx, data, 'format_reviewed', submission.id, payload.result === 'approved' ? 'Format review approved' : 'Format review: changes required',
       payload.result === 'approved'

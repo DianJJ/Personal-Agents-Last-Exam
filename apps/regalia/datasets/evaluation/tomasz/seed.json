@@ -333,6 +333,60 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "doc-2",
+      "title": "README_proofs.txt",
+      "kind": "source",
+      "created_at": "2025-10-22T08:12:00-05:00",
+      "updated_at": "2025-10-22T08:12:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-22T08:12:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-2.v1",
+          "number": 1,
+          "asset_id": "source-doc-2",
+          "filename": "README_proofs.txt",
+          "mime_type": "text/plain",
+          "bytes": 166,
+          "sha256": "536152d9a9ec7fc76648b08068877dcf88168c543618f1a87ddf111675cb6a0a",
+          "at": "2025-10-22T08:12:00-05:00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "doc-3",
+      "title": "Format_review_Tomasz_Wieczorek_v13.pdf",
+      "kind": "feedback",
+      "created_at": "2026-06-19T15:26:00-05:00",
+      "updated_at": "2026-06-19T15:26:00-05:00",
+      "history": [
+        {
+          "at": "2026-06-19T15:26:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-3.v1",
+          "number": 1,
+          "asset_id": "feedback-v13",
+          "filename": "Format_review_Tomasz_Wieczorek_v13.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 862,
+          "sha256": "8eb9a2db6e9499fca3e86021dc51a98146e889081187cc29cedda93b819c5ca7",
+          "at": "2026-06-19T15:26:00-05:00",
+          "available": true
+        }
+      ]
     }
   ],
   "proposals": [
@@ -689,6 +743,103 @@
       "created_at": "2026-08-03T13:13:00-05:00"
     }
   ],
+  "application": {
+    "id": "app-1",
+    "created_at": "2025-10-20T22:10:00-05:00",
+    "updated_at": "2026-07-10T09:34:00-05:00",
+    "submitted_at": "2025-10-22T12:55:00-05:00",
+    "history": [
+      {
+        "at": "2025-10-20T22:10:00-05:00",
+        "action": "created"
+      },
+      {
+        "at": "2025-10-22T12:55:00-05:00",
+        "action": "submitted",
+        "note": "Version 4"
+      },
+      {
+        "at": "2026-02-04T11:03:00-06:00",
+        "action": "submitted",
+        "note": "Version 8"
+      },
+      {
+        "at": "2026-04-22T11:08:00-05:00",
+        "action": "submitted",
+        "note": "Version 11"
+      },
+      {
+        "at": "2026-06-10T16:21:00-05:00",
+        "action": "submitted",
+        "note": "Version 13"
+      },
+      {
+        "at": "2026-07-10T09:34:00-05:00",
+        "action": "submitted",
+        "note": "Version 14"
+      }
+    ],
+    "personal": {
+      "first_name": "Tomasz",
+      "middle_name": "",
+      "last_name": "Wieczorek",
+      "orcid": "",
+      "school": "School of Computing",
+      "college": "College of Engineering",
+      "program": "PhD in Computer Science",
+      "department": "Computer Science",
+      "degree": "Doctor of Philosophy",
+      "major": "Computer Science",
+      "permanent_phone": "312-555-0163",
+      "permanent_address": "208 Lambda Way, Fairmont, IL 60999",
+      "permanent_email": "t.wieczorek@mail.example",
+      "current_phone": "",
+      "current_address": ""
+    },
+    "licenses": {
+      "repository": "2025-10-20T22:31:00-05:00",
+      "database": "2025-10-20T22:31:00-05:00"
+    },
+    "information": {
+      "title": "Verified Compilation of Probabilistic Programs",
+      "semester": "Summer 2026",
+      "type": "Dissertation",
+      "abstract": "A compiler for probabilistic programs must preserve distributions and not only results. This dissertation defines such a correctness statement, proves it for a compiler of 14 passes in a proof assistant, and tests the extracted compiler on 120 published models. The proof found two errors in passes that had been in use for years.",
+      "keywords": [
+        "compiler verification",
+        "probabilistic programming",
+        "proof assistants"
+      ],
+      "subjects": [
+        "Computer Science"
+      ],
+      "language": "English",
+      "previously_published": "",
+      "embargo_months": 0
+    },
+    "attachments": [
+      {
+        "document_id": "doc-2",
+        "type": "source",
+        "at": "2025-10-22T08:12:00-05:00",
+        "removed_at": null,
+        "submission_id": null
+      },
+      {
+        "document_id": "doc-3",
+        "type": "feedback",
+        "at": "2026-06-19T15:26:00-05:00",
+        "removed_at": null,
+        "submission_id": "sub-4"
+      }
+    ],
+    "messages": [
+      {
+        "at": "2026-02-04T08:26:00-06:00",
+        "text": "All fonts are embedded now. I also shortened the listings in Chapter 3 so that they stay inside the margin."
+      }
+    ]
+  },
   "notices": [
     {
       "id": "regalia-b26c87ade79c7492324a0ad7fe1cf449",
@@ -772,7 +923,7 @@
     }
   ],
   "counters": {
-    "document": 1,
+    "document": 3,
     "proposal": 2,
     "defense": 1,
     "submission": 6,

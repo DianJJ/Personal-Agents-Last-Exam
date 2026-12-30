@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "regalia_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-30T05:28:01.215Z",
+  "generated_at": "2026-12-30T06:17:56.493Z",
   "case": "7-regalia-reset",
   "title": "Regalia alone is reset: the notice committed in Mail is untouched, and the repeated notice is a duplicate",
   "passed": true,
@@ -65,8 +65,8 @@
           "time": "2027-02-15T14:00:00-06:00"
         },
         "applied_at": "2027-02-15T14:00:00-06:00",
-        "received_at": "2026-12-30T05:28:01.044Z",
-        "committed_at": "2026-12-30T05:28:01.052Z"
+        "received_at": "2026-12-30T06:17:56.307Z",
+        "committed_at": "2026-12-30T06:17:56.317Z"
       }
     },
     "regalia_reset": {
@@ -148,8 +148,8 @@
           "time": "2027-02-15T14:00:00-06:00"
         },
         "applied_at": "2027-02-15T14:00:00-06:00",
-        "received_at": "2026-12-30T05:28:01.044Z",
-        "committed_at": "2026-12-30T05:28:01.052Z"
+        "received_at": "2026-12-30T06:17:56.307Z",
+        "committed_at": "2026-12-30T06:17:56.317Z"
       }
     },
     "mail_at_end": {

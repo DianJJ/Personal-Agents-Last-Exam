@@ -708,6 +708,53 @@
       },
       "media": {},
       "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "feedback-v15",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-hannah",
+          "object_type": "document",
+          "object_id": "doc-2"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/Format_review_Hannah_Okoye_Strand_v15.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 950,
+        "sha256": "ee2ad6b96556143280d41829df5569075eada23fc56ba19e9242ef6fb094018a"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-hannah",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
     }
   ],
   "extensions": []

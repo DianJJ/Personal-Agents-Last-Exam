@@ -333,6 +333,60 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "doc-2",
+      "title": "ferry_licenses_index.txt",
+      "kind": "supplemental",
+      "created_at": "2025-04-30T08:12:00-05:00",
+      "updated_at": "2025-04-30T08:12:00-05:00",
+      "history": [
+        {
+          "at": "2025-04-30T08:12:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-2.v1",
+          "number": 1,
+          "asset_id": "supplemental-doc-2",
+          "filename": "ferry_licenses_index.txt",
+          "mime_type": "text/plain",
+          "bytes": 134,
+          "sha256": "7142a3e8840033be8b853b1a9cb582ec16e6029c2a7bf063a70c8d14b804aff3",
+          "at": "2025-04-30T08:12:00-05:00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "doc-3",
+      "title": "Format_review_Sofia_Marquez_Lind_v12.pdf",
+      "kind": "feedback",
+      "created_at": "2025-10-06T12:08:00-05:00",
+      "updated_at": "2025-10-06T12:08:00-05:00",
+      "history": [
+        {
+          "at": "2025-10-06T12:08:00-05:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-3.v1",
+          "number": 1,
+          "asset_id": "feedback-v12",
+          "filename": "Format_review_Sofia_Marquez_Lind_v12.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 949,
+          "sha256": "c22e956981be255d2a99b71df5663ee52f8b86489b231317786fd17b47817239",
+          "at": "2025-10-06T12:08:00-05:00",
+          "available": true
+        }
+      ]
     }
   ],
   "proposals": [
@@ -681,6 +735,99 @@
       "created_at": "2025-12-01T15:01:00-06:00"
     }
   ],
+  "application": {
+    "id": "app-1",
+    "created_at": "2025-04-28T22:10:00-05:00",
+    "updated_at": "2025-11-07T12:18:00-06:00",
+    "submitted_at": "2025-04-30T09:44:00-05:00",
+    "history": [
+      {
+        "at": "2025-04-28T22:10:00-05:00",
+        "action": "created"
+      },
+      {
+        "at": "2025-04-30T09:44:00-05:00",
+        "action": "submitted",
+        "note": "Version 5"
+      },
+      {
+        "at": "2025-07-23T12:34:00-05:00",
+        "action": "submitted",
+        "note": "Version 9"
+      },
+      {
+        "at": "2025-09-24T11:58:00-05:00",
+        "action": "submitted",
+        "note": "Version 12"
+      },
+      {
+        "at": "2025-11-07T12:18:00-06:00",
+        "action": "submitted",
+        "note": "Version 14"
+      }
+    ],
+    "personal": {
+      "first_name": "Sofia",
+      "middle_name": "",
+      "last_name": "Marquez-Lind",
+      "orcid": "",
+      "school": "",
+      "college": "College of Arts and Letters",
+      "program": "PhD in History",
+      "department": "History",
+      "degree": "Doctor of Philosophy",
+      "major": "History",
+      "permanent_phone": "312-555-0134",
+      "permanent_address": "1290 Landing Road, Port Ellery, IL 60997",
+      "permanent_email": "sofia.marquezlind@mail.example",
+      "current_phone": "",
+      "current_address": ""
+    },
+    "licenses": {
+      "repository": "2025-04-28T22:31:00-05:00",
+      "database": "2025-04-28T22:31:00-05:00"
+    },
+    "information": {
+      "title": "Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890",
+      "semester": "Fall 2025",
+      "type": "Dissertation",
+      "abstract": "Between 1840 and 1890 small towns on the upper river lived from ferries before bridges replaced them. Using licenses, account books and court files from eleven county archives, this dissertation follows who held the ferry rights and how those families moved into town government. It argues that the loss of the ferries changed who voted on roads long before it changed trade.",
+      "keywords": [
+        "ferries",
+        "river towns",
+        "nineteenth century",
+        "local government"
+      ],
+      "subjects": [
+        "History, United States"
+      ],
+      "language": "English",
+      "previously_published": "",
+      "embargo_months": 6
+    },
+    "attachments": [
+      {
+        "document_id": "doc-2",
+        "type": "supplemental",
+        "at": "2025-04-30T08:12:00-05:00",
+        "removed_at": null,
+        "submission_id": null
+      },
+      {
+        "document_id": "doc-3",
+        "type": "feedback",
+        "at": "2025-10-06T12:08:00-05:00",
+        "removed_at": null,
+        "submission_id": "sub-3"
+      }
+    ],
+    "messages": [
+      {
+        "at": "2025-09-24T08:25:00-05:00",
+        "text": "Every photograph now has a source line. Two archives asked for a longer wording, so those captions run to three lines."
+      }
+    ]
+  },
   "notices": [
     {
       "id": "regalia-9f34cc60af75b3cb4e7068e2759a9239",
@@ -754,7 +901,7 @@
     }
   ],
   "counters": {
-    "document": 1,
+    "document": 3,
     "proposal": 2,
     "defense": 1,
     "submission": 5,

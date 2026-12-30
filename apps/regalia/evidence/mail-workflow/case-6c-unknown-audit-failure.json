@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "regalia_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-30T05:28:01.215Z",
+  "generated_at": "2026-12-30T06:17:56.493Z",
   "case": "6c-unknown-audit-failure",
   "title": "Real stdio router: Mail commits, the router cannot write its receipt log: unknown result, run stopped",
   "passed": true,
@@ -35,7 +35,7 @@
       "code": "receipt_audit_failed",
       "run_id": "rg-mail-audit-failure",
       "stop_run": true,
-      "received_at": "2026-12-30T05:28:00.183Z",
+      "received_at": "2026-12-30T06:17:55.271Z",
       "event_id": "router-89cb6ba7ad5792f5b4e1b21a2f71e696"
     },
     "inspection": {
@@ -58,10 +58,10 @@
             "type": "org.pale.mail.notification.v1",
             "time": "2027-02-15T14:00:00-06:00"
           },
-          "received_at": "2026-12-30T05:28:00.191Z",
+          "received_at": "2026-12-30T06:17:55.280Z",
           "virtual_received_at": "2027-02-15T14:00:00-06:00",
           "applied_at": "2027-02-15T14:00:00-06:00",
-          "processed_at": "2026-12-30T05:28:00.193Z"
+          "processed_at": "2026-12-30T06:17:55.282Z"
         }
       },
       "mail_records_for_notice": [
@@ -88,7 +88,7 @@
       "code": "receipt_audit_failed",
       "run_id": "rg-mail-audit-failure",
       "stop_run": true,
-      "received_at": "2026-12-30T05:28:00.300Z"
+      "received_at": "2026-12-30T06:17:55.427Z"
     },
     "later_publish_note": "Not part of the host logic: an extra router.publish made by the script after the halt."
   }

@@ -708,6 +708,53 @@
       },
       "media": {},
       "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "feedback-v12",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-kenji",
+          "object_type": "document",
+          "object_id": "doc-2"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/Format_review_Kenji_Arakawa_v12.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 890,
+        "sha256": "b2a77b991aa9d920d50f409b1669ca013a2039c0cf7198309fe905a76f1dfdf8"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-kenji",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
     }
   ],
   "extensions": []

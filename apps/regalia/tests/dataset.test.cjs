@@ -35,6 +35,7 @@ async function countsFromTools(agent) {
   const copies = (await call('regalia.submissions.list', {kind: 'committee_copy'})).items;
   const formats = (await call('regalia.submissions.list', {kind: 'format'})).items;
   const status = await call('regalia.status.get');
+  const filed = await call('regalia.application.get');
   const outbound = await call('regalia.outbound'), notices = outbound.messages;
   assert.equal(outbound.total, notices.length);
   return {
@@ -46,6 +47,8 @@ async function countsFromTools(agent) {
     format_submission: formats.length,
     format_review: formats.filter(s => s.review).length,
     delay_request: defenses.reduce((n, d) => n + d.delays.length, 0),
+    application: filed.application ? 1 : 0,
+    application_message: filed.application ? filed.application.messages.length : 0,
     deposit: status.deposit.record ? 1 : 0,
     notice: notices.length
   };

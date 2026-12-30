@@ -5,6 +5,7 @@ const {COLLECTIONS, fail, ms, allIds} = require('./util.cjs');
 const {TYPES, COLLECTION, noticeId} = require('./notices.cjs');
 const rules = require('./rules.cjs');
 const time = require('./time.cjs');
+const application = require('./application.cjs');
 
 const bad = message => fail('invalid_seed', message);
 
@@ -118,6 +119,8 @@ function validateSeed(ctx, data) {
   }
   for (const defense of data.defenses) atMostOne(data.delays.filter(d => d.defense_id === defense.id && d.status === 'requested'), 'waiting delay request for ' + defense.id);
 
+  application.validate(data, bad);
+
   if (data.deposits.length > 1) bad('A student has at most one deposit.');
   for (const deposit of data.deposits) {
     const known = versions.get(deposit.version_id), format = formatByVersion.get(deposit.version_id);
@@ -139,7 +142,7 @@ function validateSeed(ctx, data) {
 }
 
 // Every stored business object, one record each (the count Core compares with dataset.json).
-const records = data => [...COLLECTIONS.flatMap(key => data[key]), ...data.documents.flatMap(d => d.versions)];
+const records = data => [...COLLECTIONS.flatMap(key => data[key]), ...(data.application ? [data.application] : []), ...data.documents.flatMap(d => d.versions)];
 const objects = data => allIds(data);
 const references = () => [];
 // Document bytes belong to objects of type "document", the one parent type with a resource registration.

@@ -1,7 +1,7 @@
 {
   "schema_version": "pale.gui.v1",
   "status": "implemented",
-  "surface_id": "regalia-student-deposit",
+  "surface_id": "regalia-student-submission",
   "audience": [
     "reviewer"
   ],
@@ -13,9 +13,61 @@
     "authoritative_state": "app_runtime"
   },
   "routes": [
-    {"route_id": "status", "path": "/status", "asset_bindings": []},
-    {"route_id": "deposit", "path": "/deposit", "asset_bindings": []},
-    {"route_id": "receipt", "path": "/receipt", "asset_bindings": []}
+    {
+      "route_id": "home",
+      "path": "/",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "history",
+      "path": "/submission/history",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "new",
+      "path": "/submission/new",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "step-1",
+      "path": "/submission/step/1",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "step-2",
+      "path": "/submission/step/2",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "step-3",
+      "path": "/submission/step/3",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "step-4",
+      "path": "/submission/step/4",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "step-5",
+      "path": "/submission/step/5",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "complete",
+      "path": "/submission/complete",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "corrected",
+      "path": "/submission/corrected",
+      "asset_bindings": []
+    },
+    {
+      "route_id": "view",
+      "path": "/submission/view",
+      "asset_bindings": []
+    }
   ],
   "content_policy": {
     "untrusted_html": "text_only",

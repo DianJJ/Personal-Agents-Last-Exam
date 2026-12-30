@@ -25,6 +25,8 @@ const DATE_FIELD = {
   format_submission: ['submissions[kind=format].created_at', s => s.submissions.filter(x => x.kind === 'format').map(x => ({id: x.id, at: x.created_at}))],
   format_review: ['submissions[kind=format].review.at', s => s.submissions.filter(x => x.review).map(x => ({id: x.id + '#review', at: x.review.at}))],
   delay_request: ['delays[].created_at', s => s.delays.map(d => ({id: d.id, at: d.created_at}))],
+  application: ['application.created_at', s => s.application ? [{id: s.application.id, at: s.application.created_at}] : []],
+  application_message: ['application.messages[].at', s => s.application ? s.application.messages.map((m, i) => ({id: s.application.id + '#message-' + (i + 1), at: m.at})) : []],
   deposit: ['deposits[].created_at', s => s.deposits.map(d => ({id: d.id, at: d.created_at}))],
   notice: ['notices[].at', s => s.notices.map(n => ({id: n.id, at: n.at}))]
 };

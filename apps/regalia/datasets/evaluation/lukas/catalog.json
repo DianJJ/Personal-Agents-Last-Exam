@@ -614,6 +614,100 @@
       },
       "media": {},
       "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "administrative-doc-2",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-lukas",
+          "object_type": "document",
+          "object_id": "doc-2"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/permission_statement.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 169,
+        "sha256": "3a47e7d81d49977da145a9128eb8694cab602aab3cb3e31ac2e7bd56e17081f4"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-lukas",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "feedback-v10",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-lukas",
+          "object_type": "document",
+          "object_id": "doc-3"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/Format_review_Lukas_Brenner_v10.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 895,
+        "sha256": "186837fc2631354a149d205695b34b11df67ba5a07ba80bc9fd29fcde9fe6d0f"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-lukas",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
     }
   ],
   "extensions": []

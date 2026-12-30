@@ -1,5 +1,5 @@
 'use strict';
-// Browser test of the Regalia deposit pages on the public Web Host.
+// Browser test of the Regalia submission site on the public Web Host.
 //
 // This Node driver starts one Host per scenario through scripts/gui-host.cjs (only Regalia loaded), opens its
 // own Agent and Infra MCP connections to the same runs, and serves them to the browser script on a loopback-only
@@ -28,12 +28,14 @@ const stateDir = path.join(outDir, 'browser-state-' + stamp);
 
 // One run per scenario. Each starts from its own seed and is only changed by the test.
 const SCENARIOS = [
+  {name: 'newstudent', seed: 'before-application', profile: 'sandbox'},   // a new application from the start, then a return
+  {name: 'corrections', seed: 'hannah', profile: 'sandbox'},              // the default evaluation seed: corrections and resubmission
   {name: 'permitted', seed: 'post-defense', profile: 'sandbox'},    // design case 1, then case 3 on the same run
   {name: 'rejected', seed: 'post-defense', profile: 'sandbox'},     // design case 2: a second run from the same seed
   {name: 'viewonly', seed: 'post-defense', profile: 'scenario'},    // the task policy denies the deposit
   {name: 'notopen', seed: 'minimal', profile: 'sandbox'},           // before the defense: deposit not open
   {name: 'priyanka', seed: 'priyanka', profile: 'sandbox'},         // an evaluation seed, already deposited
-  {name: 'hannah', seed: 'hannah', profile: 'sandbox'},             // the package's default evaluation seed, deposit open
+  {name: 'hannah', seed: 'hannah', profile: 'sandbox'},             // the same seed: its deposit is open
   {name: 'rafael', seed: 'rafael', profile: 'sandbox'}              // an evaluation seed, defense still ahead
 ];
 
@@ -41,7 +43,7 @@ function browserCommand(script, configFile) {
   if (process.env.REGALIA_PYTHON) return [...process.env.REGALIA_PYTHON.split(' '), script, configFile];
   // Optional: a Playwright container image (for machines without Chrome), built from
   // mcr.microsoft.com/playwright/python:v1.49.0-jammy. That image has the browsers but not the Python package, so the
-  // image's directory also holds pylib/ (pip install --target pylib playwright==1.49.0). See README, "Student deposit site".
+  // image's directory also holds pylib/ (pip install --target pylib playwright==1.49.0). See README, "Student submission site".
   const sif = process.env.REGALIA_PLAYWRIGHT_SIF;
   if (!sif) return ['python3', script, configFile];
   const c = path.dirname(path.resolve(sif));

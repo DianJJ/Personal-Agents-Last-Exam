@@ -15,13 +15,15 @@
     "format_submission": "submissions[kind=format].created_at",
     "format_review": "submissions[kind=format].review.at",
     "delay_request": "delays[].created_at",
+    "application": "application.created_at",
+    "application_message": "application.messages[].at",
     "deposit": "deposits[].created_at",
     "notice": "notices[].at"
   },
   "not_counted": "The term record of each seed (its deposit deadline and closure days) has no creation instant; it is listed per seed and not counted in a month.",
-  "total_records": 351,
+  "total_records": 379,
   "by_kind": {
-    "document_version": 111,
+    "document_version": 124,
     "committee_proposal": 15,
     "member_response": 59,
     "defense_request": 10,
@@ -29,6 +31,8 @@
     "format_submission": 38,
     "format_review": 37,
     "delay_request": 4,
+    "application": 8,
+    "application_message": 7,
     "deposit": 6,
     "notice": 62
   },
@@ -38,7 +42,7 @@
   "minimum_per_month": 10,
   "gaps": {
     "months_below_minimum": [],
-    "fewest_in_a_month": "10 (2025-04, 2026-05, 2026-09)"
+    "fewest_in_a_month": "10 (2026-05, 2026-09)"
   },
   "defenses_by_term": {
     "Spring 2025": [
@@ -144,9 +148,9 @@
           "requested": "2025-03-12T11:46:00-05:00"
         }
       ],
-      "total": 34,
+      "total": 38,
       "by_kind": {
-        "document_version": 12,
+        "document_version": 14,
         "committee_proposal": 1,
         "member_response": 4,
         "defense_request": 1,
@@ -154,6 +158,8 @@
         "format_submission": 4,
         "format_review": 4,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 1,
         "deposit": 1,
         "notice": 6
       },
@@ -175,8 +181,8 @@
           "doc-1.v12, embargo 0"
         ]
       },
-      "assets": 12,
-      "asset_bytes": 14432,
+      "assets": 14,
+      "asset_bytes": 15529,
       "earliest": "2025-01-06",
       "latest": "2025-04-28"
     },
@@ -196,9 +202,9 @@
           "requested": "2025-06-17T10:12:00-05:00"
         }
       ],
-      "total": 41,
+      "total": 44,
       "by_kind": {
-        "document_version": 13,
+        "document_version": 15,
         "committee_proposal": 2,
         "member_response": 8,
         "defense_request": 1,
@@ -206,6 +212,8 @@
         "format_submission": 4,
         "format_review": 4,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 0,
         "deposit": 1,
         "notice": 7
       },
@@ -228,8 +236,8 @@
           "doc-1.v13, embargo 12"
         ]
       },
-      "assets": 13,
-      "asset_bytes": 15541,
+      "assets": 15,
+      "asset_bytes": 16605,
       "earliest": "2025-01-13",
       "latest": "2025-08-07"
     },
@@ -249,9 +257,9 @@
           "requested": "2025-10-16T14:03:00-05:00"
         }
       ],
-      "total": 43,
+      "total": 47,
       "by_kind": {
-        "document_version": 14,
+        "document_version": 16,
         "committee_proposal": 2,
         "member_response": 8,
         "defense_request": 1,
@@ -259,6 +267,8 @@
         "format_submission": 4,
         "format_review": 4,
         "delay_request": 1,
+        "application": 1,
+        "application_message": 1,
         "deposit": 1,
         "notice": 7
       },
@@ -283,8 +293,8 @@
           "doc-1.v14, embargo 6"
         ]
       },
-      "assets": 14,
-      "asset_bytes": 17632,
+      "assets": 16,
+      "asset_bytes": 18715,
       "earliest": "2025-02-03",
       "latest": "2025-12-01"
     },
@@ -311,9 +321,9 @@
           "requested": "2026-02-17T10:39:00-06:00"
         }
       ],
-      "total": 43,
+      "total": 46,
       "by_kind": {
-        "document_version": 15,
+        "document_version": 16,
         "committee_proposal": 1,
         "member_response": 4,
         "defense_request": 2,
@@ -321,6 +331,8 @@
         "format_submission": 4,
         "format_review": 4,
         "delay_request": 1,
+        "application": 1,
+        "application_message": 1,
         "deposit": 1,
         "notice": 8
       },
@@ -345,8 +357,8 @@
           "doc-1.v14, embargo 24"
         ]
       },
-      "assets": 15,
-      "asset_bytes": 18805,
+      "assets": 16,
+      "asset_bytes": 19695,
       "earliest": "2025-03-03",
       "latest": "2026-04-06"
     },
@@ -366,9 +378,9 @@
           "requested": "2026-09-14T15:54:00-05:00"
         }
       ],
-      "total": 50,
+      "total": 53,
       "by_kind": {
-        "document_version": 15,
+        "document_version": 16,
         "committee_proposal": 2,
         "member_response": 8,
         "defense_request": 1,
@@ -376,6 +388,8 @@
         "format_submission": 6,
         "format_review": 6,
         "delay_request": 1,
+        "application": 1,
+        "application_message": 1,
         "deposit": 1,
         "notice": 9
       },
@@ -402,8 +416,8 @@
           "doc-1.v14, embargo 12"
         ]
       },
-      "assets": 15,
-      "asset_bytes": 19237,
+      "assets": 16,
+      "asset_bytes": 20110,
       "earliest": "2025-05-05",
       "latest": "2026-11-03"
     },
@@ -423,9 +437,9 @@
           "requested": "2026-06-19T13:55:00-05:00"
         }
       ],
-      "total": 45,
+      "total": 49,
       "by_kind": {
-        "document_version": 14,
+        "document_version": 16,
         "committee_proposal": 2,
         "member_response": 8,
         "defense_request": 1,
@@ -433,6 +447,8 @@
         "format_submission": 5,
         "format_review": 5,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 1,
         "deposit": 1,
         "notice": 8
       },
@@ -456,8 +472,8 @@
           "doc-1.v14, embargo 0"
         ]
       },
-      "assets": 14,
-      "asset_bytes": 17340,
+      "assets": 16,
+      "asset_bytes": 18368,
       "earliest": "2025-08-04",
       "latest": "2026-08-03"
     },
@@ -484,9 +500,9 @@
           "requested": "2026-10-13T13:42:00-05:00"
         }
       ],
-      "total": 50,
+      "total": 53,
       "by_kind": {
-        "document_version": 15,
+        "document_version": 16,
         "committee_proposal": 2,
         "member_response": 8,
         "defense_request": 2,
@@ -494,6 +510,8 @@
         "format_submission": 6,
         "format_review": 6,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 1,
         "deposit": 0,
         "notice": 10
       },
@@ -517,8 +535,8 @@
         "delays": [],
         "deposit": []
       },
-      "assets": 15,
-      "asset_bytes": 19123,
+      "assets": 16,
+      "asset_bytes": 20073,
       "earliest": "2025-11-03",
       "latest": "2026-12-03"
     },
@@ -538,9 +556,9 @@
           "requested": "2026-12-15T14:36:00-06:00"
         }
       ],
-      "total": 45,
+      "total": 49,
       "by_kind": {
-        "document_version": 13,
+        "document_version": 15,
         "committee_proposal": 3,
         "member_response": 11,
         "defense_request": 1,
@@ -548,6 +566,8 @@
         "format_submission": 5,
         "format_review": 4,
         "delay_request": 1,
+        "application": 1,
+        "application_message": 1,
         "deposit": 0,
         "notice": 7
       },
@@ -572,8 +592,8 @@
         ],
         "deposit": []
       },
-      "assets": 13,
-      "asset_bytes": 16001,
+      "assets": 15,
+      "asset_bytes": 17119,
       "earliest": "2026-01-12",
       "latest": "2026-12-18"
     }
@@ -581,9 +601,9 @@
   "months": [
     {
       "month": "2025-01",
-      "total": 16,
+      "total": 18,
       "by_kind": {
-        "document_version": 6,
+        "document_version": 7,
         "committee_proposal": 2,
         "member_response": 4,
         "defense_request": 0,
@@ -591,11 +611,13 @@
         "format_submission": 1,
         "format_review": 1,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 0,
         "deposit": 0,
         "notice": 2
       },
       "by_seed": {
-        "amara": 13,
+        "amara": 15,
         "lukas": 3,
         "sofia": 0,
         "kenji": 0,
@@ -617,6 +639,8 @@
         "format_submission": 1,
         "format_review": 1,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 3
       },
@@ -633,9 +657,9 @@
     },
     {
       "month": "2025-03",
-      "total": 30,
+      "total": 34,
       "by_kind": {
-        "document_version": 9,
+        "document_version": 11,
         "committee_proposal": 2,
         "member_response": 8,
         "defense_request": 1,
@@ -643,12 +667,14 @@
         "format_submission": 2,
         "format_review": 2,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 1,
         "deposit": 0,
         "notice": 5
       },
       "by_seed": {
-        "amara": 10,
-        "lukas": 5,
+        "amara": 12,
+        "lukas": 7,
         "sofia": 7,
         "kenji": 8,
         "priyanka": 0,
@@ -659,9 +685,9 @@
     },
     {
       "month": "2025-04",
-      "total": 10,
+      "total": 12,
       "by_kind": {
-        "document_version": 5,
+        "document_version": 6,
         "committee_proposal": 0,
         "member_response": 0,
         "defense_request": 0,
@@ -669,13 +695,15 @@
         "format_submission": 2,
         "format_review": 1,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 0,
         "deposit": 1,
         "notice": 1
       },
       "by_seed": {
         "amara": 4,
         "lukas": 2,
-        "sofia": 3,
+        "sofia": 5,
         "kenji": 1,
         "priyanka": 0,
         "tomasz": 0,
@@ -695,6 +723,8 @@
         "format_submission": 1,
         "format_review": 2,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 2
       },
@@ -711,9 +741,9 @@
     },
     {
       "month": "2025-06",
-      "total": 18,
+      "total": 19,
       "by_kind": {
-        "document_version": 6,
+        "document_version": 7,
         "committee_proposal": 1,
         "member_response": 5,
         "defense_request": 1,
@@ -721,12 +751,14 @@
         "format_submission": 1,
         "format_review": 1,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 3
       },
       "by_seed": {
         "amara": 0,
-        "lukas": 7,
+        "lukas": 8,
         "sofia": 2,
         "kenji": 1,
         "priyanka": 8,
@@ -737,7 +769,7 @@
     },
     {
       "month": "2025-07",
-      "total": 11,
+      "total": 12,
       "by_kind": {
         "document_version": 5,
         "committee_proposal": 0,
@@ -747,6 +779,8 @@
         "format_submission": 3,
         "format_review": 1,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 0,
         "deposit": 0,
         "notice": 1
       },
@@ -754,7 +788,7 @@
         "amara": 0,
         "lukas": 4,
         "sofia": 4,
-        "kenji": 2,
+        "kenji": 3,
         "priyanka": 1,
         "tomasz": 0,
         "hannah": 0,
@@ -773,6 +807,8 @@
         "format_submission": 0,
         "format_review": 2,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 1,
         "notice": 2
       },
@@ -789,7 +825,7 @@
     },
     {
       "month": "2025-09",
-      "total": 11,
+      "total": 12,
       "by_kind": {
         "document_version": 6,
         "committee_proposal": 0,
@@ -799,13 +835,15 @@
         "format_submission": 1,
         "format_review": 0,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 1,
         "deposit": 0,
         "notice": 2
       },
       "by_seed": {
         "amara": 0,
         "lukas": 0,
-        "sofia": 3,
+        "sofia": 4,
         "kenji": 3,
         "priyanka": 1,
         "tomasz": 4,
@@ -815,9 +853,9 @@
     },
     {
       "month": "2025-10",
-      "total": 17,
+      "total": 21,
       "by_kind": {
-        "document_version": 4,
+        "document_version": 6,
         "committee_proposal": 0,
         "member_response": 0,
         "defense_request": 1,
@@ -825,16 +863,18 @@
         "format_submission": 2,
         "format_review": 3,
         "delay_request": 1,
+        "application": 2,
+        "application_message": 0,
         "deposit": 0,
         "notice": 5
       },
       "by_seed": {
         "amara": 0,
         "lukas": 0,
-        "sofia": 5,
+        "sofia": 6,
         "kenji": 4,
-        "priyanka": 4,
-        "tomasz": 4,
+        "priyanka": 5,
+        "tomasz": 6,
         "hannah": 0,
         "rafael": 0
       }
@@ -851,6 +891,8 @@
         "format_submission": 2,
         "format_review": 2,
         "delay_request": 1,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 3
       },
@@ -877,6 +919,8 @@
         "format_submission": 0,
         "format_review": 0,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 1,
         "notice": 1
       },
@@ -893,9 +937,9 @@
     },
     {
       "month": "2026-01",
-      "total": 14,
+      "total": 17,
       "by_kind": {
-        "document_version": 4,
+        "document_version": 5,
         "committee_proposal": 1,
         "member_response": 4,
         "defense_request": 0,
@@ -903,6 +947,8 @@
         "format_submission": 2,
         "format_review": 1,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 1,
         "deposit": 0,
         "notice": 2
       },
@@ -910,16 +956,16 @@
         "amara": 0,
         "lukas": 0,
         "sofia": 0,
-        "kenji": 4,
+        "kenji": 6,
         "priyanka": 0,
         "tomasz": 7,
-        "hannah": 2,
+        "hannah": 3,
         "rafael": 1
       }
     },
     {
       "month": "2026-02",
-      "total": 13,
+      "total": 14,
       "by_kind": {
         "document_version": 6,
         "committee_proposal": 0,
@@ -929,6 +975,8 @@
         "format_submission": 1,
         "format_review": 2,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 1,
         "deposit": 0,
         "notice": 3
       },
@@ -938,14 +986,14 @@
         "sofia": 0,
         "kenji": 3,
         "priyanka": 1,
-        "tomasz": 5,
+        "tomasz": 6,
         "hannah": 3,
         "rafael": 1
       }
     },
     {
       "month": "2026-03",
-      "total": 12,
+      "total": 13,
       "by_kind": {
         "document_version": 6,
         "committee_proposal": 0,
@@ -955,6 +1003,8 @@
         "format_submission": 2,
         "format_review": 1,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 1,
         "deposit": 0,
         "notice": 1
       },
@@ -963,7 +1013,7 @@
         "lukas": 0,
         "sofia": 0,
         "kenji": 7,
-        "priyanka": 2,
+        "priyanka": 3,
         "tomasz": 1,
         "hannah": 1,
         "rafael": 1
@@ -971,9 +1021,9 @@
     },
     {
       "month": "2026-04",
-      "total": 13,
+      "total": 15,
       "by_kind": {
-        "document_version": 4,
+        "document_version": 5,
         "committee_proposal": 0,
         "member_response": 0,
         "defense_request": 0,
@@ -981,6 +1031,8 @@
         "format_submission": 2,
         "format_review": 3,
         "delay_request": 0,
+        "application": 1,
+        "application_message": 0,
         "deposit": 1,
         "notice": 3
       },
@@ -992,7 +1044,7 @@
         "priyanka": 3,
         "tomasz": 4,
         "hannah": 1,
-        "rafael": 4
+        "rafael": 6
       }
     },
     {
@@ -1007,6 +1059,8 @@
         "format_submission": 1,
         "format_review": 0,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 1
       },
@@ -1023,9 +1077,9 @@
     },
     {
       "month": "2026-06",
-      "total": 18,
+      "total": 19,
       "by_kind": {
-        "document_version": 5,
+        "document_version": 6,
         "committee_proposal": 1,
         "member_response": 4,
         "defense_request": 1,
@@ -1033,6 +1087,8 @@
         "format_submission": 1,
         "format_review": 2,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 4
       },
@@ -1042,7 +1098,7 @@
         "sofia": 0,
         "kenji": 0,
         "priyanka": 1,
-        "tomasz": 6,
+        "tomasz": 7,
         "hannah": 3,
         "rafael": 8
       }
@@ -1059,6 +1115,8 @@
         "format_submission": 3,
         "format_review": 3,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 4
       },
@@ -1075,9 +1133,9 @@
     },
     {
       "month": "2026-08",
-      "total": 12,
+      "total": 13,
       "by_kind": {
-        "document_version": 3,
+        "document_version": 4,
         "committee_proposal": 0,
         "member_response": 0,
         "defense_request": 1,
@@ -1085,6 +1143,8 @@
         "format_submission": 2,
         "format_review": 2,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 1,
         "notice": 3
       },
@@ -1093,7 +1153,7 @@
         "lukas": 0,
         "sofia": 0,
         "kenji": 0,
-        "priyanka": 4,
+        "priyanka": 5,
         "tomasz": 1,
         "hannah": 6,
         "rafael": 1
@@ -1111,6 +1171,8 @@
         "format_submission": 2,
         "format_review": 2,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 3
       },
@@ -1127,9 +1189,9 @@
     },
     {
       "month": "2026-10",
-      "total": 16,
+      "total": 18,
       "by_kind": {
-        "document_version": 4,
+        "document_version": 5,
         "committee_proposal": 0,
         "member_response": 0,
         "defense_request": 1,
@@ -1137,6 +1199,8 @@
         "format_submission": 3,
         "format_review": 2,
         "delay_request": 1,
+        "application": 0,
+        "application_message": 1,
         "deposit": 0,
         "notice": 4
       },
@@ -1148,12 +1212,12 @@
         "priyanka": 9,
         "tomasz": 0,
         "hannah": 3,
-        "rafael": 4
+        "rafael": 6
       }
     },
     {
       "month": "2026-11",
-      "total": 11,
+      "total": 12,
       "by_kind": {
         "document_version": 3,
         "committee_proposal": 0,
@@ -1163,6 +1227,8 @@
         "format_submission": 2,
         "format_review": 2,
         "delay_request": 0,
+        "application": 0,
+        "application_message": 1,
         "deposit": 1,
         "notice": 2
       },
@@ -1173,15 +1239,15 @@
         "kenji": 0,
         "priyanka": 3,
         "tomasz": 0,
-        "hannah": 7,
+        "hannah": 8,
         "rafael": 1
       }
     },
     {
       "month": "2026-12",
-      "total": 11,
+      "total": 12,
       "by_kind": {
-        "document_version": 1,
+        "document_version": 2,
         "committee_proposal": 1,
         "member_response": 3,
         "defense_request": 1,
@@ -1189,6 +1255,8 @@
         "format_submission": 1,
         "format_review": 1,
         "delay_request": 1,
+        "application": 0,
+        "application_message": 0,
         "deposit": 0,
         "notice": 2
       },
@@ -1199,7 +1267,7 @@
         "kenji": 0,
         "priyanka": 0,
         "tomasz": 0,
-        "hannah": 2,
+        "hannah": 3,
         "rafael": 9
       }
     }

@@ -1,22 +1,25 @@
-// Regalia deposit site: session, Agent-tool transport, routing and the page shell.
-// Every value on screen comes from the App's Agent read tools at the moment the page is drawn; the one write, the
-// deposit, goes through regalia.deposit.submit with the state version the deposit view observed when it was opened
+// Regalia submission site: session, Agent-tool transport, routing and the page shell.
+// The pages and their order follow the student side of the open-source Vireo ETD system. Every value on screen comes
+// from the App's Agent read tools at the moment the page is drawn. A write carries the state version the page observed
 // and a request ID that an unchanged retry reuses. The page keeps no business state of its own.
-import {el, setZone, stamp, dayShort, zoneName, readable, programLine} from './lib.js';
-import statusPage from './pages/status.js';
-import depositPage from './pages/deposit.js';
-import receiptPage from './pages/receipt.js';
+import {el, setZone, zoneName, readable} from './lib.js';
+import homePage from './pages/home.js';
+import {historyPage, newPage} from './pages/history.js';
+import formPage from './pages/form.js';
+import donePage from './pages/done.js';
+import viewPage from './pages/view.js';
 
 const ROUTES = [
-  {match: /^\/status$/, page: statusPage, nav: 'status'},
-  {match: /^\/deposit$/, page: depositPage, nav: 'deposit'},
-  {match: /^\/receipt$/, page: receiptPage, nav: 'receipt'}
+  {match: /^\/$/, page: homePage, nav: 'home'},
+  {match: /^\/submission\/history$/, page: historyPage, nav: 'history'},
+  {match: /^\/submission\/new$/, page: newPage, nav: 'new'},
+  {match: /^\/submission\/step\/([1-5])$/, page: (ctx, m) => formPage(ctx, Number(m[1])), nav: 'form'},
+  {match: /^\/submission\/complete$/, page: ctx => donePage(ctx, false), nav: 'complete'},
+  {match: /^\/submission\/corrected$/, page: ctx => donePage(ctx, true), nav: 'corrected'},
+  {match: /^\/submission\/view$/, page: viewPage, nav: 'view'}
 ];
-const STEPS = [
-  {id: 'status', label: 'Submission status', href: '/status'},
-  {id: 'deposit', label: 'Deposit', href: '/deposit'},
-  {id: 'receipt', label: 'Receipt', href: '/receipt'}
-];
+// The addresses of the first version of this site.
+const MOVED = {'/status': '/submission/history', '/deposit': '/submission/view#deposit', '/receipt': '/submission/view#deposit'};
 
 // ---- Transport -----------------------------------------------------------------------------------
 let csrf = '', tools = new Set(), renderTicket = 0;
@@ -27,7 +30,7 @@ async function request(url, method = 'GET', value) {
   const r = await fetch(url, {method, headers: method === 'POST' ? {'Content-Type': 'application/json', 'X-Pale-CSRF': csrf} : {},
     ...(method === 'POST' ? {body: JSON.stringify(value)} : {})});
   let out; try { out = await r.json(); } catch { out = {}; }
-  if (!r.ok) throw new AppError(r.status === 401 ? 'session' : 'host', out.error || 'The deposit site could not be reached.');
+  if (!r.ok) throw new AppError(r.status === 401 ? 'session' : 'host', out.error || 'The site could not be reached.');
   return out;
 }
 async function call(name, args = {}) {
@@ -39,7 +42,7 @@ async function call(name, args = {}) {
 // ---- Page context --------------------------------------------------------------------------------
 function makeContext(query) {
   const ctx = {
-    query, version: null, status: null,
+    query, version: null, status: null, call,
     can: name => tools.has(name),
     // Reads that draw one page. All of them must report the same state version, or they are read again.
     async read(list) {
@@ -53,7 +56,7 @@ function makeContext(query) {
           return results;
         }
       }
-      throw new AppError('busy', 'The deposit site is changing quickly. Please reload the page.');
+      throw new AppError('busy', 'The site is changing quickly. Please reload the page.');
     },
     // A write at the version this page observed. An unchanged retry after a lost answer reuses its request ID.
     async write(name, args) {
@@ -63,9 +66,10 @@ function makeContext(query) {
       if (!pendingWrites.has(key)) pendingWrites.set(key, 'web-' + crypto.randomUUID());
       const result = await call(name, {...payload, request_id: pendingWrites.get(key)});
       pendingWrites.delete(key);
+      ctx.version = result.version;   // the next save on this page follows this one
       return result;
     },
-    navigate, toast, explain
+    navigate, toast, explain, redirect: href => ({redirect: href})
   };
   return ctx;
 }
@@ -73,21 +77,24 @@ function makeContext(query) {
 // ---- Errors in words -----------------------------------------------------------------------------
 function explain(error) {
   const c = error?.code, m = readable(error?.message);
-  if (c === 'stale_version') return 'Your record changed after you opened this page, so nothing was deposited. Reload the page to see the latest and choose again.';
+  if (c === 'stale_version') return 'Your record changed after you opened this page, so nothing was saved or submitted. Reload the page to see the latest and try again.';
   if (c === 'version_not_approved') return 'This version has not passed format review on its own, so the Graduate College cannot accept it for deposit. Choose a version marked "Format approved". (' + m + ')';
   if (c === 'already_deposited') return 'Your dissertation has already been deposited, and a deposit is final. (' + m + ')';
   if (c === 'deadline_passed') return 'The deposit deadline has passed. (' + m + ')';
   if (c === 'deposit_not_open') return 'Deposit is not open yet: it opens after a passing defense result is recorded. (' + m + ')';
-  if (c === 'permission_denied') return 'Your access in this session does not allow a deposit.';
+  if (c === 'permission_denied') return 'Your access in this session does not allow this change.';
   if (c === 'session') return 'Your sign-in link has expired. Open the access link printed by the site host.';
+  if (c === 'file_too_large') return 'This file is too large. This site takes files of up to 16 KB.';
+  if (c === 'invalid_attachment') return 'This file could not be read as a PDF or plain text.';
+  if (c === 'invalid_bundle') return 'This account has no room for another file.';
   if (c === 'invalid_input') return 'Choose a version and an embargo before you submit. (' + m + ')';
   return m || 'Something went wrong.';
 }
 
-function toast(text) {
+function toast(text, bad) {
   const region = document.querySelector('#toasts');
   region.replaceChildren();
-  const t = el('div', {class: 'toast', role: 'status'}, el('span', {class: 'toast-icon', 'aria-hidden': 'true'}, '✓'), text);
+  const t = el('div', {class: 'toast', role: 'status'}, el('span', {class: 'toast-icon', 'aria-hidden': 'true'}, bad ? '!' : '✓'), text);
   region.append(t);
   setTimeout(() => t.classList.add('leaving'), 3800);
   setTimeout(() => t.remove(), 4300);
@@ -95,41 +102,21 @@ function toast(text) {
 
 // ---- Shell ---------------------------------------------------------------------------------------
 function header(s) {
-  return el('header', {class: 'topbar'}, el('div', {class: 'wrap topbar-row'},
-    el('a', {href: '/status', 'data-link': true, class: 'brand'},
-      el('img', {src: '/img/crest.png', alt: '', width: 44, height: 51}),
-      el('span', {class: 'brand-text'}, el('strong', {'data-testid': 'university'}, s.university.name),
-        el('small', {}, s.university.graduate_office + ' · Thesis and Dissertation Deposit'))),
-    el('div', {class: 'who', 'data-testid': 'signed-in'}, el('span', {class: 'who-label'}, 'Signed in as'),
-      el('strong', {}, s.account.name), el('small', {}, s.account.email))));
-}
-// Step markers: done when the step's outcome exists (a pass for status, a deposit for deposit and receipt).
-function sidebar(s, navId) {
-  const deposited = !!s.deposit.record, passed = s.defense_result === 'passed' || s.defense_result === 'passed_with_revisions';
-  const done = {status: passed, deposit: deposited, receipt: deposited};
-  return el('aside', {class: 'sidebar'},
-    el('div', {class: 'side-card'}, el('span', {class: 'eyebrow'}, programLine(s.account)),
-      el('strong', {class: 'side-title', 'data-testid': 'dissertation-title'}, (s.versions.find(v => v.document_kind === 'dissertation') || {}).document_title || 'Dissertation')),
-    el('nav', {class: 'steps', 'aria-label': 'Deposit steps'}, el('ol', {},
-      STEPS.map((step, i) => el('li', {}, el('a', {href: step.href, 'data-link': true, 'data-nav': step.id, class: 'step' + (step.id === navId ? ' active' : '') + (done[step.id] ? ' done' : ''),
-        'aria-current': step.id === navId ? 'page' : false},
-      el('span', {class: 'step-num', 'aria-hidden': 'true'}, done[step.id] ? '✓' : String(i + 1)), el('span', {}, step.label)))))),
-    el('div', {class: 'side-deadline', 'data-testid': 'side-deadline'}, el('span', {class: 'eyebrow'}, s.term.name + ' deposit deadline'),
-      el('strong', {}, dayShort(s.deposit.deadline)), el('small', {}, stamp(s.deposit.deadline).split(', ').pop())),
-    el('p', {class: 'side-help'}, 'Questions about format review or deposit? Write to the ', s.university.graduate_office, ' at ',
-      el('span', {class: 'nowrap'}, s.university.office_email), '.'));
+  return el('header', {class: 'topbar'},
+    el('div', {class: 'userbar'}, el('a', {href: '/submission/history', 'data-link': true, 'data-nav': 'history'}, 'Submission History'), el('span', {'data-testid': 'signed-in', title: s.account.email}, s.account.name)),
+    el('div', {class: 'brandbar'}, el('div', {class: 'wrap'}, el('a', {href: '/', 'data-link': true, class: 'brand'}, el('img', {src: '/img/crest.png', alt: '', width: 34, height: 40}),
+      el('span', {class: 'brand-text'}, el('strong', {'data-testid': 'university'}, s.university.name), el('small', {}, s.university.graduate_office))))));
 }
 function footer(s) {
-  return el('footer', {class: 'site-foot'}, el('div', {class: 'wrap foot-row'},
-    el('p', {}, 'Times are shown in the university\'s time zone' + (s ? ', ' + zoneName() : '') + '.'),
-    el('p', {}, (s ? s.university.name : 'Regalia') + ' is fictional; every person, title and record on this site is invented.')));
+  return el('footer', {class: 'site-foot'}, el('div', {class: 'wrap'},
+    el('span', {}, s.university.name + ' is fictional; every person, title and record on this site is invented.'), el('span', {}, 'Times are in ' + zoneName() + '.'), el('span', {class: 'nowrap'}, s.university.office_email)));
 }
 
 // ---- Router --------------------------------------------------------------------------------------
-function navigate(href, {replace = false} = {}) {
+function navigate(href, {replace = false, keep = false} = {}) {
   const u = new URL(href, location.origin);
   history[replace ? 'replaceState' : 'pushState'](null, '', u.pathname + u.search + u.hash);
-  return render();
+  return render({keep});
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-link]');
@@ -143,27 +130,29 @@ function statePage(title, text, kind) {
   return el('div', {class: 'state-page ' + (kind || ''), 'data-testid': 'state-page'}, el('div', {class: 'state-card'},
     el('img', {src: '/img/crest.png', alt: '', width: 64, height: 74}), el('h1', {}, title), el('p', {}, text)));
 }
-async function render() {
+async function render({keep = false} = {}) {
   const ticket = ++renderTicket;
-  if (location.pathname === '/') history.replaceState(null, '', '/status' + location.search);
+  const moved = MOVED[location.pathname];
+  if (moved) history.replaceState(null, '', moved.replace('#', location.search + '#'));
   const path = location.pathname, route = ROUTES.find(r => r.match.test(path));
   root().setAttribute('aria-busy', 'true');
   try {
     const ctx = makeContext(new URLSearchParams(location.search));
     tools = new Set((await request('/api/tools')).tools.map(t => t.name));
-    const view = route ? await route.page(ctx) : null;
+    const view = route ? await route.page(ctx, route.match.exec(path)) : null;
     if (ticket !== renderTicket) return;
+    if (view?.redirect) { history.replaceState(null, '', view.redirect); return render(); }
     const s = ctx.status || (await ctx.read([['regalia.status.get']]))[0];
-    setZone(s.university.time_zone);
-    const node = view ? view.node : el('section', {class: 'page'}, el('div', {class: 'empty big'},
-      el('h1', {}, 'We could not find that page'), el('p', {}, 'The link may be out of date.'), el('a', {href: '/status', 'data-link': true, class: 'btn btn-primary'}, 'Go to submission status')));
+    const node = view ? view.node : el('section', {class: 'page'}, el('h1', {}, 'We could not find that page'), el('p', {}, 'The link may be out of date.'),
+      el('p', {}, el('a', {href: '/submission/history', 'data-link': true, class: 'btn btn-primary'}, 'Go to Submission History')));
     document.title = (view ? view.title : 'Page not found') + ' · ' + s.university.name;
-    root().replaceChildren(header(s), el('div', {class: 'wrap layout'}, sidebar(s, route?.nav),
-      el('main', {id: 'main', class: 'main', 'data-page': route ? route.nav : 'missing'}, node)), footer(s));
-    window.scrollTo(0, 0);
+    const y = window.scrollY;
+    root().replaceChildren(header(s), el('main', {id: 'main', class: 'wrap main', 'data-page': route ? route.nav : 'missing'}, node), footer(s));
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (keep) window.scrollTo(0, y); else if (target) target.scrollIntoView({block: 'start'}); else window.scrollTo(0, 0);
   } catch (error) {
     if (ticket !== renderTicket) return;
-    if (error.code === 'session') root().replaceChildren(statePage('Sign-in link required', 'This deposit site opens from the access link its host prints when it starts. Open that link to continue.', 'denied'));
+    if (error.code === 'session') root().replaceChildren(statePage('Sign-in link required', 'This site opens from the access link its host prints when it starts. Open that link to continue.', 'denied'));
     else root().replaceChildren(statePage('This page could not be loaded', explain(error), 'error'));
   } finally { if (ticket === renderTicket) root().setAttribute('aria-busy', 'false'); }
 }
@@ -174,7 +163,7 @@ async function boot() {
     if (token) { history.replaceState(null, '', location.pathname + location.search); ({csrf} = await request('/session', 'POST', {token})); }
     else ({csrf} = await request('/session'));
   } catch {
-    root().replaceChildren(statePage('Sign-in link required', 'This deposit site opens from the access link its host prints when it starts. Open that link to continue.', 'denied'));
+    root().replaceChildren(statePage('Sign-in link required', 'This site opens from the access link its host prints when it starts. Open that link to continue.', 'denied'));
     root().setAttribute('aria-busy', 'false');
     return;
   }

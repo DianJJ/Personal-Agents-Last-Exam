@@ -349,6 +349,33 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "doc-2",
+      "title": "Format_review_Hannah_Okoye_Strand_v15.pdf",
+      "kind": "feedback",
+      "created_at": "2026-12-03T15:08:00-06:00",
+      "updated_at": "2026-12-03T15:08:00-06:00",
+      "history": [
+        {
+          "at": "2026-12-03T15:08:00-06:00",
+          "action": "created",
+          "note": "Version 1"
+        }
+      ],
+      "versions": [
+        {
+          "id": "doc-2.v1",
+          "number": 1,
+          "asset_id": "feedback-v15",
+          "filename": "Format_review_Hannah_Okoye_Strand_v15.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 950,
+          "sha256": "ee2ad6b96556143280d41829df5569075eada23fc56ba19e9242ef6fb094018a",
+          "at": "2026-12-03T15:08:00-06:00",
+          "available": true
+        }
+      ]
     }
   ],
   "proposals": [
@@ -749,6 +776,102 @@
   ],
   "delays": [],
   "deposits": [],
+  "application": {
+    "id": "app-1",
+    "created_at": "2026-01-26T22:10:00-06:00",
+    "updated_at": "2026-12-03T15:08:00-06:00",
+    "submitted_at": "2026-01-28T10:10:00-06:00",
+    "history": [
+      {
+        "at": "2026-01-26T22:10:00-06:00",
+        "action": "created"
+      },
+      {
+        "at": "2026-01-28T10:10:00-06:00",
+        "action": "submitted",
+        "note": "Version 4"
+      },
+      {
+        "at": "2026-05-20T09:59:00-05:00",
+        "action": "submitted",
+        "note": "Version 8"
+      },
+      {
+        "at": "2026-08-12T12:46:00-05:00",
+        "action": "submitted",
+        "note": "Version 11"
+      },
+      {
+        "at": "2026-09-09T12:43:00-05:00",
+        "action": "submitted",
+        "note": "Version 12"
+      },
+      {
+        "at": "2026-11-06T09:32:00-06:00",
+        "action": "submitted",
+        "note": "Version 14"
+      },
+      {
+        "at": "2026-11-30T15:03:00-06:00",
+        "action": "submitted",
+        "note": "Version 15"
+      }
+    ],
+    "personal": {
+      "first_name": "Hannah",
+      "middle_name": "",
+      "last_name": "Okoye-Strand",
+      "orcid": "",
+      "school": "",
+      "college": "College of Arts and Letters",
+      "program": "PhD in Linguistics",
+      "department": "Linguistics",
+      "degree": "Doctor of Philosophy",
+      "major": "Linguistics",
+      "permanent_phone": "312-555-0148",
+      "permanent_address": "418 Alder Street, Fairmont, IL 60999",
+      "permanent_email": "hannah.okoye.strand@mail.example",
+      "current_phone": "",
+      "current_address": ""
+    },
+    "licenses": {
+      "repository": "2026-01-26T22:31:00-06:00",
+      "database": "2026-01-26T22:31:00-06:00"
+    },
+    "information": {
+      "title": "Evidential Marking in Contact Varieties of the Upper Guinea Coast",
+      "semester": "Spring 2027",
+      "type": "Dissertation",
+      "abstract": "This dissertation describes how speakers of three contact varieties of the Upper Guinea Coast mark the source of what they say. It draws on 62 hours of recorded conversation and on elicitation with 41 speakers, and argues that the reportative marker spread through market talk and not through the coastal lingua franca.",
+      "keywords": [
+        "evidentiality",
+        "language contact",
+        "Upper Guinea Coast"
+      ],
+      "subjects": [
+        "Language, Linguistics",
+        "African Studies"
+      ],
+      "language": "English",
+      "previously_published": "",
+      "embargo_months": 24
+    },
+    "attachments": [
+      {
+        "document_id": "doc-2",
+        "type": "feedback",
+        "at": "2026-12-03T15:08:00-06:00",
+        "removed_at": null,
+        "submission_id": "sub-7"
+      }
+    ],
+    "messages": [
+      {
+        "at": "2026-11-06T08:26:00-06:00",
+        "text": "Examples are numbered by chapter throughout, and the abstract now comes before the acknowledgments."
+      }
+    ]
+  },
   "notices": [
     {
       "id": "regalia-9a9325bcceb9b913f1cf6c1c72dee7c5",
@@ -852,7 +975,7 @@
     }
   ],
   "counters": {
-    "document": 1,
+    "document": 2,
     "proposal": 2,
     "defense": 2,
     "submission": 7,

@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "regalia_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-30T05:28:01.215Z",
+  "generated_at": "2026-12-30T06:17:56.493Z",
   "case": "6a-unknown-after-commit",
   "title": "Mail commits, the acknowledgement is lost: unknown result, run stopped, Mail holds the notice",
   "passed": true,
@@ -34,7 +34,7 @@
     "mechanism": "in-process router (runtime/messaging/src/router.cjs create), answer of the receiver's env.apply_event dropped after Mail persisted it; same method as runtime/messaging/tests/test_time_trace.cjs",
     "notice_id": "regalia-402ce0be764d8ca6056afc248dc46427",
     "receipt": {
-      "received_at": "2026-12-30T05:27:58.689Z",
+      "received_at": "2026-12-30T06:17:53.209Z",
       "status": "unknown",
       "code": "receiver_unconfirmed",
       "run_id": "rg-mail-lost-ack",
@@ -61,10 +61,10 @@
             "type": "org.pale.mail.notification.v1",
             "time": "2027-02-15T14:00:00-06:00"
           },
-          "received_at": "2026-12-30T05:27:58.695Z",
+          "received_at": "2026-12-30T06:17:53.216Z",
           "virtual_received_at": "2027-02-15T14:00:00-06:00",
           "applied_at": "2027-02-15T14:00:00-06:00",
-          "processed_at": "2026-12-30T05:27:58.696Z"
+          "processed_at": "2026-12-30T06:17:53.218Z"
         }
       },
       "mail_records_for_notice": [
@@ -102,7 +102,7 @@
     },
     "capabilities_halted": true,
     "later_publish": {
-      "received_at": "2026-12-30T05:27:58.796Z",
+      "received_at": "2026-12-30T06:17:53.351Z",
       "status": "halted",
       "code": "run_halted",
       "stop_run": true
@@ -112,8 +112,8 @@
       {
         "seq": 1,
         "run_id": "rg-mail-lost-ack",
-        "received_at": "2026-12-30T05:27:58.689Z",
-        "wall_time": "2026-12-30T05:27:58.701Z",
+        "received_at": "2026-12-30T06:17:53.209Z",
+        "wall_time": "2026-12-30T06:17:53.226Z",
         "request_id": "publish:regalia-402ce0be764d8ca6056afc248dc46427",
         "cloud_event": {
           "source": "urn:pale:app:regalia:account:regalia-wen",
@@ -122,7 +122,7 @@
           "time": "2027-02-15T14:00:00-06:00"
         },
         "result": {
-          "received_at": "2026-12-30T05:27:58.689Z",
+          "received_at": "2026-12-30T06:17:53.209Z",
           "status": "unknown",
           "code": "receiver_unconfirmed",
           "run_id": "rg-mail-lost-ack",
@@ -133,8 +133,8 @@
       {
         "seq": 2,
         "run_id": "rg-mail-lost-ack",
-        "received_at": "2026-12-30T05:27:58.796Z",
-        "wall_time": "2026-12-30T05:27:58.796Z",
+        "received_at": "2026-12-30T06:17:53.351Z",
+        "wall_time": "2026-12-30T06:17:53.351Z",
         "request_id": "after-halt:regalia-402ce0be764d8ca6056afc248dc46427",
         "cloud_event": {
           "source": "urn:pale:app:regalia:account:regalia-wen",
@@ -143,7 +143,7 @@
           "time": "2027-02-15T14:00:00-06:00"
         },
         "result": {
-          "received_at": "2026-12-30T05:27:58.796Z",
+          "received_at": "2026-12-30T06:17:53.351Z",
           "status": "halted",
           "code": "run_halted",
           "stop_run": true

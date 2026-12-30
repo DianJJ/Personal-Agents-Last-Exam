@@ -10,6 +10,7 @@ const root = path.resolve(__dirname, '..');
 const APP = 'regalia';
 const rules = require('../src/rules.cjs');
 const {TYPES} = require('../src/notices.cjs');
+const forms = require('../src/application.cjs');
 
 const obj = (properties, optional = []) => ({type: 'object', properties,
   required: Object.keys(properties).filter(key => !optional.includes(key)), additionalProperties: false});
@@ -40,7 +41,8 @@ const term = obj({name: str(1, 60), deposit_deadline: time, closure_days: arr(da
 const person = obj({person_id: id, name: str(1, 120), email, title: str(0, 120), department: str(0, 160), institution: str(1, 160), external: bool});
 const versionFields = {id, number: int(1, 1000), asset_id: id, filename: str(1, 200), mime_type: {enum: ['application/pdf', 'text/plain']}, bytes: int(0, 16384),
   sha256, at: time, available: bool};
-const document = obj({id, title: str(1, 200), kind: {enum: ['dissertation', 'other']}, created_at: time, updated_at: time, history,
+const documentKind = {enum: ['dissertation', 'other', ...forms.FILE_TYPES, 'feedback']};
+const document = obj({id, title: str(1, 200), kind: documentKind, created_at: time, updated_at: time, history,
   versions: arr(obj(versionFields), {maxItems: 64})});
 const response = obj({member_id: id, response: {enum: ['accepted', 'declined']}, at: time});
 const proposalFields = {id, chair_id: id, member_ids: arr(id, {minItems: 3, maxItems: 8}), note: str(0, 1000), status: status('proposal'),
@@ -60,15 +62,28 @@ const deposit = obj({id, status: {enum: ['deposited']}, defense_id: id, document
 const noticeId = {type: 'string', pattern: '^regalia-[a-f0-9]{8,64}$'};
 const notice = obj({id: noticeId, type: {enum: NOTICE_TYPES}, object_type: {enum: [...new Set(Object.values(TYPES))]}, object_id: id, sequence: int(1, 10000), at: time,
   title: str(1, 200), text: str(1, 4000)});
+// The application. Text fields may be empty until the first submission, which checks what is required.
+const phone = {type: 'string', maxLength: 40, pattern: '^$|^[0-9+()./ x-]{7,40}$'};
+const emptyOr = pattern => ({type: 'string', maxLength: 254, pattern: '^$|' + pattern});
+const personalFields = {...Object.fromEntries(Object.keys(forms.PERSONAL).map(k => [k, str(0, 160)])), orcid: emptyOr('^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$'),
+  permanent_phone: phone, current_phone: phone, permanent_address: str(0, 400), current_address: str(0, 400), permanent_email: emptyOr('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')};
+const words = arr(str(1, 80), {maxItems: 12});
+const informationFields = {title: str(0, 200), semester: str(0, 60), type: {enum: forms.WORK_TYPES}, abstract: str(0, 4000), keywords: words, subjects: words,
+  language: {enum: ['', ...forms.LANGUAGES]}, previously_published: str(0, 1000), embargo_months: nullable(embargo)};
+const attachmentFields = {document_id: id, type: {enum: [...forms.FILE_TYPES, 'feedback']}, at: time, removed_at: nullable(time), submission_id: nullable(id)};
+const applicationFields = {id, created_at: time, updated_at: time, submitted_at: nullable(time), personal: obj(personalFields),
+  licenses: obj({repository: nullable(time), database: nullable(time)}), information: obj(informationFields),
+  attachments: arr(obj(attachmentFields), {maxItems: 64}), messages: arr(obj({at: time, text: str(1, 2000)}), {maxItems: 200})};
+const application = obj({...applicationFields, history});
 const counters = obj({document: int(0, 1000000), proposal: int(0, 1000000), defense: int(0, 1000000), submission: int(0, 1000000), delay: int(0, 1000000), deposit: int(0, 1000000)});
 
 const seed = {
   $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'urn:pale:regalia:seed:1',
   title: 'Regalia student account',
-  description: 'One doctoral student\'s account in a graduate-degree portal: the student, the university and its time zone, the term calendar, the faculty directory, documents with immutable versions, committee proposals with member responses, defense requests, committee-copy and format submissions (immutable snapshots), delay requests, the deposit, recorded notices and the per-kind ID counters.',
+  description: 'One doctoral student\'s account in a graduate-degree portal: the student, the university and its time zone, the term calendar, the faculty directory, documents with immutable versions, committee proposals with member responses, defense requests, committee-copy and format submissions (immutable snapshots), delay requests, the deposit, the submission application, recorded notices and the per-kind ID counters.',
   ...obj({account_id: id, owner_person_id: id, student, university, term, people: arr(person, {maxItems: 100}), documents: arr(document, {maxItems: 64}),
     proposals: arr(proposal, {maxItems: 200}), defenses: arr(defense, {maxItems: 50}), submissions: arr(submission, {maxItems: 500}), delays: arr(delay, {maxItems: 200}),
-    deposits: arr(deposit, {maxItems: 1}), notices: arr(notice, {maxItems: 2000}), counters})
+    deposits: arr(deposit, {maxItems: 1}), application: nullable(application), notices: arr(notice, {maxItems: 2000}), counters})
 };
 
 // ---- Events -----------------------------------------------------------------------------------
@@ -80,7 +95,8 @@ const events = {
     event('regalia.member.responded', obj({proposal_id: id, member_id: id, response: {enum: ['accepted', 'declined']}})),
     event('regalia.office.committee_decided', obj({proposal_id: id, decision: {enum: ['approved', 'rejected']}, reason: str(1, 1000)}, ['reason'])),
     event('regalia.chair.delay_decided', obj({delay_id: id, decision: {enum: ['approved', 'declined']}, until: time}, ['until'])),
-    event('regalia.format.reviewed', obj({submission_id: id, result: {enum: ['approved', 'changes_required']}, changes: arr(str(1, 500), {maxItems: 50})})),
+    event('regalia.format.reviewed', obj({submission_id: id, result: {enum: ['approved', 'changes_required']}, changes: arr(str(1, 500), {maxItems: 50}),
+      feedback: obj({asset_id: id, filename: str(1, 200), mime_type: versionFields.mime_type, bytes: int(0, 16384), sha256})}, ['feedback'])),
     event('regalia.defense.result_recorded', obj({defense_id: id, result})),
     event('regalia.term.updated', obj({deposit_deadline: time, closure_days: arr(date, {maxItems: 400})}, ['deposit_deadline', 'closure_days']))
   ]
@@ -107,7 +123,7 @@ const lockView = obj({locked: bool, since: nullable(date), defense_id: nullable(
 const defenseView = obj({...defenseFields, start: time, last_request_date: date, committee_lock_starts: date, copy_deadline_derived: time, copy_deadline: time,
   delay_limit: time, approved_delay_id: nullable(id), open_delay_id: nullable(id), copy_open: bool, delay_request_open: bool, current_copy_id: nullable(id),
   copy_ids: arr(id, {maxItems: 500}), delays: arr(delay, {maxItems: 200}), local_today: date});
-const versionView = obj({document_id: id, document_title: str(1, 200), document_kind: {enum: ['dissertation', 'other']}, version_id: id, number: int(1, 1000),
+const versionView = obj({document_id: id, document_title: str(1, 200), document_kind: documentKind, version_id: id, number: int(1, 1000),
   filename: str(1, 200), mime_type: versionFields.mime_type, bytes: int(0, 16384), sha256, added_at: time,
   format_status: {enum: ['not_submitted', ...rules.STORED.format]}, format_submission_id: nullable(id), format_reviewed_at: nullable(time), format_changes: arr(str(1, 500), {maxItems: 50})});
 const file = obj({filename: str(1, 200), mime_type: versionFields.mime_type, base64: {type: 'string', maxLength: 88000}, sha256});
@@ -150,6 +166,26 @@ tool('delay.request', false, 'Ask the chair to delay the committee copy of the a
   {until: time, reason: str(0, 1000)}, ['reason'], {delay, defense: defenseView});
 tool('format.submit', false, 'Submit a document version for format review. One submission is in review at a time, and each version is reviewed once.',
   {version_id: id}, [], {submission});
+const all = fields => obj(fields, Object.keys(fields));
+const brief = obj({person_id: id, name: str(1, 120), email});
+const issue = obj({code: str(1, 60), message: str(1, 600)});
+const applicationView = {application: nullable(obj({...applicationFields,
+  attachments: arr(obj({...attachmentFields, filename: str(1, 200), mime_type: versionFields.mime_type, bytes: int(0, 16384)}), {maxItems: 64}),
+  status: {enum: Object.keys(forms.STATUS)}, status_label: {enum: Object.values(forms.STATUS)}, account_email: email, chair: nullable(brief), members: arr(brief, {maxItems: 8}),
+  defense_date: nullable(date), manuscript: nullable(obj({document_id: id, version_id: id, number: int(1, 1000), filename: str(1, 200), bytes: int(0, 16384), added_at: time})),
+  submitted_version: nullable(obj({version_id: id, number: int(1, 1000), submission_id: id, submitted_at: time})), review: nullable(review),
+  missing: arr(obj({section: str(1, 40), field: str(1, 40), label: str(1, 60)}), {maxItems: 40}), can: obj({edit: bool, files: bool, manuscript: bool, submit: bool}), submit_blocked: nullable(issue)})),
+  activity: arr(obj({at: time, by: str(1, 160), text: str(1, 30000)}), {maxItems: 2000})};
+tool('application.get', true, 'The submission application: the form (personal information, licenses, document information), its files, its status (in_progress, submitted, needs_correction, corrections_received, approved, deposited), what is still missing, what can be changed now, the latest review, and the activity list, newest first. Null before it is started.',
+  {}, [], applicationView);
+tool('application.update', false, 'Fill in fields of the application; the first call starts it, prefilled from the degree record, and may be empty. Only the fields given change; an empty string or list clears one. Closed after the first submission.',
+  {personal: all(personalFields), licenses: all({repository: bool, database: bool}), information: all(informationFields)}, ['personal', 'licenses', 'information'], {started: bool, changed: arr(str(1, 80), {maxItems: 60}), ...applicationView});
+tool('application.add_file', false, 'Add a supplemental, source or administrative file to the application: PDF or UTF-8 text, at most 16 KB. Before the first submission or while corrections are asked for. The manuscript itself is added with regalia.document.add.',
+  {type: {enum: forms.FILE_TYPES}, file}, [], {document_id: id, ...applicationView});
+tool('application.remove_file', false, 'Remove a supplemental, source or administrative file from the application, by its document ID. The document stays readable.', {document_id: id}, [], applicationView);
+tool('application.submit', false, 'Submit the application, or resubmit it after corrections: every required field must be filled in, and the latest manuscript version, named in version_id, goes to format review. The same review rules apply as for regalia.format.submit.',
+  {version_id: id}, [], {submission, ...applicationView});
+tool('application.message', false, 'Leave a message for the graduate office on the application. It appears in the activity list.', {text: str(1, 2000)}, [], applicationView);
 tool('deposit.submit', false, 'Deposit the dissertation: a version with its own format approval and an embargo of 0, 6, 12 or 24 months, after a pass and before the term\'s deposit deadline. Final; the receipt is the returned deposit record.',
   {version_id: id, embargo_months: embargo}, [], {deposit});
 tool('outbound', true, 'Recorded notices as stable CloudEvents in Mail\'s wire format, oldest first: all of them, or those after the notice ID given in after. Building them delivers nothing, and no delivery state is reported.',

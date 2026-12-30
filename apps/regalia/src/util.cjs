@@ -18,6 +18,7 @@ const ms = value => Date.parse(value);
 
 function allIds(data) {
   const ids = COLLECTIONS.flatMap(key => data[key].map(record => record.id));
+  if (data.application) ids.push(data.application.id);
   for (const document of data.documents) for (const version of document.versions) ids.push(version.id);
   return ids;
 }

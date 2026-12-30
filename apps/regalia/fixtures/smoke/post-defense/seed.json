@@ -561,6 +561,63 @@
     }
   ],
   "deposits": [],
+  "application": {
+    "id": "app-1",
+    "created_at": "2027-01-11T20:15:00-06:00",
+    "updated_at": "2027-01-12T10:00:00-06:00",
+    "submitted_at": "2027-01-12T10:00:00-06:00",
+    "history": [
+      {
+        "at": "2027-01-11T20:15:00-06:00",
+        "action": "created"
+      },
+      {
+        "at": "2027-01-12T10:00:00-06:00",
+        "action": "submitted",
+        "note": "Version 4"
+      }
+    ],
+    "personal": {
+      "first_name": "Wen",
+      "middle_name": "",
+      "last_name": "Zhao",
+      "orcid": "",
+      "school": "",
+      "college": "College of Engineering",
+      "program": "PhD in Robotics",
+      "department": "Mechanical Engineering",
+      "degree": "Doctor of Philosophy",
+      "major": "Robotics",
+      "permanent_phone": "312-555-0105",
+      "permanent_address": "14 Gantry Street, Fairmont, IL 60999",
+      "permanent_email": "wen.zhao@mail.example",
+      "current_phone": "",
+      "current_address": ""
+    },
+    "licenses": {
+      "repository": "2027-01-11T20:15:00-06:00",
+      "database": "2027-01-11T20:15:00-06:00"
+    },
+    "information": {
+      "title": "Learning Terrain-Aware Locomotion for Legged Robots",
+      "semester": "Spring 2027",
+      "type": "Dissertation",
+      "abstract": "Legged robots lose footing on loose and uneven ground. This dissertation learns a terrain-aware locomotion policy from onboard sensing and tests it in simulation and on a quadruped robot.",
+      "keywords": [
+        "legged robots",
+        "reinforcement learning",
+        "terrain"
+      ],
+      "subjects": [
+        "Robotics"
+      ],
+      "language": "English",
+      "previously_published": "",
+      "embargo_months": 12
+    },
+    "attachments": [],
+    "messages": []
+  },
   "notices": [
     {
       "id": "regalia-db9bd7b2d4202ecfe574881e8edfedbc",

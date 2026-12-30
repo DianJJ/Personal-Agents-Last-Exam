@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "regalia-smoke-minimal",
   "version": "1.0.0",
-  "description": "Synthetic smoke history of one doctoral student's account, two weeks before the defense: committee approved, defense requested, a version in format review and a delay request waiting for the chair. One of three smoke seeds in fixtures/smoke/ (committee, minimal, post-defense) written by the same script. Smoke seeds are for reproducible acceptance checks, are not a benchmark task, and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31).",
+  "description": "Synthetic smoke history of one doctoral student's account, two weeks before the defense: committee approved, defense requested, a version in format review and a delay request waiting for the chair. One of four smoke seeds in fixtures/smoke/ (before-application, committee, minimal, post-defense) written by the same script. Smoke seeds are for reproducible acceptance checks, are not a benchmark task, and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31).",
   "record_source_ids": [
     "authored"
   ],
@@ -31,7 +31,7 @@
     "Records produced by the App handlers at authored virtual times; IDs from the App counters and the authored events."
   ],
   "expected_counts": {
-    "records": 22,
+    "records": 23,
     "assets": 8
   },
   "quality_policy": {

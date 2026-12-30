@@ -182,6 +182,43 @@
                 "maxLength": 500
               },
               "maxItems": 50
+            },
+            "feedback": {
+              "type": "object",
+              "properties": {
+                "asset_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "mime_type": {
+                  "enum": [
+                    "application/pdf",
+                    "text/plain"
+                  ]
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16384
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "asset_id",
+                "filename",
+                "mime_type",
+                "bytes",
+                "sha256"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [

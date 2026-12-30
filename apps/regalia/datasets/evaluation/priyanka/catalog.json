@@ -708,6 +708,53 @@
       },
       "media": {},
       "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "feedback-v13",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-priyanka",
+          "object_type": "document",
+          "object_id": "doc-2"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/Format_review_Priyanka_Deshmukh_v13.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 873,
+        "sha256": "53c44be1b3ee38b5f4677aa1d779095cf18bb05ffb2399a513b8b2f02c07d805"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-priyanka",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
     }
   ],
   "extensions": []

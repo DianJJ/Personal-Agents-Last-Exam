@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 'use strict';
-// Writes the three 2027 smoke seeds with their document files, asset catalogs, bindings, clocks and dataset
+// Writes the four 2027 smoke seeds with their document files, asset catalogs, bindings, clocks and dataset
 // declarations, plus the six example events and one example notice per type, by replaying a hand-authored history
 // through the App handlers (tests/harness.cjs). Every record, ID and notice comes from the same code the App runs.
 //   fixtures/smoke/minimal/ (seed.json, binding.json, clock.json, catalog.json, dataset.json, assets/)
 //                                       two weeks before the defense
+//   fixtures/smoke/before-application/  before the submission application is started
 //   fixtures/smoke/committee/           forming the committee: a proposal waiting for the office
 //   fixtures/smoke/post-defense/        after a pass with revisions: an older version approved before the defense,
 //                                       a newer one added after it without an approval of its own
@@ -95,7 +96,7 @@ function base(clock) {
   const {docs} = documents(clock);
   return {account_id: ACCOUNT, owner_person_id: OWNER, student: STUDENT, university: UNIVERSITY,
     term: {name: 'Spring 2027', deposit_deadline: at('2027-04-30', '17:00'), closure_days: ['2027-01-18', '2027-05-31'], updated_at: null},
-    people: PEOPLE, documents: docs, proposals: [], defenses: [], submissions: [], delays: [], deposits: [], notices: [],
+    people: PEOPLE, documents: docs, proposals: [], defenses: [], submissions: [], delays: [], deposits: [], application: null, notices: [],
     counters: {document: docs.length, proposal: 0, defense: 0, submission: 0, delay: 0, deposit: 0}};
 }
 function binding() {
@@ -105,7 +106,10 @@ function binding() {
 
 // The history, in order. ['call', local date, HH:MM, tool, args] or ['event', local date, HH:MM, operation, payload].
 const COMMITTEE = [
-  ['call', '2027-01-12', '10:00', 'format.submit', {version_id: 'doc-1.v4'}],
+  ['call', '2027-01-11', '20:15', 'application.update', {personal: {college: 'College of Engineering', major: 'Robotics', permanent_phone: '312-555-0105', permanent_address: '14 Gantry Street, Fairmont, IL 60999', permanent_email: 'wen.zhao@mail.example'},
+    licenses: {repository: true, database: true}, information: {abstract: 'Legged robots lose footing on loose and uneven ground. This dissertation learns a terrain-aware locomotion policy from onboard sensing and tests it in simulation and on a quadruped robot.',
+      keywords: ['legged robots', 'reinforcement learning', 'terrain'], subjects: ['Robotics'], embargo_months: 12}}],
+  ['call', '2027-01-12', '10:00', 'application.submit', {version_id: 'doc-1.v4'}],
   ['event', '2027-01-19', '15:20', 'format.reviewed', {submission_id: 'sub-1', result: 'changes_required', changes: ['Left margin must be 1.5 inches on every page.', 'Page numbers start at the first page of chapter 1.']}],
   ['call', '2027-02-01', '10:00', 'committee.propose', {chair_id: 'person-hale', member_ids: ['person-lin', 'person-haddad', 'person-okafor'], note: 'Prof. Okafor is the external member.'}],
   ['event', '2027-02-02', '09:00', 'member.responded', {proposal_id: 'cp-1', member_id: 'person-hale', response: 'accepted'}],
@@ -133,6 +137,8 @@ const AFTER_DEFENSE = [
   ['event', '2027-04-06', '12:30', 'defense.result_recorded', {defense_id: 'df-1', result: 'passed_with_revisions'}]
 ];
 const STAGES = {
+  'before-application': {dir: 'fixtures/smoke/before-application', dataset: 'regalia-smoke-before-application', clock: at('2027-01-11', '10:00'), steps: [],
+    description: 'before the submission application: four manuscript versions, no application, no committee and no defense'},
   committee: {dir: 'fixtures/smoke/committee', dataset: 'regalia-smoke-committee', clock: at('2027-02-08', '09:00'), steps: COMMITTEE,
     description: 'forming the committee: a proposal waiting for the office, with two of four responses'},
   minimal: {dir: 'fixtures/smoke/minimal', dataset: 'regalia-smoke-minimal', clock: at('2027-03-22', '09:00'), steps: [...COMMITTEE, ...BEFORE_DEFENSE],
@@ -142,14 +148,16 @@ const STAGES = {
 };
 
 function replay(name) {
-  const {fixture} = require('../tests/harness.cjs');
+  const {fixture, versionsAsOf} = require('../tests/harness.cjs');
   const stage = STAGES[name];
   const seed = base(stage.clock), bind = binding(), assets = bundle(stage.dataset, documents(stage.clock).files);
   const f = fixture({seed, binding: bind, now: START, assets});
+  const everything = structuredClone(seed.documents);
   let n = 0;
   for (const [kind, d, c, op, args] of stage.steps) {
     const when = at(d, c);
     try {
+      versionsAsOf(f, everything, when);
       if (kind === 'call') { f.advance(when); f.call('regalia.' + op, args); }
       else f.event({event_id: name + '-' + (++n), at: when, operation: 'regalia.' + op, payload: args});
     } catch (error) {
@@ -157,6 +165,7 @@ function replay(name) {
     }
   }
   f.advance(stage.clock);
+  versionsAsOf(f, everything, stage.clock);
   return {seed: f.data, binding: bind, clock: {initial_time: stage.clock}, assets, stage};
 }
 
@@ -197,7 +206,7 @@ function build() {
     files[dir + '/binding.json'] = json(out.binding);
     files[dir + '/clock.json'] = json(out.clock);
     files[dir + '/catalog.json'] = json(out.assets.catalog);
-    files[dir + '/dataset.json'] = json(datasetJson(out, 'One of three smoke seeds in fixtures/smoke/ (committee, minimal, post-defense) written by the same script.'));
+    files[dir + '/dataset.json'] = json(datasetJson(out, 'One of four smoke seeds in fixtures/smoke/ (before-application, committee, minimal, post-defense) written by the same script.'));
     for (const asset of out.assets.catalog.assets) files[dir + '/assets/' + path.basename(asset.storage.path)] = Buffer.from(out.assets.blobs[asset.asset_id], 'base64');
   }
   // Each example event is applied to a fresh copy of its seed; the notice it records is kept as the example of its type.

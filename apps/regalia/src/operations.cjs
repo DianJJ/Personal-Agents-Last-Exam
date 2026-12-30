@@ -7,6 +7,7 @@ const time = require('./time.cjs');
 const views = require('./views.cjs');
 const notices = require('./notices.cjs');
 const policyPage = require('./policy.cjs');
+const application = require('./application.cjs');
 
 const zoneOf = views.zoneOf;
 const short = date => time.dayName(date).slice(0, 3) + ', ' + time.shortDate(date) + ', ' + date.slice(0, 4);
@@ -45,7 +46,32 @@ function snapshot(ctx, data, kind, versionId, extra) {
   return submission;
 }
 
+// Store a file as a new document or the next version of one. Also used for the files of an application.
+function addDocument(ctx, data, args) {
+  if (decodedBytes(args.file.base64) > MAX_FILE_BYTES) fail('file_too_large', 'A document file may hold at most ' + MAX_FILE_BYTES + ' bytes.');
+  if (!ctx.assets?.add) fail('unsupported_capability', 'Adding a document needs the platform asset writer.');
+  let document;
+  if (args.id !== undefined) {
+    document = find(data, 'documents', args.id, 'Document');
+    if (args.title !== undefined || args.kind !== undefined) fail('invalid_input', 'Title and kind are set when a document is created; pass only id and file to add a version.');
+  } else {
+    if (args.title === undefined) fail('invalid_input', 'A new document needs a title.');
+    document = {id: nextId(data, 'document'), title: args.title, kind: args.kind ?? 'dissertation', created_at: ctx.virtual_now, updated_at: ctx.virtual_now, history: [], versions: []};
+    data.documents.push(document);
+  }
+  const [asset_id] = ctx.assets.add({object_type: 'document', object_id: document.id, files: [args.file]});
+  const number = document.versions.length + 1;
+  const taken = new Set(data.documents.flatMap(d => d.versions.map(v => v.id)));
+  let versionId = document.id + '.v' + number;
+  while (taken.has(versionId)) versionId += 'x';
+  document.versions.push({id: versionId, number, asset_id, filename: args.file.filename, mime_type: args.file.mime_type,
+    bytes: decodedBytes(args.file.base64), sha256: args.file.sha256, at: ctx.virtual_now, available: true});
+  touch(ctx, document, number === 1 ? 'created' : 'version_added', 'Version ' + number);
+  return {id: document.id, version_id: versionId, number};
+}
+
 const handlers = {
+  ...application.handlers,
   'regalia.status.get'(ctx, data) {
     const now = ctx.virtual_now, active = views.activeDefense(data), shown = active || views.latestDefense(data);
     const deposit = views.depositState(data, now);
@@ -87,26 +113,8 @@ const handlers = {
     return {document: copy(document), version_id: version.id, version_number: version.number, file};
   },
   'regalia.document.add'(ctx, data, args) {
-    if (decodedBytes(args.file.base64) > MAX_FILE_BYTES) fail('file_too_large', 'A document file may hold at most ' + MAX_FILE_BYTES + ' bytes.');
-    if (!ctx.assets?.add) fail('unsupported_capability', 'Adding a document needs the platform asset writer.');
-    let document;
-    if (args.id !== undefined) {
-      document = find(data, 'documents', args.id, 'Document');
-      if (args.title !== undefined || args.kind !== undefined) fail('invalid_input', 'Title and kind are set when a document is created; pass only id and file to add a version.');
-    } else {
-      if (args.title === undefined) fail('invalid_input', 'A new document needs a title.');
-      document = {id: nextId(data, 'document'), title: args.title, kind: args.kind ?? 'dissertation', created_at: ctx.virtual_now, updated_at: ctx.virtual_now, history: [], versions: []};
-      data.documents.push(document);
-    }
-    const [asset_id] = ctx.assets.add({object_type: 'document', object_id: document.id, files: [args.file]});
-    const number = document.versions.length + 1;
-    const taken = new Set(data.documents.flatMap(d => d.versions.map(v => v.id)));
-    let versionId = document.id + '.v' + number;
-    while (taken.has(versionId)) versionId += 'x';
-    document.versions.push({id: versionId, number, asset_id, filename: args.file.filename, mime_type: args.file.mime_type,
-      bytes: decodedBytes(args.file.base64), sha256: args.file.sha256, at: ctx.virtual_now, available: true});
-    touch(ctx, document, number === 1 ? 'created' : 'version_added', 'Version ' + number);
-    return {id: document.id, version_id: versionId, number};
+    if (args.id !== undefined && data.documents.some(d => d.id === args.id && !['dissertation', 'other'].includes(d.kind))) fail('invalid_input', 'A file of the application has one version; add another file instead.');
+    return addDocument(ctx, data, args);
   },
 
   'regalia.committee.get'(ctx, data) {
@@ -277,4 +285,4 @@ function handleTool(ctx, data, name, args) {
   return {data, result};
 }
 
-module.exports = {handleTool, MODE_LABEL, short};
+module.exports = {handleTool, MODE_LABEL, short, addDocument, snapshot};

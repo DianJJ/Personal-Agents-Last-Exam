@@ -614,6 +614,100 @@
       },
       "media": {},
       "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "supplemental-doc-2",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-rafael",
+          "object_type": "document",
+          "object_id": "doc-2"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/specimen_list.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 183,
+        "sha256": "45f620e1e64e2b651f69e7f037b2b61547d550560b621f11a02858170479630b"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-rafael",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "feedback-v11",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-rafael",
+          "object_type": "document",
+          "object_id": "doc-3"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/Format_review_Rafael_Quintana_v11.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 935,
+        "sha256": "7567ce5cca86488277796af976de0502bdedc7b3bdb5088809b5446c8af851cc"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-rafael",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
     }
   ],
   "extensions": []

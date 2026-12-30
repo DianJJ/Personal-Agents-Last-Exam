@@ -45,11 +45,13 @@ function rejects(f, fn, code) {
 const status = f => f.call('regalia.status.get');
 
 // ---- Package and declarations ----------------------------------------------------------------------
-test('package declares the 19 tools and six events of the approved design', () => {
-  assert.deepEqual(tools.map(t => t.name.replace('regalia.', '')).sort(), ['committee.get', 'committee.propose', 'committee.withdraw', 'copy.submit', 'defense.cancel',
+test('package declares the 19 tools and six events of the approved design, and the six tools of the submission application', () => {
+  assert.deepEqual(tools.map(t => t.name.replace('regalia.', '')).sort(), ['application.add_file', 'application.get', 'application.message', 'application.remove_file',
+    'application.submit', 'application.update', 'committee.get', 'committee.propose', 'committee.withdraw', 'copy.submit', 'defense.cancel',
     'defense.get', 'defense.request', 'defense.reschedule', 'delay.request', 'deposit.submit', 'document.add', 'document.get', 'documents.list', 'format.submit',
     'outbound', 'policy.get', 'status.get', 'submission.get', 'submissions.list'].sort());
-  assert.deepEqual(tools.filter(t => !t.read_only).map(t => t.name.replace('regalia.', '')).sort(), ['committee.propose', 'committee.withdraw', 'copy.submit',
+  assert.deepEqual(tools.filter(t => !t.read_only).map(t => t.name.replace('regalia.', '')).sort(), ['application.add_file', 'application.message', 'application.remove_file',
+    'application.submit', 'application.update', 'committee.propose', 'committee.withdraw', 'copy.submit',
     'defense.cancel', 'defense.request', 'defense.reschedule', 'delay.request', 'deposit.submit', 'document.add', 'format.submit']);
   assert.deepEqual([...manifest.event_types].sort(), ['regalia.chair.delay_decided', 'regalia.defense.result_recorded', 'regalia.format.reviewed',
     'regalia.member.responded', 'regalia.office.committee_decided', 'regalia.term.updated']);
@@ -74,6 +76,7 @@ test('history loads at each stage, every read tool works there and changes nothi
   for (const name of Object.keys(STAGES)) {
     const f = stage(name), before = JSON.stringify(f.data);
     for (const tool of READ_TOOLS) {
+      if (tool === 'regalia.submission.get' && !f.data.submissions.length) continue;
       const args = tool === 'regalia.document.get' ? {id: 'doc-1'} : tool === 'regalia.submission.get' ? {id: 'sub-1'} : {};
       f.call(tool, args);
     }

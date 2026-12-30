@@ -1,5 +1,5 @@
 $ npm run -s evidence:mail
-# node v22.24.0, 2026-12-30T05:27:54Z
+# node v22.24.0, 2026-12-30T06:17:47Z
 PASS 1-delivered: Each of the four notice types is delivered to the student's Mail inbox (46 checks)
 PASS 2-rejected-grant: The publisher has no grant for the student's mailbox (6 checks)
 PASS 3-unknown-recipient: Mail is running but holds no mailbox of the student (6 checks)

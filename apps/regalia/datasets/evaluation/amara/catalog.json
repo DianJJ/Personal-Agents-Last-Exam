@@ -567,6 +567,100 @@
       },
       "media": {},
       "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "supplemental-doc-2",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-amara",
+          "object_type": "document",
+          "object_id": "doc-2"
+        }
+      ],
+      "mime_type": "text/plain",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/flume_test_runs.txt",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 174,
+        "sha256": "bdbca0ed1c8d98edfdf49ada0a9e3c5a9d6abbeb144fcf60af4ba93b897fe5f0"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-amara",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "feedback-v9",
+      "scope": {
+        "level": "package",
+        "app_id": "regalia"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "regalia",
+          "account_id": "regalia-amara",
+          "object_type": "document",
+          "object_id": "doc-3"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/Format_review_Amara_Nwosu_v9.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 923,
+        "sha256": "a3e26f8e1798d987e99810e2fd5b51c730e03798a59337ac4d73b12410922f6d"
+      },
+      "provenance": {
+        "dataset_id": "regalia-evaluation-amara",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
     }
   ],
   "extensions": []

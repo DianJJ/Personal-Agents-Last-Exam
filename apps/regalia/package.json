@@ -7,10 +7,10 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/business.test.cjs tests/rules.test.cjs tests/runtime.test.cjs",
-    "test:business": "node --test tests/business.test.cjs tests/rules.test.cjs",
+    "test": "node --test tests/business.test.cjs tests/application.test.cjs tests/rules.test.cjs tests/runtime.test.cjs",
+    "test:business": "node --test tests/business.test.cjs tests/application.test.cjs tests/rules.test.cjs",
     "test:runtime": "node --test tests/runtime.test.cjs",
-    "test:all": "node --test tests/business.test.cjs tests/rules.test.cjs tests/runtime.test.cjs tests/mail-workflow.test.cjs tests/dataset.test.cjs",
+    "test:all": "node --test tests/business.test.cjs tests/application.test.cjs tests/rules.test.cjs tests/runtime.test.cjs tests/mail-workflow.test.cjs tests/dataset.test.cjs",
     "example": "node examples/run.cjs",
     "contracts": "node scripts/generate-contracts.cjs",
     "contracts:check": "node scripts/generate-contracts.cjs --check",
@@ -28,6 +28,7 @@
     "real-data": "node scripts/real-data.cjs",
     "real-data:check": "node scripts/real-data.cjs --check",
     "gui": "node scripts/gui-host.cjs",
-    "test:gui": "node tests/gui-browser.cjs"
+    "test:gui": "node tests/gui-browser.cjs",
+    "layout": "node scripts/layout-candidate.cjs"
   }
 }

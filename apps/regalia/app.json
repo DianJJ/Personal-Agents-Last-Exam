@@ -34,7 +34,7 @@
       "synthetic"
     ],
     "resources": true,
-    "ui": "student deposit page (status, deposit, receipt) on the public Web Host (contribution/gui.json, pale.web v1)",
+    "ui": "student submission site (history, application form, submission view with the final deposit) on the public Web Host (contribution/gui.json, pale.web v1)",
     "real_delivery": false
   },
   "limitations": [

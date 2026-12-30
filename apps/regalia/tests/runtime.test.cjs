@@ -181,3 +181,29 @@ test('real Core: the package starts with evaluation data, where the approved ver
   assert.equal((await s.write('regalia.deposit.submit', {version_id: 'doc-1.v14', embargo_months: 24})).status, 'committed');
   assert.equal((await s.agent.call('regalia.status.get', {})).deposit.record.version_id, 'doc-1.v14');
 });
+
+test('real Core: a returned review can carry the reviewer\'s file, which the student reads; corrections then go back to review', options, async t => {
+  const s = await session(t), state = await s.snapshot(), open = state.data.submissions.find(x => x.kind === 'format' && x.status === 'in_review');
+  const bytes = Buffer.from('%PDF-1.4\n% notes on version 7\n%%EOF\n'), hash = sha(bytes), bundle = structuredClone(state.resources.bundle);
+  const id = 'doc-' + (state.data.counters.document + 1);
+  bundle.catalog.assets.push({...structuredClone(bundle.catalog.assets[0]), asset_id: 'feedback-v7', subjects: [{app_id: 'regalia', account_id: state.data.account_id, object_type: 'document', object_id: id}],
+    storage: {...bundle.catalog.assets[0].storage, path: 'assets/feedback_v7.pdf'}, integrity: {bytes: bytes.length, sha256: hash}});
+  bundle.blobs['feedback-v7'] = bytes.toString('base64');
+  // Core counts what the event leaves behind: one document with its version and the notice, and one more asset.
+  bundle.dataset.expected_counts = {records: bundle.dataset.expected_counts.records + 3, assets: bundle.dataset.expected_counts.assets + 1};
+  const event = {event_id: 'evt-feedback', at: '2027-03-23T09:00:00-05:00', operation: 'regalia.format.reviewed',
+    payload: {submission_id: open.id, result: 'changes_required', changes: ['Number the figures.'], feedback: {asset_id: 'feedback-v7', filename: 'feedback_v7.pdf', mime_type: 'application/pdf', bytes: bytes.length, sha256: hash}}};
+  // Without the bytes the event is refused and nothing changes.
+  assert.notEqual((await s.infra.call('env.apply_event', {expected_version: await s.version(), event})).status, 'committed');
+  assert.deepEqual((await s.snapshot()).data, state.data);
+  const applied = await s.infra.call('env.apply_event', {expected_version: await s.version(), event, bundle});
+  assert.equal(applied.status, 'committed', JSON.stringify(applied).slice(0, 500));
+  const view = await s.agent.call('regalia.application.get', {}), file = view.application.attachments.find(x => x.type === 'feedback');
+  assert.deepEqual([view.application.status, file.filename, file.submission_id], ['needs_correction', 'feedback_v7.pdf', open.id]);
+  assert.equal((await s.agent.call('regalia.document.get', {id: file.document_id})).file.sha256, hash);
+  const next = Buffer.from('%PDF-1.4\n% version 8\n%%EOF\n');
+  const added = await s.write('regalia.document.add', {id: 'doc-1', file: {filename: 'v8.pdf', mime_type: 'application/pdf', base64: next.toString('base64'), sha256: sha(next)}});
+  assert.equal(added.status, 'committed');
+  const sent = await s.write('regalia.application.submit', {version_id: added.version_id});
+  assert.deepEqual([sent.status, sent.application.status, sent.submission.version_id], ['committed', 'corrections_received', added.version_id]);
+});
