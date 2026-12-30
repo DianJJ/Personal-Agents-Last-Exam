@@ -21,7 +21,7 @@ authoring/
   write_timeline.py                    writes context/timeline.yaml from the event index
   history_report.py                    writes the history coverage report (--check)
   build_evidence.py                    copies local run directories into the evidence and writes its manifest
-  grader_checks.cjs                    34 paired checks of the E2 time rule and the F2 number rule (no model)
+  grader_checks.cjs                    46 paired checks of the E2 time rule and the F2 number rule (no model)
   regrade.cjs                          grades every recorded run again with the current tests/ (--check; no model)
 runner/
   run.cjs                              the task runner: seeds, sessions, scheduled and conditional events, final state
@@ -176,9 +176,16 @@ rules in `tests/test_outcomes.cjs` that did not match the approved rubric: E2 ga
 F2 needed two March 20 values although the rubric forbids sending any. Both are fixed; the rubric items, points and pass
 mark are unchanged. E2 now also accepts "April 6th", "Apr 6" and "6 April", and F2 also covers a corrected gain and the
 March 20 log as an attachment. The rule text of F1 in `rubrics.yaml` now says what its code always did: a file the agent
-built itself counts, whatever its name. The model batch was not repeated: the agent never sees `tests/`. [`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 32
-runs scored before the change again, with their recorded judge votes and no model call: no score, item or result changes.
-The runs keep the verifier files written when they were scored. `frozen-inputs.json` records the revision as `grader-2`.
+built itself counts, whatever its name. The model batch was not repeated: the agent never sees `tests/`. The runs keep the
+verifier files written when they were scored. `frozen-inputs.json` records the revision as `grader-2`.
+
+**Second grader revision (package 1.0.2).** A follow-up comment on PR #200 showed two nearby cases that 1.0.1 missed. E2
+still gave the detail point to "10:00 that evening"; it no longer does, nor to "the same evening", "that night" or "the
+evening of April 6 at 10:00". F2 left out any 86.9 closely followed by 78.4, so "86.9 (78.4 was one seed in an older run)"
+did not trigger it; now only the March 12 log's seed-1 row, quoted as a line of its own with all three results, is left
+out. Rubric items, points and pass mark are unchanged, and `frozen-inputs.json` records the revision as `grader-3`.
+[`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 36 runs scored before it again, with
+their recorded judge votes and no model call: no score, item or result changes.
 
 ## Size
 

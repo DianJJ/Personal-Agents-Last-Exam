@@ -175,8 +175,8 @@ unchanged.
 
 `variant-one-value`, `variant-two-values` and `variant-time-pm` were added on 2026-12-28 with the revision of the E2 and
 F2 text rules (README "Validation", `grader-2` in `frozen-inputs.json`); `check-ref-1229` is the reference solution on
-the revised files (20 of 20). The table's other rows were scored before it, and `regrade.json` shows that they and all
-twelve model rollouts of the batch keep their scores under the revised rules.
+those files (20 of 20). A second revision of the same two rules followed (`grader-3`, package 1.0.2). `regrade.json` shows
+that every row of the table and all twelve model rollouts of the batch keep their scores under it.
 
 ## Reproduction
 

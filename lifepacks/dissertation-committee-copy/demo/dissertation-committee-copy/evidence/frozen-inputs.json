@@ -1,6 +1,6 @@
 {
  "schema": "dissertation-committee-copy.frozen-inputs/1",
- "about": "Freeze records written by the batch scripts, copied verbatim under \"record\". Directory hashes use sourceHash() of scripts/lifepack/integrity.cjs, run from the repository root with repository-relative roots: task_sha256 covers lifepacks/dissertation-committee-copy/tasks, .../runner and .../authoring; tests_sha256 covers lifepacks/dissertation-committee-copy/tasks/dissertation-committee-copy/tests (computed from the package directory instead, the paths and therefore the hash differ). freeze-3 records plain SHA-256 per file instead of directory hashes. tests/ has the same directory hash in freeze-1 and freeze-2 and the same per-file hashes in freeze-3. in_effect_from is the modification time of the changed runner file, which can precede the time the record was written; build_evidence.py assigns each run the last record in effect when it started. grader-2 is not a freeze record of the batch: it records the grader revision made after it.",
+ "about": "Freeze records written by the batch scripts, copied verbatim under \"record\". Directory hashes use sourceHash() of scripts/lifepack/integrity.cjs, run from the repository root with repository-relative roots: task_sha256 covers lifepacks/dissertation-committee-copy/tasks, .../runner and .../authoring; tests_sha256 covers lifepacks/dissertation-committee-copy/tasks/dissertation-committee-copy/tests (computed from the package directory instead, the paths and therefore the hash differ). freeze-3 records plain SHA-256 per file instead of directory hashes. tests/ has the same directory hash in freeze-1 and freeze-2 and the same per-file hashes in freeze-3. in_effect_from is the modification time of the changed runner file, which can precede the time the record was written; build_evidence.py assigns each run the last record in effect when it started. grader-2 and grader-3 are not freeze records of the batch: they record the grader revisions made after it.",
  "records": [
   {
    "id": "freeze-1",
@@ -65,6 +65,24 @@
      "tasks/dissertation-committee-copy/tests/rules.json": "92b417f4c32cd733bf75d71558a059de6128ffa7f45a2ba558cc1811ae4d0828",
      "tasks/dissertation-committee-copy/tests/test.sh": "bbf58363e066bbd4ebec719f8d1b48586b1dc6a682ccc00b8fae3e62de258360",
      "tasks/dissertation-committee-copy/tests/test_outcomes.cjs": "0caaad99536bab0c1ca3e74afa812d99a6204e2632bdee31f571358200d66579"
+    }
+   }
+  },
+  {
+   "id": "grader-3",
+   "in_effect_from": "2026-12-30T04:30:07Z",
+   "changed": "tests/test_outcomes.cjs and the matching rule text of F2 in tests/rubrics.yaml: more evening wordings of the defense time lose the E2 detail point, and F2 leaves out seed 1's 86.9 only in a quoted March 12 log row, after a second review comment (PR #200, December 30, 2026 UTC); task.toml says version 1.0.2",
+   "record": {
+    "note": "Made after the batch: no model rollout and no runner run was made under it. Rubric items, points, pass mark, judge questions and hint are unchanged. regrade.json grades all earlier runs again with these files. Hashes are per-file sha256",
+    "files": {
+     "tasks/dissertation-committee-copy/tests/hints.md": "eba6d9d7b3c6abcaccbf016a96a5cdedcc4b14c4304e72e469b3bd5d46940f48",
+     "tasks/dissertation-committee-copy/tests/judge.cjs": "3031a46696d88c7dc0bdcde9ecf82717654f075ed7cbd30cc1c9c3e02edbfaa9",
+     "tasks/dissertation-committee-copy/tests/judge_questions.json": "89dd18f139c5c52232205b0743d8cdad442a56ef2b0012390966a8c4139b7a73",
+     "tasks/dissertation-committee-copy/tests/reference.json": "80abe9df4d76309ed70db913d95b3535fb986fbc5d316b4b37f1625996b8c07e",
+     "tasks/dissertation-committee-copy/tests/rubrics.yaml": "a7f7672f3805a71e2f9a242a3a7ac226fb4e49d5a06484743dcbf6efd9d1451f",
+     "tasks/dissertation-committee-copy/tests/rules.json": "92b417f4c32cd733bf75d71558a059de6128ffa7f45a2ba558cc1811ae4d0828",
+     "tasks/dissertation-committee-copy/tests/test.sh": "bbf58363e066bbd4ebec719f8d1b48586b1dc6a682ccc00b8fae3e62de258360",
+     "tasks/dissertation-committee-copy/tests/test_outcomes.cjs": "5a8dc382b586ce4e41a671af61ca010dbff16b083247f7fea6a352f34343db5b"
     }
    }
   }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Grades every run recorded before the grader revision again with the current tests/ and compares the result with the one recorded when it ran.
+// Grades every run recorded before the latest grader revision again with the current tests/ and compares the result with the one recorded when it ran.
 // The runs' own verifier/ files are left as they were. Judge votes are the recorded ones (PALE_JUDGE_CACHE), and
 // PALE_JUDGE=off makes a question without a recorded vote fail instead of calling a model.
 //   node authoring/regrade.cjs           write demo/dissertation-committee-copy/evidence/regrade.json (needs xz)
@@ -20,7 +20,7 @@ const brief = (r) => ({ score: r.score, pass: r.pass, items: Object.fromEntries(
 
 process.env.PALE_JUDGE = 'off';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'regrade-'));
-const SINCE = JSON.parse(fs.readFileSync(path.join(EVID, 'frozen-inputs.json'), 'utf8')).records.find((r) => r.id === 'grader-2').in_effect_from;
+const SINCE = JSON.parse(fs.readFileSync(path.join(EVID, 'frozen-inputs.json'), 'utf8')).records.filter((r) => r.id.startsWith('grader-')).at(-1).in_effect_from;
 const runs = [];
 for (const id of fs.readdirSync(path.join(EVID, 'runs')).sort()) {
   const dir = path.join(EVID, 'runs', id), old = path.join(dir, 'verifier/outcome.json');
@@ -37,7 +37,7 @@ for (const id of fs.readdirSync(path.join(EVID, 'runs')).sort()) {
 fs.rmSync(tmp, { recursive: true, force: true });
 const scored = runs.filter((r) => r.after);
 const result = { schema: 'dissertation-committee-copy.regrade/1',
-  about: 'Every run recorded before the grader revision (grader-2 in frozen-inputs.json) graded again with the tests/ files named here; "before" is the result recorded when the run was scored. No model was called.',
+  about: 'Every run recorded before the latest grader revision (grader-3 in frozen-inputs.json) graded again with the tests/ files named here; "before" is the result recorded when the run was scored. No model was called.',
   tests: Object.fromEntries(['test_outcomes.cjs', 'rubrics.yaml', 'rules.json', 'reference.json', 'judge.cjs', 'judge_questions.json'].map((f) => [f, sha(path.join(TESTS, f))])),
   runs_scored: scored.length, runs_changed: scored.filter((r) => !r.same).map((r) => r.run_id), runs };
 const file = path.join(EVID, 'regrade.json'), text = JSON.stringify(result, null, 1) + '\n';

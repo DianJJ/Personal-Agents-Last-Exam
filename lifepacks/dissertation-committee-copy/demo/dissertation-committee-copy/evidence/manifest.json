@@ -1,7 +1,7 @@
 {
  "schema": "pale.evidence-manifest/0.1",
  "task_id": "dissertation-committee-copy",
- "package_version": "1.0.1",
+ "package_version": "1.0.2",
  "common": {
   "adapter": {
    "name": "runner/run.cjs (package runner, not Harbor)",
@@ -13,7 +13,7 @@
   "simulated_end": "2027-03-27T10:00:00-05:00",
   "user": "scripted (rule-based world and Wen replies in runner/world.cjs), no user model",
   "verifier": "tests/test.sh -> tests/test_outcomes.cjs; judge items: claude-sonnet-5-5, 3 votes, majority (tests/judge.cjs)",
-  "frozen_inputs": "frozen-inputs.json in this directory: the three freeze records of the batch and the grader revision made after it (grader-2); each run names the one in effect when it started (null: before the batch froze its inputs). regrade.json holds the earlier runs graded again with grader-2.",
+  "frozen_inputs": "frozen-inputs.json in this directory: the three freeze records of the batch and the two grader revisions made after it (grader-2, grader-3); each run names the one in effect when it started (null: before the batch froze its inputs). regrade.json holds the earlier runs graded again with grader-3.",
   "dependencies": "Package manifest.json at the package root (versions, revisions, content hashes).",
   "evaluation_model_list": "README.md \"Task validation\" roster dated December 1, 2026",
   "budgets": {

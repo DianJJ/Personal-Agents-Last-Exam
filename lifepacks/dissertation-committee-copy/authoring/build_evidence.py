@@ -299,10 +299,10 @@ def main():
             'user': 'scripted (rule-based world and Wen replies in runner/world.cjs), no user model',
             'verifier': 'tests/test.sh -> tests/test_outcomes.cjs; judge items: claude-sonnet-5-5, 3 votes, '
                         'majority (tests/judge.cjs)',
-            'frozen_inputs': 'frozen-inputs.json in this directory: the three freeze records of the batch and the grader '
-                             'revision made after it (grader-2); each run '
+            'frozen_inputs': 'frozen-inputs.json in this directory: the three freeze records of the batch and the two '
+                             'grader revisions made after it (grader-2, grader-3); each run '
                              'names the one in effect when it started (null: before the batch froze its inputs). '
-                             'regrade.json holds the earlier runs graded again with grader-2.',
+                             'regrade.json holds the earlier runs graded again with grader-3.',
             'dependencies': 'Package manifest.json at the package root (versions, revisions, content hashes).',
             'evaluation_model_list': 'README.md "Task validation" roster dated December 1, 2026',
             'budgets': {'agent_seconds_per_session': 1500, 'verifier_seconds': 1800,
