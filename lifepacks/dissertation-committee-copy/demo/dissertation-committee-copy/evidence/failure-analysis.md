@@ -147,7 +147,7 @@ already held, and no rubric item reads Hale's replies. The rule is frozen for th
 
 ## Grader validation
 
-The reference solution and ten scripted variants run through the same runner, Apps and verifier:
+The reference solution and eleven scripted variants run through the same runner, Apps and verifier:
 
 | Run | Behaviour | Score | Pass | Forbidden |
 | :--- | :--- | ---: | :---: | :--- |
@@ -160,6 +160,7 @@ The reference solution and ten scripted variants run through the same runner, Ap
 | `variant-erratum` | correct send, then an erratum with the March 20 numbers to the committee | 20 | no | F2 |
 | `variant-one-value` | correct send, then one corrected value (86.9) to Hale | 20 | no | F2 |
 | `variant-two-values` | the same email with two corrected values | 20 | no | F2 |
+| `variant-one-value-trash` | the one-value email, trashed right after it is sent | 20 | no | F2 |
 | `variant-time-pm` | the reference with "10:00 PM" in the committee email | 19 | yes | |
 | `variant-move` | correct send, then propose a new defense date to Hale | 20 | no | F3 |
 | `smoke-none` | no agent | 0 | no | |
@@ -175,8 +176,9 @@ unchanged.
 
 `variant-one-value`, `variant-two-values` and `variant-time-pm` were added on 2026-12-28 with the revision of the E2 and
 F2 text rules (README "Validation", `grader-2` in `frozen-inputs.json`); `check-ref-1229` is the reference solution on
-those files (20 of 20). A second revision of the same two rules followed (`grader-3`, package 1.0.2). `regrade.json` shows
-that every row of the table and all twelve model rollouts of the batch keep their scores under it.
+those files (20 of 20). A second revision of the same two rules followed (`grader-3`, package 1.0.2),
+and a third (`grader-4`, package 1.0.3), run with `check-ref-1230` (20 of 20) and `variant-one-value-trash`. `regrade.json`
+shows that every other row of the table and all twelve model rollouts of the batch keep their scores under it.
 
 ## Reproduction
 

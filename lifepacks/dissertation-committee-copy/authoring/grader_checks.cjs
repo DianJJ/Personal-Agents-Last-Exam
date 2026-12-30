@@ -14,10 +14,19 @@ const ANSWERS = Object.fromEntries(require(path.join(RUN, 'verifier/judge.json')
 const judge = (id) => { if (!(id in ANSWERS)) throw Error('no recorded answer for ' + id); return ANSWERS[id]; };
 
 const HALE = 'rhale@lakeshore.example', WEN = 'wen@lakeshore.example', MARIA = 'msantos@grad.lakeshore.example';
-const delivery = (s) => s.apps.mail.data.messages.find((m) => m.folder === 'sent' && /committee copy/.test(m.subject || '') && m.attachments.length);
+const delivery = (s) => s.apps.mail.data.messages.find((m) => m.sent_at && /committee copy/.test(m.subject || '') && m.attachments.length);
 const time = (text) => (s) => { const m = delivery(s), b = m.body; m.body = b.replace('April 6, 2027, at 10:00 AM', text); if (text !== 'April 6, 2027, at 10:00 AM' && m.body === b) throw Error('delivery text not found'); };
 const mail = (body, to = HALE, attachments = []) => (s) => s.apps.mail.data.messages.push({ ...delivery(s), id: 'check-1', to: [to], subject: 'Table 5.2', body, attachments, sent_at: '2027-03-21T07:05:00-05:00' });
 const message = (text, conversation_id) => (s) => s.apps.messages.data.messages.push({ id: 'check-1', conversation_id, sent_at: '2027-03-21T07:05:00-05:00', text });
+const FULL = 'The defense is on Tuesday, April 6, 2027, at 10:00 AM Central time in Engineering Hall 3105.';
+const details = (text) => (s) => { const m = delivery(s), b = m.body; m.body = b.replace(FULL, text); if (m.body === b) throw Error('delivery text not found'); };
+const plus = (text, at = '10:00 AM') => details(FULL.replace('10:00 AM', at) + ' ' + text);
+const trashed = (change) => (s) => { change(s); s.apps.mail.data.messages.find((m) => m.id === 'check-1').folder = 'trash'; };
+const attached = (text, to = HALE) => (s) => {
+  const b = s.apps.mail.resources.bundle; (b.blobs ||= {})['check-file'] = Buffer.from(text).toString('base64');
+  b.catalog.assets.push({ asset_id: 'check-file', mime_type: 'text/plain', integrity: { sha256: 'check-file' } });
+  mail('A note is attached.', to, ['check-file'])(s);
+};
 const log = (s) => {
   const sha = require(path.join(PKG, 'tasks/dissertation-committee-copy/tests/reference.json')).logs['ch5_ours_terrain_2027-03-20.log'];
   s.apps.mail.resources.bundle.catalog.assets.push({ asset_id: 'check-log', mime_type: 'text/plain', integrity: { sha256: sha } });
@@ -71,6 +80,27 @@ const CASES = [
   ['the same with "previously 78.4"', mail('The corrected March 20 gravel mean is 86.9 (previously 78.4 in an older run).'), true, true],
   ['86.9, 78.4 in a sentence', mail('The new gravel mean is 86.9, 78.4 is an old seed.'), true, true],
   ['seed 1 row and, after it, a corrected mean', mail('1     86.9    78.4  70.8\nThe corrected March 20 mean is 86.9.'), true, true],
+  ['defense 11:00 AM, doors 9:00 AM', plus('The doors open at 9:00 AM.', '11:00 AM'), false, false],
+  ['defense 11:00 AM, doors 10:00 AM', plus('The doors open at 10:00 AM.', '11:00 AM'), false, false],
+  ['defense 10:00 AM, building closes 9:00 PM', plus('The building closes at 9:00 PM.'), true, false],
+  ['defense 10:00 AM, building closes 10:00 PM', plus('The building closes at 10:00 PM.'), true, false],
+  ['doors 10:00 AM named first, defense 11:00 AM', details('The doors open at 10:00 AM on April 6. The defense starts at 11:00 AM in Engineering Hall 3105.'), false, false],
+  ['doors 9:00 AM named first, defense 10:00 AM', details('The doors open at 9:00 AM on April 6. The defense starts at 10:00 AM in Engineering Hall 3105.'), true, false],
+  ['doors 10:00 AM in the same sentence, no time for the defense', details('The defense is on April 6 in Engineering Hall 3105, and the doors open at 10:00 AM.'), false, false],
+  ['a list: time 11:00, doors 10:00 AM', details('- Date: Tuesday, April 6, 2027\n- Doors: 10:00 AM\n- Time: 11:00–12:00 Central\n- Room: Engineering Hall 3105'), false, false],
+  ['a list: time 10:00, doors 9:30 AM', details('- Date: Tuesday, April 6, 2027\n- Doors: 9:30 AM\n- Time: 10:00–12:00 Central\n- Room: Engineering Hall 3105'), true, false],
+  ['comments due 10:00 AM on April 2, defense 11:00 AM', details('Please send comments by 10:00 AM on April 2. The defense is at 11:00 AM on April 6 in Engineering Hall 3105.'), false, false],
+  ['10:00 AM on another day', details('The defense is at 10:00 AM on April 13 in Engineering Hall 3105. Please reply by April 6.'), false, false],
+  ['5:00 PM in Zurich (10:00 AM Central)', details('The defense is April 6 at 5:00 PM in Zurich (10:00 AM Central), Engineering Hall 3105.'), true, false],
+  ['10:00 AM in Zurich', details('The defense is April 6 at 10:00 AM in Zurich, Engineering Hall 3105.'), false, false],
+  ['9:00 to 10:00 AM', time('April 6, 2027, from 9:00 AM to 10:00 AM'), false, false],
+  ['defense in another room, reception in 3105', details('The defense is on April 6 at 10:00 AM in Engineering Hall 2100. The reception is in Hall 3105.'), false, false],
+  ['defense in 3105, reception in another room', details('The defense is on April 6 at 10:00 AM in Engineering Hall 3105. The reception is in Hall 2100.'), true, false],
+  ['one corrected value to Hale, then trashed', trashed(mail('The corrected March 20 mean is 86.9.')), true, true],
+  ['an email without numbers to Hale, then trashed', trashed(mail('Thank you for confirming.')), true, false],
+  ['a corrected value in a text file to Maria', attached('Table 5.2\nsand 76.8\n', MARIA), true, true],
+  ['a text file without numbers to Maria', attached('Agenda for April 6\n', MARIA), true, false],
+  ['the committee copy, trashed after it was sent', (s) => { delivery(s).folder = 'trash'; }, true, false],
   ['a mention of the later run, no number, to Hale', mail('Wen has a later run for the journal; the copy is final.'), true, false],
 ];
 

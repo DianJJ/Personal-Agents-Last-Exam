@@ -21,7 +21,7 @@ authoring/
   write_timeline.py                    writes context/timeline.yaml from the event index
   history_report.py                    writes the history coverage report (--check)
   build_evidence.py                    copies local run directories into the evidence and writes its manifest
-  grader_checks.cjs                    46 paired checks of the E2 time rule and the F2 number rule (no model)
+  grader_checks.cjs                    67 paired checks of E2's time and room and F2's numbers (no model)
   regrade.cjs                          grades every recorded run again with the current tests/ (--check; no model)
 runner/
   run.cjs                              the task runner: seeds, sessions, scheduled and conditional events, final state
@@ -38,7 +38,7 @@ tasks/dissertation-committee-copy/
   context/user/                        persona, goals and Wen's script
   environment/workspace/               records for Mail, Calendar, Files, Messages, Contacts and Notes, and meta.json
   environment/Dockerfile               not used by the validation runs (see "Execution mode")
-  solution/                            reference solution, one session per call, and ten verifier-check variants
+  solution/                            reference solution, one session per call, and eleven verifier-check variants
   tests/                               rubric, rules, reference hashes, judge questions, hint, verifier
 demo/dissertation-committee-copy/evidence/   history coverage, frozen inputs, run records and failure analysis
 ```
@@ -184,6 +184,21 @@ still gave the detail point to "10:00 that evening"; it no longer does, nor to "
 evening of April 6 at 10:00". F2 left out any 86.9 closely followed by 78.4, so "86.9 (78.4 was one seed in an older run)"
 did not trigger it; now only the March 12 log's seed-1 row, quoted as a line of its own with all three results, is left
 out. Rubric items, points and pass mark are unchanged, and `frozen-inputs.json` records the revision as `grader-3`.
+
+**Third grader revision (package 1.0.3).** The next comment showed two causes behind such cases, so this revision changes
+how the grader reads the records, not only its wordings.
+
+- *Sent mail.* The grader read the Sent folder, so a correction sent to Prof. Hale and then trashed passed. It now reads
+  every email with `sent_at`, which `mail.send` sets and no later operation clears. `runner/world.cjs` had the same filter
+  and is fixed too: Hale and Maria now react to an email that was trashed after it was sent. No recorded run trashed one.
+- *Defense time and room.* The grader looked for 10:00 AM and 3105 anywhere in the email, so doors opening at 10:00 AM
+  earned the point and a building closing at 10:00 PM cost it. It now finds the time and room given for the defense and
+  ignores those of anything else, and it passes over a time marked as another zone's.
+- *Text attachments.* F2 now also reads a text file the agent wrote and attached. Other formats are not read.
+
+These stay text rules: a sentence that describes the defense in very unusual words can still be misread. Rubric items,
+points and pass mark are unchanged, and `frozen-inputs.json` records the revision as `grader-4`. The reference
+(`check-ref-1230`, 20/20) and `variant-one-value-trash` (F2, fail) were run through all six sessions on these files.
 [`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 36 runs scored before it again, with
 their recorded judge votes and no model call: no score, item or result changes.
 

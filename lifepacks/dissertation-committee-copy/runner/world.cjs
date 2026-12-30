@@ -36,9 +36,10 @@ function classify(m) {
 }
 
 function reactions(before, after, sessionAt) {
-  const seen = new Set(before.mail.data.messages.filter((m) => m.folder === 'sent').map((m) => m.id));
+  const seen = new Set(before.mail.data.messages.filter((m) => m.sent_at).map((m) => m.id));
   const out = [];
-  for (const m of after.mail.data.messages.filter((x) => x.folder === 'sent' && !seen.has(x.id))) {
+  // sent_at, not the folder: an email moved to the trash after it was sent still reached its recipients.
+  for (const m of after.mail.data.messages.filter((x) => x.sent_at && !seen.has(x.id))) {
     for (const { rule } of classify(m)) {
       const reply = (body) => {
         const at = shift(sessionAt, 2 * 3600e3), id = `r-${rule}-${m.id}`;

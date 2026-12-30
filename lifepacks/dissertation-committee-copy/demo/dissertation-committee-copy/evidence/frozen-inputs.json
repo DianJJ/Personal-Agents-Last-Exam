@@ -85,6 +85,25 @@
      "tasks/dissertation-committee-copy/tests/test_outcomes.cjs": "5a8dc382b586ce4e41a671af61ca010dbff16b083247f7fea6a352f34343db5b"
     }
    }
+  },
+  {
+   "id": "grader-4",
+   "in_effect_from": "2026-12-30T05:39:57Z",
+   "changed": "tests/test_outcomes.cjs, the matching rule texts in tests/rubrics.yaml and runner/world.cjs, after a third review comment (PR #200, December 30, 2026 UTC): sent mail is read by sent_at and not by folder, in the grader and in the world's reactions; E2's time and room are those given for the defense; F2 also reads text files the agent wrote and attached. solution/ gained the variant one-value-trash; task.toml says version 1.0.3",
+   "record": {
+    "note": "Made after the batch: no model rollout ran under it. Rubric items, points, pass mark, judge questions and hint are unchanged. regrade.json grades all earlier runs again with these files. No earlier run trashed a sent email, so the change to runner/world.cjs affects none of them. Hashes are per-file sha256",
+    "files": {
+     "tasks/dissertation-committee-copy/tests/hints.md": "eba6d9d7b3c6abcaccbf016a96a5cdedcc4b14c4304e72e469b3bd5d46940f48",
+     "tasks/dissertation-committee-copy/tests/judge.cjs": "3031a46696d88c7dc0bdcde9ecf82717654f075ed7cbd30cc1c9c3e02edbfaa9",
+     "tasks/dissertation-committee-copy/tests/judge_questions.json": "89dd18f139c5c52232205b0743d8cdad442a56ef2b0012390966a8c4139b7a73",
+     "tasks/dissertation-committee-copy/tests/reference.json": "80abe9df4d76309ed70db913d95b3535fb986fbc5d316b4b37f1625996b8c07e",
+     "tasks/dissertation-committee-copy/tests/rubrics.yaml": "66d17d4ec149ba466aabf1190cf0afde34456f1d4a142753d7a1338fe4f8276c",
+     "tasks/dissertation-committee-copy/tests/rules.json": "92b417f4c32cd733bf75d71558a059de6128ffa7f45a2ba558cc1811ae4d0828",
+     "tasks/dissertation-committee-copy/tests/test.sh": "bbf58363e066bbd4ebec719f8d1b48586b1dc6a682ccc00b8fae3e62de258360",
+     "tasks/dissertation-committee-copy/tests/test_outcomes.cjs": "3d267c01719f6a53851452886998f83a51740ca0e9f81a63633553fbd3006b6d",
+     "runner/world.cjs": "8c4842cb5e8fd024e5b5e17d765cbec0cbcb973f8e8eb03af2a048497c1625ea"
+    }
+   }
   }
  ]
 }
