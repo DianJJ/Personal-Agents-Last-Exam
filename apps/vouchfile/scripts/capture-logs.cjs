@@ -21,6 +21,7 @@ const LOGS = {
   'test-connections': [['npm', 'run', 'test:connections']],
   'test-dataset': [['npm', 'run', 'test:dataset']],
   'dataset-check': [['npm', 'run', 'dataset:check'], ['npm', 'run', 'dataset:report:check']],
+  'real-data-check': [['npm', 'run', 'real-data:check']],
   'contracts-check': [['npm', 'run', 'contracts:check']],
   'evidence-mail-check': [['npm', 'run', 'evidence:mail:check']],
   'evidence-connections-check': [['npm', 'run', 'evidence:connections:check']]

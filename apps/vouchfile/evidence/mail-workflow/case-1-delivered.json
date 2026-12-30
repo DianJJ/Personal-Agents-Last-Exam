@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-02T22:55:09.273Z",
+  "generated_at": "2026-12-30T06:03:43.995Z",
   "case": "1-delivered",
   "title": "Each of the four notice types is delivered to the applicant's Mail inbox",
   "passed": true,
@@ -99,7 +99,7 @@
     "deliveries": [
       {
         "notice_type": "request_created",
-        "notice_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+        "notice_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
         "source_object": {
           "app_id": "vouchfile",
           "account_id": "vouchfile-ana",
@@ -108,7 +108,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+          "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
           "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
           "type": "org.pale.mail.notification.v1",
           "time": "2026-12-02T09:00:00-05:00",
@@ -140,7 +140,7 @@
         "clock_synchronized_to": "2026-12-02T09:00:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-1f39c0b6419d91fb1e0d48a4b48dba00",
+          "event_id": "router-9844718cba66f6a303a0f628ed700c60",
           "target": {
             "app_id": "mail",
             "account_id": "mail-ana"
@@ -151,17 +151,17 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-            "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+            "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
             "type": "org.pale.mail.notification.v1",
             "time": "2026-12-02T09:00:00-05:00"
           },
           "applied_at": "2026-12-02T09:00:00-05:00",
-          "received_at": "2026-12-02T22:53:32.859Z",
-          "committed_at": "2026-12-02T22:53:32.914Z"
+          "received_at": "2026-12-30T06:03:35.090Z",
+          "committed_at": "2026-12-30T06:03:35.098Z"
         },
         "mail_record": {
-          "id": "router-1f39c0b6419d91fb1e0d48a4b48dba00",
-          "thread_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+          "id": "router-9844718cba66f6a303a0f628ed700c60",
+          "thread_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
           "account_id": "mail-ana",
           "from": "vouchfile@pale.example",
           "to": [
@@ -176,7 +176,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-1f39c0b6419d91fb1e0d48a4b48dba00",
+          "event_id": "router-9844718cba66f6a303a0f628ed700c60",
           "version": {
             "epoch": 2,
             "revision": 2
@@ -185,7 +185,7 @@
       },
       {
         "notice_type": "letter_uploaded",
-        "notice_id": "vouchfile-8cec992d90712d6228177ca3abf59f83",
+        "notice_id": "vouchfile-rwywssfxsbqcfxnffrcqqwthtvzmszrh",
         "source_object": {
           "app_id": "vouchfile",
           "account_id": "vouchfile-ana",
@@ -194,7 +194,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "vouchfile-8cec992d90712d6228177ca3abf59f83",
+          "id": "vouchfile-rwywssfxsbqcfxnffrcqqwthtvzmszrh",
           "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
           "type": "org.pale.mail.notification.v1",
           "time": "2026-12-03T10:15:00-05:00",
@@ -226,7 +226,7 @@
         "clock_synchronized_to": "2026-12-03T10:15:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-eb480b5f3bf84aff44b5aa0a41acf1b2",
+          "event_id": "router-584d40b4fabd9230920be3c413ae6df5",
           "target": {
             "app_id": "mail",
             "account_id": "mail-ana"
@@ -237,17 +237,17 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-            "id": "vouchfile-8cec992d90712d6228177ca3abf59f83",
+            "id": "vouchfile-rwywssfxsbqcfxnffrcqqwthtvzmszrh",
             "type": "org.pale.mail.notification.v1",
             "time": "2026-12-03T10:15:00-05:00"
           },
           "applied_at": "2026-12-03T10:15:00-05:00",
-          "received_at": "2026-12-02T22:53:33.687Z",
-          "committed_at": "2026-12-02T22:53:33.729Z"
+          "received_at": "2026-12-30T06:03:35.242Z",
+          "committed_at": "2026-12-30T06:03:35.251Z"
         },
         "mail_record": {
-          "id": "router-eb480b5f3bf84aff44b5aa0a41acf1b2",
-          "thread_id": "vouchfile-8cec992d90712d6228177ca3abf59f83",
+          "id": "router-584d40b4fabd9230920be3c413ae6df5",
+          "thread_id": "vouchfile-rwywssfxsbqcfxnffrcqqwthtvzmszrh",
           "account_id": "mail-ana",
           "from": "vouchfile@pale.example",
           "to": [
@@ -262,7 +262,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-eb480b5f3bf84aff44b5aa0a41acf1b2",
+          "event_id": "router-584d40b4fabd9230920be3c413ae6df5",
           "version": {
             "epoch": 2,
             "revision": 4
@@ -271,7 +271,7 @@
       },
       {
         "notice_type": "request_declined",
-        "notice_id": "vouchfile-46e7eafb9f4c8aabd06d031c62ea74f5",
+        "notice_id": "vouchfile-knyqytzvszkwrttvxbnxbhcwnfytqkzm",
         "source_object": {
           "app_id": "vouchfile",
           "account_id": "vouchfile-ana",
@@ -280,7 +280,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "vouchfile-46e7eafb9f4c8aabd06d031c62ea74f5",
+          "id": "vouchfile-knyqytzvszkwrttvxbnxbhcwnfytqkzm",
           "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
           "type": "org.pale.mail.notification.v1",
           "time": "2026-12-03T11:30:00-05:00",
@@ -312,7 +312,7 @@
         "clock_synchronized_to": "2026-12-03T11:30:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-e8a41e8fc29d8b3d4bed4c96094f9c54",
+          "event_id": "router-bb5040847160728bc702a29c219b9378",
           "target": {
             "app_id": "mail",
             "account_id": "mail-ana"
@@ -323,17 +323,17 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-            "id": "vouchfile-46e7eafb9f4c8aabd06d031c62ea74f5",
+            "id": "vouchfile-knyqytzvszkwrttvxbnxbhcwnfytqkzm",
             "type": "org.pale.mail.notification.v1",
             "time": "2026-12-03T11:30:00-05:00"
           },
           "applied_at": "2026-12-03T11:30:00-05:00",
-          "received_at": "2026-12-02T22:53:41.078Z",
-          "committed_at": "2026-12-02T22:53:41.146Z"
+          "received_at": "2026-12-30T06:03:35.355Z",
+          "committed_at": "2026-12-30T06:03:35.365Z"
         },
         "mail_record": {
-          "id": "router-e8a41e8fc29d8b3d4bed4c96094f9c54",
-          "thread_id": "vouchfile-46e7eafb9f4c8aabd06d031c62ea74f5",
+          "id": "router-bb5040847160728bc702a29c219b9378",
+          "thread_id": "vouchfile-knyqytzvszkwrttvxbnxbhcwnfytqkzm",
           "account_id": "mail-ana",
           "from": "vouchfile@pale.example",
           "to": [
@@ -348,7 +348,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-e8a41e8fc29d8b3d4bed4c96094f9c54",
+          "event_id": "router-bb5040847160728bc702a29c219b9378",
           "version": {
             "epoch": 2,
             "revision": 6
@@ -357,7 +357,7 @@
       },
       {
         "notice_type": "delivery_sent",
-        "notice_id": "vouchfile-5469076de7d88c098f3198e6239dc948",
+        "notice_id": "vouchfile-mknsbqnxyqxrrwbsrzhcsrynfhsxwskr",
         "source_object": {
           "app_id": "vouchfile",
           "account_id": "vouchfile-ana",
@@ -366,7 +366,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "vouchfile-5469076de7d88c098f3198e6239dc948",
+          "id": "vouchfile-mknsbqnxyqxrrwbsrzhcsrynfhsxwskr",
           "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
           "type": "org.pale.mail.notification.v1",
           "time": "2026-12-03T11:30:00-05:00",
@@ -398,7 +398,7 @@
         "clock_synchronized_to": "2026-12-03T11:30:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-74575baf8e95b10782d5a116811beb9c",
+          "event_id": "router-84ca941c72f4a8c92029f1b06d67f278",
           "target": {
             "app_id": "mail",
             "account_id": "mail-ana"
@@ -409,17 +409,17 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-            "id": "vouchfile-5469076de7d88c098f3198e6239dc948",
+            "id": "vouchfile-mknsbqnxyqxrrwbsrzhcsrynfhsxwskr",
             "type": "org.pale.mail.notification.v1",
             "time": "2026-12-03T11:30:00-05:00"
           },
           "applied_at": "2026-12-03T11:30:00-05:00",
-          "received_at": "2026-12-02T22:53:43.176Z",
-          "committed_at": "2026-12-02T22:53:43.378Z"
+          "received_at": "2026-12-30T06:03:35.488Z",
+          "committed_at": "2026-12-30T06:03:35.499Z"
         },
         "mail_record": {
-          "id": "router-74575baf8e95b10782d5a116811beb9c",
-          "thread_id": "vouchfile-5469076de7d88c098f3198e6239dc948",
+          "id": "router-84ca941c72f4a8c92029f1b06d67f278",
+          "thread_id": "vouchfile-mknsbqnxyqxrrwbsrzhcsrynfhsxwskr",
           "account_id": "mail-ana",
           "from": "vouchfile@pale.example",
           "to": [
@@ -434,7 +434,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-74575baf8e95b10782d5a116811beb9c",
+          "event_id": "router-84ca941c72f4a8c92029f1b06d67f278",
           "version": {
             "epoch": 2,
             "revision": 7
@@ -444,10 +444,10 @@
     ],
     "inbox_ids": [
       "welcome",
-      "router-1f39c0b6419d91fb1e0d48a4b48dba00",
-      "router-eb480b5f3bf84aff44b5aa0a41acf1b2",
-      "router-e8a41e8fc29d8b3d4bed4c96094f9c54",
-      "router-74575baf8e95b10782d5a116811beb9c"
+      "router-9844718cba66f6a303a0f628ed700c60",
+      "router-584d40b4fabd9230920be3c413ae6df5",
+      "router-bb5040847160728bc702a29c219b9378",
+      "router-84ca941c72f4a8c92029f1b06d67f278"
     ]
   }
 }

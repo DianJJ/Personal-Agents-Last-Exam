@@ -62,7 +62,7 @@ const statusEntry = obj({at: time, status: {enum: PROGRAM_STATUSES}, reason: str
 const delivery = obj({id, program_id: id, program_name: str(1, 120), sequence: int(1, 1000), sent_at: time, status: {const: 'sent'}, complete: bool,
   deadline: time, time_zone: timeZone, requirements, documents: packetDocuments, letters: packetLetters, gaps,
   status_history: arr(statusEntry, {maxItems: 200})});
-const notice = obj({id: {type: 'string', pattern: '^vouchfile-[a-f0-9]{8,64}$'}, type: {enum: NOTICE_TYPES},
+const notice = obj({id: {type: 'string', pattern: '^vouchfile-[bcfhkmnqrstvwxyz]{32}$'}, type: {enum: NOTICE_TYPES},
   object_type: {enum: ['letter_request', 'delivery']}, object_id: id, sequence: int(1, 10000), at: time, title: str(1, 200), text: str(1, 6000)});
 
 const seed = {

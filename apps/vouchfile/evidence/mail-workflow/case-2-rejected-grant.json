@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-02T22:55:09.273Z",
+  "generated_at": "2026-12-30T06:03:43.995Z",
   "case": "2-rejected-grant",
   "title": "The publisher has no grant for the applicant's mailbox",
   "passed": true,
@@ -32,9 +32,9 @@
         "channel": "channel.email"
       }
     ],
-    "notice_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+    "notice_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
     "receipt": {
-      "received_at": "2026-12-02T22:53:47.828Z",
+      "received_at": "2026-12-30T06:03:36.603Z",
       "status": "rejected",
       "code": "recipient_not_authorized"
     },

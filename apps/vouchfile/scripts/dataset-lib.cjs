@@ -12,6 +12,8 @@ const tz = require('../src/timezone.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATASET_DIR = path.join(ROOT, 'datasets/evaluation');
+const SMOKE_DIR = path.join(ROOT, 'fixtures/smoke');      // the small hand-written history of the tests and examples
+const DEFAULT_SLUG = 'tavish';                          // the package's default seed (app.json)
 const COUNTING_ZONE = 'America/New_York';
 const WINDOW = {from: '2025-01-01', to: '2026-12-31'};
 const MIN_PER_MONTH = 12;
@@ -52,11 +54,19 @@ function manifest() {
 }
 // The files of one seed as they are on disk, plus the env.load_seed payload built from them.
 function loadSeed(slug) {
-  const dir = path.join(DATASET_DIR, slug), read = name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+  const dir = slug === 'smoke' ? SMOKE_DIR : path.join(DATASET_DIR, slug), read = name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
   const data = read('seed.json'), binding = read('binding.json'), dataset = read('dataset.json'), catalog = read('catalog.json'), clock = read('clock.json');
   const blobs = {};
   for (const asset of catalog.assets) blobs[asset.asset_id] = fs.readFileSync(path.join(dir, asset.storage.path)).toString('base64');
   return {slug, dir, data, binding, clock, bundle: {dataset, catalog, blobs}};
 }
 
-module.exports = {ROOT, DATASET_DIR, COUNTING_ZONE, WINDOW, MIN_PER_MONTH, DATE_FIELD, KINDS, sha, localDate, months, datedRecords, inWindow, manifest, loadSeed};
+// Loads the smoke history into a new run of the package, through Infra. Its clock becomes the run's clock.
+async function loadSmoke(infra) {
+  const {data, binding, clock, bundle} = loadSeed('smoke'), {version} = await infra.call('env.snapshot');
+  const loaded = await infra.call('env.load_seed', {expected_version: version, request_id: 'load-smoke-seed', data, binding, bundle, virtual_now: clock.initial_time});
+  if (loaded.status !== 'ready') throw Error('env.load_seed smoke: ' + loaded.status + ' ' + (loaded.message || ''));
+  return loaded;
+}
+
+module.exports = {ROOT, DATASET_DIR, SMOKE_DIR, DEFAULT_SLUG, loadSmoke, COUNTING_ZONE, WINDOW, MIN_PER_MONTH, DATE_FIELD, KINDS, sha, localDate, months, datedRecords, inWindow, manifest, loadSeed};

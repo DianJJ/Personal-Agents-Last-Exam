@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-02T22:55:09.273Z",
+  "generated_at": "2026-12-30T06:03:43.995Z",
   "case": "4-duplicate-publish",
   "title": "A repeated publish returns the first receipt and delivers once",
   "passed": true,
@@ -26,13 +26,13 @@
   ],
   "observed": {
     "run_id": "vf-mail-duplicate",
-    "notice_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+    "notice_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
     "wire_bytes": 732,
-    "wire_sha256_first_read": "d652b9923c4ca1ea96245f9e0340346e6f7b7cb1b3493b2088008385ea4d8799",
-    "wire_sha256_later_read": "d652b9923c4ca1ea96245f9e0340346e6f7b7cb1b3493b2088008385ea4d8799",
+    "wire_sha256_first_read": "3d531f30f813e3b4ee58d123b5f1b9c85d51b50caa342aaba9df37b3045b8f45",
+    "wire_sha256_later_read": "3d531f30f813e3b4ee58d123b5f1b9c85d51b50caa342aaba9df37b3045b8f45",
     "first_receipt": {
       "status": "committed",
-      "event_id": "router-3c476c8e1c98729f97a5935ad406cb71",
+      "event_id": "router-ae66e2424d350d60c73ab83615077748",
       "target": {
         "app_id": "mail",
         "account_id": "mail-ana"
@@ -43,18 +43,18 @@
       },
       "cloud_event": {
         "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-        "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+        "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
         "type": "org.pale.mail.notification.v1",
         "time": "2026-12-02T09:00:00-05:00"
       },
       "applied_at": "2026-12-02T09:00:00-05:00",
-      "received_at": "2026-12-02T22:54:08.007Z",
-      "committed_at": "2026-12-02T22:54:08.294Z"
+      "received_at": "2026-12-30T06:03:38.527Z",
+      "committed_at": "2026-12-30T06:03:38.539Z"
     },
     "retry_same_request_id": {
       "status": "committed",
       "duplicate": true,
-      "event_id": "router-3c476c8e1c98729f97a5935ad406cb71",
+      "event_id": "router-ae66e2424d350d60c73ab83615077748",
       "target": {
         "app_id": "mail",
         "account_id": "mail-ana"
@@ -65,18 +65,18 @@
       },
       "cloud_event": {
         "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-        "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+        "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
         "type": "org.pale.mail.notification.v1",
         "time": "2026-12-02T09:00:00-05:00"
       },
       "applied_at": "2026-12-02T09:00:00-05:00",
-      "received_at": "2026-12-02T22:54:08.007Z",
-      "committed_at": "2026-12-02T22:54:08.294Z"
+      "received_at": "2026-12-30T06:03:38.527Z",
+      "committed_at": "2026-12-30T06:03:38.539Z"
     },
     "retry_new_request_id": {
       "status": "committed",
       "duplicate": true,
-      "event_id": "router-3c476c8e1c98729f97a5935ad406cb71",
+      "event_id": "router-ae66e2424d350d60c73ab83615077748",
       "target": {
         "app_id": "mail",
         "account_id": "mail-ana"
@@ -87,21 +87,21 @@
       },
       "cloud_event": {
         "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-        "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+        "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
         "type": "org.pale.mail.notification.v1",
         "time": "2026-12-02T09:00:00-05:00"
       },
       "applied_at": "2026-12-02T09:00:00-05:00",
-      "received_at": "2026-12-02T22:54:08.007Z",
-      "committed_at": "2026-12-02T22:54:08.294Z"
+      "received_at": "2026-12-30T06:03:38.527Z",
+      "committed_at": "2026-12-30T06:03:38.539Z"
     },
     "changed_content": {
-      "received_at": "2026-12-02T22:54:10.394Z",
+      "received_at": "2026-12-30T06:03:38.748Z",
       "status": "rejected",
       "code": "idempotency_conflict"
     },
     "mail_records_for_notice": [
-      "router-3c476c8e1c98729f97a5935ad406cb71"
+      "router-ae66e2424d350d60c73ab83615077748"
     ]
   }
 }

@@ -21,7 +21,7 @@ const blob = (text, filename = 'note.txt', mime_type = 'text/plain') => {
   return {filename, mime_type, base64: bytes.toString('base64'), sha256: sha(bytes)};
 };
 const pdf = (label, filename = 'file.pdf') => blob(Buffer.from('%PDF-1.4\n% synthetic test file: ' + label + '\n%%EOF\n'), filename, 'application/pdf');
-const seedCopy = () => structuredClone(require('../fixtures/minimal.json'));
+const seedCopy = () => structuredClone(require('../fixtures/smoke/seed.json'));
 const exampleEvent = name => structuredClone(require('../examples/events/' + name + '.json'));
 const EVENT_FILES = fs.readdirSync(path.join(root, 'examples/events')).sort().map(name => name.replace(/\.json$/, ''));
 const READ_TOOLS = tools.filter(t => t.read_only).map(t => t.name);
@@ -107,10 +107,10 @@ test('document.get returns the bytes of the selected version; unknown IDs and ve
   const f = fixture();
   const latest = reads(f, 'vouchfile.document.get', {id: 'doc-1'});
   assert.equal(latest.version_number, 2);
-  assert.deepEqual(Buffer.from(latest.file.base64, 'base64'), fs.readFileSync(path.join(root, 'assets/cv-v2.pdf')));
+  assert.deepEqual(Buffer.from(latest.file.base64, 'base64'), fs.readFileSync(path.join(root, 'fixtures/smoke/assets/cv-v2.pdf')));
   assert.equal(latest.file.sha256, latest.document.versions[1].sha256);
   const first = reads(f, 'vouchfile.document.get', {id: 'doc-1', version: 1});
-  assert.deepEqual(Buffer.from(first.file.base64, 'base64'), fs.readFileSync(path.join(root, 'assets/cv-v1.pdf')));
+  assert.deepEqual(Buffer.from(first.file.base64, 'base64'), fs.readFileSync(path.join(root, 'fixtures/smoke/assets/cv-v1.pdf')));
   rejects(f, () => f.call('vouchfile.document.get', {id: 'doc-404'}), 'not_found');
   rejects(f, () => f.call('vouchfile.document.get', {id: 'doc-1', version: 9}), 'not_found');
   rejects(f, () => f.call('vouchfile.document.get', {id: 'letter-1'}), 'not_found');
@@ -465,7 +465,7 @@ test('invariant: no read tool returns letter bytes', () => {
   assert.deepEqual([...new Set(references.map(r => r.object_type))].sort(), ['document', 'letter']);
   for (const letter of letters) assert.equal(references.find(r => r.asset_id === letter.asset_id).object_type, 'letter');
   // Seeded letter assets name no Agent audience.
-  for (const asset of require('../contribution/assets.catalog.json').assets.filter(a => a.subjects[0].object_type === 'letter')) {
+  for (const asset of require('../fixtures/smoke/catalog.json').assets.filter(a => a.subjects[0].object_type === 'letter')) {
     assert.ok(!asset.access.audience.includes('agent'));
     assert.equal(asset.publication, 'restricted');
   }
@@ -561,7 +561,6 @@ test('the six example events apply in order with the effects of the event table'
   const f = fixture(), d1 = f.call('vouchfile.delivery.get', {id: 'd-1'}).delivery;
   assert.deepEqual(EVENT_FILES, ['1-writer-viewed', '2-writer-uploaded', '3-writer-declined', '4-writer-replaced', '5-program-status', '6-program-updated']);
   assert.deepEqual(EVENT_FILES.map(name => exampleEvent(name).operation).sort(), [...manifest.event_types].sort());
-  assert.deepEqual(exampleEvent('2-writer-uploaded'), require('../examples/scenario.json'));
   f.event(exampleEvent('1-writer-viewed'));
   assert.equal(f.data.requests[2].status, 'viewed');
   f.event(exampleEvent('2-writer-uploaded'));
@@ -660,7 +659,7 @@ test('outbound returns the recorded notices as CloudEvents valid for Mail 1.3.0'
   assert.equal(new Set(out.messages.map(m => m.id)).size, 10);
   for (const message of out.messages) {
     assert.ok(valid(message), 'Mail wire schema: ' + message.id);
-    assert.match(message.id, /^vouchfile-[a-f0-9]{32}$/);
+    assert.match(message.id, /^vouchfile-[bcfhkmnqrstvwxyz]{32}$/);
     assert.equal(message.source, 'urn:pale:app:vouchfile:account:vouchfile-ana');
     assert.deepEqual(message.data.recipient, {kind: 'person_ref', id: 'person-ana'});
     assert.deepEqual([message.data.source_object.app_id, message.data.source_object.account_id], ['vouchfile', 'vouchfile-ana']);
@@ -692,7 +691,7 @@ test('four notice types are recorded, one per trigger, and the shipped examples 
 test('a notice ID is stable for the same notice and new for a different object, type, sequence or content', () => {
   const id = notices.noticeId('d-2', 'delivery_sent', 1, 'Title', 'Text');
   assert.equal(id, notices.noticeId('d-2', 'delivery_sent', 1, 'Title', 'Text'));
-  assert.match(id, /^vouchfile-[a-f0-9]{32}$/);
+  assert.match(id, /^vouchfile-[bcfhkmnqrstvwxyz]{32}$/);
   const others = [notices.noticeId('d-3', 'delivery_sent', 1, 'Title', 'Text'), notices.noticeId('d-2', 'request_created', 1, 'Title', 'Text'),
     notices.noticeId('d-2', 'delivery_sent', 2, 'Title', 'Text'), notices.noticeId('d-2', 'delivery_sent', 1, 'Title', 'Other text'),
     notices.noticeId('d-2', 'delivery_sent', 1, 'Other title', 'Text')];

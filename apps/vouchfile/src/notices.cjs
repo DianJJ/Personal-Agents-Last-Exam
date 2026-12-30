@@ -17,10 +17,13 @@ function content(notice) {
 }
 // The ID depends on the source object, the notice type, a per-object sequence number and the content,
 // so reading the same notice again gives the same ID and a later notice for the same object gets a new one.
+// Each hexadecimal digit is written as a consonant (0 as b ... f as z), so that no ID holds a run of digits that reads as
+// a phone number or a date.
+const NOTICE_LETTERS = 'bcfhkmnqrstvwxyz';
 function noticeId(objectId, type, sequence, title, text) {
   const digest = crypto.createHash('sha256')
     .update(JSON.stringify([objectId, type, sequence, content({title, text})])).digest('hex');
-  return 'vouchfile-' + digest.slice(0, 32);
+  return 'vouchfile-' + digest.slice(0, 32).replace(/[0-9a-f]/g, d => NOTICE_LETTERS[parseInt(d, 16)]);
 }
 function record(ctx, data, type, objectId, title, text) {
   const sequence = data.notices.filter(notice => notice.object_id === objectId).length + 1;

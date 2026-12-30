@@ -22,12 +22,12 @@
       "records": 106,
       "dated_records": 100,
       "assets": 22,
-      "asset_bytes": 24413,
+      "asset_bytes": 24501,
       "sha256": {
-        "seed.json": "83c2f976bd9cb68e8db00e2771418632eb47819d2ded7adc8b01346dc89cd921",
-        "binding.json": "e0f880243f4e84a94f57cc3b4acd17481ea84c8d04ea1d87e35051f104d6f797",
+        "seed.json": "dd200164abc1d6b746d5e62571d88a908d58cebecb74344ac457d3ef058be941",
+        "binding.json": "d916ee620dfcb167afee8ea67bb69138da964eb84c37132ee4683a167f32901d",
         "dataset.json": "38a2f14d689b872c86d95553e9e61f20b204197905a20c09a20ce2b3b44de1f6",
-        "catalog.json": "08f5d5abf9dfbe1d1eea1dbf33399fde51c0509d4c3392390d760476753d1b99",
+        "catalog.json": "110073c848c2a0faf28757c3d98b0ca83ee4049ec6552c8a4fa0d3d2eca9fbe0",
         "clock.json": "7b22235c6b16f76326ba8bb98018472703a4c203778ceb54eb4c97e7986ab62b"
       }
     },
@@ -41,8 +41,8 @@
       "assets": 20,
       "asset_bytes": 21687,
       "sha256": {
-        "seed.json": "349839e7ddc2584d395abf3ef4baeb8a98a1a667cb6ec89e01493a73c2a804f2",
-        "binding.json": "f239367f690e92a8aa6f86bcfaab7dcec632ee5ca85c9b34243fa0e6ae812869",
+        "seed.json": "7706bfc8616b2b488fa89a6c55bc5be1810a6a980b7659534175955eafa02149",
+        "binding.json": "e4ee6ecba9d7d9e0f59b08313b72cb21af4cbb7d8a8c5e3ec2a51ec02621b440",
         "dataset.json": "069d051e2ab640f91ddffe127fc3884aa0bdbc5aa0504d9d7c5b390f242bf39d",
         "catalog.json": "90585307c6a06696e084e647a204f22f3b64848b4c48adc9cdfe43ee456cf698",
         "clock.json": "7b22235c6b16f76326ba8bb98018472703a4c203778ceb54eb4c97e7986ab62b"
@@ -56,12 +56,12 @@
       "records": 95,
       "dated_records": 88,
       "assets": 20,
-      "asset_bytes": 23711,
+      "asset_bytes": 23755,
       "sha256": {
-        "seed.json": "855afc3e57cf8807b61d95fe53ade420d425024c73094bba078b920c96846c51",
-        "binding.json": "aa6bfd115e0098fb592e32d7ad64437e53a745115b1c3548107178405e7762f3",
+        "seed.json": "5d40ad397c55abfe71f945c9a6c3e909c2edf4ab034829b2e6943bea57f6a752",
+        "binding.json": "9de116546e41b181a2c0cc91bfce19d7217323631d1d761a34d7f2d22e6dea9f",
         "dataset.json": "e1dd91c8e67a276faeafa7fefc220c147e66c242fd9ca1778baedf27fe31b6b4",
-        "catalog.json": "433f53b919ba1597e0822c90b5b70a3de19fdf704d11e6c53431138763acb4ff",
+        "catalog.json": "85102f4cd60a0d559daeecd606e7adb1beba433d7161c29cc763f19a6cf3d397",
         "clock.json": "7b22235c6b16f76326ba8bb98018472703a4c203778ceb54eb4c97e7986ab62b"
       }
     },
@@ -75,8 +75,8 @@
       "assets": 22,
       "asset_bytes": 29371,
       "sha256": {
-        "seed.json": "38a9b8e0e5a2d57f8184c392c15ca8e2232369548eb66cb6b302563944ffec5c",
-        "binding.json": "d38cc166f7ec4ded1123ec1295864abc302afac24896ae8d7a78bf6c1e0721a9",
+        "seed.json": "f96eed0f23d63d1fd45c150ba009099305aafd677d68e5ab2340bf8feed48faa",
+        "binding.json": "96f220d891e9e6a4b245992d58672d676b43d76a549e3386d9f7c6839043d525",
         "dataset.json": "44ceaf7ea13c370f2456675930084b8e4fee74e7213dab2f7269faac714e895a",
         "catalog.json": "f851985e92bb0b54920ab9147f9cf476cabbfae56eb2b93fb7130f7310840cf8",
         "clock.json": "7b22235c6b16f76326ba8bb98018472703a4c203778ceb54eb4c97e7986ab62b"
@@ -92,8 +92,8 @@
       "assets": 20,
       "asset_bytes": 24027,
       "sha256": {
-        "seed.json": "5c4143670648c049b288de474ec39e64d2cd8783a070f7ff9152b6485e3b6095",
-        "binding.json": "59c8317435cedfbf57192ca293ea4c57e67c500768ae4b75d3e1bb9f5faf0754",
+        "seed.json": "8b5d9a1509ebe10dfa206f66943b7c64026dce9c9400d06033fec24d02c5eaae",
+        "binding.json": "08f9bf1cbad11ea07f8282313ffa31ada8ef4cd35d9cf626a1a940c79a97fe07",
         "dataset.json": "c134798082dbc9d4729040cf4fb30452440022633e5a8293b895317ee7292d15",
         "catalog.json": "f2ca81da7868b491bfe04253cd94f4d5ae0246b0c13c667ee465a80d467a8ccf",
         "clock.json": "7b22235c6b16f76326ba8bb98018472703a4c203778ceb54eb4c97e7986ab62b"
@@ -109,8 +109,8 @@
       "assets": 22,
       "asset_bytes": 26840,
       "sha256": {
-        "seed.json": "61aaf58595558fcb9d7849509c18ed5e42035b002588780941211ae6ba69556b",
-        "binding.json": "65ef20df3dd36d47786482522b1075c9fbd4969ef1e6c7a4204509af569e8f07",
+        "seed.json": "eb1df82e7c5528e023c6cd4526d57baa92afc57ad6a75c0653ab01035fd2c254",
+        "binding.json": "6471d8fed8d6cb704f8001d431ade80d42a511ed9fd851a3112abace35a3aa01",
         "dataset.json": "6388bbb21b3d49b22ec9d79dd7bf16191973451e02336fec81967dc7b55a6b91",
         "catalog.json": "e3f281c849b7aff1c5bb2829b0ef23e8ec53091874e6e37dccbc2ff5e953b62b",
         "clock.json": "7b22235c6b16f76326ba8bb98018472703a4c203778ceb54eb4c97e7986ab62b"

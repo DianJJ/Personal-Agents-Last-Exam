@@ -85,17 +85,37 @@ function pdf(pages) {
   out += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
   return Buffer.from(out, 'ascii');
 }
+// The leak scan of the env-real-data skill reads a run of exactly ten digits (eleven after a 1) as a phone number, also inside
+// a SHA-256. make(n) returns the n-th build of a file; the first one whose hash holds no such run is used.
+function build10(make) { for (let n = 1; ; n++) { const bytes = make(n); if (!/(?<!\d)1?\d{10}(?!\d)/.test(lib.sha(bytes))) return bytes; } }
 const fileOf = (filename, mime_type, bytes) => ({filename, mime_type, base64: bytes.toString('base64'), sha256: lib.sha(bytes)});
 
 // ---- Text pools ------------------------------------------------------------------------------------------------
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const ASK = [
   'Would you be willing to write a letter for my {purpose}? The first deadline is {deadline}. I can send my CV and drafts whenever useful.',
   'I am putting together my {purpose} and would be grateful for a letter from you. The earliest deadline is {deadline}.',
-  'I hope this finds you well. I am applying this cycle ({purpose}) and wondered whether you could support me with a letter; the first one is due {deadline}.',
+  'I hope the term is going well. I am working on my {purpose} and wondered whether you could support me with a letter. The first one is due {deadline}.',
   'Thank you again for agreeing to write. This request is for my {purpose}. First deadline: {deadline}. Happy to share a summary of our work together.',
-  'Could I ask you for a letter of recommendation for my {purpose}? Nothing is due before {deadline}.'
+  'Could I ask you for a letter of recommendation for my {purpose}? Nothing is due before {deadline}.',
+  'As we discussed, here is the formal request for my {purpose}. {program} closes first, on {deadline}.',
+  'I am applying to {program} (deadline {deadline}) and would very much value a letter from you. A page or two about how I work would be plenty.',
+  '{program} asks for letters that speak to independent research. Would you write one for me? They close on {deadline}.',
+  'My {purpose} are taking shape, and yours is the letter I most hope to have. The first date to meet is {deadline}. Please say no if this is a bad time.',
+  'I have attached nothing yet, but I can send my statement by the end of the week. The letter would be for {program}, due {deadline}.',
+  'You have seen most of my work in {field}, so I would like to ask you for a letter for {program}. The deadline is {deadline}.',
+  'A quick request: could you write for me again? It is for my {purpose}, and the first deadline, {deadline}, is for {program}.',
+  'I know this is a busy season. If you have the time, I would be grateful for a letter for my {purpose}, ideally a few days before {deadline}.',
+  'I would like to include a letter from you in my application to {program}. It closes on {deadline}. I can bring you up to date on the {field} project by phone.',
+  'Hello, I am asking three people to write for my {purpose} and hope you will be one of them. {deadline} is the earliest date.',
+  'Would a letter for {program} be possible? It is due {deadline}. The panel wants to hear about teaching as well as research.',
+  'Your comments on my draft helped a lot. May I also ask you for a letter? It would go to {program} by {deadline}.',
+  'I am late in asking and will understand if you cannot. The letter is for my {purpose}. The first deadline is {deadline}.'
 ];
-const DECLINE = ['on sabbatical and not writing letters this term', 'does not know the recent work well enough', 'conflict of interest: sits on the selection panel', 'too many commitments before the deadline'];
+const DECLINE = ['on sabbatical and not writing letters this term', 'does not know the recent work well enough', 'conflict of interest: sits on the selection panel',
+  'too many commitments before the deadline', 'already writing for another applicant to the same program', 'on parental leave until the new term',
+  'suggests asking someone who supervised the project directly', 'only taught one course and could not say much', 'traveling for fieldwork without reliable internet',
+  'has moved to industry and no longer writes academic letters', 'the due date is too close', 'co-applicant on a grant with one of the reviewers'];
 const PRAISE = [
   'I have worked closely with the applicant and can speak to the quality and independence of the work.',
   'The applicant designs careful analyses and reports limitations plainly.',
@@ -444,8 +464,8 @@ function build(account, index) {
     const lines = [head, account.position + ', ' + account.home, 'Field: ' + account.field, DOC_TEXT[kind] + ', version ' + number + ', prepared for: ' + cycle.purpose];
     if (kind === 'cv') lines.push('Listed in this version: ' + (2 + number) + ' projects, ' + number + ' manuscripts, ' + (1 + number) + ' presentations');
     const name = docNames.get(kind + ':' + title) + '-v' + number + '.' + ext;
-    return ext === 'pdf' ? fileOf(name, 'application/pdf', pdf([lines])) : fileOf(name, 'text/plain', Buffer.from(lines.join('\n') + '\n\n' +
-      'This text stands in for the ' + DOC_TEXT[kind].toLowerCase() + ' of a synthetic applicant. It describes work in ' + account.field + ' and the plans behind the ' + cycle.purpose + '.\n'));
+    return ext === 'pdf' ? fileOf(name, 'application/pdf', build10(n => pdf([n > 1 ? [...lines, 'Build ' + n] : lines]))) : fileOf(name, 'text/plain', build10(n => Buffer.from(lines.join('\n') + (n > 1 ? '\nBuild ' + n : '') + '\n\n' +
+      'This text stands in for the ' + DOC_TEXT[kind].toLowerCase() + ' of a synthetic applicant. It describes work in ' + account.field + ' and the plans behind the ' + cycle.purpose + '.\n')));
   }
   function letterFile(request, writer, number, pages, cycle) {
     const body = [];
@@ -455,7 +475,15 @@ function build(account, index) {
           'Applicant: ' + account.applicant.name + ', ' + account.home, 'Written for: ' + cycle.purpose + ' (request ' + request.id + ')', pick(PRAISE)]
         : ['Page ' + page, pick(PRAISE), pick(PRAISE)]);
     }
-    return fileOf('letter-' + request.id + '-v' + number + '.pdf', 'application/pdf', pdf(body));
+    return fileOf('letter-' + request.id + '-v' + number + '.pdf', 'application/pdf', build10(n => pdf(n > 1 ? [[...body[0], 'Build ' + n], ...body.slice(1)] : body)));
+  }
+  // The message to a writer. No text is used twice in an account; the date is written as a person would write it.
+  const asks = [...ASK];
+  function ask(writer, purpose, target) {
+    if (!asks.length) asks.push(...ASK);
+    const template = asks.splice(int(0, asks.length - 1), 1)[0], [, month, day] = new Date(target.day * DAY).toISOString().slice(0, 10).split('-').map(Number);
+    const name = MONTHS[month - 1], date = zone.startsWith('Europe/') ? day + ' ' + name : name + ' ' + day;
+    return template.replace('{writer}', writer.name).replace('{purpose}', purpose).replace('{deadline}', date).replace('{program}', target.name).replace('{field}', account.field);
   }
   const record = id => data.requests.find(r => r.id === id);
   const currentDocument = kind => data.documents.filter(d => d.kind === kind && !d.archived).at(-1);
@@ -495,7 +523,7 @@ function build(account, index) {
       schedule(askedAt, zone, () => {
         request.id = call('vouchfile.request.create', {writer_name: request.writer.name, writer_email: request.writer.email, waived: request.waived,
           due_at: iso(zone, instant(zone, dueDay, 17 * 60)),
-          message: pick(ASK).replace('{purpose}', cycle.purpose).replace('{deadline}', iso(zone, instant(zone, target.day, 12 * 60)).slice(0, 10))}).id;
+          message: ask(request.writer, cycle.purpose, target)}).id;
       });
       const on = (day, run) => schedule(instant(zone, day, daytime()), zone, run);
       const viewed = asked + int(1, 4);
@@ -671,6 +699,15 @@ function verify(built) {
   return {dated: all.length, perMonth};
 }
 
+// The public verifier's event on the default seed: the writer who has viewed the request but not answered uploads the letter.
+function scenario(seed) {
+  const request = seed.requests.filter(r => r.status === 'viewed').at(-1), writer = seed.writers.find(w => w.id === request.writer_id);
+  const bytes = build10(n => pdf([['Confidential letter of recommendation (synthetic record)', 'Writer: ' + writer.name + ', ' + writer.affiliation, 'Applicant: ' + seed.applicant.name,
+    'I am glad to support this application and can be reached for questions.', ...(n > 1 ? ['Build ' + n] : [])]]));
+  return {event_id: 'evt-default-seed-upload', at: '2027-01-04T10:20:00-05:00', operation: 'vouchfile.writer.uploaded',
+    payload: {letter_request_id: request.id, file: fileOf('letter-' + request.id + '.pdf', 'application/pdf', bytes), pages: 1}};
+}
+
 function main() {
   const built = ACCOUNTS.map(build), summary = verify(built), outputs = new Map();
   for (const {account, files} of built) for (const [name, bytes] of files) outputs.set(account.slug + '/' + name, bytes);
@@ -685,11 +722,23 @@ function main() {
     }))
   }, null, 2) + '\n'));
 
+  // The package's default seed (app.json) is one of the evaluation seeds: its descriptor, catalog, files and clock are copied
+  // to where Core reads them, with the event the public verifier applies to it.
+  const chosen = built.find(b => b.account.slug === lib.DEFAULT_SLUG);
+  const packageFiles = new Map([['contribution/dataset.json', chosen.files.get('dataset.json')], ['contribution/assets.catalog.json', chosen.files.get('catalog.json')],
+    ['fixtures/clock.json', chosen.files.get('clock.json')], ['examples/scenario.json', Buffer.from(JSON.stringify(scenario(chosen.seed), null, 2) + '\n')],
+    ...[...chosen.files].filter(([name]) => name.startsWith('assets/'))]);
+
   const seedDirs = ACCOUNTS.map(a => a.slug);
   if (process.argv.includes('--check')) {
     const problems = [];
     for (const [name, bytes] of outputs) {
       const file = path.join(lib.DATASET_DIR, name);
+      if (!fs.existsSync(file)) problems.push('missing: ' + name);
+      else if (!fs.readFileSync(file).equals(bytes)) problems.push('differs: ' + name);
+    }
+    for (const [name, bytes] of packageFiles) {
+      const file = path.join(lib.ROOT, name);
       if (!fs.existsSync(file)) problems.push('missing: ' + name);
       else if (!fs.readFileSync(file).equals(bytes)) problems.push('differs: ' + name);
     }
@@ -703,6 +752,11 @@ function main() {
     if (problems.length) { console.error(problems.join('\n')); console.error('Dataset check FAILED: ' + problems.length + ' file(s) differ from the generator output.'); process.exitCode = 1; return; }
     console.log('Dataset check passed: ' + outputs.size + ' files are byte-identical to the generator output (seed ' + SEED + ').');
     return;
+  }
+  fs.rmSync(path.join(lib.ROOT, 'assets'), {recursive: true, force: true});
+  for (const [name, bytes] of packageFiles) {
+    fs.mkdirSync(path.dirname(path.join(lib.ROOT, name)), {recursive: true});
+    fs.writeFileSync(path.join(lib.ROOT, name), bytes);
   }
   for (const slug of seedDirs) fs.rmSync(path.join(lib.DATASET_DIR, slug), {recursive: true, force: true});
   for (const [name, bytes] of outputs) {

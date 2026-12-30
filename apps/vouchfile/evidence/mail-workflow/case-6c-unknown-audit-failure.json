@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-02T22:55:09.273Z",
+  "generated_at": "2026-12-30T06:03:43.995Z",
   "case": "6c-unknown-audit-failure",
   "title": "Real stdio router: Mail commits, the router cannot write its receipt log: unknown result, run stopped",
   "passed": true,
@@ -27,21 +27,21 @@
   "observed": {
     "run_id": "vf-mail-audit-failure",
     "mechanism": "unmodified router service over MCP stdio; <state>/<run>/messaging.receipts.jsonl replaced by a directory before the publish",
-    "notice_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+    "notice_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
     "receipt": {
       "status": "unknown",
       "code": "receipt_audit_failed",
       "run_id": "vf-mail-audit-failure",
       "stop_run": true,
-      "received_at": "2026-12-02T22:54:46.846Z",
-      "event_id": "router-ca8a235e1fec081934f0c5be45b0b05f"
+      "received_at": "2026-12-30T06:03:42.636Z",
+      "event_id": "router-d48da2f27303e5fe60ef74a5744aa55b"
     },
     "inspection": {
-      "attempted_event_id": "router-ca8a235e1fec081934f0c5be45b0b05f",
+      "attempted_event_id": "router-d48da2f27303e5fe60ef74a5744aa55b",
       "event_status_queried": true,
       "receiver_event_status": {
         "status": "committed",
-        "event_id": "router-ca8a235e1fec081934f0c5be45b0b05f",
+        "event_id": "router-d48da2f27303e5fe60ef74a5744aa55b",
         "version": {
           "epoch": 2,
           "revision": 2
@@ -49,23 +49,23 @@
         "trace": {
           "run_id": "vf-mail-audit-failure",
           "app_id": "mail",
-          "event_id": "router-ca8a235e1fec081934f0c5be45b0b05f",
+          "event_id": "router-d48da2f27303e5fe60ef74a5744aa55b",
           "cloud_event": {
             "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-            "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+            "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
             "type": "org.pale.mail.notification.v1",
             "time": "2026-12-02T09:00:00-05:00"
           },
-          "received_at": "2026-12-02T22:54:47.296Z",
+          "received_at": "2026-12-30T06:03:42.641Z",
           "virtual_received_at": "2026-12-02T09:00:00-05:00",
           "applied_at": "2026-12-02T09:00:00-05:00",
-          "processed_at": "2026-12-02T22:54:47.300Z"
+          "processed_at": "2026-12-30T06:03:42.643Z"
         }
       },
       "mail_records_for_notice": [
         {
-          "id": "router-ca8a235e1fec081934f0c5be45b0b05f",
-          "thread_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+          "id": "router-d48da2f27303e5fe60ef74a5744aa55b",
+          "thread_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
           "account_id": "mail-ana",
           "from": "vouchfile@pale.example",
           "to": [
@@ -86,7 +86,7 @@
       "code": "receipt_audit_failed",
       "run_id": "vf-mail-audit-failure",
       "stop_run": true,
-      "received_at": "2026-12-02T22:54:51.109Z"
+      "received_at": "2026-12-30T06:03:42.792Z"
     },
     "later_publish_note": "Not part of the host logic: an extra router.publish made by the script after the halt."
   }

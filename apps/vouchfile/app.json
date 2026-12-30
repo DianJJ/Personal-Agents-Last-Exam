@@ -16,8 +16,8 @@
     "events": "schemas/events.schema.json"
   },
   "fixtures": {
-    "seed": "fixtures/minimal.json",
-    "binding": "fixtures/binding.json",
+    "seed": "datasets/evaluation/tavish/seed.json",
+    "binding": "datasets/evaluation/tavish/binding.json",
     "policies": "fixtures/policies.json"
   },
   "dependencies": [],

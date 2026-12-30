@@ -20,6 +20,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const {loadSmoke} = require('../../scripts/dataset-lib.cjs');
 const crypto = require('node:crypto');
 
 const appDir = path.resolve(__dirname, '../..');
@@ -35,7 +36,7 @@ const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 
 // ---- Run assembly: the applicant's own accounts in the other Apps ----------------------------------------
 // Vouchfile's fixture clock; the other Apps are loaded at the same instant.
-const NOW = require('../../fixtures/clock.json').initial_time;
+const NOW = require('../../fixtures/smoke/clock.json').initial_time;
 const SEEDED = '2026-11-20T10:00:00-05:00';
 const PEOPLE = [{person_id: 'person-ana', name: 'Ana Morales'}, {person_id: 'person-odalys', name: 'Odalys Vennerstrom'}];
 const dataset = (id, description, records, assets) => ({
@@ -118,7 +119,7 @@ async function run({evidenceDir} = {}) {
     };
     return {infra, agent, tools, write, load, snapshot: async () => (await infra.call('env.snapshot')).snapshot};
   }
-  const vouchfile = runId => pair(prepared.app, runId, {registry: prepared.registry});
+  const vouchfile = async runId => { const opened = await pair(prepared.app, runId, {registry: prepared.registry}); await loadSmoke(opened.infra); return opened; };
   // A single-App registry per pinned package: the root registry would make every process load all of its Apps.
   const copies = {};
   const pinned = (app, runId) => {

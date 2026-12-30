@@ -1,12 +1,12 @@
 {
   "passed": true,
   "workflow": "vouchfile-optional-connections",
-  "generated_at": "2026-12-02T22:45:41.205Z",
+  "generated_at": "2026-12-30T06:03:46.454Z",
   "versions": {
     "vouchfile": "1.0.0",
     "core_api": "1.2.0",
     "runtime": "1.6.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "contacts": "1.0.0",
     "contacts_registry_pin": "1.0.0",
     "contacts_path": "apps/contacts",

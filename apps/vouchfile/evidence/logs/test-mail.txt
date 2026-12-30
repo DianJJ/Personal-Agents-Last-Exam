@@ -1,4 +1,4 @@
-Written by scripts/capture-logs.cjs with Node.js v21.2.0. Run from apps/vouchfile; the checkout path is shown as <checkout>.
+Written by scripts/capture-logs.cjs with Node.js v22.24.0. Run from apps/vouchfile; the checkout path is shown as <checkout>.
 
 $ npm run test:mail
 TAP version 13
@@ -6,42 +6,50 @@ TAP version 13
     # Subtest: 1 delivered: all four notice types are in Mail under the receipt's event ID
     ok 1 - 1 delivered: all four notice types are in Mail under the receipt's event ID
       ---
-      duration_ms: 0.762614
+      duration_ms: 1.182798
+      type: 'test'
       ...
     # Subtest: 2 rejected grant: rejection, Mail unchanged, Vouchfile request stands
     ok 2 - 2 rejected grant: rejection, Mail unchanged, Vouchfile request stands
       ---
-      duration_ms: 0.208198
+      duration_ms: 0.231995
+      type: 'test'
       ...
     # Subtest: 3 unknown recipient: rejected before delivery, Mail unchanged
     ok 3 - 3 unknown recipient: rejected before delivery, Mail unchanged
       ---
-      duration_ms: 0.169106
+      duration_ms: 0.180892
+      type: 'test'
       ...
     # Subtest: 4 duplicate publish: first receipt, one Mail record, byte-stable wire message
     ok 4 - 4 duplicate publish: first receipt, one Mail record, byte-stable wire message
       ---
-      duration_ms: 0.215854
+      duration_ms: 0.371622
+      type: 'test'
       ...
     # Subtest: 5 Mail not enabled: four notices recorded, none published
     ok 5 - 5 Mail not enabled: four notices recorded, none published
       ---
-      duration_ms: 0.231081
+      duration_ms: 0.583125
+      type: 'test'
       ...
     # Subtest: 6 unknown result: run stopped; inspection of Mail decides what happened
     ok 6 - 6 unknown result: run stopped; inspection of Mail decides what happened
       ---
-      duration_ms: 0.300962
+      duration_ms: 0.339114
+      type: 'test'
       ...
     # Subtest: 7 Vouchfile-only reset: Mail untouched, same notice ID and wire message, republish is a duplicate
     ok 7 - 7 Vouchfile-only reset: Mail untouched, same notice ID and wire message, republish is a duplicate
       ---
-      duration_ms: 0.253353
+      duration_ms: 0.415501
+      type: 'test'
       ...
     1..7
 ok 1 - Vouchfile notices reach Mail through router.publish
   ---
-  duration_ms: 42592.048187
+  duration_ms: 9924.522197
+  type: 'test'
   ...
 1..1
 # tests 8
@@ -51,6 +59,6 @@ ok 1 - Vouchfile notices reach Mail through router.publish
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 42686.587607
+# duration_ms 10005.574372
 [exit code 0]
 

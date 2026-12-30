@@ -12,7 +12,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
 endobj
 5 0 obj
-<< /Length 413 >>
+<< /Length 435 >>
 stream
 BT /F1 11 Tf 72 720 Td
 (Confidential letter of recommendation \(synthetic record\)) Tj
@@ -20,6 +20,7 @@ BT /F1 11 Tf 72 720 Td
 0 -16 Td (Applicant: Rhea Castellan, Larkmoor University) Tj
 0 -16 Td (Written for: graduate fellowship applications \(request req-17\)) Tj
 0 -16 Td (I rank the applicant among the strongest people I have supervised at this stage.) Tj
+0 -16 Td (Build 2) Tj
 ET
 endstream
 endobj
@@ -34,5 +35,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-775
+797
 %%EOF

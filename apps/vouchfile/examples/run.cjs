@@ -6,7 +6,7 @@ const {fixture} = require('../tests/harness.cjs');
 
 const f = fixture();
 const before = f.call('vouchfile.delivery.get', {id: 'd-1'}).delivery;
-f.event(require('./scenario.json'));
+f.event(require('./events/2-writer-uploaded.json'));
 const request = f.call('vouchfile.requests.list', {status: 'uploaded'}).items.find(r => r.id === 'req-3');
 const after = f.call('vouchfile.delivery.get', {id: 'd-1'}).delivery;
 assert.equal(request.status, 'uploaded');

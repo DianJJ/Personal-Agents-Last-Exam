@@ -32,17 +32,17 @@ function formatMatches(bytes, type) {
 }
 
 function fixture({seed, binding, now, logging = true, missing = []} = {}) {
-  let data = structuredClone(seed || require('../fixtures/minimal.json'));
+  let data = structuredClone(seed || require('../fixtures/smoke/seed.json'));
   // asset_id -> {object_type, object_id, available, file}
   let store = {};
-  for (const asset of require('../contribution/assets.catalog.json').assets) {
-    const bytes = fs.readFileSync(path.join(root, asset.storage.path)), subject = asset.subjects[0];
+  for (const asset of require('../fixtures/smoke/catalog.json').assets) {
+    const bytes = fs.readFileSync(path.join(root, 'fixtures/smoke', asset.storage.path)), subject = asset.subjects[0];
     store[asset.asset_id] = {object_type: subject.object_type, object_id: subject.object_id, available: !missing.includes(asset.asset_id),
       file: {filename: path.basename(asset.storage.path), mime_type: asset.mime_type, base64: bytes.toString('base64'), sha256: asset.integrity.sha256, media: {}}};
   }
   const logs = [];
-  const ctx = {app_id: 'vouchfile', role: 'agent', virtual_now: now || require('../fixtures/clock.json').initial_time,
-    binding: structuredClone(binding || require('../fixtures/binding.json'))};
+  const ctx = {app_id: 'vouchfile', role: 'agent', virtual_now: now || require('../fixtures/smoke/clock.json').initial_time,
+    binding: structuredClone(binding || require('../fixtures/smoke/binding.json'))};
   if (logging) ctx.log = (step, details = {}) => logs.push({step, details: structuredClone(details)});
   ctx.assets = {
     read(id) {

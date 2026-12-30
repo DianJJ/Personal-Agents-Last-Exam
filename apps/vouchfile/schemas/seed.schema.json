@@ -843,7 +843,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^vouchfile-[a-f0-9]{8,64}$"
+            "pattern": "^vouchfile-[bcfhkmnqrstvwxyz]{32}$"
           },
           "type": {
             "enum": [

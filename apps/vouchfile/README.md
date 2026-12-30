@@ -6,7 +6,7 @@ Package version 1.0.0, Core API 1.2.0, public runtime 1.6.0. All data is synthet
 
 ## Run locally
 
-Run on Node.js v21.2.0 only; `package.json` declares `>=18`, and no other version has been tried. No package install, account or remote service.
+Run on Node.js v22.24.0; the first version ran on v21.2.0. `package.json` declares `>=18`; no other version has been tried. No package install, account or remote service.
 
 ```sh
 # From this folder
@@ -15,7 +15,7 @@ npm run test:business       # business tests only; these run with just this fold
 npm run example             # walkthrough: a third letter arrives after the first delivery
 npm run contracts:check     # tools.json and the seed, event and state schemas match scripts/generate-contracts.cjs
 npm run contracts           # rewrite them after changing a field definition
-npm run fixtures            # rebuild assets/, fixtures/, the catalog, dataset.json and examples/ byte for byte
+npm run fixtures            # rebuild fixtures/smoke/, the policies and examples/ byte for byte
 npm run test:mail           # Vouchfile notices delivered to the pinned Mail App through the router (slow; needs the public checkout)
 npm run example:mail        # the same workflow as a script; npm run evidence:mail also rewrites evidence/mail-workflow/
 npm run evidence:mail:check # rerun the workflow into a scratch directory and compare with evidence/mail-workflow/, ignoring wall-clock fields
@@ -23,6 +23,7 @@ npm run test:connections    # optional connections with the pinned Contacts, Fil
 npm run example:connections # the same as a script; evidence:connections rewrites evidence/connections-workflow/, evidence:connections:check compares
 npm run test:dataset        # evaluation dataset: reproducible, covered, loads through env.load_seed, queried through the Agent tools
 npm run dataset:check       # datasets/evaluation/ is byte-identical to what scripts/generate-dataset.cjs writes
+npm run real-data:check     # the data report's manifest and labels match the seeds
 npm run dataset:report      # rewrite datasets/evaluation/coverage.md and coverage.json from the seed files
 npm run test:all            # all five test files
 npm run evidence:logs       # rerun the package commands and rewrite evidence/logs/ (slow)
@@ -103,13 +104,13 @@ The App never publishes and never learns a receipt. A host that enables Mail rea
 
 The host workflow is `examples/mail-workflow/run.cjs`. It starts Vouchfile, the pinned Mail 1.3.0 package and the router on the public runtime, reads new notices after every committed write or event, synchronizes the App clocks with `env.advance_time`, and publishes. `tests/mail-workflow.test.cjs` runs it for seven cases: delivered (all four notice types, read back from Mail's inbox), rejected grant, unknown recipient, duplicate publish, Mail not enabled, an unknown result with `stop_run`, after which the host stops and inspects Mail's event status and inbox, and a reset of Vouchfile alone, after which Mail still holds the notice and the repeated publish is answered as a duplicate. The recorded run and the reading of each case are in [`evidence/README.md`](evidence/README.md). The workflow needs this package at `apps/vouchfile` in the public checkout, because the router resolves its paths from the checkout root.
 
-A notice ID is `vouchfile-` plus the first 32 hex characters of the SHA-256 of the source object ID, the notice type, a per-object sequence number and the content. Reading a notice again gives the same ID; a later notice about the same object gets a new one. The App cannot read the state epoch, so after a reset the same action on the same object at the same time produces the same ID again. Case 7 of the Mail workflow shows what a host then sees: Mail is untouched by the reset, the wire message is byte-identical, and `router.publish` returns the first receipt with `duplicate: true`.
+A notice ID is `vouchfile-` plus 32 letters: the first 32 hex characters, each written as a consonant, of the SHA-256 of the source object ID, the notice type, a per-object sequence number and the content. Reading a notice again gives the same ID; a later notice about the same object gets a new one. The App cannot read the state epoch, so after a reset the same action on the same object at the same time produces the same ID again. Case 7 of the Mail workflow shows what a host then sees: Mail is untouched by the reset, the wire message is byte-identical, and `router.publish` returns the first receipt with `duplicate: true`.
 
 Dates in notice text are calendar dates of the instant in one fixed zone: the program's `time_zone` for delivery notices and the account's `applicant.time_zone` for the others. The same instant written with a different UTC offset gives the same text and the same ID. The CloudEvent `time` keeps the run clock's own spelling. `examples/notices/` holds one example per notice type, produced by the App from the example events.
 
 ## State, time and files
 
-- One state per run and App instance; each instance holds one applicant account. `fixtures/minimal.json` is a small history, `fixtures/binding.json` binds the applicant and writers to people, `fixtures/clock.json` sets the example clock (2026-12-02 09:00 in New York).
+- One state per run and App instance; each instance holds one applicant account. The package's default seed is the evaluation seed `tavish` (`app.json`), at 2027-01-01 00:00 in New York. `fixtures/smoke/` is a small history for tests and examples (2026-12-02 09:00 in New York); load it with `loadSmoke` of `scripts/dataset-lib.cjs`.
 - "Now" is `ctx.virtual_now`. Event handlers see the event's `at`.
 - Documents are PDF or UTF-8 text, letters are PDF, each at most 16384 bytes. Files count against Core's budget of 64 assets and 1 MiB per instance.
 - Core rejects two records that are equal except for their ID. Vouchfile therefore numbers the requests of each writer and the deliveries of each program (`sequence`), so equal actions at one clock value stay distinct records.
@@ -132,15 +133,16 @@ The recorded run is in `evidence/connections-workflow/`. These are demonstration
 
 ## Evaluation dataset
 
-`datasets/evaluation/` holds the synthetic evaluation dataset for the window 2025-01-01 through 2026-12-31: six applicant accounts, one seed per App instance, 564 dated records in all, 319 without notices. `fixtures/minimal.json` remains a smoke fixture.
+`datasets/evaluation/` holds the synthetic evaluation dataset for the window 2025-01-01 through 2026-12-31: six applicant accounts, one seed per App instance, 564 dated records in all, 319 without notices. `fixtures/smoke/` remains a smoke fixture.
 
 - `scripts/generate-dataset.cjs` (seed 20250101) writes every file. It turns hand-written account outlines into dated timelines and replays them through the App's own handlers, so the records, notice IDs and hashes are the App's. Rerunning it reproduces the files byte for byte (`npm run dataset:check`).
-- Each seed directory holds `seed.json`, `binding.json`, `dataset.json` (generation method, tool, seed and expected counts), `catalog.json`, `clock.json` and `assets/`, the layout of the runtime's task-data example. Load one with `env.load_seed` using `data`, `binding`, a `bundle` of the dataset, the catalog and the asset bytes, and `virtual_now` from `clock.json`; `loadSeed` in `scripts/dataset-lib.cjs` builds that payload. `app.json` can name only one dataset, and Core checks its counts against the package fixture, so `contribution/dataset.json` still declares the smoke fixture.
+- Each seed directory holds `seed.json`, `binding.json`, `dataset.json` (generation method, tool, seed and expected counts), `catalog.json`, `clock.json` and `assets/`, the layout of the runtime's task-data example. Load one with `env.load_seed` using `data`, `binding`, a `bundle` of the dataset, the catalog and the asset bytes, and `virtual_now` from `clock.json`; `loadSeed` in `scripts/dataset-lib.cjs` builds that payload. `app.json` names one of them, `tavish`, as the default; its dataset, catalog, files and clock are copied to `contribution/`, `assets/` and `fixtures/clock.json` by the same generator.
 - Each seed uses 20 to 22 assets and at most 29371 bytes, inside the design's 24 assets per seed.
 - `datasets/evaluation/coverage.md` is the coverage report, written by `scripts/dataset-report.cjs` from the seed files: counting rule (creation date in `America/New_York`), records by kind, all 24 months by kind and by seed, each total also without notices, distinct dates (264 of 730), earliest and latest dates (2025-01-06, 2026-12-25), gaps, delivery gaps and program status histories, and file hashes. A single account is seasonal; the monthly numbers hold for the six seeds together.
 - Where the size targets come from: 400 to 600 dated records and at least 12 in every month are the author's own targets for meeting the date-window rule of [`docs/submission-evidence.md`](../../docs/submission-evidence.md). They are not numbers recorded as agreed with a maintainer. The fewest records in a month are 14 (2026-08). A notice never stands alone (it is created with a request, a first letter upload or a delivery, or belongs to a request already counted when a writer declines), so the report also counts without notices: there the fewest in a month are 8 (2026-02), below 12.
 - Status and requirement combinations: every request status, complete and incomplete deliveries, updates, all three requirement gaps (`letters_missing`, `document_missing`, and `waiver_required` in 5 deliveries, where a letter that is not waived went to a program that requires waivers) and seven different program status histories, from no answer at all to `received`, `incomplete`, then `complete`. Three deliveries sent on or after 2026-12-15 are still only `received` at the end of the window.
-- The public verifier (`npm run app:verify`) does not read `datasets/evaluation/`; it loads the smoke fixture that `app.json` names. The dataset is therefore proven by this package's own checks: `npm run dataset:check`, `npm run dataset:report:check` and `tests/dataset.test.cjs`, which loads every seed on the public runtime and checks that the Agent read tools return the counts the report states.
+- The public verifier (`npm run app:verify`) loads the default seed `tavish` and applies `examples/scenario.json` to it; it does not load the other five. The dataset is proven by this package's own checks: `npm run dataset:check`, `npm run dataset:report:check` and `tests/dataset.test.cjs`, which loads every seed on the public runtime and checks that the Agent read tools return the counts the report states.
+- The data report, with the reason each record kind is synthetic, is [`evidence/data/record-kinds.md`](evidence/data/record-kinds.md).
 - There is no captured real-site anchor data: Vouchfile has no source site. The approved design is a synthetic service with synthetic data only, so nothing was captured or collected.
 
 Each seed is the account as it stands at the end of 2026. A Task with an earlier first session must select the records before its cutoff.
@@ -160,7 +162,8 @@ src/views.cjs, help.cjs      Agent-facing views and the rules page
 src/timezone.cjs, util.cjs   Deadline and time-zone checks, shared helpers
 schemas/                     Seed, event and state schemas (generated); copied public contracts; pinned Mail wire schema
 contribution/                Capability declaration, asset catalog, dataset provenance
-fixtures/, assets/           Minimal synthetic history and its five files (generated by scripts/generate-fixtures.cjs)
+assets/                      Files of the default seed (copied by scripts/generate-dataset.cjs)
+fixtures/smoke/              Small synthetic history and its five files (generated by scripts/generate-fixtures.cjs)
 examples/                    Walkthrough, six events, four notices
 examples/mail-workflow/      Host workflow to Mail and its two router configurations
 examples/connections-workflow/   Workflow for the optional Contacts, Files and Calendar connections
@@ -180,7 +183,7 @@ Every place where this package differs from, or adds to, `proposals/environment/
 
 | Topic | Approved design | This package | Reason |
 | --- | --- | --- | --- |
-| Notice ID | SHA-256 prefix of source object ID, notice type and content; example shows 8 hex characters | also hashes a per-object sequence number; 32 hex characters | decided after approval; the App cannot read the state epoch |
+| Notice ID | SHA-256 prefix of source object ID, notice type and content; example shows 8 hex characters | also hashes a per-object sequence number; 32 characters, written in letters | decided after approval; the App cannot read the state epoch, and an ID in letters holds no run of digits that reads as a phone number |
 | Notice ID after a reset | the runner starts a new run | the same action on the same object at the same time gives the same ID again | follows from the formula; a host that keeps Mail across a Vouchfile reset will see a duplicate ID |
 | Dates in notice text | not specified | calendar date in the program's zone (delivery) or the account's zone (others); the seed's `applicant` has a required `time_zone` | the text, and so the ID, must not depend on how an instant is written |
 | `vouchfile.document.get` | returns the selected version | the field is `version_number` | Core overwrites a result field named `version` with the state version |
@@ -201,7 +204,7 @@ Every place where this package differs from, or adds to, `proposals/environment/
 | Extra result fields | not listed | `blocked_by` in preview, `next_reminder_at` and `sequence` on requests, `eligible_for_delivery` on letters, optional list filters | discoverability |
 | Guard codes | not listed | `invalid_time`, `unsupported_capability`, `unknown_tool` (see Agent tools) | defensive |
 | Registry | not specified | the App is not in `apps.registry.json` | decided by the author |
-| Data | three seed files, one applicant account each, with 30 to 45 objects across the three (Section 4, "Synthetic data and assets") | one smoke fixture (`fixtures/minimal.json`) plus six evaluation seeds under `datasets/evaluation/` with 94 to 110 records each, 564 dated records in all | the date-window rule of `docs/submission-evidence.md` postdates the design; the sizes are the author's own targets, not recorded as agreed with a maintainer. The public verifier reads only the smoke fixture |
+| Data | three seed files, one applicant account each, with 30 to 45 objects across the three (Section 4, "Synthetic data and assets") | one smoke fixture (`fixtures/smoke/`) plus six evaluation seeds under `datasets/evaluation/` with 94 to 110 records each, 564 dated records in all | the date-window rule of `docs/submission-evidence.md` postdates the design; the sizes are the author's own targets, not recorded as agreed with a maintainer. The default seed is the evaluation seed `tavish` |
 | Optional connections (Contacts 1.0.0, Files 1.0.0, Calendar 1.3.0) | optional in v1; the Agent passes values between Apps | all three are demonstrated with the pinned packages by `examples/connections-workflow/run.cjs` (`contacts.get` to `vouchfile.request.create`, `files.read` to `vouchfile.document.add`, `vouchfile.program.get` to `calendar.create`); no App code was added for them | the design asks for no code; the workflow is evidence that the connections work with the pinned versions |
 
 ## Not delivered here

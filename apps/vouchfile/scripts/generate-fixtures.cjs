@@ -2,8 +2,8 @@
 'use strict';
 // Builds the synthetic minimal fixture by replaying a short history through the App's own handlers,
 // so every record, notice ID and asset hash in the fixture is one the App itself would produce.
-// Writes: assets/*, fixtures/*, contribution/assets.catalog.json, contribution/dataset.json,
-// examples/scenario.json, examples/events/*.json and examples/notices/*.json.
+// Writes: fixtures/smoke/ (seed, binding, clock, catalog, dataset and assets), fixtures/policies.json, examples/events/*.json
+// and examples/notices/*.json. The package's default seed is the evaluation seed tavish, written by generate-dataset.cjs.
 // All people, institutions and texts are invented. Run: node scripts/generate-fixtures.cjs
 const fs = require('node:fs');
 const path = require('node:path');
@@ -68,7 +68,7 @@ const ctx = {app_id: 'vouchfile', role: 'agent', virtual_now: null, binding,
       return files.map(f => {
         const asset_id = f.filename.replace(/\.[a-z]+$/, '');
         const bytes = Buffer.from(f.base64, 'base64'), letter = object_type === 'letter';
-        write('assets/' + f.filename, bytes);
+        write('fixtures/smoke/assets/' + f.filename, bytes);
         catalog.push({schema_version: 'pale.asset-descriptor.v1', asset_id, scope: {level: 'package', app_id: 'vouchfile'}, roles: ['content.attachment'],
           subjects: [{app_id: 'vouchfile', account_id: 'vouchfile-ana', object_type, object_id}], mime_type: f.mime_type, availability: {status: 'ready'},
           storage: {adapter: 'storage.file', path: 'assets/' + f.filename, packaging: 'bundled'}, integrity: {bytes: bytes.length, sha256: sha(bytes)},
@@ -122,7 +122,7 @@ const upload = (event_id, at, operation, request, name, pages) => ({event_id, at
   payload: {letter_request_id: request, file: file(name, 'application/pdf', FILES[name] || EVENT_FILES[name]), pages}});
 
 // ---- History before the fixture clock (2026-12-02 09:00 New York) -------------------------------------
-fs.rmSync(path.join(root, 'assets'), {recursive: true, force: true});
+fs.rmSync(path.join(root, 'fixtures/smoke'), {recursive: true, force: true});
 call('2026-11-10T14:00:00-05:00', 'vouchfile.document.add', {title: 'Curriculum vitae', kind: 'cv', file: file('cv-v1.pdf', 'application/pdf', FILES['cv-v1.pdf'])});
 call('2026-11-12T11:30:00-05:00', 'vouchfile.document.add', {title: 'Research statement', kind: 'research_statement', file: file('research-statement.txt', 'text/plain', FILES['research-statement.txt'])});
 for (const [writer, due] of [['writer-1', '2026-11-30T17:00:00-05:00'], ['writer-2', '2026-11-30T17:00:00-05:00'], ['writer-3', '2026-12-04T17:00:00-05:00']]) {
@@ -144,15 +144,15 @@ apply({event_id: 'seed-d1-received', at: '2026-12-01T16:00:00-05:00', operation:
 const CLOCK = '2026-12-02T09:00:00-05:00';
 const seed = structuredClone(data);
 binding.objects = {vouchfile: plugin.objects(seed)};
-write('fixtures/minimal.json', seed);
-write('fixtures/binding.json', binding);
-write('fixtures/clock.json', {initial_time: CLOCK});
+write('fixtures/smoke/seed.json', seed);
+write('fixtures/smoke/binding.json', binding);
+write('fixtures/smoke/clock.json', {initial_time: CLOCK});
 write('fixtures/policies.json', {
   scenario: {allow: tools.filter(t => t.read_only).map(t => t.name), constraints: {}},
   sandbox: {allow: tools.map(t => t.name), constraints: {}}
 });
-write('contribution/assets.catalog.json', {schema_version: 'pale.asset-catalog.v1', catalog_id: 'vouchfile-assets', app_id: 'vouchfile', dataset_ref: 'dataset.json', assets: catalog, extensions: []});
-write('contribution/dataset.json', {
+write('fixtures/smoke/catalog.json', {schema_version: 'pale.asset-catalog.v1', catalog_id: 'vouchfile-assets', app_id: 'vouchfile', dataset_ref: 'dataset.json', assets: catalog, extensions: []});
+write('fixtures/smoke/dataset.json', {
   schema_version: 'pale.dataset.v1', dataset_id: 'vouchfile-minimal', version: '1.0.0',
   description: 'Synthetic minimal history of one applicant account for reproducible acceptance checks. It is a smoke fixture, not a benchmark task. The Environment evaluation dataset (2025-01-01 through 2026-12-31) is declared separately, one dataset.json per seed, under datasets/evaluation/ (see datasets/evaluation/manifest.json).',
   record_source_ids: ['authored'],
@@ -177,7 +177,6 @@ const events = [
 ];
 fs.rmSync(path.join(root, 'examples/events'), {recursive: true, force: true});
 for (const [name, event] of events) write('examples/events/' + name + '.json', event);
-write('examples/scenario.json', events[1][1]);
 
 // ---- Example notices: one CloudEvent per notice type, taken from the state after those events -----------
 // The replay below must not add assets to the package catalog.

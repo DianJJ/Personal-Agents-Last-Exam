@@ -21,6 +21,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const {loadSmoke} = require('../../scripts/dataset-lib.cjs');
 const crypto = require('node:crypto');
 
 const appDir = path.resolve(__dirname, '../..');
@@ -123,6 +124,7 @@ async function run({evidenceDir} = {}) {
   async function assemble(runId, {mailbox = 'ana', config = CONFIG, router = 'stdio'} = {}) {
     const host = {runId, seq: 0, offset: 0, halted: false, log: [], clock_sync: []};
     host.vf = {infra: await openVouchfile('infra', runId, {initialProfile: 'sandbox'})};
+    await loadSmoke(host.vf.infra);   // the small history the example events belong to
     host.vf.agent = await openVouchfile('agent', runId);
     host.vf.snapshot = async () => (await host.vf.infra.call('env.snapshot')).snapshot;
     host.mail = null;

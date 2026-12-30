@@ -37,7 +37,9 @@ async function session(t, {profile = 'sandbox'} = {}) {
     return client;
   };
   t.after(async () => { await Promise.allSettled(clients.map(c => c.close())); prepared.cleanup(); });
-  const infra = await connect('infra', {initialProfile: profile}), agent = await connect('agent');
+  const infra = await connect('infra', {initialProfile: profile});
+  await require('../scripts/dataset-lib.cjs').loadSmoke(infra);
+  const agent = await connect('agent');
   const snapshot = async () => (await infra.call('env.snapshot')).snapshot;
   let n = 0;
   const s = {infra, agent, snapshot,
@@ -71,7 +73,7 @@ test('real Core: letters are unreadable through MCP resources and every read too
     assert.equal(denied.result, undefined);
   }
   const allowed = await s.readResource('cv-v2');
-  assert.deepEqual(Buffer.from(allowed.result.contents[0].blob, 'base64'), fs.readFileSync(path.join(appDir, 'assets/cv-v2.pdf')));
+  assert.deepEqual(Buffer.from(allowed.result.contents[0].blob, 'base64'), fs.readFileSync(path.join(appDir, 'fixtures/smoke/assets/cv-v2.pdf')));
   const state = await s.snapshot(), ids = require('../plugin.cjs').objects(state.data), outputs = [];
   for (const name of READ_TOOLS) {
     for (const args of [{}, {include_archived: true}, {program_id: 'prog-kestrel', document_version_ids: ['doc-1.v2'], letter_ids: ['letter-1', 'letter-2', 'letter-3']},
@@ -82,7 +84,7 @@ test('real Core: letters are unreadable through MCP resources and every read too
     }
   }
   const everything = outputs.join('\n');
-  assert.ok(everything.includes('"pages":3') && everything.includes(fs.readFileSync(path.join(appDir, 'assets/cv-v2.pdf')).toString('base64')), 'letter metadata and document bytes are returned');
+  assert.ok(everything.includes('"pages":3') && everything.includes(fs.readFileSync(path.join(appDir, 'fixtures/smoke/assets/cv-v2.pdf')).toString('base64')), 'letter metadata and document bytes are returned');
   for (const letter of letters) {
     assert.ok(!everything.includes(letter.base64), 'letter bytes leaked');
     assert.ok(!everything.includes(letter.sha256), 'letter hash leaked');
@@ -93,7 +95,7 @@ test('real Core: letters are unreadable through MCP resources and every read too
 
 test('real Core: document reads follow the task policy, and a read-only profile denies writes', options, async t => {
   const s = await session(t, {profile: 'scenario'});
-  assert.equal((await s.agent.call('vouchfile.document.get', {id: 'doc-1'})).file.sha256, sha(fs.readFileSync(path.join(appDir, 'assets/cv-v2.pdf'))));
+  assert.equal((await s.agent.call('vouchfile.document.get', {id: 'doc-1'})).file.sha256, sha(fs.readFileSync(path.join(appDir, 'fixtures/smoke/assets/cv-v2.pdf'))));
   assert.equal((await s.write('vouchfile.request.remind', {id: 'req-3'})).status, 'permission_denied');
   for (const name of ['env.snapshot', 'env.reset', 'env.load_seed', 'env.apply_event', 'env.advance_time']) assert.equal((await s.agent.call(name, {})).status, 'permission_denied');
   // Without vouchfile.document.get in the policy, document bytes are not readable either and get is not callable.

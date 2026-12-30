@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-02T22:55:09.273Z",
+  "generated_at": "2026-12-30T06:03:43.995Z",
   "case": "6a-unknown-after-commit",
   "title": "Mail commits, the acknowledgement is lost: unknown result, run stopped, Mail holds the notice",
   "passed": true,
@@ -32,21 +32,21 @@
   "observed": {
     "run_id": "vf-mail-lost-ack",
     "mechanism": "in-process router (runtime/messaging/src/router.cjs create), answer of the receiver's env.apply_event dropped after Mail persisted it; same method as runtime/messaging/tests/test_time_trace.cjs",
-    "notice_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+    "notice_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
     "receipt": {
-      "received_at": "2026-12-02T22:54:31.352Z",
+      "received_at": "2026-12-30T06:03:40.319Z",
       "status": "unknown",
       "code": "receiver_unconfirmed",
       "run_id": "vf-mail-lost-ack",
       "stop_run": true,
-      "event_id": "router-1e763c509210f6e540b6c8762b96751a"
+      "event_id": "router-ebe9c306d72b08305be10d739f5c5097"
     },
     "inspection": {
-      "attempted_event_id": "router-1e763c509210f6e540b6c8762b96751a",
+      "attempted_event_id": "router-ebe9c306d72b08305be10d739f5c5097",
       "event_status_queried": true,
       "receiver_event_status": {
         "status": "committed",
-        "event_id": "router-1e763c509210f6e540b6c8762b96751a",
+        "event_id": "router-ebe9c306d72b08305be10d739f5c5097",
         "version": {
           "epoch": 2,
           "revision": 2
@@ -54,23 +54,23 @@
         "trace": {
           "run_id": "vf-mail-lost-ack",
           "app_id": "mail",
-          "event_id": "router-1e763c509210f6e540b6c8762b96751a",
+          "event_id": "router-ebe9c306d72b08305be10d739f5c5097",
           "cloud_event": {
             "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-            "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+            "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
             "type": "org.pale.mail.notification.v1",
             "time": "2026-12-02T09:00:00-05:00"
           },
-          "received_at": "2026-12-02T22:54:31.381Z",
+          "received_at": "2026-12-30T06:03:40.325Z",
           "virtual_received_at": "2026-12-02T09:00:00-05:00",
           "applied_at": "2026-12-02T09:00:00-05:00",
-          "processed_at": "2026-12-02T22:54:31.386Z"
+          "processed_at": "2026-12-30T06:03:40.327Z"
         }
       },
       "mail_records_for_notice": [
         {
-          "id": "router-1e763c509210f6e540b6c8762b96751a",
-          "thread_id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+          "id": "router-ebe9c306d72b08305be10d739f5c5097",
+          "thread_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
           "account_id": "mail-ana",
           "from": "vouchfile@pale.example",
           "to": [
@@ -91,18 +91,18 @@
     ],
     "mail_messages_after": [
       "welcome",
-      "router-1e763c509210f6e540b6c8762b96751a"
+      "router-ebe9c306d72b08305be10d739f5c5097"
     ],
     "halt_file": {
       "status": "unknown",
       "code": "receiver_unconfirmed",
       "run_id": "vf-mail-lost-ack",
       "stop_run": true,
-      "event_id": "router-1e763c509210f6e540b6c8762b96751a"
+      "event_id": "router-ebe9c306d72b08305be10d739f5c5097"
     },
     "capabilities_halted": true,
     "later_publish": {
-      "received_at": "2026-12-02T22:54:32.134Z",
+      "received_at": "2026-12-30T06:03:40.467Z",
       "status": "halted",
       "code": "run_halted",
       "stop_run": true
@@ -112,38 +112,38 @@
       {
         "seq": 1,
         "run_id": "vf-mail-lost-ack",
-        "received_at": "2026-12-02T22:54:31.352Z",
-        "wall_time": "2026-12-02T22:54:31.506Z",
-        "request_id": "publish:vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+        "received_at": "2026-12-30T06:03:40.319Z",
+        "wall_time": "2026-12-30T06:03:40.339Z",
+        "request_id": "publish:vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
         "cloud_event": {
           "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-          "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+          "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
           "type": "org.pale.mail.notification.v1",
           "time": "2026-12-02T09:00:00-05:00"
         },
         "result": {
-          "received_at": "2026-12-02T22:54:31.352Z",
+          "received_at": "2026-12-30T06:03:40.319Z",
           "status": "unknown",
           "code": "receiver_unconfirmed",
           "run_id": "vf-mail-lost-ack",
           "stop_run": true,
-          "event_id": "router-1e763c509210f6e540b6c8762b96751a"
+          "event_id": "router-ebe9c306d72b08305be10d739f5c5097"
         }
       },
       {
         "seq": 2,
         "run_id": "vf-mail-lost-ack",
-        "received_at": "2026-12-02T22:54:32.134Z",
-        "wall_time": "2026-12-02T22:54:32.134Z",
-        "request_id": "after-halt:vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+        "received_at": "2026-12-30T06:03:40.467Z",
+        "wall_time": "2026-12-30T06:03:40.467Z",
+        "request_id": "after-halt:vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
         "cloud_event": {
           "source": "urn:pale:app:vouchfile:account:vouchfile-ana",
-          "id": "vouchfile-39d4d61ecaf5bba0d14aeba32f31b85f",
+          "id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
           "type": "org.pale.mail.notification.v1",
           "time": "2026-12-02T09:00:00-05:00"
         },
         "result": {
-          "received_at": "2026-12-02T22:54:32.134Z",
+          "received_at": "2026-12-30T06:03:40.467Z",
           "status": "halted",
           "code": "run_halted",
           "stop_run": true
