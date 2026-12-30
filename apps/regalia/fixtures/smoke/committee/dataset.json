@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "regalia-smoke-committee",
   "version": "1.0.0",
-  "description": "Synthetic smoke history of one doctoral student's account, forming the committee: a proposal waiting for the office, with two of four responses. Generated with the package's default fixture by the same script. Smoke seeds are for reproducible acceptance checks, are not a benchmark task, and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31).",
+  "description": "Synthetic smoke history of one doctoral student's account, forming the committee: a proposal waiting for the office, with two of four responses. One of three smoke seeds in fixtures/smoke/ (committee, minimal, post-defense) written by the same script. Smoke seeds are for reproducible acceptance checks, are not a benchmark task, and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31).",
   "record_source_ids": [
     "authored"
   ],

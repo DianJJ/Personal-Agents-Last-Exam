@@ -1,53 +1,53 @@
 $ npm run -s test:mail
-# node v22.24.0, 2026-12-30T04:49:22Z
+# node v22.24.0, 2026-12-30T05:27:46Z
 TAP version 13
 # Subtest: Regalia notices reach Mail through router.publish
     # Subtest: 1 delivered: all four notice types are in Mail under the receipt's event ID
     ok 1 - 1 delivered: all four notice types are in Mail under the receipt's event ID
       ---
-      duration_ms: 1.921076
+      duration_ms: 0.676646
       type: 'test'
       ...
     # Subtest: 2 rejected grant: rejection, Mail unchanged, Regalia state stands
     ok 2 - 2 rejected grant: rejection, Mail unchanged, Regalia state stands
       ---
-      duration_ms: 0.272231
+      duration_ms: 0.425232
       type: 'test'
       ...
     # Subtest: 3 unknown recipient: rejected before delivery, Mail unchanged
     ok 3 - 3 unknown recipient: rejected before delivery, Mail unchanged
       ---
-      duration_ms: 0.146805
+      duration_ms: 0.127405
       type: 'test'
       ...
     # Subtest: 4 duplicate publish: first receipt, one Mail record, byte-stable wire message
     ok 4 - 4 duplicate publish: first receipt, one Mail record, byte-stable wire message
       ---
-      duration_ms: 0.14422
+      duration_ms: 0.11927
       type: 'test'
       ...
     # Subtest: 5 Mail not enabled: four notices recorded, none published
     ok 5 - 5 Mail not enabled: four notices recorded, none published
       ---
-      duration_ms: 0.164035
+      duration_ms: 0.099257
       type: 'test'
       ...
     # Subtest: 6 unknown result: run stopped; inspection of Mail decides what happened
     ok 6 - 6 unknown result: run stopped; inspection of Mail decides what happened
       ---
-      duration_ms: 0.180267
+      duration_ms: 0.165093
       type: 'test'
       ...
     # Subtest: 7 Regalia-only reset: Mail untouched, same notice ID and wire message, republish is a duplicate
     ok 7 - 7 Regalia-only reset: Mail untouched, same notice ID and wire message, republish is a duplicate
       ---
-      duration_ms: 0.139321
+      duration_ms: 0.106262
       type: 'test'
       ...
     1..7
 ok 1 - Regalia notices reach Mail through router.publish
   ---
-  duration_ms: 8395.170949
+  duration_ms: 6995.260987
   type: 'test'
   ...
 1..1
@@ -58,5 +58,4 @@ ok 1 - Regalia notices reach Mail through router.publish
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 8452.224161
-# exit 0
+# duration_ms 7053.147768

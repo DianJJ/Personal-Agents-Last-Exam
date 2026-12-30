@@ -3,8 +3,8 @@
 // Writes the three 2027 smoke seeds with their document files, asset catalogs, bindings, clocks and dataset
 // declarations, plus the six example events and one example notice per type, by replaying a hand-authored history
 // through the App handlers (tests/harness.cjs). Every record, ID and notice comes from the same code the App runs.
-//   fixtures/minimal.json, binding.json, clock.json, contribution/assets.catalog.json, contribution/dataset.json, assets/
-//                                       two weeks before the defense (the package's default fixture)
+//   fixtures/smoke/minimal/ (seed.json, binding.json, clock.json, catalog.json, dataset.json, assets/)
+//                                       two weeks before the defense
 //   fixtures/smoke/committee/           forming the committee: a proposal waiting for the office
 //   fixtures/smoke/post-defense/        after a pass with revisions: an older version approved before the defense,
 //                                       a newer one added after it without an approval of its own
@@ -135,7 +135,7 @@ const AFTER_DEFENSE = [
 const STAGES = {
   committee: {dir: 'fixtures/smoke/committee', dataset: 'regalia-smoke-committee', clock: at('2027-02-08', '09:00'), steps: COMMITTEE,
     description: 'forming the committee: a proposal waiting for the office, with two of four responses'},
-  minimal: {dir: 'fixtures', dataset: 'regalia-smoke', clock: at('2027-03-22', '09:00'), steps: [...COMMITTEE, ...BEFORE_DEFENSE],
+  minimal: {dir: 'fixtures/smoke/minimal', dataset: 'regalia-smoke-minimal', clock: at('2027-03-22', '09:00'), steps: [...COMMITTEE, ...BEFORE_DEFENSE],
     description: 'two weeks before the defense: committee approved, defense requested, a version in format review and a delay request waiting for the chair'},
   'post-defense': {dir: 'fixtures/smoke/post-defense', dataset: 'regalia-smoke-post-defense', clock: at('2027-04-26', '09:00'), steps: [...COMMITTEE, ...BEFORE_DEFENSE, ...AFTER_DEFENSE],
     description: 'after a pass with revisions: version 8 approved before the defense, version 9 added after it without an approval of its own; the deposit is open'}
@@ -192,18 +192,13 @@ function build() {
   const files = {}, json = value => JSON.stringify(value, null, 2) + '\n';
   const outs = {};
   for (const name of Object.keys(STAGES)) {
-    const out = outs[name] = replay(name), dir = out.stage.dir, isDefault = name === 'minimal';
-    files[dir + (isDefault ? '/minimal.json' : '/seed.json')] = json(out.seed);
+    const out = outs[name] = replay(name), dir = out.stage.dir;
+    files[dir + '/seed.json'] = json(out.seed);
     files[dir + '/binding.json'] = json(out.binding);
     files[dir + '/clock.json'] = json(out.clock);
-    const catalogFile = isDefault ? 'contribution/assets.catalog.json' : dir + '/catalog.json';
-    const datasetFile = isDefault ? 'contribution/dataset.json' : dir + '/dataset.json';
-    const assetDir = isDefault ? 'assets' : dir + '/assets';
-    files[catalogFile] = json(out.assets.catalog);
-    files[datasetFile] = json(datasetJson(out, isDefault
-      ? 'This is the package\'s default fixture; two more smoke seeds in fixtures/smoke/ (committee, post-defense) come from the same generator.'
-      : 'Generated with the package\'s default fixture by the same script.'));
-    for (const asset of out.assets.catalog.assets) files[assetDir + '/' + path.basename(asset.storage.path)] = Buffer.from(out.assets.blobs[asset.asset_id], 'base64');
+    files[dir + '/catalog.json'] = json(out.assets.catalog);
+    files[dir + '/dataset.json'] = json(datasetJson(out, 'One of three smoke seeds in fixtures/smoke/ (committee, minimal, post-defense) written by the same script.'));
+    for (const asset of out.assets.catalog.assets) files[dir + '/assets/' + path.basename(asset.storage.path)] = Buffer.from(out.assets.blobs[asset.asset_id], 'base64');
   }
   // Each example event is applied to a fresh copy of its seed; the notice it records is kept as the example of its type.
   const noticeTypes = {};
@@ -214,7 +209,6 @@ function build() {
   keep(fixture({seed: minimal.seed, binding: minimal.binding, now: minimal.stage.clock, assets: minimal.assets}), 0);
   for (const [name, stage, event] of EXAMPLES) {
     files['examples/events/' + name + '.json'] = json(event);
-    if (name === '3-delay-decided') files['examples/scenario.json'] = json(event);
     const out = outs[stage], f = fixture({seed: out.seed, binding: out.binding, now: out.stage.clock, assets: out.assets});
     const before = f.data.notices.length;
     f.event(event);

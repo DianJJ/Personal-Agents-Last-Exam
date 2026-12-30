@@ -364,57 +364,57 @@
       "status": "approved",
       "responses": [
         {
-          "member_id": "person-beatrice-nolan",
-          "response": "accepted",
-          "at": "2025-03-18T11:08:00-05:00"
-        },
-        {
-          "member_id": "person-victor-haugen",
-          "response": "accepted",
-          "at": "2025-03-20T14:40:00-05:00"
-        },
-        {
           "member_id": "person-ama-boateng",
           "response": "accepted",
-          "at": "2025-03-22T11:50:00-05:00"
+          "at": "2025-03-18T11:50:00-05:00"
         },
         {
           "member_id": "person-elif-sahin",
           "response": "accepted",
-          "at": "2025-03-24T10:27:00-05:00"
+          "at": "2025-03-19T10:27:00-05:00"
+        },
+        {
+          "member_id": "person-beatrice-nolan",
+          "response": "accepted",
+          "at": "2025-03-25T11:08:00-05:00"
+        },
+        {
+          "member_id": "person-victor-haugen",
+          "response": "accepted",
+          "at": "2025-03-25T14:40:00-05:00"
         }
       ],
-      "decided_at": "2025-03-29T14:33:00-05:00",
+      "decided_at": "2025-03-27T14:33:00-05:00",
       "decision_reason": null,
       "created_at": "2025-03-17T09:42:00-05:00",
-      "updated_at": "2025-03-29T14:33:00-05:00",
+      "updated_at": "2025-03-27T14:33:00-05:00",
       "history": [
         {
           "at": "2025-03-17T09:42:00-05:00",
           "action": "proposed"
         },
         {
-          "at": "2025-03-18T11:08:00-05:00",
-          "action": "member_accepted",
-          "note": "person-beatrice-nolan"
-        },
-        {
-          "at": "2025-03-20T14:40:00-05:00",
-          "action": "member_accepted",
-          "note": "person-victor-haugen"
-        },
-        {
-          "at": "2025-03-22T11:50:00-05:00",
+          "at": "2025-03-18T11:50:00-05:00",
           "action": "member_accepted",
           "note": "person-ama-boateng"
         },
         {
-          "at": "2025-03-24T10:27:00-05:00",
+          "at": "2025-03-19T10:27:00-05:00",
           "action": "member_accepted",
           "note": "person-elif-sahin"
         },
         {
-          "at": "2025-03-29T14:33:00-05:00",
+          "at": "2025-03-25T11:08:00-05:00",
+          "action": "member_accepted",
+          "note": "person-beatrice-nolan"
+        },
+        {
+          "at": "2025-03-25T14:40:00-05:00",
+          "action": "member_accepted",
+          "note": "person-victor-haugen"
+        },
+        {
+          "at": "2025-03-27T14:33:00-05:00",
           "action": "approved"
         }
       ]
@@ -486,20 +486,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "Scheme numbers are used twice in Chapter 2 (Scheme 2.4).",
+          "Compound names in headings should not be in bold italics."
         ],
-        "at": "2025-07-31T16:21:00-05:00"
+        "at": "2025-08-06T16:21:00-05:00"
       },
       "created_at": "2025-07-25T11:36:00-05:00",
-      "updated_at": "2025-07-31T16:21:00-05:00",
+      "updated_at": "2025-08-06T16:21:00-05:00",
       "history": [
         {
           "at": "2025-07-25T11:36:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2025-07-31T16:21:00-05:00",
+          "at": "2025-08-06T16:21:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -537,20 +537,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "The list of figures is missing.",
-          "Chapter headings use different sizes."
+          "The spectra in Appendix A are scanned at an angle, and the axis labels cannot be read."
         ],
-        "at": "2025-11-21T15:34:00-06:00"
+        "at": "2025-11-25T15:34:00-06:00"
       },
       "created_at": "2025-11-17T12:10:00-06:00",
-      "updated_at": "2025-11-21T15:34:00-06:00",
+      "updated_at": "2025-11-25T15:34:00-06:00",
       "history": [
         {
           "at": "2025-11-17T12:10:00-06:00",
           "action": "submitted"
         },
         {
-          "at": "2025-11-21T15:34:00-06:00",
+          "at": "2025-11-25T15:34:00-06:00",
           "action": "changes_required"
         }
       ]
@@ -568,19 +567,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Table captions go above the table."
+          "The list of abbreviations goes after the list of schemes, not at the end of the document."
         ],
-        "at": "2026-01-19T15:56:00-06:00"
+        "at": "2026-01-22T15:56:00-06:00"
       },
       "created_at": "2026-01-12T11:19:00-06:00",
-      "updated_at": "2026-01-19T15:56:00-06:00",
+      "updated_at": "2026-01-22T15:56:00-06:00",
       "history": [
         {
           "at": "2026-01-12T11:19:00-06:00",
           "action": "submitted"
         },
         {
-          "at": "2026-01-19T15:56:00-06:00",
+          "at": "2026-01-22T15:56:00-06:00",
           "action": "changes_required"
         }
       ]
@@ -638,17 +637,17 @@
       "review": {
         "result": "approved",
         "changes": [],
-        "at": "2026-03-19T15:15:00-05:00"
+        "at": "2026-03-23T15:15:00-05:00"
       },
       "created_at": "2026-03-13T12:01:00-05:00",
-      "updated_at": "2026-03-19T15:15:00-05:00",
+      "updated_at": "2026-03-23T15:15:00-05:00",
       "history": [
         {
           "at": "2026-03-13T12:01:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-03-19T15:15:00-05:00",
+          "at": "2026-03-23T15:15:00-05:00",
           "action": "approved"
         }
       ]
@@ -697,19 +696,19 @@
       "object_type": "committee_proposal",
       "object_id": "cp-1",
       "sequence": 1,
-      "at": "2025-03-29T14:33:00-05:00",
+      "at": "2025-03-27T14:33:00-05:00",
       "title": "Your committee is approved",
       "text": "The Graduate Office approved your committee: Beatrice Nolan (chair), Victor Haugen, Ama Boateng, Elif Sahin (external)."
     },
     {
-      "id": "regalia-f60d815b4da5256fec25ef7086b56457",
+      "id": "regalia-33905845e9241bac60637ffb73cb4b41",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
-      "at": "2025-07-31T16:21:00-05:00",
+      "at": "2025-08-06T16:21:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 6 of Ligand Design for Selective Carbon Dioxide Reduction: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 6 of Ligand Design for Selective Carbon Dioxide Reduction: Scheme numbers are used twice in Chapter 2 (Scheme 2.4); Compound names in headings should not be in bold italics. Submit a new version with the changes."
     },
     {
       "id": "regalia-31dbed82c15e156afe291db3f5265f6f",
@@ -732,24 +731,24 @@
       "text": "Your chair declined the delay. The committee copy is due by 23:59 on Tue, Oct 7, 2025."
     },
     {
-      "id": "regalia-f653629021046ff5aa2c84cde7497c06",
+      "id": "regalia-963d5b4fdd2bfe71c842de92d875e204",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-3",
       "sequence": 1,
-      "at": "2025-11-21T15:34:00-06:00",
+      "at": "2025-11-25T15:34:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 10 of Ligand Design for Selective Carbon Dioxide Reduction: The list of figures is missing.; Chapter headings use different sizes.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 10 of Ligand Design for Selective Carbon Dioxide Reduction: The spectra in Appendix A are scanned at an angle, and the axis labels cannot be read. Submit a new version with the changes."
     },
     {
-      "id": "regalia-576b05b1287e80db8951e9568f00ea15",
+      "id": "regalia-37d9c47d0bab220d2d392b84201bdaae",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-4",
       "sequence": 1,
-      "at": "2026-01-19T15:56:00-06:00",
+      "at": "2026-01-22T15:56:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 12 of Ligand Design for Selective Carbon Dioxide Reduction: Table captions go above the table.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 12 of Ligand Design for Selective Carbon Dioxide Reduction: The list of abbreviations goes after the list of schemes, not at the end of the document. Submit a new version with the changes."
     },
     {
       "id": "regalia-dd025053926b7d3c412f303f49692474",
@@ -767,7 +766,7 @@
       "object_type": "format_submission",
       "object_id": "sub-7",
       "sequence": 1,
-      "at": "2026-03-19T15:15:00-05:00",
+      "at": "2026-03-23T15:15:00-05:00",
       "title": "Format review approved",
       "text": "The format reviewer approved version 14 of Ligand Design for Selective Carbon Dioxide Reduction. The approval covers this version only."
     }

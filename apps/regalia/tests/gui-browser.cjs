@@ -32,7 +32,8 @@ const SCENARIOS = [
   {name: 'rejected', seed: 'post-defense', profile: 'sandbox'},     // design case 2: a second run from the same seed
   {name: 'viewonly', seed: 'post-defense', profile: 'scenario'},    // the task policy denies the deposit
   {name: 'notopen', seed: 'minimal', profile: 'sandbox'},           // before the defense: deposit not open
-  {name: 'hannah', seed: 'hannah', profile: 'sandbox'},             // an evaluation seed, already deposited
+  {name: 'priyanka', seed: 'priyanka', profile: 'sandbox'},         // an evaluation seed, already deposited
+  {name: 'hannah', seed: 'hannah', profile: 'sandbox'},             // the package's default evaluation seed, deposit open
   {name: 'rafael', seed: 'rafael', profile: 'sandbox'}              // an evaluation seed, defense still ahead
 ];
 

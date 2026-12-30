@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "regalia_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-15T01:06:12.207Z",
+  "generated_at": "2026-12-30T05:28:01.215Z",
   "case": "4-duplicate-publish",
   "title": "A repeated publish returns the first receipt and delivers once",
   "passed": true,
@@ -49,8 +49,8 @@
         "time": "2027-02-15T14:00:00-06:00"
       },
       "applied_at": "2027-02-15T14:00:00-06:00",
-      "received_at": "2026-12-15T01:06:06.127Z",
-      "committed_at": "2026-12-15T01:06:06.140Z"
+      "received_at": "2026-12-30T05:27:57.457Z",
+      "committed_at": "2026-12-30T05:27:57.464Z"
     },
     "retry_same_request_id": {
       "status": "committed",
@@ -71,8 +71,8 @@
         "time": "2027-02-15T14:00:00-06:00"
       },
       "applied_at": "2027-02-15T14:00:00-06:00",
-      "received_at": "2026-12-15T01:06:06.127Z",
-      "committed_at": "2026-12-15T01:06:06.140Z"
+      "received_at": "2026-12-30T05:27:57.457Z",
+      "committed_at": "2026-12-30T05:27:57.464Z"
     },
     "retry_new_request_id": {
       "status": "committed",
@@ -93,11 +93,11 @@
         "time": "2027-02-15T14:00:00-06:00"
       },
       "applied_at": "2027-02-15T14:00:00-06:00",
-      "received_at": "2026-12-15T01:06:06.127Z",
-      "committed_at": "2026-12-15T01:06:06.140Z"
+      "received_at": "2026-12-30T05:27:57.457Z",
+      "committed_at": "2026-12-30T05:27:57.464Z"
     },
     "changed_content": {
-      "received_at": "2026-12-15T01:06:06.353Z",
+      "received_at": "2026-12-30T05:27:57.586Z",
       "status": "rejected",
       "code": "idempotency_conflict"
     },

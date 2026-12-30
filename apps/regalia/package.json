@@ -19,6 +19,7 @@
     "test:mail": "node --test tests/mail-workflow.test.cjs",
     "example:mail": "node examples/mail-workflow/run.cjs",
     "evidence:mail": "node examples/mail-workflow/run.cjs --evidence evidence/mail-workflow",
+    "evidence:mail:check": "node scripts/check-evidence.cjs mail",
     "test:dataset": "node --test tests/dataset.test.cjs",
     "dataset": "node scripts/generate-dataset.cjs",
     "dataset:check": "node scripts/generate-dataset.cjs --check",

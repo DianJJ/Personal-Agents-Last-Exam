@@ -289,13 +289,41 @@ def case_not_open(browser):
 
 
 def case_dataset(browser):
-    ctx, page = open_host(browser, 'hannah')
-    r = probe('hannah', 'regalia.status.get')['deposit']['record']
+    ctx, page = open_host(browser, 'priyanka')
+    r = probe('priyanka', 'regalia.status.get')['deposit']['record']
     page.click('[data-action=open-receipt]'); settle(page)
     shown = receipt_on_page(page)
-    check('dataset seed hannah: receipt matches MCP', shown['id'] == r['id'] and shown['sha'] == r['sha256'] and shown['embargo'] == EMBARGO[r['embargo_months']], shown)
-    shot(page, '11-hannah-receipt', 'Evaluation seed hannah: open the receipt', 'The deposit recorded in the dataset', 'as expected', 'regalia.status.get', r)
+    check('dataset seed priyanka: receipt matches MCP', shown['id'] == r['id'] and shown['sha'] == r['sha256'] and shown['embargo'] == EMBARGO[r['embargo_months']], shown)
+    shot(page, '11-priyanka-receipt', 'Evaluation seed priyanka: open the receipt', 'The deposit recorded in the dataset', 'as expected', 'regalia.status.get', r)
     ctx.close()
+    # The default evaluation seed can be deposited on the page: the newest version is refused, the approved one is taken.
+    ctx, page = open_host(browser, 'hannah')
+    check('dataset seed hannah: the returned revision shows its notes', page.locator('tr[data-version="doc-1.v15"] .changes li').count() == 2)
+    shot(page, '14-hannah-status', 'Evaluation seed hannah: status', 'Deposit open; Version 14 approved, Version 15 returned with two notes', 'as expected', 'regalia.status.get')
+    goto(page, 'hannah', '/deposit')
+    choose(page, 'doc-1.v15', '24'); review_and_submit(page)
+    check('dataset seed hannah: the returned revision is refused', page.get_attribute('[data-testid=deposit-error]', 'data-code') == 'version_not_approved'
+          and probe('hannah', 'regalia.status.get')['deposit']['record'] is None)
+    page.click('[data-action=back]')
+    choose(page, 'doc-1.v14', '24'); review_and_submit(page)
+    r = probe('hannah', 'regalia.status.get')['deposit']['record']
+    check('dataset seed hannah: the approved version is deposited', page.url.endswith('/receipt') and r and r['version_id'] == 'doc-1.v14' and receipt_on_page(page)['id'] == r['id'], r)
+    ctx.close()
+    # File sizes, dates and chips stay on one line, in every seed at both common widths.
+    for host in CONFIG['hosts']:
+        ctx, page = open_host(browser, host, label=host + ' widths', expected_status=(403,))
+        for width in (1280, 1440):
+            page.set_viewport_size({'width': width, 'height': 900}); goto(page, host, '/status')
+            broken = page.evaluate('''() => [...document.querySelectorAll('.nowrap, .chip, .fact-value')].filter(n => {
+              const walk = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), tops = [];
+              for (let t; (t = walk.nextNode());) {
+                if (t.parentElement.closest('.fact-note')) continue;   // an explanation, free to wrap
+                const r = document.createRange(); r.selectNodeContents(t); tops.push(...[...r.getClientRects()].map(b => b.top));
+              }
+              return Math.max(...tops) - Math.min(...tops) > 10;
+            }).map(n => n.textContent)''')
+            check(f'{host} at {width} px: no value on the status view breaks over two lines', not broken, broken)
+        ctx.close()
     ctx, page = open_host(browser, 'rafael')
     s = probe('rafael', 'regalia.status.get')
     check('dataset seed rafael: defense date and no result', 'January 26, 2027' in text(page, '[data-testid=defense]') and 'Not recorded yet' in text(page, '[data-testid=defense-result]'))

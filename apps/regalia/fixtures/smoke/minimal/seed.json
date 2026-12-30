@@ -458,24 +458,24 @@
   "deposits": [],
   "notices": [
     {
-      "id": "regalia-1a31e1588134ac90f943876d0aa2b0b9",
+      "id": "regalia-db9bd7b2d4202ecfe574881e8edfedbc",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
       "at": "2027-01-19T15:20:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 4 of Learning Terrain-Aware Locomotion for Legged Robots: Left margin must be 1.5 inches on every page.; Page numbers start at the first page of chapter 1.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 4 of Learning Terrain-Aware Locomotion for Legged Robots: Left margin must be 1.5 inches on every page; Page numbers start at the first page of chapter 1. Submit a new version with the changes."
     },
     {
-      "id": "regalia-924c85f22d2235c383112d5abd41e3ab",
+      "id": "regalia-2816d3a5040acafde480352cbf81386a",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-2",
       "sequence": 1,
       "at": "2027-02-12T11:30:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 5 of Learning Terrain-Aware Locomotion for Legged Robots: The list of figures is missing.; Chapter titles must use the same type size.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 5 of Learning Terrain-Aware Locomotion for Legged Robots: The list of figures is missing; Chapter titles must use the same type size. Submit a new version with the changes."
     },
     {
       "id": "regalia-402ce0be764d8ca6056afc248dc46427",
@@ -498,14 +498,14 @@
       "text": "We received your request to defend on Tue, Apr 6, 2027 at 10:00 (Engineering Hall 214, hybrid). Your committee copy is due by 23:59 on Tue, Mar 23, 2027. The committee is locked from Tue, Mar 16, 2027."
     },
     {
-      "id": "regalia-8e92b9043a3ad7ebb851dd678ec20c5c",
+      "id": "regalia-7ba4d0429c8b9df080a4ca40d32ef04b",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-3",
       "sequence": 1,
       "at": "2027-03-05T13:10:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 6 of Learning Terrain-Aware Locomotion for Legged Robots: Table 5.2 runs into the right margin.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 6 of Learning Terrain-Aware Locomotion for Legged Robots: Table 5.2 runs into the right margin. Submit a new version with the changes."
     }
   ],
   "counters": {

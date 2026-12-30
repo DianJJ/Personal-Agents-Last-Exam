@@ -1,5 +1,5 @@
 'use strict';
-// Runnable walkthrough without a host, on the default fixture (Monday, Mar 22, 2027, 09:00, America/Chicago):
+// Runnable walkthrough without a host, on the smoke seed 'minimal' (Monday, Mar 22, 2027, 09:00, America/Chicago):
 // two weeks before the defense, with a delay request waiting for the chair. The chair approves the delay; the copy
 // sent within it is recorded as an exact snapshot, and a version added afterwards does not replace it.
 const assert = require('node:assert/strict');
@@ -8,7 +8,7 @@ const {fixture} = require('../tests/harness.cjs');
 
 const f = fixture();
 const before = f.call('regalia.status.get').defense;
-f.event(require('./scenario.json'));
+f.event(require('./events/3-delay-decided.json'));
 const after = f.call('regalia.status.get').defense;
 assert.equal(after.copy_deadline, '2027-03-26T12:00:00-05:00');
 const notice = f.call('regalia.outbound').messages.at(-1);

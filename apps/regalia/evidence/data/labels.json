@@ -223,14 +223,6 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-0a2d1905cdc0c8f9b825d01e8e1ecefc": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
-  "regalia-0b65e1067ef7a37f439cde8015b2642a": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
   "regalia-1db99a52ad0a7f795744df6ef04c3ca6": {
     "label": "synthetic",
     "source_id": "authored"
@@ -239,15 +231,39 @@
     "label": "synthetic",
     "source_id": "authored"
   },
+  "regalia-2cd2ef4fbb44954f1001c70d7c24198d": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-2e3e12d271aa014acc70f806358d99c5": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-3bf72276d3e2bde3a8f70eae15ed8c59": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
   "regalia-3e68afc2784a250f82158aee77ecc6f4": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-4f3e3a3d947f9feb4dfd24f5fec5538e": {
+  "regalia-4de306b4d98171aada8c05c63a0ece9c": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-7e88a0deeb465762873db9a02f8aff4f": {
+  "regalia-4fee3ce9228a777adcbc2bd37c6abefa": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-5f4fabd928c7d64f6e29b67aba0b1e80": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-5f81842254510ccc6978cef0a1ea015f": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-6e8fbc5bc67528f288629403769867d3": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -263,7 +279,7 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-9efe9aeb6e83bd9c3f598bd52d6de34e": {
+  "regalia-9c27d6b5276939ef9591b248e39aa345": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -271,7 +287,7 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-11d43a96584a25ad47ab8eae42c4484b": {
+  "regalia-9f3412bb7ca5e483e02c4b9aa4f4c088": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -291,11 +307,15 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-44a8a32ce8a0efce2448d72731aeef65": {
+  "regalia-37d9c47d0bab220d2d392b84201bdaae": {
     "label": "synthetic",
     "source_id": "authored"
   },
   "regalia-49f0965cfee5a8d8f524630c8f6be999": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-50bc5f7234ae8b9b17cb4f3405727c70": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -307,11 +327,11 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-75d6d76abe32570828bc849974f91c84": {
+  "regalia-84c7ba1bfc3af0bb554957eeffd94fca": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-84c7ba1bfc3af0bb554957eeffd94fca": {
+  "regalia-92c5027044e59cc6f3d4b3f2a48af60d": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -323,19 +343,15 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-396dc41875882c491b113269496ccbef": {
+  "regalia-678c67c3a831366757ab19063131e009": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-473f6b6b41cd8157ac3868d102e46ac2": {
+  "regalia-701f06d574a78fbc7cff353bd68bd3c1": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-576b05b1287e80db8951e9568f00ea15": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
-  "regalia-594e8638d47fb337cea90f995657d47b": {
+  "regalia-963d5b4fdd2bfe71c842de92d875e204": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -343,23 +359,15 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-6086a372779ed8dd8fef0ae46886bb8b": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
   "regalia-8087cd0734d3a3aa4f5be46b9bcc97af": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-10115a29924b2d22ed2e03acf3f9d737": {
+  "regalia-81984bbc11d0ef03009649aabac4f2f1": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-22532f67a478e1b00a8230ac776d09c1": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
-  "regalia-4175908e6c432911c04331867b7449ed": {
+  "regalia-2746086fa5a39e9589d15267a682dd13": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -367,7 +375,7 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-a3b5c62abb1987da4fa8abf2cb1a3ccd": {
+  "regalia-33905845e9241bac60637ffb73cb4b41": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -375,15 +383,11 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-a35a7f959b8ba1b1e23ebbd7187ba855": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
   "regalia-a986ec60103dd9e9e18a04e958bb065f": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-ad980b1470ec5c7b7c615052fbf38896": {
+  "regalia-aa6107e065de10d51535b2d65c161b1a": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -403,7 +407,7 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-b724241b1501ce53f4a04abeb9a2f6f7": {
+  "regalia-bdbc7950f2bb3f4a26ca5d7bd94d6aaa": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -415,11 +419,7 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-c2f47b3f042761526eb82bab6a03db94": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
-  "regalia-c5b3397a7dd80c139c8da2d2a0651eff": {
+  "regalia-ca2d7ea8e68221e6054afc252f8d063a": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -427,15 +427,23 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-d837c8006a2faadcee9a13aad63db21e": {
+  "regalia-cf52be47c19754c875dcf0461a6e4beb": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-dd1498f4a7dc25bd3b93e8b0688e1e7e": {
+  "regalia-d3cce54f13b745f6cddc489a485b8974": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-d8f14b59fb829e3e3d4a23d718bbcb36": {
     "label": "synthetic",
     "source_id": "authored"
   },
   "regalia-dd025053926b7d3c412f303f49692474": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-e2dc4c93b839edb5e7320f952e38d036": {
     "label": "synthetic",
     "source_id": "authored"
   },
@@ -447,27 +455,19 @@
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-f9e2deef1217cd8c3f8e38763e31ca89": {
+  "regalia-ee948e96c2c7b3e62e8619f28a9a4939": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-f60d815b4da5256fec25ef7086b56457": {
+  "regalia-f9ac274f9321d7b4d0ca66378aa03d91": {
     "label": "synthetic",
     "source_id": "authored"
   },
-  "regalia-f346ca6d103e37931637ba8b68c20f5b": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
-  "regalia-f653629021046ff5aa2c84cde7497c06": {
+  "regalia-fd22131073e6f3a689114252c40cfd49": {
     "label": "synthetic",
     "source_id": "authored"
   },
   "regalia-fe863a0dda4f2479fb5c364c60181923": {
-    "label": "synthetic",
-    "source_id": "authored"
-  },
-  "regalia-ff032825a335699bf1204e760495792f": {
     "label": "synthetic",
     "source_id": "authored"
   },

@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "dataset": "regalia-evaluation",
+  "default_seed": "hannah",
   "window": {
     "from": "2025-01-01",
     "to": "2026-12-31"
@@ -96,7 +97,7 @@
       "slug": "hannah",
       "student": "Hannah Okoye-Strand",
       "program": "PhD in Linguistics",
-      "term": "Fall 2026",
+      "term": "Spring 2027",
       "defenses": [
         {
           "date": "2026-10-06"

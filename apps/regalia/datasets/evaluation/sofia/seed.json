@@ -348,57 +348,57 @@
       "status": "withdrawn",
       "responses": [
         {
-          "member_id": "person-thomas-weatherby",
-          "response": "accepted",
-          "at": "2025-02-25T16:51:00-06:00"
-        },
-        {
           "member_id": "person-adaeze-okonkwo",
           "response": "accepted",
-          "at": "2025-02-27T16:00:00-06:00"
+          "at": "2025-02-25T16:00:00-06:00"
         },
         {
           "member_id": "person-lena-hartmann",
           "response": "accepted",
-          "at": "2025-03-01T17:39:00-06:00"
+          "at": "2025-02-25T17:39:00-06:00"
         },
         {
           "member_id": "person-yusuf-demir",
           "response": "declined",
-          "at": "2025-03-03T10:06:00-06:00"
+          "at": "2025-02-26T10:06:00-06:00"
+        },
+        {
+          "member_id": "person-thomas-weatherby",
+          "response": "accepted",
+          "at": "2025-02-28T16:51:00-06:00"
         }
       ],
       "decided_at": null,
       "decision_reason": null,
       "created_at": "2025-02-24T12:28:00-06:00",
-      "updated_at": "2025-03-08T15:34:00-06:00",
+      "updated_at": "2025-03-03T15:34:00-06:00",
       "history": [
         {
           "at": "2025-02-24T12:28:00-06:00",
           "action": "proposed"
         },
         {
-          "at": "2025-02-25T16:51:00-06:00",
-          "action": "member_accepted",
-          "note": "person-thomas-weatherby"
-        },
-        {
-          "at": "2025-02-27T16:00:00-06:00",
+          "at": "2025-02-25T16:00:00-06:00",
           "action": "member_accepted",
           "note": "person-adaeze-okonkwo"
         },
         {
-          "at": "2025-03-01T17:39:00-06:00",
+          "at": "2025-02-25T17:39:00-06:00",
           "action": "member_accepted",
           "note": "person-lena-hartmann"
         },
         {
-          "at": "2025-03-03T10:06:00-06:00",
+          "at": "2025-02-26T10:06:00-06:00",
           "action": "member_declined",
           "note": "person-yusuf-demir"
         },
         {
-          "at": "2025-03-08T15:34:00-06:00",
+          "at": "2025-02-28T16:51:00-06:00",
+          "action": "member_accepted",
+          "note": "person-thomas-weatherby"
+        },
+        {
+          "at": "2025-03-03T15:34:00-06:00",
           "action": "withdrawn"
         }
       ]
@@ -415,47 +415,37 @@
       "status": "approved",
       "responses": [
         {
-          "member_id": "person-thomas-weatherby",
-          "response": "accepted",
-          "at": "2025-03-11T09:38:00-05:00"
-        },
-        {
-          "member_id": "person-adaeze-okonkwo",
-          "response": "accepted",
-          "at": "2025-03-13T13:30:00-05:00"
-        },
-        {
           "member_id": "person-lena-hartmann",
           "response": "accepted",
-          "at": "2025-03-15T11:27:00-05:00"
+          "at": "2025-03-12T11:27:00-05:00"
         },
         {
           "member_id": "person-margaret-lowell",
           "response": "accepted",
           "at": "2025-03-17T08:01:00-05:00"
+        },
+        {
+          "member_id": "person-adaeze-okonkwo",
+          "response": "accepted",
+          "at": "2025-03-17T13:30:00-05:00"
+        },
+        {
+          "member_id": "person-thomas-weatherby",
+          "response": "accepted",
+          "at": "2025-03-18T09:38:00-05:00"
         }
       ],
-      "decided_at": "2025-03-22T14:17:00-05:00",
+      "decided_at": "2025-03-19T14:17:00-05:00",
       "decision_reason": null,
       "created_at": "2025-03-10T14:25:00-05:00",
-      "updated_at": "2025-03-22T14:17:00-05:00",
+      "updated_at": "2025-03-19T14:17:00-05:00",
       "history": [
         {
           "at": "2025-03-10T14:25:00-05:00",
           "action": "proposed"
         },
         {
-          "at": "2025-03-11T09:38:00-05:00",
-          "action": "member_accepted",
-          "note": "person-thomas-weatherby"
-        },
-        {
-          "at": "2025-03-13T13:30:00-05:00",
-          "action": "member_accepted",
-          "note": "person-adaeze-okonkwo"
-        },
-        {
-          "at": "2025-03-15T11:27:00-05:00",
+          "at": "2025-03-12T11:27:00-05:00",
           "action": "member_accepted",
           "note": "person-lena-hartmann"
         },
@@ -465,7 +455,17 @@
           "note": "person-margaret-lowell"
         },
         {
-          "at": "2025-03-22T14:17:00-05:00",
+          "at": "2025-03-17T13:30:00-05:00",
+          "action": "member_accepted",
+          "note": "person-adaeze-okonkwo"
+        },
+        {
+          "at": "2025-03-18T09:38:00-05:00",
+          "action": "member_accepted",
+          "note": "person-thomas-weatherby"
+        },
+        {
+          "at": "2025-03-19T14:17:00-05:00",
           "action": "approved"
         }
       ]
@@ -512,20 +512,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "Footnotes restart on every page; number them continuously within each chapter.",
+          "Block quotations are double-spaced in Chapter 1 and single-spaced in Chapter 2. Use one style."
         ],
-        "at": "2025-05-06T14:06:00-05:00"
+        "at": "2025-05-13T14:06:00-05:00"
       },
       "created_at": "2025-04-30T09:44:00-05:00",
-      "updated_at": "2025-05-06T14:06:00-05:00",
+      "updated_at": "2025-05-13T14:06:00-05:00",
       "history": [
         {
           "at": "2025-04-30T09:44:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2025-05-06T14:06:00-05:00",
+          "at": "2025-05-13T14:06:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -543,8 +543,7 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "The list of figures is missing.",
-          "Chapter headings use different sizes."
+          "The archival photographs need a source line under each caption."
         ],
         "at": "2025-07-29T11:19:00-05:00"
       },
@@ -574,19 +573,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Table captions go above the table."
+          "The bibliography separates primary and secondary sources, but the table of contents lists only one section.",
+          "Page 187 is blank."
         ],
-        "at": "2025-09-30T12:08:00-05:00"
+        "at": "2025-10-06T12:08:00-05:00"
       },
       "created_at": "2025-09-24T11:58:00-05:00",
-      "updated_at": "2025-09-30T12:08:00-05:00",
+      "updated_at": "2025-10-06T12:08:00-05:00",
       "history": [
         {
           "at": "2025-09-24T11:58:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2025-09-30T12:08:00-05:00",
+          "at": "2025-10-06T12:08:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -688,39 +688,39 @@
       "object_type": "committee_proposal",
       "object_id": "cp-2",
       "sequence": 1,
-      "at": "2025-03-22T14:17:00-05:00",
+      "at": "2025-03-19T14:17:00-05:00",
       "title": "Your committee is approved",
       "text": "The Graduate Office approved your committee: Thomas Weatherby (chair), Adaeze Okonkwo, Lena Hartmann, Margaret Lowell (external)."
     },
     {
-      "id": "regalia-10115a29924b2d22ed2e03acf3f9d737",
+      "id": "regalia-2746086fa5a39e9589d15267a682dd13",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
-      "at": "2025-05-06T14:06:00-05:00",
+      "at": "2025-05-13T14:06:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 5 of Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 5 of Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890: Footnotes restart on every page; number them continuously within each chapter; Block quotations are double-spaced in Chapter 1 and single-spaced in Chapter 2. Use one style. Submit a new version with the changes."
     },
     {
-      "id": "regalia-c2f47b3f042761526eb82bab6a03db94",
+      "id": "regalia-fd22131073e6f3a689114252c40cfd49",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-2",
       "sequence": 1,
       "at": "2025-07-29T11:19:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 9 of Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890: The list of figures is missing.; Chapter headings use different sizes.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 9 of Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890: The archival photographs need a source line under each caption. Submit a new version with the changes."
     },
     {
-      "id": "regalia-473f6b6b41cd8157ac3868d102e46ac2",
+      "id": "regalia-2e3e12d271aa014acc70f806358d99c5",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-3",
       "sequence": 1,
-      "at": "2025-09-30T12:08:00-05:00",
+      "at": "2025-10-06T12:08:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 12 of Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890: Table captions go above the table.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 12 of Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890: The bibliography separates primary and secondary sources, but the table of contents lists only one section; Page 187 is blank. Submit a new version with the changes."
     },
     {
       "id": "regalia-278ff4e2d1a234993f29d9f23c58cc81",

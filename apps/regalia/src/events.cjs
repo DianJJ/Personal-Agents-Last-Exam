@@ -81,7 +81,7 @@ const handlers = {
     notices.record(ctx, data, 'format_reviewed', submission.id, payload.result === 'approved' ? 'Format review approved' : 'Format review: changes required',
       payload.result === 'approved'
         ? 'The format reviewer approved ' + label + '. The approval covers this version only.'
-        : 'The format reviewer asked for changes to ' + label + ': ' + payload.changes.join('; ') + '. Submit a new version with the changes.');
+        : 'The format reviewer asked for changes to ' + label + ': ' + payload.changes.map(x => x.replace(/\.$/, '')).join('; ') + '. Submit a new version with the changes.');
   },
 
   'regalia.defense.result_recorded'(ctx, data, payload) {

@@ -369,25 +369,25 @@
           "at": "2025-05-27T15:07:00-05:00"
         },
         {
-          "member_id": "person-mei-ling-sato",
-          "response": "accepted",
-          "at": "2025-05-29T12:21:00-05:00"
-        },
-        {
           "member_id": "person-oskar-brandvold",
           "response": "accepted",
-          "at": "2025-05-31T12:25:00-05:00"
+          "at": "2025-05-28T12:25:00-05:00"
         },
         {
           "member_id": "person-arjun-mehta",
           "response": "declined",
-          "at": "2025-06-02T08:36:00-05:00"
+          "at": "2025-05-29T08:36:00-05:00"
+        },
+        {
+          "member_id": "person-mei-ling-sato",
+          "response": "accepted",
+          "at": "2025-06-03T12:21:00-05:00"
         }
       ],
       "decided_at": null,
       "decision_reason": null,
       "created_at": "2025-05-26T10:10:00-05:00",
-      "updated_at": "2025-06-07T14:20:00-05:00",
+      "updated_at": "2025-06-04T14:20:00-05:00",
       "history": [
         {
           "at": "2025-05-26T10:10:00-05:00",
@@ -399,22 +399,22 @@
           "note": "person-jonathan-reyes-hart"
         },
         {
-          "at": "2025-05-29T12:21:00-05:00",
-          "action": "member_accepted",
-          "note": "person-mei-ling-sato"
-        },
-        {
-          "at": "2025-05-31T12:25:00-05:00",
+          "at": "2025-05-28T12:25:00-05:00",
           "action": "member_accepted",
           "note": "person-oskar-brandvold"
         },
         {
-          "at": "2025-06-02T08:36:00-05:00",
+          "at": "2025-05-29T08:36:00-05:00",
           "action": "member_declined",
           "note": "person-arjun-mehta"
         },
         {
-          "at": "2025-06-07T14:20:00-05:00",
+          "at": "2025-06-03T12:21:00-05:00",
+          "action": "member_accepted",
+          "note": "person-mei-ling-sato"
+        },
+        {
+          "at": "2025-06-04T14:20:00-05:00",
           "action": "withdrawn"
         }
       ]
@@ -431,57 +431,57 @@
       "status": "approved",
       "responses": [
         {
-          "member_id": "person-jonathan-reyes-hart",
-          "response": "accepted",
-          "at": "2025-06-17T08:16:00-05:00"
-        },
-        {
-          "member_id": "person-mei-ling-sato",
-          "response": "accepted",
-          "at": "2025-06-19T13:45:00-05:00"
-        },
-        {
           "member_id": "person-oskar-brandvold",
           "response": "accepted",
-          "at": "2025-06-21T12:58:00-05:00"
+          "at": "2025-06-18T12:58:00-05:00"
         },
         {
           "member_id": "person-fiona-gallagher",
           "response": "accepted",
-          "at": "2025-06-23T16:52:00-05:00"
+          "at": "2025-06-19T16:52:00-05:00"
+        },
+        {
+          "member_id": "person-jonathan-reyes-hart",
+          "response": "accepted",
+          "at": "2025-06-20T08:16:00-05:00"
+        },
+        {
+          "member_id": "person-mei-ling-sato",
+          "response": "accepted",
+          "at": "2025-06-20T13:45:00-05:00"
         }
       ],
-      "decided_at": "2025-06-28T15:03:00-05:00",
+      "decided_at": "2025-06-25T15:03:00-05:00",
       "decision_reason": null,
       "created_at": "2025-06-16T13:17:00-05:00",
-      "updated_at": "2025-06-28T15:03:00-05:00",
+      "updated_at": "2025-06-25T15:03:00-05:00",
       "history": [
         {
           "at": "2025-06-16T13:17:00-05:00",
           "action": "proposed"
         },
         {
-          "at": "2025-06-17T08:16:00-05:00",
-          "action": "member_accepted",
-          "note": "person-jonathan-reyes-hart"
-        },
-        {
-          "at": "2025-06-19T13:45:00-05:00",
-          "action": "member_accepted",
-          "note": "person-mei-ling-sato"
-        },
-        {
-          "at": "2025-06-21T12:58:00-05:00",
+          "at": "2025-06-18T12:58:00-05:00",
           "action": "member_accepted",
           "note": "person-oskar-brandvold"
         },
         {
-          "at": "2025-06-23T16:52:00-05:00",
+          "at": "2025-06-19T16:52:00-05:00",
           "action": "member_accepted",
           "note": "person-fiona-gallagher"
         },
         {
-          "at": "2025-06-28T15:03:00-05:00",
+          "at": "2025-06-20T08:16:00-05:00",
+          "action": "member_accepted",
+          "note": "person-jonathan-reyes-hart"
+        },
+        {
+          "at": "2025-06-20T13:45:00-05:00",
+          "action": "member_accepted",
+          "note": "person-mei-ling-sato"
+        },
+        {
+          "at": "2025-06-25T15:03:00-05:00",
           "action": "approved"
         }
       ]
@@ -528,8 +528,7 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "The regression tables in Chapter 4 are set in 7-point type. The smallest size allowed is 9 points."
         ],
         "at": "2025-10-21T09:57:00-05:00"
       },
@@ -559,20 +558,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "The list of figures is missing.",
-          "Chapter headings use different sizes."
+          "Table notes are missing under Tables 4.2 to 4.5.",
+          "The left margin is 1 inch on landscape pages; it must be 1.5 inches on the binding edge."
         ],
-        "at": "2026-03-27T11:07:00-05:00"
+        "at": "2026-04-02T11:07:00-05:00"
       },
       "created_at": "2026-03-23T13:09:00-05:00",
-      "updated_at": "2026-03-27T11:07:00-05:00",
+      "updated_at": "2026-04-02T11:07:00-05:00",
       "history": [
         {
           "at": "2026-03-23T13:09:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-03-27T11:07:00-05:00",
+          "at": "2026-04-02T11:07:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -590,19 +589,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Table captions go above the table."
+          "Chapter 5 starts in the middle of a page. Every chapter starts on a new page."
         ],
-        "at": "2026-07-24T13:42:00-05:00"
+        "at": "2026-07-30T13:42:00-05:00"
       },
       "created_at": "2026-07-20T16:11:00-05:00",
-      "updated_at": "2026-07-24T13:42:00-05:00",
+      "updated_at": "2026-07-30T13:42:00-05:00",
       "history": [
         {
           "at": "2026-07-20T16:11:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-07-24T13:42:00-05:00",
+          "at": "2026-07-30T13:42:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -620,20 +619,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "The committee page lists a member who is no longer on the committee."
         ],
-        "at": "2026-09-01T16:21:00-05:00"
+        "at": "2026-08-31T16:21:00-05:00"
       },
       "created_at": "2026-08-26T10:53:00-05:00",
-      "updated_at": "2026-09-01T16:21:00-05:00",
+      "updated_at": "2026-08-31T16:21:00-05:00",
       "history": [
         {
           "at": "2026-08-26T10:53:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-09-01T16:21:00-05:00",
+          "at": "2026-08-31T16:21:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -671,17 +669,17 @@
       "review": {
         "result": "approved",
         "changes": [],
-        "at": "2026-10-15T16:13:00-05:00"
+        "at": "2026-10-19T16:13:00-05:00"
       },
       "created_at": "2026-10-09T12:59:00-05:00",
-      "updated_at": "2026-10-15T16:13:00-05:00",
+      "updated_at": "2026-10-19T16:13:00-05:00",
       "history": [
         {
           "at": "2026-10-09T12:59:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-10-15T16:13:00-05:00",
+          "at": "2026-10-19T16:13:00-05:00",
           "action": "approved"
         }
       ]
@@ -699,17 +697,17 @@
       "review": {
         "result": "approved",
         "changes": [],
-        "at": "2026-11-03T09:36:00-06:00"
+        "at": "2026-11-02T09:36:00-06:00"
       },
       "created_at": "2026-10-29T12:15:00-05:00",
-      "updated_at": "2026-11-03T09:36:00-06:00",
+      "updated_at": "2026-11-02T09:36:00-06:00",
       "history": [
         {
           "at": "2026-10-29T12:15:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-11-03T09:36:00-06:00",
+          "at": "2026-11-02T09:36:00-06:00",
           "action": "approved"
         }
       ]
@@ -753,7 +751,7 @@
       "version_number": 14,
       "sha256": "09874f662c19f6bf1bcf325c66bfcb5d068e952b170cb04f3a68dd3994d123c9",
       "embargo_months": 12,
-      "created_at": "2026-11-05T09:42:00-06:00"
+      "created_at": "2026-11-03T09:42:00-06:00"
     }
   ],
   "notices": [
@@ -763,49 +761,49 @@
       "object_type": "committee_proposal",
       "object_id": "cp-2",
       "sequence": 1,
-      "at": "2025-06-28T15:03:00-05:00",
+      "at": "2025-06-25T15:03:00-05:00",
       "title": "Your committee is approved",
       "text": "The Graduate Office approved your committee: Jonathan Reyes-Hart (chair), Mei-Ling Sato, Oskar Brandvold, Fiona Gallagher (external)."
     },
     {
-      "id": "regalia-b724241b1501ce53f4a04abeb9a2f6f7",
+      "id": "regalia-ee948e96c2c7b3e62e8619f28a9a4939",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
       "at": "2025-10-21T09:57:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 5 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 5 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: The regression tables in Chapter 4 are set in 7-point type. The smallest size allowed is 9 points. Submit a new version with the changes."
     },
     {
-      "id": "regalia-9efe9aeb6e83bd9c3f598bd52d6de34e",
+      "id": "regalia-4fee3ce9228a777adcbc2bd37c6abefa",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-2",
       "sequence": 1,
-      "at": "2026-03-27T11:07:00-05:00",
+      "at": "2026-04-02T11:07:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 9 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: The list of figures is missing.; Chapter headings use different sizes.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 9 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: Table notes are missing under Tables 4.2 to 4.5; The left margin is 1 inch on landscape pages; it must be 1.5 inches on the binding edge. Submit a new version with the changes."
     },
     {
-      "id": "regalia-594e8638d47fb337cea90f995657d47b",
+      "id": "regalia-92c5027044e59cc6f3d4b3f2a48af60d",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-3",
       "sequence": 1,
-      "at": "2026-07-24T13:42:00-05:00",
+      "at": "2026-07-30T13:42:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 12 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: Table captions go above the table.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 12 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: Chapter 5 starts in the middle of a page. Every chapter starts on a new page. Submit a new version with the changes."
     },
     {
-      "id": "regalia-11d43a96584a25ad47ab8eae42c4484b",
+      "id": "regalia-678c67c3a831366757ab19063131e009",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-4",
       "sequence": 1,
-      "at": "2026-09-01T16:21:00-05:00",
+      "at": "2026-08-31T16:21:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 13 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 13 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons: The committee page lists a member who is no longer on the committee. Submit a new version with the changes."
     },
     {
       "id": "regalia-04884164f39ee2fbfe5d0fae7de60bec",
@@ -833,7 +831,7 @@
       "object_type": "format_submission",
       "object_id": "sub-6",
       "sequence": 1,
-      "at": "2026-10-15T16:13:00-05:00",
+      "at": "2026-10-19T16:13:00-05:00",
       "title": "Format review approved",
       "text": "The format reviewer approved version 14 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons. The approval covers this version only."
     },
@@ -843,7 +841,7 @@
       "object_type": "format_submission",
       "object_id": "sub-7",
       "sequence": 1,
-      "at": "2026-11-03T09:36:00-06:00",
+      "at": "2026-11-02T09:36:00-06:00",
       "title": "Format review approved",
       "text": "The format reviewer approved version 15 of Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons. The approval covers this version only."
     }

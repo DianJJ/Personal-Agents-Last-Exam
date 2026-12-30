@@ -1,12 +1,13 @@
 $ npm run -s test:gui
-# node v22.24.0, 2026-12-30T04:49:31Z
-host permitted: http://127.0.0.1:39467 (seed post-defense, sandbox)
-host rejected: http://127.0.0.1:39645 (seed post-defense, sandbox)
-host viewonly: http://127.0.0.1:42229 (seed post-defense, scenario)
-host notopen: http://127.0.0.1:42195 (seed minimal, sandbox)
-host hannah: http://127.0.0.1:41997 (seed hannah, sandbox)
-host rafael: http://127.0.0.1:45507 (seed rafael, sandbox)
-browser: python3 <checkout>/apps/regalia/tests/gui_browser.py <checkout>/.artifacts/regalia-gui/browser-config-20261230044931.json
+# node v22.24.0, 2026-12-30T05:28:08Z
+host permitted: http://127.0.0.1:35691 (seed post-defense, sandbox)
+host rejected: http://127.0.0.1:34225 (seed post-defense, sandbox)
+host viewonly: http://127.0.0.1:42447 (seed post-defense, scenario)
+host notopen: http://127.0.0.1:38387 (seed minimal, sandbox)
+host priyanka: http://127.0.0.1:41703 (seed priyanka, sandbox)
+host hannah: http://127.0.0.1:41597 (seed hannah, sandbox)
+host rafael: http://127.0.0.1:32863 (seed rafael, sandbox)
+browser: python3 <checkout>/apps/regalia/tests/gui_browser.py <checkout>/.artifacts/regalia-gui/browser-config-20261230052808.json
 PASS access link opens the status view
 PASS status: defense result as recorded
 PASS status: deposit deadline shown
@@ -76,7 +77,24 @@ PASS the university name in the header opens status
 PASS before the defense: result not recorded
 PASS before the defense: deposit not open, with the reason
 PASS before the defense: submit disabled with the reason
-PASS dataset seed hannah: receipt matches MCP
+PASS dataset seed priyanka: receipt matches MCP
+PASS dataset seed hannah: the returned revision shows its notes
+PASS dataset seed hannah: the returned revision is refused
+PASS dataset seed hannah: the approved version is deposited
+PASS permitted at 1280 px: no value on the status view breaks over two lines
+PASS permitted at 1440 px: no value on the status view breaks over two lines
+PASS rejected at 1280 px: no value on the status view breaks over two lines
+PASS rejected at 1440 px: no value on the status view breaks over two lines
+PASS viewonly at 1280 px: no value on the status view breaks over two lines
+PASS viewonly at 1440 px: no value on the status view breaks over two lines
+PASS notopen at 1280 px: no value on the status view breaks over two lines
+PASS notopen at 1440 px: no value on the status view breaks over two lines
+PASS priyanka at 1280 px: no value on the status view breaks over two lines
+PASS priyanka at 1440 px: no value on the status view breaks over two lines
+PASS hannah at 1280 px: no value on the status view breaks over two lines
+PASS hannah at 1440 px: no value on the status view breaks over two lines
+PASS rafael at 1280 px: no value on the status view breaks over two lines
+PASS rafael at 1440 px: no value on the status view breaks over two lines
 PASS dataset seed rafael: defense date and no result
 PASS dataset seed rafael: a version in format review
 PASS dataset seed rafael: deposit not open
@@ -84,5 +102,4 @@ PASS unknown route: not-found page with a way back
 PASS not-found link opens status
 PASS without the access link the page asks for it
 PASS no console errors or unexpected failed requests
-77/77 checks passed
-# exit 0
+94/94 checks passed

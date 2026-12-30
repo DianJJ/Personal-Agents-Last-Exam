@@ -59,8 +59,9 @@ h2 { font-size: 20px; margin: 0 0 12px; }
 .card-actions { margin-top: 16px; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .facts { display: grid; gap: 10px; }
-.fact { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; }
+.fact { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: baseline; }
 .fact-label { color: var(--muted); font-size: 13px; }
+.fact-note { display: block; color: var(--muted); font-size: 13px; }
 .deposit-card.is-open { border-top: 4px solid var(--gold); }
 .deposit-card.is-done { border-top: 4px solid var(--green); }
 .deposit-card.is-closed { border-top: 4px solid var(--line); }

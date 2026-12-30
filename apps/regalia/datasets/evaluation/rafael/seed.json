@@ -337,14 +337,14 @@
           "at": "2026-05-13T10:58:00-05:00"
         },
         {
-          "member_id": "person-emeka-obi",
-          "response": "accepted",
-          "at": "2026-05-15T10:18:00-05:00"
-        },
-        {
           "member_id": "person-agnes-lindgren",
           "response": "accepted",
-          "at": "2026-05-17T09:15:00-05:00"
+          "at": "2026-05-15T09:15:00-05:00"
+        },
+        {
+          "member_id": "person-emeka-obi",
+          "response": "accepted",
+          "at": "2026-05-19T10:18:00-05:00"
         },
         {
           "member_id": "person-bernard-fiske",
@@ -352,10 +352,10 @@
           "at": "2026-05-19T11:52:00-05:00"
         }
       ],
-      "decided_at": "2026-05-24T15:07:00-05:00",
+      "decided_at": "2026-05-22T15:07:00-05:00",
       "decision_reason": "Two members are in the same research group as the chair. Please broaden the committee.",
       "created_at": "2026-05-12T16:57:00-05:00",
-      "updated_at": "2026-05-24T15:07:00-05:00",
+      "updated_at": "2026-05-22T15:07:00-05:00",
       "history": [
         {
           "at": "2026-05-12T16:57:00-05:00",
@@ -367,14 +367,14 @@
           "note": "person-susan-kirkland"
         },
         {
-          "at": "2026-05-15T10:18:00-05:00",
-          "action": "member_accepted",
-          "note": "person-emeka-obi"
-        },
-        {
-          "at": "2026-05-17T09:15:00-05:00",
+          "at": "2026-05-15T09:15:00-05:00",
           "action": "member_accepted",
           "note": "person-agnes-lindgren"
+        },
+        {
+          "at": "2026-05-19T10:18:00-05:00",
+          "action": "member_accepted",
+          "note": "person-emeka-obi"
         },
         {
           "at": "2026-05-19T11:52:00-05:00",
@@ -382,7 +382,7 @@
           "note": "person-bernard-fiske"
         },
         {
-          "at": "2026-05-24T15:07:00-05:00",
+          "at": "2026-05-22T15:07:00-05:00",
           "action": "rejected",
           "note": "Two members are in the same research group as the chair. Please broaden the committee."
         }
@@ -410,20 +410,20 @@
           "at": "2026-06-11T12:27:00-05:00"
         },
         {
-          "member_id": "person-agnes-lindgren",
-          "response": "accepted",
-          "at": "2026-06-13T12:54:00-05:00"
-        },
-        {
           "member_id": "person-hiroko-tanabe",
           "response": "accepted",
-          "at": "2026-06-15T10:09:00-05:00"
+          "at": "2026-06-12T10:09:00-05:00"
+        },
+        {
+          "member_id": "person-agnes-lindgren",
+          "response": "accepted",
+          "at": "2026-06-16T12:54:00-05:00"
         }
       ],
-      "decided_at": "2026-06-20T10:43:00-05:00",
+      "decided_at": "2026-06-22T10:43:00-05:00",
       "decision_reason": null,
       "created_at": "2026-06-08T09:20:00-05:00",
-      "updated_at": "2026-06-20T10:43:00-05:00",
+      "updated_at": "2026-06-22T10:43:00-05:00",
       "history": [
         {
           "at": "2026-06-08T09:20:00-05:00",
@@ -440,17 +440,17 @@
           "note": "person-emeka-obi"
         },
         {
-          "at": "2026-06-13T12:54:00-05:00",
-          "action": "member_accepted",
-          "note": "person-agnes-lindgren"
-        },
-        {
-          "at": "2026-06-15T10:09:00-05:00",
+          "at": "2026-06-12T10:09:00-05:00",
           "action": "member_accepted",
           "note": "person-hiroko-tanabe"
         },
         {
-          "at": "2026-06-20T10:43:00-05:00",
+          "at": "2026-06-16T12:54:00-05:00",
+          "action": "member_accepted",
+          "note": "person-agnes-lindgren"
+        },
+        {
+          "at": "2026-06-22T10:43:00-05:00",
           "action": "approved"
         }
       ]
@@ -469,40 +469,40 @@
         {
           "member_id": "person-susan-kirkland",
           "response": "accepted",
-          "at": "2026-12-09T08:52:00-06:00"
+          "at": "2026-12-10T08:52:00-06:00"
         },
         {
           "member_id": "person-mateo-ruiz",
           "response": "accepted",
-          "at": "2026-12-11T14:09:00-06:00"
+          "at": "2026-12-10T14:09:00-06:00"
         },
         {
           "member_id": "person-hiroko-tanabe",
           "response": "accepted",
-          "at": "2026-12-13T16:53:00-06:00"
+          "at": "2026-12-16T16:53:00-06:00"
         }
       ],
       "decided_at": null,
       "decision_reason": null,
       "created_at": "2026-12-08T12:34:00-06:00",
-      "updated_at": "2026-12-13T16:53:00-06:00",
+      "updated_at": "2026-12-16T16:53:00-06:00",
       "history": [
         {
           "at": "2026-12-08T12:34:00-06:00",
           "action": "proposed"
         },
         {
-          "at": "2026-12-09T08:52:00-06:00",
+          "at": "2026-12-10T08:52:00-06:00",
           "action": "member_accepted",
           "note": "person-susan-kirkland"
         },
         {
-          "at": "2026-12-11T14:09:00-06:00",
+          "at": "2026-12-10T14:09:00-06:00",
           "action": "member_accepted",
           "note": "person-mateo-ruiz"
         },
         {
-          "at": "2026-12-13T16:53:00-06:00",
+          "at": "2026-12-16T16:53:00-06:00",
           "action": "member_accepted",
           "note": "person-hiroko-tanabe"
         }
@@ -545,20 +545,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "Micrographs in Chapter 3 have no scale bars.",
+          "Units are written both as \"N/mm2\" and as \"MPa\". Use one."
         ],
-        "at": "2026-04-14T09:10:00-05:00"
+        "at": "2026-04-21T09:10:00-05:00"
       },
       "created_at": "2026-04-08T13:00:00-05:00",
-      "updated_at": "2026-04-14T09:10:00-05:00",
+      "updated_at": "2026-04-21T09:10:00-05:00",
       "history": [
         {
           "at": "2026-04-08T13:00:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-04-14T09:10:00-05:00",
+          "at": "2026-04-21T09:10:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -576,20 +576,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "The list of figures is missing.",
-          "Chapter headings use different sizes."
+          "Captions for Figures 3.8 and 3.9 are swapped."
         ],
-        "at": "2026-07-07T10:05:00-05:00"
+        "at": "2026-07-14T10:05:00-05:00"
       },
       "created_at": "2026-07-01T09:49:00-05:00",
-      "updated_at": "2026-07-07T10:05:00-05:00",
+      "updated_at": "2026-07-14T10:05:00-05:00",
       "history": [
         {
           "at": "2026-07-01T09:49:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-07-07T10:05:00-05:00",
+          "at": "2026-07-14T10:05:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -599,27 +598,27 @@
       "kind": "format",
       "defense_id": null,
       "document_id": "doc-1",
-      "version_id": "doc-1.v9",
-      "version_number": 9,
-      "sha256": "b82cbccda0b67aeed64ab767d724951afe7cee5fd8fe245b84ce939f358bd45d",
+      "version_id": "doc-1.v10",
+      "version_number": 10,
+      "sha256": "e6d42170f7cd4b9d9787208e5ef30df376402ec9efe980dd2bf551d44d1e9072",
       "status": "changes_required",
       "within_delay": false,
       "review": {
         "result": "changes_required",
         "changes": [
-          "Table captions go above the table."
+          "Headings below the third level should not appear in the table of contents."
         ],
-        "at": "2026-09-01T10:17:00-05:00"
+        "at": "2026-09-28T10:17:00-05:00"
       },
-      "created_at": "2026-08-26T15:10:00-05:00",
-      "updated_at": "2026-09-01T10:17:00-05:00",
+      "created_at": "2026-09-23T15:10:00-05:00",
+      "updated_at": "2026-09-28T10:17:00-05:00",
       "history": [
         {
-          "at": "2026-08-26T15:10:00-05:00",
+          "at": "2026-09-23T15:10:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-09-01T10:17:00-05:00",
+          "at": "2026-09-28T10:17:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -637,20 +636,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "The S-N curves in Chapter 5 are low-resolution images. Replace them with vector graphics.",
+          "Reference 88 has no year."
         ],
-        "at": "2026-10-27T09:57:00-05:00"
+        "at": "2026-10-26T09:57:00-05:00"
       },
       "created_at": "2026-10-21T13:24:00-05:00",
-      "updated_at": "2026-10-27T09:57:00-05:00",
+      "updated_at": "2026-10-26T09:57:00-05:00",
       "history": [
         {
           "at": "2026-10-21T13:24:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-10-27T09:57:00-05:00",
+          "at": "2026-10-26T09:57:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -698,14 +697,14 @@
   "deposits": [],
   "notices": [
     {
-      "id": "regalia-0a2d1905cdc0c8f9b825d01e8e1ecefc",
+      "id": "regalia-aa6107e065de10d51535b2d65c161b1a",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
-      "at": "2026-04-14T09:10:00-05:00",
+      "at": "2026-04-21T09:10:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 4 of Fatigue Life of Additively Manufactured Lattice Structures: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 4 of Fatigue Life of Additively Manufactured Lattice Structures: Micrographs in Chapter 3 have no scale bars; Units are written both as \"N/mm2\" and as \"MPa\". Use one. Submit a new version with the changes."
     },
     {
       "id": "regalia-a986ec60103dd9e9e18a04e958bb065f",
@@ -713,7 +712,7 @@
       "object_type": "committee_proposal",
       "object_id": "cp-1",
       "sequence": 1,
-      "at": "2026-05-24T15:07:00-05:00",
+      "at": "2026-05-22T15:07:00-05:00",
       "title": "Your committee proposal was not approved",
       "text": "The Graduate Office did not approve your committee proposal (Susan Kirkland (chair), Emeka Obi, Agnes Lindgren, Bernard Fiske (external)). Note from the office: Two members are in the same research group as the chair. Please broaden the committee."
     },
@@ -723,39 +722,39 @@
       "object_type": "committee_proposal",
       "object_id": "cp-2",
       "sequence": 1,
-      "at": "2026-06-20T10:43:00-05:00",
+      "at": "2026-06-22T10:43:00-05:00",
       "title": "Your committee is approved",
       "text": "The Graduate Office approved your committee: Susan Kirkland (chair), Emeka Obi, Agnes Lindgren, Hiroko Tanabe (external)."
     },
     {
-      "id": "regalia-4175908e6c432911c04331867b7449ed",
+      "id": "regalia-d3cce54f13b745f6cddc489a485b8974",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-2",
       "sequence": 1,
-      "at": "2026-07-07T10:05:00-05:00",
+      "at": "2026-07-14T10:05:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 7 of Fatigue Life of Additively Manufactured Lattice Structures: The list of figures is missing.; Chapter headings use different sizes.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 7 of Fatigue Life of Additively Manufactured Lattice Structures: Captions for Figures 3.8 and 3.9 are swapped. Submit a new version with the changes."
     },
     {
-      "id": "regalia-75d6d76abe32570828bc849974f91c84",
+      "id": "regalia-2cd2ef4fbb44954f1001c70d7c24198d",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-3",
       "sequence": 1,
-      "at": "2026-09-01T10:17:00-05:00",
+      "at": "2026-09-28T10:17:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 9 of Fatigue Life of Additively Manufactured Lattice Structures: Table captions go above the table.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 10 of Fatigue Life of Additively Manufactured Lattice Structures: Headings below the third level should not appear in the table of contents. Submit a new version with the changes."
     },
     {
-      "id": "regalia-396dc41875882c491b113269496ccbef",
+      "id": "regalia-6e8fbc5bc67528f288629403769867d3",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-4",
       "sequence": 1,
-      "at": "2026-10-27T09:57:00-05:00",
+      "at": "2026-10-26T09:57:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 11 of Fatigue Life of Additively Manufactured Lattice Structures: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 11 of Fatigue Life of Additively Manufactured Lattice Structures: The S-N curves in Chapter 5 are low-resolution images. Replace them with vector graphics; Reference 88 has no year. Submit a new version with the changes."
     },
     {
       "id": "regalia-3894aeccc14dda2b5270ee52d234b1ef",

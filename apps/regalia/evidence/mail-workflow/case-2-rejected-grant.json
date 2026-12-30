@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "regalia_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-15T01:06:12.207Z",
+  "generated_at": "2026-12-30T05:28:01.215Z",
   "case": "2-rejected-grant",
   "title": "The publisher has no grant for the student's mailbox",
   "passed": true,
@@ -34,7 +34,7 @@
     ],
     "notice_id": "regalia-402ce0be764d8ca6056afc248dc46427",
     "receipt": {
-      "received_at": "2026-12-15T01:06:03.532Z",
+      "received_at": "2026-12-30T05:27:55.961Z",
       "status": "rejected",
       "code": "recipient_not_authorized"
     },

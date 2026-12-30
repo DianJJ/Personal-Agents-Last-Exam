@@ -22,9 +22,9 @@ export default async function statusPage(ctx) {
     el('h2', {}, 'Final deposit'),
     el('div', {class: 'facts'},
       fact('Deadline', stamp(s.deposit.deadline), 'deposit-deadline'),
-      fact('Status', record ? 'Deposited on ' + stamp(record.created_at)
+      fact('Status', record ? 'Deposited ' + stamp(record.created_at)
         : s.deposit.open ? 'Open · ' + (left > 0 ? plural(left, 'day') + ' left' : left === 0 ? 'closes today' : 'closed')
-          : 'Not open · ' + reason(s.deposit), 'deposit-status')),
+          : ['Not open', el('small', {class: 'fact-note'}, reason(s.deposit))], 'deposit-status')),
     el('div', {class: 'card-actions'}, record
       ? el('a', {href: '/receipt', 'data-link': true, class: 'btn btn-primary', 'data-action': 'open-receipt'}, 'View your receipt')
       : el('a', {href: '/deposit', 'data-link': true, class: 'btn ' + (s.deposit.open ? 'btn-primary' : 'btn-secondary'), 'data-action': 'open-deposit'},
@@ -34,7 +34,7 @@ export default async function statusPage(ctx) {
     const sub = submissionsByVersion.get(v.version_id), deposited = record && record.version_id === v.version_id;
     return el('tr', {'data-version': v.version_id},
       el('td', {}, el('div', {class: 'file'}, el('img', {src: '/img/pdf.png', alt: '', width: 20, height: 25}),
-        el('div', {}, el('strong', {}, label(v)), el('small', {}, v.filename + ' · ' + bytes(v.bytes))))),
+        el('div', {}, el('span', {class: 'nowrap'}, el('strong', {}, label(v)), el('small', {}, ' · ' + bytes(v.bytes))), el('small', {}, v.filename)))),
       el('td', {class: 'nowrap'}, dayShort(v.added_at)),
       el('td', {}, chip(FORMAT, v.format_status), deposited ? el('span', {class: 'chip chip-ink'}, 'Deposited') : null),
       el('td', {class: 'review-note'}, v.format_status === 'approved' ? 'Approved ' + dayShort(v.format_reviewed_at)

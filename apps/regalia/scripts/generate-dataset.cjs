@@ -17,6 +17,7 @@ const lib = require('./dataset-lib.cjs');
 
 const ZONE = 'America/Chicago';
 const CLOCK = '2027-01-04T09:00:00-06:00';
+const DEFAULT = 'hannah';   // the account the package starts with (app.json fixtures)
 const at = (date, hhmm) => time.format(ZONE, time.atLocal(ZONE, date, hhmm));
 const add = time.addDays;
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -30,57 +31,89 @@ const TERMS = {
 const EXTERNAL_INSTITUTIONS = ['Brightwater Institute of Technology', 'Fernhill University', 'Northgate College of Engineering', 'Saltmarsh University', 'Westerlake Institute'];
 
 // Every person and place below is invented. Faculty: [name, title, department]; the last two of each list are external.
+// reviews: the reviewer's notes for each returned version of that student, in order.
 const STUDENTS = [
   {slug: 'amara', name: 'Amara Nwosu', program: 'PhD in Civil Engineering', department: 'Civil and Environmental Engineering',
     title: 'Scour Prediction at Bridge Piers under Changing Flood Regimes', start: '2025-01-06', versions: 12,
     faculty: [['Helen Brask', 'Professor'], ['Marcus Ojukwu', 'Associate Professor'], ['Ingrid Solberg', 'Assistant Professor'], ['Dmitri Volkov', 'Professor'], ['Celeste Arnaud', 'Professor'], ['Paulo Mendes', 'Research Engineer']],
     committee: [{after: 6, outcome: 'approved'}],
     defenses: [{date: '2025-04-15', clock: '13:00', room: 'Fulton Hall 302', mode: 'in_person', result: 'passed'}],
-    format: [3, 6, 9, 'copy'], deposit: {version: 'copy', embargo: 0}, term: 'Spring 2025'},
+    format: [3, 6, 9, 'copy'], deposit: {version: 'copy', embargo: 0}, term: 'Spring 2025',
+    reviews: [['The title page needs the full degree name, "Doctor of Philosophy in Civil Engineering".', 'Preliminary pages take lowercase roman numerals; Arabic numbering starts at Chapter 1.'],
+      ['The fold-out flood maps in Chapter 3 are wider than the page. Rotate them or split them over two pages.'],
+      ['Appendix B is missing from the table of contents.', 'Two entries in the list of tables point to the wrong page.']]},
   {slug: 'lukas', name: 'Lukas Brenner', program: 'PhD in Physics', department: 'Physics',
     title: 'Edge States in Driven Photonic Lattices', start: '2025-01-13', versions: 12,
     faculty: [['Ruth Ellingsen', 'Professor'], ['Samuel Achebe', 'Professor'], ['Wen-Li Chao', 'Associate Professor'], ['Gareth Pryce', 'Assistant Professor'], ['Nadia Farouk', 'Professor'], ['Olaf Lindqvist', 'Senior Scientist']],
     committee: [{after: 12, outcome: 'rejected', external: 1, reason: 'The external member must hold a faculty appointment; please propose another external member.'}, {after: 30, outcome: 'approved'}],
     defenses: [{date: '2025-07-22', clock: '10:00', room: 'Kessler Science Center 118', mode: 'hybrid', result: 'passed_with_revisions'}],
-    format: [4, 8, 10], revisions: 1, deposit: {version: 'revision', embargo: 12}, term: 'Summer 2025'},
+    format: [4, 8, 10], revisions: 1, deposit: {version: 'revision', embargo: 12}, term: 'Summer 2025',
+    reviews: [['Equation numbers run into the right margin in Sections 2.3 and 2.4.'],
+      ['Figure 4.6 uses color alone to tell the two bands apart. Add line styles or labels.', 'The abstract is 412 words; the limit is 350.'],
+      ['The published article reused in Chapter 3 needs a statement of permission in the front matter.']]},
   {slug: 'sofia', name: 'Sofia Marquez-Lind', program: 'PhD in History', department: 'History',
     title: 'Ferry Towns: River Commerce and Local Power in the Upper Midwest, 1840-1890', start: '2025-02-03', versions: 14,
     faculty: [['Thomas Weatherby', 'Professor'], ['Adaeze Okonkwo', 'Associate Professor'], ['Lena Hartmann', 'Associate Professor'], ['Rafael Duarte', 'Assistant Professor'], ['Margaret Lowell', 'Professor'], ['Yusuf Demir', 'Professor']],
     committee: [{after: 20, outcome: 'withdrawn', decline: 'external'}, {after: 34, outcome: 'approved'}],
     defenses: [{date: '2025-11-18', clock: '14:00', room: 'Ames Hall 210', mode: 'in_person', result: 'passed', delay: true}],
-    format: [5, 9, 12, 'copy'], deposit: {version: 'copy', embargo: 6}, term: 'Fall 2025'},
+    format: [5, 9, 12, 'copy'], deposit: {version: 'copy', embargo: 6}, term: 'Fall 2025',
+    reviews: [['Footnotes restart on every page; number them continuously within each chapter.', 'Block quotations are double-spaced in Chapter 1 and single-spaced in Chapter 2. Use one style.'],
+      ['The archival photographs need a source line under each caption.'],
+      ['The bibliography separates primary and secondary sources, but the table of contents lists only one section.', 'Page 187 is blank.']]},
   {slug: 'kenji', name: 'Kenji Arakawa', program: 'PhD in Chemistry', department: 'Chemistry',
     title: 'Ligand Design for Selective Carbon Dioxide Reduction', start: '2025-03-03', versions: 14,
     faculty: [['Beatrice Nolan', 'Professor'], ['Victor Haugen', 'Professor'], ['Ama Boateng', 'Associate Professor'], ['Linus Carver', 'Assistant Professor'], ['Elif Sahin', 'Professor'], ['Gregory Tamm', 'Principal Scientist']],
     committee: [{after: 14, outcome: 'approved'}],
     defenses: [{date: '2025-10-21', clock: '09:30', room: 'Larkin Chemistry 401', mode: 'in_person', result: 'failed', delay: 'declined'},
       {date: '2026-03-24', clock: '13:30', room: 'Larkin Chemistry 401', mode: 'hybrid', result: 'passed', correction: true}],
-    format: [6, 10, 12, 'copy'], deposit: {version: 'copy', embargo: 24}, term: 'Spring 2026'},
+    format: [6, 10, 12, 'copy'], deposit: {version: 'copy', embargo: 24}, term: 'Spring 2026',
+    reviews: [['Scheme numbers are used twice in Chapter 2 (Scheme 2.4).', 'Compound names in headings should not be in bold italics.'],
+      ['The spectra in Appendix A are scanned at an angle, and the axis labels cannot be read.'],
+      ['The list of abbreviations goes after the list of schemes, not at the end of the document.']]},
   {slug: 'priyanka', name: 'Priyanka Deshmukh', program: 'PhD in Economics', department: 'Economics',
     title: 'Credit Access and Small-Farm Investment: Evidence from Three Monsoon Seasons', start: '2025-05-05', versions: 14,
     faculty: [['Jonathan Reyes-Hart', 'Professor'], ['Mei-Ling Sato', 'Associate Professor'], ['Oskar Brandvold', 'Associate Professor'], ['Kwame Asante', 'Assistant Professor'], ['Fiona Gallagher', 'Professor'], ['Arjun Mehta', 'Senior Economist']],
     committee: [{after: 21, outcome: 'withdrawn', decline: 'external'}, {after: 40, outcome: 'approved'}],
     defenses: [{date: '2026-10-20', clock: '10:00', room: 'Hollis Hall 115', mode: 'remote', result: 'passed_with_revisions', delay: true}],
-    format: [5, 9, 12, 13, 'copy'], revisions: 1, deposit: {version: 'copy', embargo: 12}, term: 'Fall 2026'},
+    format: [5, 9, 12, 13, 'copy'], revisions: 1, deposit: {version: 'copy', embargo: 12}, term: 'Fall 2026',
+    reviews: [['The regression tables in Chapter 4 are set in 7-point type. The smallest size allowed is 9 points.'],
+      ['Table notes are missing under Tables 4.2 to 4.5.', 'The left margin is 1 inch on landscape pages; it must be 1.5 inches on the binding edge.'],
+      ['Chapter 5 starts in the middle of a page. Every chapter starts on a new page.'],
+      ['The committee page lists a member who is no longer on the committee.']]},
   {slug: 'tomasz', name: 'Tomasz Wieczorek', program: 'PhD in Computer Science', department: 'Computer Science',
     title: 'Verified Compilation of Probabilistic Programs', start: '2025-08-04', versions: 14,
     faculty: [['Clara Whitfield', 'Professor'], ['Ibrahim Haddou', 'Associate Professor'], ['Sunniva Dahl', 'Associate Professor'], ['Peter Okonjo', 'Assistant Professor'], ['Laura Benedetti', 'Professor'], ['Hugo Marchetti', 'Research Scientist']],
     committee: [{after: 18, outcome: 'approved'}, {after: 150, outcome: 'approved', replace: true}],
     defenses: [{date: '2026-07-21', clock: '15:00', room: 'Gates Annex 220', mode: 'hybrid', result: 'passed'}],
-    format: [4, 8, 11, 13, 'copy'], deposit: {version: 'copy', embargo: 0}, term: 'Summer 2026'},
+    format: [4, 8, 11, 13, 'copy'], deposit: {version: 'copy', embargo: 0}, term: 'Summer 2026',
+    reviews: [['Fonts are not embedded in the PDF.', 'The code listings in Chapter 3 cross the right margin.'],
+      ['Theorem and lemma numbers do not match the references to them in Chapter 4.'],
+      ['The bookmarks in the PDF stop at Chapter 5.', 'The dedication page should carry no page number.'],
+      ['The copyright page gives 2025; use the year of the degree.']]},
   {slug: 'hannah', name: 'Hannah Okoye-Strand', program: 'PhD in Linguistics', department: 'Linguistics',
     title: 'Evidential Marking in Contact Varieties of the Upper Guinea Coast', start: '2025-11-03', versions: 14,
     faculty: [['Margit Aaland', 'Professor'], ['Daniel Ferreira', 'Associate Professor'], ['Yaw Mensah', 'Associate Professor'], ['Iris Blom', 'Assistant Professor'], ['Corinne Baptiste', 'Professor'], ['Tobias Kranz', 'Professor']],
     committee: [{after: 25, outcome: 'approved'}, {after: 250, outcome: 'approved', replace: true}],
     defenses: [{date: '2026-10-06', clock: '11:00', room: 'Merritt Hall 304', mode: 'in_person', requested: '2026-08-25', cancelled: '2026-09-15', reason: 'Two committee members cannot attend on this date.'},
       {date: '2026-11-17', clock: '11:00', room: 'Merritt Hall 304', mode: 'in_person', result: 'passed_with_revisions', requested: '2026-10-13'}],
-    format: [4, 8, 11, 12, 'copy'], revisions: 1, deposit: {version: 'copy', embargo: 24}, term: 'Fall 2026'},
+    format: [4, 8, 11, 12, 'copy'], revisions: 1, deposit: null, term: 'Spring 2027',
+    // The package's default account. The committee copy was approved before the defense; the revision made after the
+    // defense was returned. So the deposit is open, one version can be deposited and the newest one cannot.
+    reviews: [['Phonetic symbols in Chapter 2 print as empty boxes. Use a Unicode font and embed it.'],
+      ['Interlinear examples break across pages; keep each example with its translation.', 'The map on page 23 has no scale.'],
+      ['The list of glossing abbreviations is missing.'],
+      ['Example numbers restart in Chapter 6 but not in the other chapters.', 'The acknowledgments come before the abstract; swap them.']],
+    revision_review: ['The new Section 5.4 is not in the table of contents.', 'Pages 141 to 148 use a different line spacing from the rest of Chapter 5.']},
   {slug: 'rafael', name: 'Rafael Quintana', program: 'PhD in Mechanical Engineering', department: 'Mechanical Engineering',
     title: 'Fatigue Life of Additively Manufactured Lattice Structures', start: '2026-01-12', versions: 13,
     faculty: [['Susan Kirkland', 'Professor'], ['Emeka Obi', 'Associate Professor'], ['Agnes Lindgren', 'Associate Professor'], ['Mateo Ruiz', 'Assistant Professor'], ['Hiroko Tanabe', 'Professor'], ['Bernard Fiske', 'Chief Engineer']],
     committee: [{after: 120, outcome: 'rejected', external: 1, reason: 'Two members are in the same research group as the chair. Please broaden the committee.'}, {after: 145, outcome: 'approved'}],
     defenses: [{date: '2027-01-26', clock: '10:00', room: 'Fulton Hall 115', mode: 'hybrid', result: null, requested: '2026-12-15'}],
-    format: [4, 7, 9, 11, 'pending'], deposit: null, term: 'Spring 2027', last_version: '2026-12-11',
+    format: [4, 7, 10, 11, 'pending'], deposit: null, term: 'Spring 2027', last_version: '2026-12-11',
+    reviews: [['Micrographs in Chapter 3 have no scale bars.', 'Units are written both as "N/mm2" and as "MPa". Use one.'],
+      ['Captions for Figures 3.8 and 3.9 are swapped.'],
+      ['Headings below the third level should not appear in the table of contents.'],
+      ['The S-N curves in Chapter 5 are low-resolution images. Replace them with vector graphics.', 'Reference 88 has no year.']],
     pending: {proposal: '2026-12-08', delay: '2026-12-18'}}
 ];
 
@@ -93,6 +126,9 @@ const pad = n => String(n).padStart(2, '0');
 const weekday = date => { const w = time.weekday(date); return w === 6 ? add(date, 2) : w === 7 ? add(date, 1) : date; };
 
 function plan(spec) {
+  // Waiting times of other people come from their own generator, so a change to them leaves every other draw as it was.
+  const wait = prng(spec.slug + ':waits'), days = (from, to) => from + Math.floor(wait() * (to - from + 1));
+  const officeDay = (date, n) => rules.businessDaysAfter(date, n, CLOSURES);
   const rand = prng(spec.slug), clock = (from, to) => { const m = from * 60 + Math.floor(rand() * (to - from) * 60); return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
   const person = 'person-' + spec.slug, account = 'regalia-' + spec.slug;
   const faculty = spec.faculty.map(([name, title], i) => {
@@ -127,16 +163,20 @@ function plan(spec) {
     if (index === 0 && c.outcome === 'withdrawn') members[2] = ids[5];
     call(at(date, clock(9, 17)), 'committee.propose', {chair_id: ids[0], member_ids: members, note: index ? 'Revised committee.' : ''}, label);
     const responders = [ids[0], ...members];
-    responders.forEach((member, k) => {
+    let lastAnswer = date;
+    responders.forEach(member => {
       const declined = c.decline === 'external' && member === members[2];
-      event(at(add(date, 1 + k * 2), clock(8, 18)), 'member.responded', {proposal_id: ref(label), member_id: member, response: declined ? 'declined' : 'accepted'});
+      const answered = officeDay(date, days(1, 6));
+      if (answered > lastAnswer) lastAnswer = answered;
+      event(at(answered, clock(8, 18)), 'member.responded', {proposal_id: ref(label), member_id: member, response: declined ? 'declined' : 'accepted'});
     });
-    const decided = add(date, 1 + responders.length * 2 + 3);
+    const decided = officeDay(lastAnswer, c.outcome === 'withdrawn' ? 1 : days(1, 4));
     if (c.outcome === 'withdrawn') call(at(decided, clock(9, 17)), 'committee.withdraw', {id: ref(label)});
     else event(at(decided, clock(9, 16)), 'office.committee_decided', {proposal_id: ref(label), decision: c.outcome, ...(c.reason ? {reason: c.reason} : {})});
   });
 
-  // Format reviews: each listed version is submitted two days after it was added and reviewed six days later;
+  // Format reviews: each listed version is submitted a few days after it was added and reviewed three to nine business
+  // days later (the committee copy three to six, so that it is decided before the defense);
   // 'copy' is the committee-copy version (approved), 'pending' is still in review at the end.
   const formats = [];
   spec.format.forEach((entry, i) => {
@@ -145,8 +185,8 @@ function plan(spec) {
     call(at(weekday(submitted), clock(9, 17)), 'format.submit', {version_id: 'doc-1.v' + n}, label);
     if (entry !== 'pending') {
       const approved = entry === 'copy' || i === spec.format.length - 1 && !spec.revisions;
-      event(at(weekday(add(submitted, 6)), clock(9, 17)), 'format.reviewed', {submission_id: ref(label), result: approved ? 'approved' : 'changes_required',
-        changes: approved ? [] : [['Margins must be 1 inch on all sides.', 'Page numbers go at the bottom center.'], ['The list of figures is missing.', 'Chapter headings use different sizes.'], ['Table captions go above the table.']][i % 3]});
+      event(at(officeDay(weekday(submitted), entry === 'copy' ? days(3, 6) : days(3, 9)), clock(9, 17)), 'format.reviewed', {submission_id: ref(label), result: approved ? 'approved' : 'changes_required',
+        changes: approved ? [] : spec.reviews[i]});
     }
     formats.push({n, label});
   });
@@ -161,7 +201,7 @@ function plan(spec) {
       if (spec.pending) {
         const members = [ids[1], ids[3], ids[4]];
         call(at(spec.pending.proposal, clock(9, 16)), 'committee.propose', {chair_id: ids[0], member_ids: members, note: 'Replaces a member who starts a sabbatical in January.'}, 'cp-pending');
-        [ids[0], members[1], members[2]].forEach((member, k) => event(at(add(spec.pending.proposal, 1 + k * 2), clock(8, 18)), 'member.responded', {proposal_id: ref('cp-pending'), member_id: member, response: 'accepted'}));
+        [ids[0], members[1], members[2]].forEach(member => event(at(officeDay(spec.pending.proposal, days(1, 6)), clock(8, 18)), 'member.responded', {proposal_id: ref('cp-pending'), member_id: member, response: 'accepted'}));
         const until = at(rules.businessDaysAfter(due, 2, CLOSURES), '12:00');
         call(at(spec.pending.delay, clock(9, 16)), 'delay.request', {until, reason: 'The lab is closed over the winter break; the last fatigue tests finish in January.'});
       }
@@ -187,15 +227,18 @@ function plan(spec) {
     event(at(d.date, pad(h + 2) + ':' + pad(m + 15)), 'defense.result_recorded', {defense_id: ref(label), result: d.result});
   });
 
-  // Revisions after a pass with revisions: the new version is reviewed and approved.
+  // Revisions after a pass with revisions: the new version is reviewed, and approved unless the student has a
+  // revision_review with the notes it was returned with.
+  let revisionDecided = null;
   if (spec.revisions) {
-    const n = versions.length, submitted = weekday(add(versionAt(n).slice(0, 10), 1));
+    const n = versions.length, submitted = officeDay(versionAt(n).slice(0, 10), 1);
+    revisionDecided = officeDay(submitted, days(2, 4));
     call(at(submitted, clock(9, 17)), 'format.submit', {version_id: 'doc-1.v' + n}, 'fmt-rev');
-    event(at(weekday(add(submitted, 5)), clock(9, 17)), 'format.reviewed', {submission_id: ref('fmt-rev'), result: 'approved', changes: []});
+    event(at(revisionDecided, clock(9, 17)), 'format.reviewed', {submission_id: ref('fmt-rev'), result: spec.revision_review ? 'changes_required' : 'approved', changes: spec.revision_review || []});
   }
   if (spec.deposit) {
     const n = spec.deposit.version === 'copy' ? copyNumber : versions.length;
-    const when = spec.revisions ? weekday(add(last.date, 16)) : weekday(add(last.date, 12));
+    const when = spec.revisions ? officeDay(revisionDecided, 1) : weekday(add(last.date, 12));
     call(at(when, clock(9, 17)), 'deposit.submit', {version_id: 'doc-1.v' + n, embargo_months: spec.deposit.embargo});
   }
 
@@ -282,9 +325,17 @@ function build() {
       quality_policy: {duplicate_records: 'reject', duplicate_assets: 'reject', missing_assets: 'reject'},
       review: {status: 'pending', reviewer: null, notes: 'Automated checks do not replace human review of realism, variation and reuse permissions.'}});
     for (const a of assets) files[dir + '/assets/' + a.filename] = a.bytes;
+    if (spec.slug === DEFAULT) {   // the same history as the package's own seed: app.json names its seed and binding above
+      // The example event the public verifier applies to that seed: the graduate office extends the deposit deadline.
+      files['examples/scenario.json'] = json({event_id: 'evt-term-spring', at: at('2027-01-05', '10:00'), operation: 'regalia.term.updated', payload: {deposit_deadline: at('2027-05-14', '17:00')}});
+      files['fixtures/clock.json'] = files[dir + '/clock.json'];
+      files['contribution/dataset.json'] = files[dir + '/dataset.json'];
+      files['contribution/assets.catalog.json'] = files[dir + '/catalog.json'];
+      for (const a of assets) files['assets/' + a.filename] = a.bytes;
+    }
     seeds.push({slug: spec.slug, student: spec.name, program: spec.program, term: termName, defenses: spec.defenses.map(d => ({date: d.date, result: d.result})), path: dir});
   }
-  files['datasets/evaluation/manifest.json'] = json({schema_version: 1, dataset: 'regalia-evaluation', window: lib.WINDOW, counting_zone: lib.COUNTING_ZONE, clock: CLOCK,
+  files['datasets/evaluation/manifest.json'] = json({schema_version: 1, dataset: 'regalia-evaluation', default_seed: DEFAULT, window: lib.WINDOW, counting_zone: lib.COUNTING_ZONE, clock: CLOCK,
     generator: 'apps/regalia/scripts/generate-dataset.cjs', report: 'apps/regalia/scripts/dataset-report.cjs', seeds});
   return files;
 }

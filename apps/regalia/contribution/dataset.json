@@ -1,8 +1,8 @@
 {
   "schema_version": "pale.dataset.v1",
-  "dataset_id": "regalia-smoke",
+  "dataset_id": "regalia-evaluation-hannah",
   "version": "1.0.0",
-  "description": "Synthetic smoke history of one doctoral student's account, two weeks before the defense: committee approved, defense requested, a version in format review and a delay request waiting for the chair. This is the package's default fixture; two more smoke seeds in fixtures/smoke/ (committee, post-defense) come from the same generator. Smoke seeds are for reproducible acceptance checks, are not a benchmark task, and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31).",
+  "description": "Synthetic degree history of one doctoral student (Hannah Okoye-Strand, PhD in Linguistics) at the fictional Calderwood University, part of the Regalia evaluation dataset (eight students, 2025-01-01 through 2026-12-31).",
   "record_source_ids": [
     "authored"
   ],
@@ -10,29 +10,35 @@
     {
       "source_id": "authored",
       "kind": "synthetic",
-      "description": "An invented student, university, faculty and dissertation, with .example addresses; the document files are generated one-page PDFs and a short text. No scraping and no copied text; public graduate-college and thesis-deposit guides were read for plausibility only. The rules are illustrative and describe no real university.",
+      "description": "Invented students, faculty, institutions and dissertation titles, with .example addresses; the document files are generated one-page PDFs. No scraping and no copied text; public graduate-college and thesis-deposit guides were read for plausibility only. The rules are illustrative and describe no real university.",
       "uri": null,
       "license": "MIT",
       "usage": "permitted",
       "collection": null,
       "generation": {
-        "method": "scripted replay of a hand-authored history through the App handlers",
-        "tool": "apps/regalia/scripts/generate-fixtures.cjs",
+        "method": "planned history replayed through the App handlers",
+        "tool": "apps/regalia/scripts/generate-dataset.cjs",
         "tool_version": "1.0.0",
-        "seed": null,
+        "seed": "hannah",
         "parameters": {
-          "clock": "2027-03-22T09:00:00-05:00",
-          "time_zone": "America/Chicago"
+          "clock": "2027-01-04T09:00:00-06:00",
+          "time_zone": "America/Chicago",
+          "start": "2025-11-03",
+          "defenses": [
+            "2026-10-06",
+            "2026-11-17"
+          ],
+          "term": "Spring 2027"
         }
       }
     }
   ],
   "transformations": [
-    "Records produced by the App handlers at authored virtual times; IDs from the App counters and the authored events."
+    "Records produced by the App handlers at planned virtual times; IDs from the App counters."
   ],
   "expected_counts": {
-    "records": 22,
-    "assets": 8
+    "records": 37,
+    "assets": 15
   },
   "quality_policy": {
     "duplicate_records": "reject",

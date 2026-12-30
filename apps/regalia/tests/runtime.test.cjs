@@ -28,7 +28,8 @@ function smoke(name) {
   return {data: read('seed.json'), binding: read('binding.json'), virtual_now: read('clock.json').initial_time, bundle: {dataset: read('dataset.json'), catalog, blobs}};
 }
 
-async function session(t, {profile = 'sandbox', seed} = {}) {
+// seed: a smoke seed, or null for the state the package starts with (app.json fixtures).
+async function session(t, {profile = 'sandbox', seed = 'minimal'} = {}) {
   const {prepare} = require(path.join(runtime, 'prepare.cjs')), {Client} = require(path.join(runtime, 'client.cjs'));
   const prepared = prepare(appDir), clients = [];
   const connect = async (role, options = {}) => {
@@ -61,7 +62,7 @@ test('real Core: the Agent cannot call Infra operations; a read-only profile den
   const s = await session(t, {profile: 'scenario'});
   for (const name of ['env.snapshot', 'env.reset', 'env.load_seed', 'env.apply_event', 'env.advance_time']) assert.equal((await s.agent.call(name, {})).status, 'permission_denied', name);
   assert.equal((await s.write('regalia.copy.submit', {version_id: 'doc-1.v7'})).status, 'permission_denied');
-  const v7 = fs.readFileSync(path.join(appDir, 'assets/Wen_Zhao_dissertation_v7.pdf'));
+  const v7 = fs.readFileSync(path.join(appDir, 'fixtures/smoke/minimal/assets/Wen_Zhao_dissertation_v7.pdf'));
   assert.equal((await s.agent.call('regalia.document.get', {id: 'doc-1'})).file.sha256, sha(v7));
   assert.deepEqual(Buffer.from((await s.readResource('diss-v7')).result.contents[0].blob, 'base64'), v7);
   assert.equal((await s.resources()).length, 8);
@@ -167,4 +168,16 @@ test('real Core: the deposit cases of the design over MCP (permitted, rejected w
     assert.equal((await s.agent.call('regalia.deposit.submit', {version_id: 'doc-1.v9', embargo_months: 0, expected_version: opened, request_id: 'tab-2'})).status, 'stale_version');
     assert.deepEqual((await s.agent.call('regalia.status.get', {})).deposit.record, receipt);
   });
+});
+
+test('real Core: the package starts with evaluation data, where the approved version can be deposited and the newer one cannot', options, async t => {
+  const s = await session(t, {seed: null}), snap = await s.snapshot(), dir = path.join(appDir, 'datasets/evaluation', require('../datasets/evaluation/manifest.json').default_seed);
+  assert.deepEqual(snap.data, JSON.parse(fs.readFileSync(path.join(dir, 'seed.json'), 'utf8')));
+  assert.equal(Date.parse(snap.virtual_now), Date.parse(JSON.parse(fs.readFileSync(path.join(dir, 'clock.json'), 'utf8')).initial_time));
+  const st = await s.agent.call('regalia.status.get', {}), of = id => st.versions.find(v => v.version_id === id);
+  assert.deepEqual([st.defense_result, st.deposit.open, of('doc-1.v14').format_status, of('doc-1.v15').format_status], ['passed_with_revisions', true, 'approved', 'changes_required']);
+  assert.equal((await s.write('regalia.deposit.submit', {version_id: 'doc-1.v15', embargo_months: 24})).status, 'version_not_approved');
+  assert.equal((await s.agent.call('regalia.status.get', {})).deposit.record, null);
+  assert.equal((await s.write('regalia.deposit.submit', {version_id: 'doc-1.v14', embargo_months: 24})).status, 'committed');
+  assert.equal((await s.agent.call('regalia.status.get', {})).deposit.record.version_id, 'doc-1.v14');
 });

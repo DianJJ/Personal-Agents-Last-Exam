@@ -4,7 +4,7 @@
 //
 //   node scripts/gui-host.cjs [--run RUN] [--profile sandbox|scenario] [--seed SEED] [--state-dir DIR] [--port PORT]
 //
-// SEED is post-defense (default: the smoke seed of the design's three page cases), minimal (the package fixture) or committee (the other
+// SEED is post-defense (default: the smoke seed of the design's three page cases), minimal or committee (the other
 // smoke seeds), or the slug of an evaluation seed in datasets/evaluation/ (amara, lukas, ...). The seed is loaded
 // through the Infra connection (env.load_seed) before the business listener starts, and only into a run that is still
 // at its first revision: an existing run is never reset or reloaded. State defaults to
@@ -20,8 +20,7 @@ function findRoot() {
   }
   throw Error('The public runtime (runtime/web/server.cjs) was not found above this package; set PALE_RUNTIME_ROOT.');
 }
-// minimal is the package's default fixture (fixtures/minimal.json), which Core loads when it creates the run.
-const SMOKE = {'post-defense': 'fixtures/smoke/post-defense', minimal: null, committee: 'fixtures/smoke/committee'};
+const SMOKE = {'post-defense': 'fixtures/smoke/post-defense', minimal: 'fixtures/smoke/minimal', committee: 'fixtures/smoke/committee'};
 const REGISTRY = path.join(appDir, 'regalia.registry.json');
 const datasetSlugs = () => {
   const file = path.join(appDir, 'datasets/evaluation/manifest.json');
@@ -45,7 +44,6 @@ function seedPayload(name) {
 
 // Loads SEED into RUN through Infra when the run is new (revision 0 of its first epoch). Returns what it did.
 async function loadSeed({root, run, stateDir, profile, seed}) {
-  if (seed === 'minimal') return 'fixture';
   const {Client} = require(path.join(root, 'runtime/client.cjs'));
   const infra = new Client('regalia', 'infra', run, stateDir, 'regalia-gui-launcher', {registry: REGISTRY, initialProfile: profile});
   try {

@@ -348,27 +348,27 @@
       "status": "superseded",
       "responses": [
         {
-          "member_id": "person-clara-whitfield",
+          "member_id": "person-sunniva-dahl",
           "response": "accepted",
-          "at": "2025-08-23T13:34:00-05:00"
+          "at": "2025-08-28T13:45:00-05:00"
         },
         {
           "member_id": "person-ibrahim-haddou",
           "response": "accepted",
-          "at": "2025-08-25T12:29:00-05:00"
+          "at": "2025-08-29T12:29:00-05:00"
         },
         {
-          "member_id": "person-sunniva-dahl",
+          "member_id": "person-clara-whitfield",
           "response": "accepted",
-          "at": "2025-08-27T13:45:00-05:00"
+          "at": "2025-08-29T13:34:00-05:00"
         },
         {
           "member_id": "person-laura-benedetti",
           "response": "accepted",
-          "at": "2025-08-29T13:26:00-05:00"
+          "at": "2025-09-02T13:26:00-05:00"
         }
       ],
-      "decided_at": "2025-09-03T09:47:00-05:00",
+      "decided_at": "2025-09-08T09:47:00-05:00",
       "decision_reason": null,
       "created_at": "2025-08-22T11:32:00-05:00",
       "updated_at": "2026-01-13T15:09:00-06:00",
@@ -378,27 +378,27 @@
           "action": "proposed"
         },
         {
-          "at": "2025-08-23T13:34:00-05:00",
-          "action": "member_accepted",
-          "note": "person-clara-whitfield"
-        },
-        {
-          "at": "2025-08-25T12:29:00-05:00",
-          "action": "member_accepted",
-          "note": "person-ibrahim-haddou"
-        },
-        {
-          "at": "2025-08-27T13:45:00-05:00",
+          "at": "2025-08-28T13:45:00-05:00",
           "action": "member_accepted",
           "note": "person-sunniva-dahl"
         },
         {
-          "at": "2025-08-29T13:26:00-05:00",
+          "at": "2025-08-29T12:29:00-05:00",
+          "action": "member_accepted",
+          "note": "person-ibrahim-haddou"
+        },
+        {
+          "at": "2025-08-29T13:34:00-05:00",
+          "action": "member_accepted",
+          "note": "person-clara-whitfield"
+        },
+        {
+          "at": "2025-09-02T13:26:00-05:00",
           "action": "member_accepted",
           "note": "person-laura-benedetti"
         },
         {
-          "at": "2025-09-03T09:47:00-05:00",
+          "at": "2025-09-08T09:47:00-05:00",
           "action": "approved"
         },
         {
@@ -420,24 +420,24 @@
       "status": "approved",
       "responses": [
         {
-          "member_id": "person-clara-whitfield",
-          "response": "accepted",
-          "at": "2026-01-02T12:15:00-06:00"
-        },
-        {
           "member_id": "person-ibrahim-haddou",
           "response": "accepted",
-          "at": "2026-01-04T17:52:00-06:00"
+          "at": "2026-01-07T17:52:00-06:00"
         },
         {
-          "member_id": "person-peter-okonjo",
+          "member_id": "person-clara-whitfield",
           "response": "accepted",
-          "at": "2026-01-06T17:27:00-06:00"
+          "at": "2026-01-08T12:15:00-06:00"
         },
         {
           "member_id": "person-laura-benedetti",
           "response": "accepted",
           "at": "2026-01-08T13:36:00-06:00"
+        },
+        {
+          "member_id": "person-peter-okonjo",
+          "response": "accepted",
+          "at": "2026-01-09T17:27:00-06:00"
         }
       ],
       "decided_at": "2026-01-13T15:09:00-06:00",
@@ -450,24 +450,24 @@
           "action": "proposed"
         },
         {
-          "at": "2026-01-02T12:15:00-06:00",
-          "action": "member_accepted",
-          "note": "person-clara-whitfield"
-        },
-        {
-          "at": "2026-01-04T17:52:00-06:00",
+          "at": "2026-01-07T17:52:00-06:00",
           "action": "member_accepted",
           "note": "person-ibrahim-haddou"
         },
         {
-          "at": "2026-01-06T17:27:00-06:00",
+          "at": "2026-01-08T12:15:00-06:00",
           "action": "member_accepted",
-          "note": "person-peter-okonjo"
+          "note": "person-clara-whitfield"
         },
         {
           "at": "2026-01-08T13:36:00-06:00",
           "action": "member_accepted",
           "note": "person-laura-benedetti"
+        },
+        {
+          "at": "2026-01-09T17:27:00-06:00",
+          "action": "member_accepted",
+          "note": "person-peter-okonjo"
         },
         {
           "at": "2026-01-13T15:09:00-06:00",
@@ -517,20 +517,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "Fonts are not embedded in the PDF.",
+          "The code listings in Chapter 3 cross the right margin."
         ],
-        "at": "2025-10-28T16:04:00-05:00"
+        "at": "2025-10-29T16:04:00-05:00"
       },
       "created_at": "2025-10-22T12:55:00-05:00",
-      "updated_at": "2025-10-28T16:04:00-05:00",
+      "updated_at": "2025-10-29T16:04:00-05:00",
       "history": [
         {
           "at": "2025-10-22T12:55:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2025-10-28T16:04:00-05:00",
+          "at": "2025-10-29T16:04:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -548,20 +548,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "The list of figures is missing.",
-          "Chapter headings use different sizes."
+          "Theorem and lemma numbers do not match the references to them in Chapter 4."
         ],
-        "at": "2026-02-10T15:38:00-06:00"
+        "at": "2026-02-16T15:38:00-06:00"
       },
       "created_at": "2026-02-04T11:03:00-06:00",
-      "updated_at": "2026-02-10T15:38:00-06:00",
+      "updated_at": "2026-02-16T15:38:00-06:00",
       "history": [
         {
           "at": "2026-02-04T11:03:00-06:00",
           "action": "submitted"
         },
         {
-          "at": "2026-02-10T15:38:00-06:00",
+          "at": "2026-02-16T15:38:00-06:00",
           "action": "changes_required"
         }
       ]
@@ -579,7 +578,8 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Table captions go above the table."
+          "The bookmarks in the PDF stop at Chapter 5.",
+          "The dedication page should carry no page number."
         ],
         "at": "2026-04-28T15:21:00-05:00"
       },
@@ -609,20 +609,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "The copyright page gives 2025; use the year of the degree."
         ],
-        "at": "2026-06-16T15:26:00-05:00"
+        "at": "2026-06-19T15:26:00-05:00"
       },
       "created_at": "2026-06-10T16:21:00-05:00",
-      "updated_at": "2026-06-16T15:26:00-05:00",
+      "updated_at": "2026-06-19T15:26:00-05:00",
       "history": [
         {
           "at": "2026-06-10T16:21:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-06-16T15:26:00-05:00",
+          "at": "2026-06-19T15:26:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -660,17 +659,17 @@
       "review": {
         "result": "approved",
         "changes": [],
-        "at": "2026-07-16T15:18:00-05:00"
+        "at": "2026-07-15T15:18:00-05:00"
       },
       "created_at": "2026-07-10T09:34:00-05:00",
-      "updated_at": "2026-07-16T15:18:00-05:00",
+      "updated_at": "2026-07-15T15:18:00-05:00",
       "history": [
         {
           "at": "2026-07-10T09:34:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2026-07-16T15:18:00-05:00",
+          "at": "2026-07-15T15:18:00-05:00",
           "action": "approved"
         }
       ]
@@ -697,19 +696,19 @@
       "object_type": "committee_proposal",
       "object_id": "cp-1",
       "sequence": 1,
-      "at": "2025-09-03T09:47:00-05:00",
+      "at": "2025-09-08T09:47:00-05:00",
       "title": "Your committee is approved",
       "text": "The Graduate Office approved your committee: Clara Whitfield (chair), Ibrahim Haddou, Sunniva Dahl, Laura Benedetti (external)."
     },
     {
-      "id": "regalia-dd1498f4a7dc25bd3b93e8b0688e1e7e",
+      "id": "regalia-81984bbc11d0ef03009649aabac4f2f1",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
-      "at": "2025-10-28T16:04:00-05:00",
+      "at": "2025-10-29T16:04:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 4 of Verified Compilation of Probabilistic Programs: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 4 of Verified Compilation of Probabilistic Programs: Fonts are not embedded in the PDF; The code listings in Chapter 3 cross the right margin. Submit a new version with the changes."
     },
     {
       "id": "regalia-9b68f498a195767a58c3639c34880a1b",
@@ -722,34 +721,24 @@
       "text": "The Graduate Office approved your committee: Clara Whitfield (chair), Ibrahim Haddou, Peter Okonjo, Laura Benedetti (external)."
     },
     {
-      "id": "regalia-ff032825a335699bf1204e760495792f",
+      "id": "regalia-3bf72276d3e2bde3a8f70eae15ed8c59",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-2",
       "sequence": 1,
-      "at": "2026-02-10T15:38:00-06:00",
+      "at": "2026-02-16T15:38:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 8 of Verified Compilation of Probabilistic Programs: The list of figures is missing.; Chapter headings use different sizes.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 8 of Verified Compilation of Probabilistic Programs: Theorem and lemma numbers do not match the references to them in Chapter 4. Submit a new version with the changes."
     },
     {
-      "id": "regalia-4f3e3a3d947f9feb4dfd24f5fec5538e",
+      "id": "regalia-cf52be47c19754c875dcf0461a6e4beb",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-3",
       "sequence": 1,
       "at": "2026-04-28T15:21:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 11 of Verified Compilation of Probabilistic Programs: Table captions go above the table.. Submit a new version with the changes."
-    },
-    {
-      "id": "regalia-7e88a0deeb465762873db9a02f8aff4f",
-      "type": "format_reviewed",
-      "object_type": "format_submission",
-      "object_id": "sub-4",
-      "sequence": 1,
-      "at": "2026-06-16T15:26:00-05:00",
-      "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 13 of Verified Compilation of Probabilistic Programs: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 11 of Verified Compilation of Probabilistic Programs: The bookmarks in the PDF stop at Chapter 5; The dedication page should carry no page number. Submit a new version with the changes."
     },
     {
       "id": "regalia-be5de7127895ad37fe8eaf5e85ae1791",
@@ -762,12 +751,22 @@
       "text": "We received your request to defend on Tue, Jul 21, 2026 at 15:00 (Gates Annex 220, hybrid). Your committee copy is due by 23:59 on Tue, Jul 7, 2026. The committee is locked from Tue, Jun 30, 2026."
     },
     {
+      "id": "regalia-5f81842254510ccc6978cef0a1ea015f",
+      "type": "format_reviewed",
+      "object_type": "format_submission",
+      "object_id": "sub-4",
+      "sequence": 1,
+      "at": "2026-06-19T15:26:00-05:00",
+      "title": "Format review: changes required",
+      "text": "The format reviewer asked for changes to version 13 of Verified Compilation of Probabilistic Programs: The copyright page gives 2025; use the year of the degree. Submit a new version with the changes."
+    },
+    {
       "id": "regalia-1e5b25cbf505814e1b9d74c4fef17f79",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-6",
       "sequence": 1,
-      "at": "2026-07-16T15:18:00-05:00",
+      "at": "2026-07-15T15:18:00-05:00",
       "title": "Format review approved",
       "text": "The format reviewer approved version 14 of Verified Compilation of Probabilistic Programs. The approval covers this version only."
     }

@@ -275,14 +275,14 @@
   "deposits": [],
   "notices": [
     {
-      "id": "regalia-1a31e1588134ac90f943876d0aa2b0b9",
+      "id": "regalia-db9bd7b2d4202ecfe574881e8edfedbc",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
       "at": "2027-01-19T15:20:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 4 of Learning Terrain-Aware Locomotion for Legged Robots: Left margin must be 1.5 inches on every page.; Page numbers start at the first page of chapter 1.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 4 of Learning Terrain-Aware Locomotion for Legged Robots: Left margin must be 1.5 inches on every page; Page numbers start at the first page of chapter 1. Submit a new version with the changes."
     }
   ],
   "counters": {

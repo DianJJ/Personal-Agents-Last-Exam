@@ -1,59 +1,59 @@
 $ npm run -s test:dataset
-# node v22.24.0, 2026-12-30T04:49:20Z
+# node v22.24.0, 2026-12-30T05:27:45Z
 TAP version 13
 # Subtest: evaluation dataset: every seed loads through env.load_seed and the read tools return the reported counts
     # Subtest: amara
     ok 1 - amara
       ---
-      duration_ms: 222.291171
+      duration_ms: 183.226094
       type: 'test'
       ...
     # Subtest: lukas
     ok 2 - lukas
       ---
-      duration_ms: 151.045439
+      duration_ms: 117.458799
       type: 'test'
       ...
     # Subtest: sofia
     ok 3 - sofia
       ---
-      duration_ms: 175.485733
+      duration_ms: 136.258178
       type: 'test'
       ...
     # Subtest: kenji
     ok 4 - kenji
       ---
-      duration_ms: 145.695761
+      duration_ms: 109.767537
       type: 'test'
       ...
     # Subtest: priyanka
     ok 5 - priyanka
       ---
-      duration_ms: 141.598304
+      duration_ms: 119.926355
       type: 'test'
       ...
     # Subtest: tomasz
     ok 6 - tomasz
       ---
-      duration_ms: 130.102088
+      duration_ms: 99.776209
       type: 'test'
       ...
     # Subtest: hannah
     ok 7 - hannah
       ---
-      duration_ms: 139.732744
+      duration_ms: 124.081171
       type: 'test'
       ...
     # Subtest: rafael
     ok 8 - rafael
       ---
-      duration_ms: 127.593808
+      duration_ms: 96.532205
       type: 'test'
       ...
     1..8
 ok 1 - evaluation dataset: every seed loads through env.load_seed and the read tools return the reported counts
   ---
-  duration_ms: 1579.850022
+  duration_ms: 1314.733503
   type: 'test'
   ...
 1..1
@@ -64,5 +64,4 @@ ok 1 - evaluation dataset: every seed loads through env.load_seed and the read t
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1631.831609
-# exit 0
+# duration_ms 1351.867871

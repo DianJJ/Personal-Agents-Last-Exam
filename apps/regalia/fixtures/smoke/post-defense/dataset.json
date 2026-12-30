@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "regalia-smoke-post-defense",
   "version": "1.0.0",
-  "description": "Synthetic smoke history of one doctoral student's account, after a pass with revisions: version 8 approved before the defense, version 9 added after it without an approval of its own; the deposit is open. Generated with the package's default fixture by the same script. Smoke seeds are for reproducible acceptance checks, are not a benchmark task, and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31).",
+  "description": "Synthetic smoke history of one doctoral student's account, after a pass with revisions: version 8 approved before the defense, version 9 added after it without an approval of its own; the deposit is open. One of three smoke seeds in fixtures/smoke/ (committee, minimal, post-defense) written by the same script. Smoke seeds are for reproducible acceptance checks, are not a benchmark task, and lie outside the Environment evaluation window (2025-01-01 through 2026-12-31).",
   "record_source_ids": [
     "authored"
   ],

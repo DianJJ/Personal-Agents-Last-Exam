@@ -334,55 +334,55 @@
         {
           "member_id": "person-ruth-ellingsen",
           "response": "accepted",
-          "at": "2025-01-28T11:40:00-06:00"
-        },
-        {
-          "member_id": "person-samuel-achebe",
-          "response": "accepted",
-          "at": "2025-01-30T17:14:00-06:00"
-        },
-        {
-          "member_id": "person-wen-li-chao",
-          "response": "accepted",
-          "at": "2025-02-01T16:40:00-06:00"
+          "at": "2025-02-03T11:40:00-06:00"
         },
         {
           "member_id": "person-olaf-lindqvist",
           "response": "accepted",
-          "at": "2025-02-03T12:47:00-06:00"
+          "at": "2025-02-04T12:47:00-06:00"
+        },
+        {
+          "member_id": "person-wen-li-chao",
+          "response": "accepted",
+          "at": "2025-02-04T16:40:00-06:00"
+        },
+        {
+          "member_id": "person-samuel-achebe",
+          "response": "accepted",
+          "at": "2025-02-04T17:14:00-06:00"
         }
       ],
-      "decided_at": "2025-02-08T14:35:00-06:00",
+      "decided_at": "2025-02-05T14:35:00-06:00",
       "decision_reason": "The external member must hold a faculty appointment; please propose another external member.",
       "created_at": "2025-01-27T11:13:00-06:00",
-      "updated_at": "2025-02-08T14:35:00-06:00",
+      "updated_at": "2025-02-05T14:35:00-06:00",
       "history": [
         {
           "at": "2025-01-27T11:13:00-06:00",
           "action": "proposed"
         },
         {
-          "at": "2025-01-28T11:40:00-06:00",
+          "at": "2025-02-03T11:40:00-06:00",
           "action": "member_accepted",
           "note": "person-ruth-ellingsen"
         },
         {
-          "at": "2025-01-30T17:14:00-06:00",
-          "action": "member_accepted",
-          "note": "person-samuel-achebe"
-        },
-        {
-          "at": "2025-02-01T16:40:00-06:00",
-          "action": "member_accepted",
-          "note": "person-wen-li-chao"
-        },
-        {
-          "at": "2025-02-03T12:47:00-06:00",
+          "at": "2025-02-04T12:47:00-06:00",
           "action": "member_accepted",
           "note": "person-olaf-lindqvist"
         },
         {
-          "at": "2025-02-08T14:35:00-06:00",
+          "at": "2025-02-04T16:40:00-06:00",
+          "action": "member_accepted",
+          "note": "person-wen-li-chao"
+        },
+        {
+          "at": "2025-02-04T17:14:00-06:00",
+          "action": "member_accepted",
+          "note": "person-samuel-achebe"
+        },
+        {
+          "at": "2025-02-05T14:35:00-06:00",
           "action": "rejected",
           "note": "The external member must hold a faculty appointment; please propose another external member."
         }
@@ -400,57 +400,57 @@
       "status": "approved",
       "responses": [
         {
-          "member_id": "person-ruth-ellingsen",
-          "response": "accepted",
-          "at": "2025-02-13T15:38:00-06:00"
-        },
-        {
           "member_id": "person-samuel-achebe",
           "response": "accepted",
-          "at": "2025-02-15T11:54:00-06:00"
-        },
-        {
-          "member_id": "person-wen-li-chao",
-          "response": "accepted",
-          "at": "2025-02-17T09:21:00-06:00"
+          "at": "2025-02-17T11:54:00-06:00"
         },
         {
           "member_id": "person-nadia-farouk",
           "response": "accepted",
-          "at": "2025-02-19T09:03:00-06:00"
+          "at": "2025-02-18T09:03:00-06:00"
+        },
+        {
+          "member_id": "person-wen-li-chao",
+          "response": "accepted",
+          "at": "2025-02-18T09:21:00-06:00"
+        },
+        {
+          "member_id": "person-ruth-ellingsen",
+          "response": "accepted",
+          "at": "2025-02-19T15:38:00-06:00"
         }
       ],
-      "decided_at": "2025-02-24T11:35:00-06:00",
+      "decided_at": "2025-02-21T11:35:00-06:00",
       "decision_reason": null,
       "created_at": "2025-02-12T14:09:00-06:00",
-      "updated_at": "2025-02-24T11:35:00-06:00",
+      "updated_at": "2025-02-21T11:35:00-06:00",
       "history": [
         {
           "at": "2025-02-12T14:09:00-06:00",
           "action": "proposed"
         },
         {
-          "at": "2025-02-13T15:38:00-06:00",
-          "action": "member_accepted",
-          "note": "person-ruth-ellingsen"
-        },
-        {
-          "at": "2025-02-15T11:54:00-06:00",
+          "at": "2025-02-17T11:54:00-06:00",
           "action": "member_accepted",
           "note": "person-samuel-achebe"
         },
         {
-          "at": "2025-02-17T09:21:00-06:00",
-          "action": "member_accepted",
-          "note": "person-wen-li-chao"
-        },
-        {
-          "at": "2025-02-19T09:03:00-06:00",
+          "at": "2025-02-18T09:03:00-06:00",
           "action": "member_accepted",
           "note": "person-nadia-farouk"
         },
         {
-          "at": "2025-02-24T11:35:00-06:00",
+          "at": "2025-02-18T09:21:00-06:00",
+          "action": "member_accepted",
+          "note": "person-wen-li-chao"
+        },
+        {
+          "at": "2025-02-19T15:38:00-06:00",
+          "action": "member_accepted",
+          "note": "person-ruth-ellingsen"
+        },
+        {
+          "at": "2025-02-21T11:35:00-06:00",
           "action": "approved"
         }
       ]
@@ -497,20 +497,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "Equation numbers run into the right margin in Sections 2.3 and 2.4."
         ],
-        "at": "2025-03-11T14:54:00-05:00"
+        "at": "2025-03-12T14:54:00-05:00"
       },
       "created_at": "2025-03-05T14:52:00-06:00",
-      "updated_at": "2025-03-11T14:54:00-05:00",
+      "updated_at": "2025-03-12T14:54:00-05:00",
       "history": [
         {
           "at": "2025-03-05T14:52:00-06:00",
           "action": "submitted"
         },
         {
-          "at": "2025-03-11T14:54:00-05:00",
+          "at": "2025-03-12T14:54:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -528,8 +527,8 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "The list of figures is missing.",
-          "Chapter headings use different sizes."
+          "Figure 4.6 uses color alone to tell the two bands apart. Add line styles or labels.",
+          "The abstract is 412 words; the limit is 350."
         ],
         "at": "2025-05-13T15:17:00-05:00"
       },
@@ -559,19 +558,19 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Table captions go above the table."
+          "The published article reused in Chapter 3 needs a statement of permission in the front matter."
         ],
-        "at": "2025-06-12T13:24:00-05:00"
+        "at": "2025-06-18T13:24:00-05:00"
       },
       "created_at": "2025-06-06T12:51:00-05:00",
-      "updated_at": "2025-06-12T13:24:00-05:00",
+      "updated_at": "2025-06-18T13:24:00-05:00",
       "history": [
         {
           "at": "2025-06-06T12:51:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2025-06-12T13:24:00-05:00",
+          "at": "2025-06-18T13:24:00-05:00",
           "action": "changes_required"
         }
       ]
@@ -609,17 +608,17 @@
       "review": {
         "result": "approved",
         "changes": [],
-        "at": "2025-08-05T11:46:00-05:00"
+        "at": "2025-08-06T11:46:00-05:00"
       },
       "created_at": "2025-07-31T13:21:00-05:00",
-      "updated_at": "2025-08-05T11:46:00-05:00",
+      "updated_at": "2025-08-06T11:46:00-05:00",
       "history": [
         {
           "at": "2025-07-31T13:21:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2025-08-05T11:46:00-05:00",
+          "at": "2025-08-06T11:46:00-05:00",
           "action": "approved"
         }
       ]
@@ -646,7 +645,7 @@
       "object_type": "committee_proposal",
       "object_id": "cp-1",
       "sequence": 1,
-      "at": "2025-02-08T14:35:00-06:00",
+      "at": "2025-02-05T14:35:00-06:00",
       "title": "Your committee proposal was not approved",
       "text": "The Graduate Office did not approve your committee proposal (Ruth Ellingsen (chair), Samuel Achebe, Wen-Li Chao, Olaf Lindqvist (external)). Note from the office: The external member must hold a faculty appointment; please propose another external member."
     },
@@ -656,39 +655,29 @@
       "object_type": "committee_proposal",
       "object_id": "cp-2",
       "sequence": 1,
-      "at": "2025-02-24T11:35:00-06:00",
+      "at": "2025-02-21T11:35:00-06:00",
       "title": "Your committee is approved",
       "text": "The Graduate Office approved your committee: Ruth Ellingsen (chair), Samuel Achebe, Wen-Li Chao, Nadia Farouk (external)."
     },
     {
-      "id": "regalia-44a8a32ce8a0efce2448d72731aeef65",
+      "id": "regalia-9f3412bb7ca5e483e02c4b9aa4f4c088",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
-      "at": "2025-03-11T14:54:00-05:00",
+      "at": "2025-03-12T14:54:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 4 of Edge States in Driven Photonic Lattices: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 4 of Edge States in Driven Photonic Lattices: Equation numbers run into the right margin in Sections 2.3 and 2.4. Submit a new version with the changes."
     },
     {
-      "id": "regalia-a35a7f959b8ba1b1e23ebbd7187ba855",
+      "id": "regalia-50bc5f7234ae8b9b17cb4f3405727c70",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-2",
       "sequence": 1,
       "at": "2025-05-13T15:17:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 8 of Edge States in Driven Photonic Lattices: The list of figures is missing.; Chapter headings use different sizes.. Submit a new version with the changes."
-    },
-    {
-      "id": "regalia-0b65e1067ef7a37f439cde8015b2642a",
-      "type": "format_reviewed",
-      "object_type": "format_submission",
-      "object_id": "sub-3",
-      "sequence": 1,
-      "at": "2025-06-12T13:24:00-05:00",
-      "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 10 of Edge States in Driven Photonic Lattices: Table captions go above the table.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 8 of Edge States in Driven Photonic Lattices: Figure 4.6 uses color alone to tell the two bands apart. Add line styles or labels; The abstract is 412 words; the limit is 350. Submit a new version with the changes."
     },
     {
       "id": "regalia-3e68afc2784a250f82158aee77ecc6f4",
@@ -701,12 +690,22 @@
       "text": "We received your request to defend on Tue, Jul 22, 2025 at 10:00 (Kessler Science Center 118, hybrid). Your committee copy is due by 23:59 on Tue, Jul 8, 2025. The committee is locked from Tue, Jul 1, 2025."
     },
     {
+      "id": "regalia-e2dc4c93b839edb5e7320f952e38d036",
+      "type": "format_reviewed",
+      "object_type": "format_submission",
+      "object_id": "sub-3",
+      "sequence": 1,
+      "at": "2025-06-18T13:24:00-05:00",
+      "title": "Format review: changes required",
+      "text": "The format reviewer asked for changes to version 10 of Edge States in Driven Photonic Lattices: The published article reused in Chapter 3 needs a statement of permission in the front matter. Submit a new version with the changes."
+    },
+    {
       "id": "regalia-95e249ca86554dcd9990ccccdccaf957",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-5",
       "sequence": 1,
-      "at": "2025-08-05T11:46:00-05:00",
+      "at": "2025-08-06T11:46:00-05:00",
       "title": "Format review approved",
       "text": "The format reviewer approved version 13 of Edge States in Driven Photonic Lattices. The approval covers this version only."
     }

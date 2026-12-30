@@ -28,7 +28,7 @@
             "2026-10-06",
             "2026-11-17"
           ],
-          "term": "Fall 2026"
+          "term": "Spring 2027"
         }
       }
     }
@@ -37,7 +37,7 @@
     "Records produced by the App handlers at planned virtual times; IDs from the App counters."
   ],
   "expected_counts": {
-    "records": 38,
+    "records": 37,
     "assets": 15
   },
   "quality_policy": {

@@ -1,0 +1,3 @@
+$ npm run -s evidence:mail:check
+# node v22.24.0, 2026-12-30T05:28:01Z
+Evidence check passed: 10 files in evidence/mail-workflow equal a fresh run of the workflow, ignoring wall-clock fields.

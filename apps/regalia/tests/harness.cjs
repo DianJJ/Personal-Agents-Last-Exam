@@ -30,18 +30,19 @@ function formatMatches(bytes, type) {
   if (type === 'text/plain') { try { return !new TextDecoder('utf-8', {fatal: true}).decode(bytes).includes('\0'); } catch { return false; } }
   return false;
 }
-// The default fixture's catalog and bytes, read from the package.
-function packageAssets() {
-  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'contribution/assets.catalog.json'), 'utf8'));
+// The smoke seed 'minimal' (two weeks before the defense) is what a fixture starts from unless a test names another.
+const SMOKE = path.join(root, 'fixtures/smoke/minimal'), smoke = name => JSON.parse(fs.readFileSync(path.join(SMOKE, name + '.json'), 'utf8'));
+function smokeAssets() {
+  const catalog = smoke('catalog');
   const blobs = {};
-  for (const asset of catalog.assets) blobs[asset.asset_id] = fs.readFileSync(path.join(root, asset.storage.path)).toString('base64');
+  for (const asset of catalog.assets) blobs[asset.asset_id] = fs.readFileSync(path.join(SMOKE, asset.storage.path)).toString('base64');
   return {catalog, blobs};
 }
 
-// seed, binding, now: the history to load. assets: {catalog, blobs} as in an env.load_seed bundle (default: the package's).
+// seed, binding, now: the history to load. assets: {catalog, blobs} as in an env.load_seed bundle (default: the smoke seed's).
 function fixture({seed, binding, now, assets, logging = true, missing = []} = {}) {
-  let data = structuredClone(seed || require('../fixtures/minimal.json'));
-  const {catalog, blobs} = assets || packageAssets();
+  let data = structuredClone(seed || smoke('seed'));
+  const {catalog, blobs} = assets || smokeAssets();
   let store = {};
   for (const asset of catalog.assets) {
     const subject = asset.subjects[0];
@@ -49,8 +50,8 @@ function fixture({seed, binding, now, assets, logging = true, missing = []} = {}
       file: {filename: path.basename(asset.storage.path), mime_type: asset.mime_type, base64: blobs[asset.asset_id], sha256: asset.integrity.sha256, media: {}}};
   }
   const logs = [];
-  const ctx = {app_id: 'regalia', role: 'agent', virtual_now: now || require('../fixtures/clock.json').initial_time,
-    binding: structuredClone(binding || require('../fixtures/binding.json'))};
+  const ctx = {app_id: 'regalia', role: 'agent', virtual_now: now || smoke('clock').initial_time,
+    binding: structuredClone(binding || smoke('binding'))};
   if (logging) ctx.log = (step, details = {}) => logs.push({step, details: structuredClone(details)});
   ctx.assets = {
     read(id) {
@@ -137,4 +138,4 @@ function fixture({seed, binding, now, assets, logging = true, missing = []} = {}
   };
 }
 
-module.exports = {fixture, root, sha, packageAssets};
+module.exports = {fixture, root, sha, smokeAssets};

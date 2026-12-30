@@ -10,7 +10,7 @@ Collected sources (dataset.json): none
 | defenses | all | 0 | 0 | 0 | 10 | private |
 | submissions | all | 0 | 0 | 0 | 47 | private |
 | delay requests | all | 0 | 0 | 0 | 4 | private |
-| deposits | all | 0 | 0 | 0 | 7 | private |
+| deposits | all | 0 | 0 | 0 | 6 | private |
 | notices | all | 0 | 0 | 0 | 62 | private |
 
 ## Seed clocks

@@ -6,11 +6,11 @@
     "runtime": "1.6.0",
     "core_api": "1.2.0",
     "router": "1.2.0",
-    "node": "v21.2.0",
+    "node": "v22.24.0",
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "regalia_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-15T01:06:12.207Z",
+  "generated_at": "2026-12-30T05:28:01.215Z",
   "case": "1-delivered",
   "title": "Each of the four notice types is delivered to the student's Mail inbox",
   "passed": true,
@@ -161,8 +161,8 @@
             "time": "2027-02-15T14:00:00-06:00"
           },
           "applied_at": "2027-02-15T14:00:00-06:00",
-          "received_at": "2026-12-15T01:06:01.912Z",
-          "committed_at": "2026-12-15T01:06:01.925Z"
+          "received_at": "2026-12-30T05:27:54.984Z",
+          "committed_at": "2026-12-30T05:27:54.992Z"
         },
         "mail_record": {
           "id": "router-530c37ac26dba15b460fe1e1dfeeef05",
@@ -247,8 +247,8 @@
             "time": "2027-02-16T09:00:00-06:00"
           },
           "applied_at": "2027-02-16T09:00:00-06:00",
-          "received_at": "2026-12-15T01:06:02.077Z",
-          "committed_at": "2026-12-15T01:06:02.087Z"
+          "received_at": "2026-12-30T05:27:55.075Z",
+          "committed_at": "2026-12-30T05:27:55.080Z"
         },
         "mail_record": {
           "id": "router-933be18efb87cb93a3a1e8e55f61040c",
@@ -276,7 +276,7 @@
       },
       {
         "notice_type": "format_reviewed",
-        "notice_id": "regalia-26a2ad848b783b87648d0c6baa2d4410",
+        "notice_id": "regalia-86f5902c67a6c1e2fe0767aa7228ce37",
         "source_object": {
           "app_id": "regalia",
           "account_id": "regalia-wen",
@@ -285,7 +285,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "regalia-26a2ad848b783b87648d0c6baa2d4410",
+          "id": "regalia-86f5902c67a6c1e2fe0767aa7228ce37",
           "source": "urn:pale:app:regalia:account:regalia-wen",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-02-17T10:00:00-06:00",
@@ -307,7 +307,7 @@
               "title": "Format review: changes required",
               "body": {
                 "format": "text/plain",
-                "text": "The format reviewer asked for changes to version 5 of Learning Terrain-Aware Locomotion for Legged Robots: The list of figures is missing.. Submit a new version with the changes."
+                "text": "The format reviewer asked for changes to version 5 of Learning Terrain-Aware Locomotion for Legged Robots: The list of figures is missing. Submit a new version with the changes."
               },
               "asset_ids": []
             },
@@ -317,7 +317,7 @@
         "clock_synchronized_to": "2027-02-17T10:00:00-06:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-187f456aa929e231c3a50f800176e257",
+          "event_id": "router-5ccf76592be3d876ea271c0c0d6f8723",
           "target": {
             "app_id": "mail",
             "account_id": "mail-wen"
@@ -328,24 +328,24 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:regalia:account:regalia-wen",
-            "id": "regalia-26a2ad848b783b87648d0c6baa2d4410",
+            "id": "regalia-86f5902c67a6c1e2fe0767aa7228ce37",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-02-17T10:00:00-06:00"
           },
           "applied_at": "2027-02-17T10:00:00-06:00",
-          "received_at": "2026-12-15T01:06:02.198Z",
-          "committed_at": "2026-12-15T01:06:02.208Z"
+          "received_at": "2026-12-30T05:27:55.145Z",
+          "committed_at": "2026-12-30T05:27:55.152Z"
         },
         "mail_record": {
-          "id": "router-187f456aa929e231c3a50f800176e257",
-          "thread_id": "regalia-26a2ad848b783b87648d0c6baa2d4410",
+          "id": "router-5ccf76592be3d876ea271c0c0d6f8723",
+          "thread_id": "regalia-86f5902c67a6c1e2fe0767aa7228ce37",
           "account_id": "mail-wen",
           "from": "regalia@pale.example",
           "to": [
             "wen.zhao@mail.example"
           ],
           "subject": "Format review: changes required",
-          "body": "The format reviewer asked for changes to version 5 of Learning Terrain-Aware Locomotion for Legged Robots: The list of figures is missing.. Submit a new version with the changes.",
+          "body": "The format reviewer asked for changes to version 5 of Learning Terrain-Aware Locomotion for Legged Robots: The list of figures is missing. Submit a new version with the changes.",
           "received_at": "2027-02-17T10:00:00-06:00",
           "folder": "inbox",
           "read": false,
@@ -353,7 +353,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-187f456aa929e231c3a50f800176e257",
+          "event_id": "router-5ccf76592be3d876ea271c0c0d6f8723",
           "version": {
             "epoch": 2,
             "revision": 6
@@ -419,8 +419,8 @@
             "time": "2027-03-23T11:05:00-05:00"
           },
           "applied_at": "2027-03-23T11:05:00-05:00",
-          "received_at": "2026-12-15T01:06:02.379Z",
-          "committed_at": "2026-12-15T01:06:02.390Z"
+          "received_at": "2026-12-30T05:27:55.252Z",
+          "committed_at": "2026-12-30T05:27:55.259Z"
         },
         "mail_record": {
           "id": "router-343a01ded8c960554d05f2e799db4419",
@@ -451,7 +451,7 @@
       "welcome",
       "router-530c37ac26dba15b460fe1e1dfeeef05",
       "router-933be18efb87cb93a3a1e8e55f61040c",
-      "router-187f456aa929e231c3a50f800176e257",
+      "router-5ccf76592be3d876ea271c0c0d6f8723",
       "router-343a01ded8c960554d05f2e799db4419"
     ]
   }

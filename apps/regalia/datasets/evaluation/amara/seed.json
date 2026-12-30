@@ -318,55 +318,55 @@
         {
           "member_id": "person-helen-brask",
           "response": "accepted",
-          "at": "2025-01-14T17:56:00-06:00"
+          "at": "2025-01-17T17:56:00-06:00"
         },
         {
           "member_id": "person-marcus-ojukwu",
           "response": "accepted",
-          "at": "2025-01-16T08:57:00-06:00"
-        },
-        {
-          "member_id": "person-ingrid-solberg",
-          "response": "accepted",
-          "at": "2025-01-18T17:11:00-06:00"
+          "at": "2025-01-21T08:57:00-06:00"
         },
         {
           "member_id": "person-celeste-arnaud",
           "response": "accepted",
-          "at": "2025-01-20T11:35:00-06:00"
+          "at": "2025-01-21T11:35:00-06:00"
+        },
+        {
+          "member_id": "person-ingrid-solberg",
+          "response": "accepted",
+          "at": "2025-01-22T17:11:00-06:00"
         }
       ],
-      "decided_at": "2025-01-25T14:14:00-06:00",
+      "decided_at": "2025-01-24T14:14:00-06:00",
       "decision_reason": null,
       "created_at": "2025-01-13T13:24:00-06:00",
-      "updated_at": "2025-01-25T14:14:00-06:00",
+      "updated_at": "2025-01-24T14:14:00-06:00",
       "history": [
         {
           "at": "2025-01-13T13:24:00-06:00",
           "action": "proposed"
         },
         {
-          "at": "2025-01-14T17:56:00-06:00",
+          "at": "2025-01-17T17:56:00-06:00",
           "action": "member_accepted",
           "note": "person-helen-brask"
         },
         {
-          "at": "2025-01-16T08:57:00-06:00",
+          "at": "2025-01-21T08:57:00-06:00",
           "action": "member_accepted",
           "note": "person-marcus-ojukwu"
         },
         {
-          "at": "2025-01-18T17:11:00-06:00",
-          "action": "member_accepted",
-          "note": "person-ingrid-solberg"
-        },
-        {
-          "at": "2025-01-20T11:35:00-06:00",
+          "at": "2025-01-21T11:35:00-06:00",
           "action": "member_accepted",
           "note": "person-celeste-arnaud"
         },
         {
-          "at": "2025-01-25T14:14:00-06:00",
+          "at": "2025-01-22T17:11:00-06:00",
+          "action": "member_accepted",
+          "note": "person-ingrid-solberg"
+        },
+        {
+          "at": "2025-01-24T14:14:00-06:00",
           "action": "approved"
         }
       ]
@@ -413,20 +413,20 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Margins must be 1 inch on all sides.",
-          "Page numbers go at the bottom center."
+          "The title page needs the full degree name, \"Doctor of Philosophy in Civil Engineering\".",
+          "Preliminary pages take lowercase roman numerals; Arabic numbering starts at Chapter 1."
         ],
-        "at": "2025-01-29T14:39:00-06:00"
+        "at": "2025-01-31T14:39:00-06:00"
       },
       "created_at": "2025-01-23T14:02:00-06:00",
-      "updated_at": "2025-01-29T14:39:00-06:00",
+      "updated_at": "2025-01-31T14:39:00-06:00",
       "history": [
         {
           "at": "2025-01-23T14:02:00-06:00",
           "action": "submitted"
         },
         {
-          "at": "2025-01-29T14:39:00-06:00",
+          "at": "2025-01-31T14:39:00-06:00",
           "action": "changes_required"
         }
       ]
@@ -444,8 +444,7 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "The list of figures is missing.",
-          "Chapter headings use different sizes."
+          "The fold-out flood maps in Chapter 3 are wider than the page. Rotate them or split them over two pages."
         ],
         "at": "2025-02-20T14:41:00-06:00"
       },
@@ -475,7 +474,8 @@
       "review": {
         "result": "changes_required",
         "changes": [
-          "Table captions go above the table."
+          "Appendix B is missing from the table of contents.",
+          "Two entries in the list of tables point to the wrong page."
         ],
         "at": "2025-03-17T14:55:00-05:00"
       },
@@ -525,17 +525,17 @@
       "review": {
         "result": "approved",
         "changes": [],
-        "at": "2025-04-10T11:59:00-05:00"
+        "at": "2025-04-14T11:59:00-05:00"
       },
       "created_at": "2025-04-04T09:41:00-05:00",
-      "updated_at": "2025-04-10T11:59:00-05:00",
+      "updated_at": "2025-04-14T11:59:00-05:00",
       "history": [
         {
           "at": "2025-04-04T09:41:00-05:00",
           "action": "submitted"
         },
         {
-          "at": "2025-04-10T11:59:00-05:00",
+          "at": "2025-04-14T11:59:00-05:00",
           "action": "approved"
         }
       ]
@@ -562,29 +562,29 @@
       "object_type": "committee_proposal",
       "object_id": "cp-1",
       "sequence": 1,
-      "at": "2025-01-25T14:14:00-06:00",
+      "at": "2025-01-24T14:14:00-06:00",
       "title": "Your committee is approved",
       "text": "The Graduate Office approved your committee: Helen Brask (chair), Marcus Ojukwu, Ingrid Solberg, Celeste Arnaud (external)."
     },
     {
-      "id": "regalia-22532f67a478e1b00a8230ac776d09c1",
+      "id": "regalia-5f4fabd928c7d64f6e29b67aba0b1e80",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-1",
       "sequence": 1,
-      "at": "2025-01-29T14:39:00-06:00",
+      "at": "2025-01-31T14:39:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 3 of Scour Prediction at Bridge Piers under Changing Flood Regimes: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 3 of Scour Prediction at Bridge Piers under Changing Flood Regimes: The title page needs the full degree name, \"Doctor of Philosophy in Civil Engineering\"; Preliminary pages take lowercase roman numerals; Arabic numbering starts at Chapter 1. Submit a new version with the changes."
     },
     {
-      "id": "regalia-d837c8006a2faadcee9a13aad63db21e",
+      "id": "regalia-f9ac274f9321d7b4d0ca66378aa03d91",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-2",
       "sequence": 1,
       "at": "2025-02-20T14:41:00-06:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 6 of Scour Prediction at Bridge Piers under Changing Flood Regimes: The list of figures is missing.; Chapter headings use different sizes.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 6 of Scour Prediction at Bridge Piers under Changing Flood Regimes: The fold-out flood maps in Chapter 3 are wider than the page. Rotate them or split them over two pages. Submit a new version with the changes."
     },
     {
       "id": "regalia-49f0965cfee5a8d8f524630c8f6be999",
@@ -597,14 +597,14 @@
       "text": "We received your request to defend on Tue, Apr 15, 2025 at 13:00 (Fulton Hall 302, in person). Your committee copy is due by 23:59 on Tue, Apr 1, 2025. The committee is locked from Tue, Mar 25, 2025."
     },
     {
-      "id": "regalia-f346ca6d103e37931637ba8b68c20f5b",
+      "id": "regalia-701f06d574a78fbc7cff353bd68bd3c1",
       "type": "format_reviewed",
       "object_type": "format_submission",
       "object_id": "sub-3",
       "sequence": 1,
       "at": "2025-03-17T14:55:00-05:00",
       "title": "Format review: changes required",
-      "text": "The format reviewer asked for changes to version 9 of Scour Prediction at Bridge Piers under Changing Flood Regimes: Table captions go above the table.. Submit a new version with the changes."
+      "text": "The format reviewer asked for changes to version 9 of Scour Prediction at Bridge Piers under Changing Flood Regimes: Appendix B is missing from the table of contents; Two entries in the list of tables point to the wrong page. Submit a new version with the changes."
     },
     {
       "id": "regalia-e4bbc07c4798fb32e34093884df730f8",
@@ -612,7 +612,7 @@
       "object_type": "format_submission",
       "object_id": "sub-5",
       "sequence": 1,
-      "at": "2025-04-10T11:59:00-05:00",
+      "at": "2025-04-14T11:59:00-05:00",
       "title": "Format review approved",
       "text": "The format reviewer approved version 12 of Scour Prediction at Bridge Piers under Changing Flood Regimes. The approval covers this version only."
     }

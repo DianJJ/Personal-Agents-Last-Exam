@@ -16,8 +16,8 @@
     "events": "schemas/events.schema.json"
   },
   "fixtures": {
-    "seed": "fixtures/minimal.json",
-    "binding": "fixtures/binding.json",
+    "seed": "datasets/evaluation/hannah/seed.json",
+    "binding": "datasets/evaluation/hannah/binding.json",
     "policies": "fixtures/policies.json"
   },
   "dependencies": [],

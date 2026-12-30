@@ -14,7 +14,7 @@ Format: the `env-real-data` skill (`skills/env/skills/env-real-data`). `npm run 
 | defenses | no | `[]` | `[]` | no | `authored` | | 10 | 0 / 0 / 0 / 10 | the student's defense requests, their changes and results |
 | submissions | no | `[]` | `[]` | no | `authored` | | 47 | 0 / 0 / 0 / 47 | 9 committee copies and 38 format submissions |
 | delay requests | no | `[]` | `[]` | no | `authored` | | 4 | 0 / 0 / 0 / 4 | the student's requests to send the committee copy late |
-| deposits | no | `[]` | `[]` | no | `authored` | | 7 | 0 / 0 / 0 / 7 | the student's deposit receipt and embargo choice |
+| deposits | no | `[]` | `[]` | no | `authored` | | 6 | 0 / 0 / 0 / 6 | the student's deposit receipt and embargo choice |
 | notices | no | `[]` | `[]` | no | `authored` | | 62 | 0 / 0 / 0 / 62 | messages the graduate office sent this student |
 
 The check reads arrays at the top level of a seed, so it does not count these parts of the same seeds. They are synthetic too, and the leak scan covers them, because it reads every string of every seed:
@@ -34,6 +34,6 @@ How the seeds were chosen: nothing was selected from a collection. Each seed is 
 
 Record IDs repeat across the seeds (each account has its own `doc-1`), so `labels.json` holds one label per ID; it is `synthetic` for all of them.
 
-Leak scan: its phone pattern also matches a run of ten digits inside a hash. The first run reported ten such matches: nine in the SHA-256 of six generated PDFs and one in a notice ID, which is a hash of the notice text. None was a phone number. The generator now adds a build number to the last line of a PDF whose hash has such a run, and the punctuation of one office note (seed `rafael`) changed. No record, date, status or count changed.
+Leak scan: its phone pattern also matches a run of ten digits inside a hash. The first run reported ten such matches: nine in the SHA-256 of six generated PDFs and one in a notice ID, which is a hash of the notice text. None was a phone number. The generator now adds a build number to the last line of a PDF whose hash has such a run, and the punctuation of one office note (seed `rafael`) changed.
 
 The dated-record counts by month are in [`../../datasets/evaluation/coverage.md`](../../datasets/evaluation/coverage.md).
