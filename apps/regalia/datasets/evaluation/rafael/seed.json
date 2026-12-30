@@ -353,7 +353,7 @@
         }
       ],
       "decided_at": "2026-05-24T15:07:00-05:00",
-      "decision_reason": "Two members are in the same research group as the chair; please broaden the committee.",
+      "decision_reason": "Two members are in the same research group as the chair. Please broaden the committee.",
       "created_at": "2026-05-12T16:57:00-05:00",
       "updated_at": "2026-05-24T15:07:00-05:00",
       "history": [
@@ -384,7 +384,7 @@
         {
           "at": "2026-05-24T15:07:00-05:00",
           "action": "rejected",
-          "note": "Two members are in the same research group as the chair; please broaden the committee."
+          "note": "Two members are in the same research group as the chair. Please broaden the committee."
         }
       ]
     },
@@ -708,14 +708,14 @@
       "text": "The format reviewer asked for changes to version 4 of Fatigue Life of Additively Manufactured Lattice Structures: Margins must be 1 inch on all sides.; Page numbers go at the bottom center.. Submit a new version with the changes."
     },
     {
-      "id": "regalia-ae5b8a17149a1a9437c8044411282df1",
+      "id": "regalia-a986ec60103dd9e9e18a04e958bb065f",
       "type": "committee_decided",
       "object_type": "committee_proposal",
       "object_id": "cp-1",
       "sequence": 1,
       "at": "2026-05-24T15:07:00-05:00",
       "title": "Your committee proposal was not approved",
-      "text": "The Graduate Office did not approve your committee proposal (Susan Kirkland (chair), Emeka Obi, Agnes Lindgren, Bernard Fiske (external)). Note from the office: Two members are in the same research group as the chair; please broaden the committee."
+      "text": "The Graduate Office did not approve your committee proposal (Susan Kirkland (chair), Emeka Obi, Agnes Lindgren, Bernard Fiske (external)). Note from the office: Two members are in the same research group as the chair. Please broaden the committee."
     },
     {
       "id": "regalia-b06d908fbeb16cf87072b8cba463bd97",

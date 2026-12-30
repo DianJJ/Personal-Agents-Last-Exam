@@ -278,8 +278,8 @@
           "asset_id": "diss-v10",
           "filename": "Lukas_Brenner_dissertation_v10.pdf",
           "mime_type": "application/pdf",
-          "bytes": 1332,
-          "sha256": "d7a21ea4255d8d58d937d6384d38dbd5654b41dcb001abd2910746157be98deb",
+          "bytes": 1341,
+          "sha256": "fa326ae4416f51c3e32ec62bc0697351b4970db2d5efe301252498a125d10fb1",
           "at": "2025-06-04T11:10:00-05:00",
           "available": true
         },
@@ -553,7 +553,7 @@
       "document_id": "doc-1",
       "version_id": "doc-1.v10",
       "version_number": 10,
-      "sha256": "d7a21ea4255d8d58d937d6384d38dbd5654b41dcb001abd2910746157be98deb",
+      "sha256": "fa326ae4416f51c3e32ec62bc0697351b4970db2d5efe301252498a125d10fb1",
       "status": "changes_required",
       "within_delay": false,
       "review": {

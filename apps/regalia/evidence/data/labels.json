@@ -1,0 +1,502 @@
+{
+  "cp-1": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "cp-2": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "cp-3": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "dep-1": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "df-1": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "df-2": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "dl-1": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "doc-1": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-adaeze-okonkwo": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-agnes-lindgren": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-ama-boateng": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-arjun-mehta": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-beatrice-nolan": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-bernard-fiske": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-celeste-arnaud": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-clara-whitfield": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-corinne-baptiste": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-daniel-ferreira": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-dmitri-volkov": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-elif-sahin": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-emeka-obi": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-fiona-gallagher": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-gareth-pryce": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-gregory-tamm": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-helen-brask": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-hiroko-tanabe": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-hugo-marchetti": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-ibrahim-haddou": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-ingrid-solberg": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-iris-blom": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-jonathan-reyes-hart": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-kwame-asante": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-laura-benedetti": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-lena-hartmann": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-linus-carver": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-marcus-ojukwu": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-margaret-lowell": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-margit-aaland": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-mateo-ruiz": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-mei-ling-sato": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-nadia-farouk": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-olaf-lindqvist": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-oskar-brandvold": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-paulo-mendes": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-peter-okonjo": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-rafael-duarte": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-ruth-ellingsen": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-samuel-achebe": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-sunniva-dahl": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-susan-kirkland": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-thomas-weatherby": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-tobias-kranz": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-victor-haugen": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-wen-li-chao": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-yaw-mensah": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "person-yusuf-demir": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-0a2d1905cdc0c8f9b825d01e8e1ecefc": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-0b65e1067ef7a37f439cde8015b2642a": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-1db99a52ad0a7f795744df6ef04c3ca6": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-1e5b25cbf505814e1b9d74c4fef17f79": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-3e68afc2784a250f82158aee77ecc6f4": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-4f3e3a3d947f9feb4dfd24f5fec5538e": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-7e88a0deeb465762873db9a02f8aff4f": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-9a9325bcceb9b913f1cf6c1c72dee7c5": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-9b68f498a195767a58c3639c34880a1b": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-9b798f9ec880c21a678c3d1043268b62": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-9efe9aeb6e83bd9c3f598bd52d6de34e": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-9f34cc60af75b3cb4e7068e2759a9239": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-11d43a96584a25ad47ab8eae42c4484b": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-19a9439fdc786c964878806f2083eb53": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-19ad03a6d3bd42b8ba5862b1ebdc7894": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-031d7ff4165dc13275c023ae21acb3da": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-31dbed82c15e156afe291db3f5265f6f": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-44a8a32ce8a0efce2448d72731aeef65": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-49f0965cfee5a8d8f524630c8f6be999": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-53e9214f8e188d16df59ddfb8b58a6da": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-55a40016d0e2bbdacd2424f68a368188": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-75d6d76abe32570828bc849974f91c84": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-84c7ba1bfc3af0bb554957eeffd94fca": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-95e249ca86554dcd9990ccccdccaf957": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-278ff4e2d1a234993f29d9f23c58cc81": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-396dc41875882c491b113269496ccbef": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-473f6b6b41cd8157ac3868d102e46ac2": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-576b05b1287e80db8951e9568f00ea15": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-594e8638d47fb337cea90f995657d47b": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-3894aeccc14dda2b5270ee52d234b1ef": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-6086a372779ed8dd8fef0ae46886bb8b": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-8087cd0734d3a3aa4f5be46b9bcc97af": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-10115a29924b2d22ed2e03acf3f9d737": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-22532f67a478e1b00a8230ac776d09c1": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-4175908e6c432911c04331867b7449ed": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-04884164f39ee2fbfe5d0fae7de60bec": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-a3b5c62abb1987da4fa8abf2cb1a3ccd": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-a7b9db5e3557f2eedeadfe79b2579736": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-a35a7f959b8ba1b1e23ebbd7187ba855": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-a986ec60103dd9e9e18a04e958bb065f": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-ad980b1470ec5c7b7c615052fbf38896": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-b06d908fbeb16cf87072b8cba463bd97": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-b26c87ade79c7492324a0ad7fe1cf449": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-b237a5476283eac53ed1200a6b46a872": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-b4743b162698c90f0d6cae75c3b7f6d2": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-b724241b1501ce53f4a04abeb9a2f6f7": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-be5de7127895ad37fe8eaf5e85ae1791": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-bfe738c2f8bb06a4237e0ff0a48c8852": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-c2f47b3f042761526eb82bab6a03db94": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-c5b3397a7dd80c139c8da2d2a0651eff": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-cd8471e52db8788003bfcc620f2b2f14": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-d837c8006a2faadcee9a13aad63db21e": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-dd1498f4a7dc25bd3b93e8b0688e1e7e": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-dd025053926b7d3c412f303f49692474": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-e4bbc07c4798fb32e34093884df730f8": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-e68b4ffe79cbc5ad57780469d1ae1cb5": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-f9e2deef1217cd8c3f8e38763e31ca89": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-f60d815b4da5256fec25ef7086b56457": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-f346ca6d103e37931637ba8b68c20f5b": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-f653629021046ff5aa2c84cde7497c06": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-fe863a0dda4f2479fb5c364c60181923": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "regalia-ff032825a335699bf1204e760495792f": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "sub-1": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "sub-2": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "sub-3": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "sub-4": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "sub-5": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "sub-6": {
+    "label": "synthetic",
+    "source_id": "authored"
+  },
+  "sub-7": {
+    "label": "synthetic",
+    "source_id": "authored"
+  }
+}

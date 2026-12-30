@@ -37,12 +37,12 @@ Defense results recorded: passed, passed_with_revisions, failed.
 
 | Seed | Student | Term | Records | Assets (bytes) | Committee | Defenses | Format reviews | Delays | Deposit |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- | :--- | :--- |
-| amara | Amara Nwosu, PhD in Civil Engineering | Spring 2025 | 34 | 12 (14414) | approved | held:passed | changes_required, changes_required, changes_required, approved | none | doc-1.v12, embargo 0 |
-| lukas | Lukas Brenner, PhD in Physics | Summer 2025 | 41 | 13 (15532) | rejected, approved | held:passed_with_revisions | changes_required, changes_required, changes_required, approved | none | doc-1.v13, embargo 12 |
+| amara | Amara Nwosu, PhD in Civil Engineering | Spring 2025 | 34 | 12 (14432) | approved | held:passed | changes_required, changes_required, changes_required, approved | none | doc-1.v12, embargo 0 |
+| lukas | Lukas Brenner, PhD in Physics | Summer 2025 | 41 | 13 (15541) | rejected, approved | held:passed_with_revisions | changes_required, changes_required, changes_required, approved | none | doc-1.v13, embargo 12 |
 | sofia | Sofia Marquez-Lind, PhD in History | Fall 2025 | 43 | 14 (17632) | withdrawn, approved | held:passed | changes_required, changes_required, changes_required, approved | voided | doc-1.v14, embargo 6 |
 | kenji | Kenji Arakawa, PhD in Chemistry | Spring 2026 | 43 | 15 (18805) | approved | held:failed, held:passed | changes_required, changes_required, changes_required, approved | declined | doc-1.v14, embargo 24 |
-| priyanka | Priyanka Deshmukh, PhD in Economics | Fall 2026 | 50 | 15 (19228) | withdrawn, approved | held:passed_with_revisions | changes_required, changes_required, changes_required, changes_required, approved, approved | voided | doc-1.v14, embargo 12 |
-| tomasz | Tomasz Wieczorek, PhD in Computer Science | Summer 2026 | 45 | 14 (17322) | superseded, approved | held:passed | changes_required, changes_required, changes_required, changes_required, approved | none | doc-1.v14, embargo 0 |
+| priyanka | Priyanka Deshmukh, PhD in Economics | Fall 2026 | 50 | 15 (19237) | withdrawn, approved | held:passed_with_revisions | changes_required, changes_required, changes_required, changes_required, approved, approved | voided | doc-1.v14, embargo 12 |
+| tomasz | Tomasz Wieczorek, PhD in Computer Science | Summer 2026 | 45 | 14 (17340) | superseded, approved | held:passed | changes_required, changes_required, changes_required, changes_required, approved | none | doc-1.v14, embargo 0 |
 | hannah | Hannah Okoye-Strand, PhD in Linguistics | Fall 2026 | 51 | 15 (19123) | superseded, approved | cancelled, held:passed_with_revisions | changes_required, changes_required, changes_required, changes_required, approved, approved | none | doc-1.v14, embargo 24 |
 | rafael | Rafael Quintana, PhD in Mechanical Engineering | Spring 2027 | 45 | 13 (16001) | rejected, approved, proposed | requested | changes_required, changes_required, changes_required, changes_required, in_review | requested | none |
 

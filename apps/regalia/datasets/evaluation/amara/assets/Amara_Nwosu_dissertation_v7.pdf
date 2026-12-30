@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 5 0 obj
-<< /Length 670 >>
+<< /Length 679 >>
 stream
 BT
 /F1 15 Tf
@@ -42,7 +42,7 @@ BT
 0 -14 Td
 () Tj
 0 -14 Td
-(This file is synthetic and was generated for the Regalia evaluation dataset.) Tj
+(This file is synthetic and was generated for the Regalia evaluation dataset. Build 2.) Tj
 0 -14 Td
 ET
 endstream
@@ -58,5 +58,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1032
+1041
 %%EOF

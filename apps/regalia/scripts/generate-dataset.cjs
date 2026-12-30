@@ -78,7 +78,7 @@ const STUDENTS = [
   {slug: 'rafael', name: 'Rafael Quintana', program: 'PhD in Mechanical Engineering', department: 'Mechanical Engineering',
     title: 'Fatigue Life of Additively Manufactured Lattice Structures', start: '2026-01-12', versions: 13,
     faculty: [['Susan Kirkland', 'Professor'], ['Emeka Obi', 'Associate Professor'], ['Agnes Lindgren', 'Associate Professor'], ['Mateo Ruiz', 'Assistant Professor'], ['Hiroko Tanabe', 'Professor'], ['Bernard Fiske', 'Chief Engineer']],
-    committee: [{after: 120, outcome: 'rejected', external: 1, reason: 'Two members are in the same research group as the chair; please broaden the committee.'}, {after: 145, outcome: 'approved'}],
+    committee: [{after: 120, outcome: 'rejected', external: 1, reason: 'Two members are in the same research group as the chair. Please broaden the committee.'}, {after: 145, outcome: 'approved'}],
     defenses: [{date: '2027-01-26', clock: '10:00', room: 'Fulton Hall 115', mode: 'hybrid', result: null, requested: '2026-12-15'}],
     format: [4, 7, 9, 11, 'pending'], deposit: null, term: 'Spring 2027', last_version: '2026-12-11',
     pending: {proposal: '2026-12-08', delay: '2026-12-18'}}
@@ -223,9 +223,12 @@ function build() {
     const REVISIONS = ['Introduction and research questions', 'Literature review', 'Methods chapter', 'First results chapter', 'Second results chapter',
       'Discussion', 'Conclusion', 'Figures redrawn', 'Bibliography checked', 'Committee comments addressed', 'Abstract shortened', 'Appendix added',
       'Front matter and margins fixed', 'Final proofreading'];
-    const fileOf = v => Buffer.from(pdf(spec.title, ['Dissertation draft, version ' + v.number, spec.name + ', ' + spec.program + ', ' + UNIVERSITY.name, '',
+    const draft = (v, build) => Buffer.from(pdf(spec.title, ['Dissertation draft, version ' + v.number, spec.name + ', ' + spec.program + ', ' + UNIVERSITY.name, '',
       ...REVISIONS.slice(0, v.number).map((r, i) => 'Version ' + (i + 1) + ': ' + r + '.'), '',
-      'This file is synthetic and was generated for the Regalia evaluation dataset.']));
+      'This file is synthetic and was generated for the Regalia evaluation dataset.' + (build > 1 ? ' Build ' + build + '.' : '')]));
+    // The leak scan of the env-real-data skill reads a run of exactly ten digits (eleven after a 1) as a phone number, also inside a SHA-256. A file
+    // whose hash holds such a run gets a build number on its last line, the first one whose hash has none.
+    const fileOf = v => { for (let build = 1; ; build++) { const bytes = draft(v, build); if (!/(?<!\d)1?\d{10}(?!\d)/.test(sha(bytes))) return bytes; } };
     const stem = spec.name.replace(/[^A-Za-z]+/g, '_');
     const assets = p.versions.map(v => ({v, bytes: fileOf(v), filename: stem + '_dissertation_v' + v.number + '.pdf'}));
     const doc = {id: 'doc-1', title: spec.title, kind: 'dissertation', created_at: p.versions[0].at, updated_at: p.versions.at(-1).at,

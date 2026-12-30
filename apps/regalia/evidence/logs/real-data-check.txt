@@ -1,0 +1,4 @@
+$ npm run -s real-data:check
+# node v22.24.0, 2026-12-30T04:49:31Z
+Data manifest and labels match the seeds.
+# exit 0

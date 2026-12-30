@@ -28,6 +28,7 @@ npm run contracts:check       # tools.json and schemas match their generator
 npm run fixtures:check        # fixtures, catalogs, examples and notices match their generator
 npm run dataset:check         # the evaluation dataset matches its generator
 npm run dataset:report:check  # coverage.md and coverage.json match the seed files
+npm run real-data:check       # the data report's manifest and labels match the seeds
 npm run test:dataset          # every evaluation seed loads on real Core; read tools return the reported counts
 # from the repository root:
 npm run app:verify -- --app apps/regalia --output .artifacts/regalia.json
@@ -51,6 +52,8 @@ npm run test:mail             # the same run, checked again from its report
 Eight doctoral students of Calderwood University, one seed each, with degree records from 2025-01-01 through 2026-12-31 and defenses in each of the six terms from Spring 2025 to Fall 2026; the eighth student's defense is requested for January 2027. The generator plans each history from a few dates per student and replays it through the App's own tool and event handlers, so every ID, deadline, status and notice is one the App produced. Minute offsets come from a pseudo-random generator seeded with the student's slug, so `npm run dataset` writes the same bytes every time.
 
 `npm run dataset:report` counts each record once, on its local creation date in `America/Chicago`, and writes the monthly breakdown by record kind and by seed, the totals, distinct dates, earliest and latest dates, months below 10 records, the statuses reached and any record outside the window. The current numbers are in [`datasets/evaluation/coverage.md`](datasets/evaluation/coverage.md). `tests/dataset.test.cjs` loads every seed through `env.load_seed` on the public runtime and checks that the Agent read tools return the counts the report states, kind by kind.
+
+The data report ([`evidence/data/record-kinds.md`](evidence/data/record-kinds.md)) lists every record kind with its reason for being synthetic. `npm run real-data` writes its manifest and labels, and the check of the `env-real-data` skill reads them.
 
 ## Student deposit site
 

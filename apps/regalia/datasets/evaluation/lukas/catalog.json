@@ -455,8 +455,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1332,
-        "sha256": "d7a21ea4255d8d58d937d6384d38dbd5654b41dcb001abd2910746157be98deb"
+        "bytes": 1341,
+        "sha256": "fa326ae4416f51c3e32ec62bc0697351b4970db2d5efe301252498a125d10fb1"
       },
       "provenance": {
         "dataset_id": "regalia-evaluation-lukas",

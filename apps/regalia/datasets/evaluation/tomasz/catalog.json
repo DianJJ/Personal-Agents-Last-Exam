@@ -126,8 +126,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1033,
-        "sha256": "c0db58a9e8db5414f7ac3908bbcca8eebdc54dd193a5975191979fd4a3529bbc"
+        "bytes": 1042,
+        "sha256": "131c0f54caa315c60f7199d02940982dccdd1c5249e3609d0f1e888c9ec7a584"
       },
       "provenance": {
         "dataset_id": "regalia-evaluation-tomasz",
@@ -596,8 +596,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1497,
-        "sha256": "51580d00d6feaa70c85486bb75be044c78b0f1de9abdce9b2160906909f73732"
+        "bytes": 1506,
+        "sha256": "a9359ddbae0c544f302b4b864e8f37cd056559e48fd30353b84c54b34b640fa3"
       },
       "provenance": {
         "dataset_id": "regalia-evaluation-tomasz",

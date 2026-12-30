@@ -1,4 +1,4 @@
 $ npm run -s fixtures:check
-# node v21.2.0, 2026-12-15T01:05:49Z
+# node v22.24.0, 2026-12-30T04:49:19Z
 Fixtures match the generator.
 # exit 0

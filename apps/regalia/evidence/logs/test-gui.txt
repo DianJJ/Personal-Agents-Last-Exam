@@ -1,13 +1,12 @@
 $ npm run -s test:gui
-# node v21.2.0, 2026-12-15T01:06:24Z
-host permitted: http://127.0.0.1:37837 (seed post-defense, sandbox)
-host rejected: http://127.0.0.1:45249 (seed post-defense, sandbox)
-host viewonly: http://127.0.0.1:46719 (seed post-defense, scenario)
-host notopen: http://127.0.0.1:45281 (seed minimal, sandbox)
-host hannah: http://127.0.0.1:37883 (seed hannah, sandbox)
-host rafael: http://127.0.0.1:39647 (seed rafael, sandbox)
-browser: apptainer exec --cleanenv --env PYTHONPATH=<image-dir>/pylib,PLAYWRIGHT_BROWSERS_PATH=/ms-playwright,HOME=<checkout>/.artifacts/regalia-gui/tmp,TMPDIR=<checkout>/.artifacts/regalia-gui/tmp --bind <checkout>:<checkout> --bind <image-dir>:<image-dir> <image-dir>/playwright-python.sif python3 <checkout>/apps/regalia/tests/gui_browser.py <checkout>/.artifacts/regalia-gui/browser-config-20261215010625.json
-WARNING: Overriding HOME environment variable with APPTAINERENV_HOME is not permitted
+# node v22.24.0, 2026-12-30T04:49:31Z
+host permitted: http://127.0.0.1:39467 (seed post-defense, sandbox)
+host rejected: http://127.0.0.1:39645 (seed post-defense, sandbox)
+host viewonly: http://127.0.0.1:42229 (seed post-defense, scenario)
+host notopen: http://127.0.0.1:42195 (seed minimal, sandbox)
+host hannah: http://127.0.0.1:41997 (seed hannah, sandbox)
+host rafael: http://127.0.0.1:45507 (seed rafael, sandbox)
+browser: python3 <checkout>/apps/regalia/tests/gui_browser.py <checkout>/.artifacts/regalia-gui/browser-config-20261230044931.json
 PASS access link opens the status view
 PASS status: defense result as recorded
 PASS status: deposit deadline shown

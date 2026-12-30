@@ -1,4 +1,4 @@
 $ npm run -s contracts:check
-# node v21.2.0, 2026-12-15T01:05:48Z
+# node v22.24.0, 2026-12-30T04:49:19Z
 Generated contracts match.
 # exit 0

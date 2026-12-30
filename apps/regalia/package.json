@@ -24,6 +24,8 @@
     "dataset:check": "node scripts/generate-dataset.cjs --check",
     "dataset:report": "node scripts/dataset-report.cjs --write",
     "dataset:report:check": "node scripts/dataset-report.cjs --check",
+    "real-data": "node scripts/real-data.cjs",
+    "real-data:check": "node scripts/real-data.cjs --check",
     "gui": "node scripts/gui-host.cjs",
     "test:gui": "node tests/gui-browser.cjs"
   }

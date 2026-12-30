@@ -206,8 +206,8 @@
           "asset_id": "diss-v3",
           "filename": "Tomasz_Wieczorek_dissertation_v3.pdf",
           "mime_type": "application/pdf",
-          "bytes": 1033,
-          "sha256": "c0db58a9e8db5414f7ac3908bbcca8eebdc54dd193a5975191979fd4a3529bbc",
+          "bytes": 1042,
+          "sha256": "131c0f54caa315c60f7199d02940982dccdd1c5249e3609d0f1e888c9ec7a584",
           "at": "2025-09-24T19:58:00-05:00",
           "available": true
         },
@@ -316,8 +316,8 @@
           "asset_id": "diss-v13",
           "filename": "Tomasz_Wieczorek_dissertation_v13.pdf",
           "mime_type": "application/pdf",
-          "bytes": 1497,
-          "sha256": "51580d00d6feaa70c85486bb75be044c78b0f1de9abdce9b2160906909f73732",
+          "bytes": 1506,
+          "sha256": "a9359ddbae0c544f302b4b864e8f37cd056559e48fd30353b84c54b34b640fa3",
           "at": "2026-06-08T17:20:00-05:00",
           "available": true
         },
@@ -603,7 +603,7 @@
       "document_id": "doc-1",
       "version_id": "doc-1.v13",
       "version_number": 13,
-      "sha256": "51580d00d6feaa70c85486bb75be044c78b0f1de9abdce9b2160906909f73732",
+      "sha256": "a9359ddbae0c544f302b4b864e8f37cd056559e48fd30353b84c54b34b640fa3",
       "status": "changes_required",
       "within_delay": false,
       "review": {
