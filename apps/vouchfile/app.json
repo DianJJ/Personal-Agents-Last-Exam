@@ -34,11 +34,11 @@
       "synthetic"
     ],
     "resources": true,
-    "ui": "none (MCP only in v1)",
+    "ui": "applicant web pages on the public Web Host (contribution/gui.json, pale.web v1)",
     "real_delivery": false
   },
   "limitations": [
-    "MCP only in v1: no GUI.",
+    "Web pages run on the local public Web Host only (loopback, one run per Host); there is no hosted deployment.",
     "Outbound notices are recorded and exposed by vouchfile.outbound; a host must publish them. The App never publishes and never learns a receipt.",
     "Letter bytes are stored but never readable through this App; page counts come from event payloads."
   ],

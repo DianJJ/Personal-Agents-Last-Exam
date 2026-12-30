@@ -471,7 +471,7 @@ function build(account, index) {
     const body = [];
     for (let page = 1; page <= pages; page++) {
       body.push(page === 1
-        ? ['Confidential letter of recommendation (synthetic record)' + (number > 1 ? ', revised' : ''), 'Writer: ' + writer.name + ', ' + writer.affiliation,
+        ? [(request.waived ? 'Confidential letter' : 'Letter') + ' of recommendation (synthetic record)' + (number > 1 ? ', revised' : ''), 'Writer: ' + writer.name + ', ' + writer.affiliation,
           'Applicant: ' + account.applicant.name + ', ' + account.home, 'Written for: ' + cycle.purpose + ' (request ' + request.id + ')', pick(PRAISE)]
         : ['Page ' + page, pick(PRAISE), pick(PRAISE)]);
     }
@@ -611,10 +611,12 @@ function build(account, index) {
           status(verdict + (3 + Math.floor(rand2() * 7)) * DAY + Math.floor(rand2() * 91) * 60000, {status: 'complete', reason: 'The program office accepted the packet as complete after review.'});
         }
       };
-      const first = original - (program.updates ? int(11, 16) : int(1, 5)) * DAY - int(20, 600) * 60000;
+      // The applicant sends while awake: a time before 8:00 in the applicant's zone moves to the evening before.
+      const awake = t => { const m = Math.floor(t / 60000 + offsetMinutes(zone, t)) % 1440; return m < 480 ? t - (m + 90 + m % 120) * 60000 : t; };
+      const first = awake(original - (program.updates ? int(11, 16) : int(1, 5)) * DAY - int(20, 600) * 60000);
       assert.ok(first > listed + DAY, program.id + ' would be sent before it is listed');
       schedule(first, zone, send);
-      if (program.updates) schedule(program.deadline - int(1, 3) * DAY - int(20, 600) * 60000, zone, send);
+      if (program.updates) schedule(awake(program.deadline - int(1, 3) * DAY - int(20, 600) * 60000), zone, send);
     });
   }
 
@@ -702,7 +704,7 @@ function verify(built) {
 // The public verifier's event on the default seed: the writer who has viewed the request but not answered uploads the letter.
 function scenario(seed) {
   const request = seed.requests.filter(r => r.status === 'viewed').at(-1), writer = seed.writers.find(w => w.id === request.writer_id);
-  const bytes = build10(n => pdf([['Confidential letter of recommendation (synthetic record)', 'Writer: ' + writer.name + ', ' + writer.affiliation, 'Applicant: ' + seed.applicant.name,
+  const bytes = build10(n => pdf([[(request.waived ? 'Confidential letter' : 'Letter') + ' of recommendation (synthetic record)', 'Writer: ' + writer.name + ', ' + writer.affiliation, 'Applicant: ' + seed.applicant.name,
     'I am glad to support this application and can be reached for questions.', ...(n > 1 ? ['Build ' + n] : [])]]));
   return {event_id: 'evt-default-seed-upload', at: '2027-01-04T10:20:00-05:00', operation: 'vouchfile.writer.uploaded',
     payload: {letter_request_id: request.id, file: fileOf('letter-' + request.id + '.pdf', 'application/pdf', bytes), pages: 1}};

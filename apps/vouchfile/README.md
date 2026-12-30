@@ -2,11 +2,11 @@
 
 Vouchfile is a synthetic academic dossier and confidential-letter service, seen from one applicant's account. The applicant keeps application documents, asks writers for letters, and sends packets to programs. The applicant and their Agent can see the status and metadata of every letter but never its content.
 
-Package version 1.0.0, Core API 1.2.0, public runtime 1.6.0. All data is synthetic. The approved design is [`proposals/environment/vouchfile.md`](../../proposals/environment/vouchfile.md); this package delivers the App, the host workflow that delivers its notices to Mail, a workflow for the three optional connections (Contacts, Files, Calendar), the evaluation dataset and the evidence index ([`evidence/README.md`](evidence/README.md)). What is still missing is listed under [Not delivered here](#not-delivered-here).
+Package version 1.0.0, Core API 1.2.0, public runtime 1.6.0. All data is synthetic. The approved design is [`proposals/environment/vouchfile.md`](../../proposals/environment/vouchfile.md); this package delivers the App, web pages for the applicant, the host workflow that delivers its notices to Mail, a workflow for the three optional connections (Contacts, Files, Calendar), the evaluation dataset and the evidence index ([`evidence/README.md`](evidence/README.md)). What is still missing is listed under [Not delivered here](#not-delivered-here).
 
 ## Run locally
 
-Run on Node.js v22.24.0; the first version ran on v21.2.0. `package.json` declares `>=18`; no other version has been tried. No package install, account or remote service.
+The recorded evidence was made on Node.js v22.24.0. The business, runtime and dataset tests and the contract, dataset and data-report checks also pass on v18.20.8, v20.20.2 and v24.24.0. No package install, account or remote service.
 
 ```sh
 # From this folder
@@ -26,6 +26,9 @@ npm run dataset:check       # datasets/evaluation/ is byte-identical to what scr
 npm run real-data:check     # the data report's manifest and labels match the seeds
 npm run dataset:report      # rewrite datasets/evaluation/coverage.md and coverage.json from the seed files
 npm run test:all            # all five test files
+npm run gui                 # the web pages on the public Web Host; prints an access link (needs the public checkout)
+npm run test:gui            # browser test of the web pages; rewrites evidence/gui/ (needs python3 with Playwright, and Chrome)
+npm run evidence:layout     # layout comparison with the reference service; rewrites evidence/layout/
 npm run evidence:logs       # rerun the package commands and rewrite evidence/logs/ (slow)
 
 # From the repository root
@@ -48,12 +51,39 @@ node runtime/build-contracts.cjs --check
 
 Eligibility for a new delivery is one rule, `letterIneligibility` in `src/views.cjs`, used by `vouchfile.letters.list` (`eligible_for_delivery`), `vouchfile.delivery.preview` and `vouchfile.delivery.send`: a letter is eligible when its request is `uploaded` and the file of its latest version is present. Letters of `declined` or `cancelled` requests and letters whose file is missing are not eligible. Archived documents and documents whose file is missing are rejected in the same way. A new delivery always takes the latest version of each chosen letter; earlier deliveries keep the version they were sent with.
 
+## Web pages
+
+The applicant's pages run on the public Web Host (`runtime/web/server.cjs`, `contribution/gui.json`, `pale.web` v1). `npm run gui` starts them on the default seed and prints the access link; `node scripts/gui-host.cjs --seed kofi` opens another account and `--profile scenario` a session that can only read. The pages hold no data and no rule of their own: they read through the Agent tools when they are drawn, and every change is an Agent write tool called with the version the page observed.
+
+The reference is Interfolio Dossier, the product the approved design names. Each function on the left was opened in a free Dossier account on 2026-12-29 and 2026-12-30 (MST), except where the table says otherwise.
+
+| Interfolio Dossier | Vouchfile page | Agent tool |
+| --- | --- | --- |
+| Home: counts, account card, search | `/`, with open programs and the latest notices | `account.get`, `requests.list`, `deliveries.list`, `programs.list`, `outbound` |
+| Letters: list, status and title filters, sorting | `/letters` | `requests.list` |
+| Request a Letter: existing or new contact, several recommenders, confidentiality, due date, message with `%RecommenderName%`, Preview Request | `/letters/new`; one request for each recommender | `request.create` |
+| Re-send Request, with a confirmation | Send Reminder; the 7-day rule is shown | `request.remind` |
+| View Details: details, history, "not been received" and "confidential" states | `/letters/:id` | `requests.list`, `letters.list` |
+| Letter of a request that is not confidential: shown to the applicant | facts only; the approved design never shows a letter's content | `letters.list` |
+| Editing a sent request: only its title | due date and message of an open request; Cancel Request | `request.update`, `request.cancel` |
+| Materials: documents and letters in one list, search, filter, select and archive | `/materials` | `documents.list`, `requests.list`, `document.archive` |
+| Add Files | Add File, PDF or text up to 16 KB; Add New Version | `document.add` |
+| Document view: details, history, preview, download | `/materials/:id`, with every version | `document.get` |
+| Archived Materials | `/materials/archive`; archiving is final in Vouchfile | `documents.list` |
+| New Delivery (needs the paid Dossier Deliver plan; seen only behind its upgrade notice) | `/deliveries/new`, then choose documents, versions and letters, review the gaps, send | `programs.list`, `delivery.preview`, `delivery.send` |
+| Deliveries (empty in a free account) | `/deliveries`, `/deliveries/:id` | `deliveries.list`, `delivery.get` |
+| Find an Opportunity (real postings; opened, not used) | `/programs`, `/programs/:id` | `programs.list`, `program.get` |
+| Help articles (separate site) | `/help` | `help.get` |
+
+Not in Vouchfile, because the approved design has no such records: Letters to Write, paper request forms, general or specific recommendation type, supporting materials on a request, renaming a letter or document, tags, collections, sharing, video and web page materials, deleting a document, postal deliveries, payment.
+
 ## Agent tools
 
 Write tools take `expected_version` and `request_id`. `invalid_arguments`, `invalid_attachment`, `invalid_bundle`, `idempotency_conflict`, `stale_version` and `permission_denied` come from Core. Exact inputs and outputs are in `tools.json`.
 
 | Tool | Effect | Result | App failure codes |
 | --- | --- | --- | --- |
+| `vouchfile.account.get` | read | the applicant's name, address and time zone, and the service's current time | |
 | `vouchfile.documents.list` | read | document metadata and versions | |
 | `vouchfile.document.get` | read | one document and the bytes of one version (`version`, default latest); `file` is `null` when the bytes are missing or not permitted | `not_found` |
 | `vouchfile.document.add` | write | new document (`title`, `kind`, `file`) or new version (`id`, `file`); PDF or UTF-8 text, at most 16384 bytes | `file_too_large`, `not_found`, `conflict` (archived) |
@@ -137,8 +167,8 @@ The recorded run is in `evidence/connections-workflow/`. These are demonstration
 
 - `scripts/generate-dataset.cjs` (seed 20250101) writes every file. It turns hand-written account outlines into dated timelines and replays them through the App's own handlers, so the records, notice IDs and hashes are the App's. Rerunning it reproduces the files byte for byte (`npm run dataset:check`).
 - Each seed directory holds `seed.json`, `binding.json`, `dataset.json` (generation method, tool, seed and expected counts), `catalog.json`, `clock.json` and `assets/`, the layout of the runtime's task-data example. Load one with `env.load_seed` using `data`, `binding`, a `bundle` of the dataset, the catalog and the asset bytes, and `virtual_now` from `clock.json`; `loadSeed` in `scripts/dataset-lib.cjs` builds that payload. `app.json` names one of them, `tavish`, as the default; its dataset, catalog, files and clock are copied to `contribution/`, `assets/` and `fixtures/clock.json` by the same generator.
-- Each seed uses 20 to 22 assets and at most 29371 bytes, inside the design's 24 assets per seed.
-- `datasets/evaluation/coverage.md` is the coverage report, written by `scripts/dataset-report.cjs` from the seed files: counting rule (creation date in `America/New_York`), records by kind, all 24 months by kind and by seed, each total also without notices, distinct dates (264 of 730), earliest and latest dates (2025-01-06, 2026-12-25), gaps, delivery gaps and program status histories, and file hashes. A single account is seasonal; the monthly numbers hold for the six seeds together.
+- Each seed uses 20 to 22 assets and at most 29332 bytes, inside the design's 24 assets per seed.
+- `datasets/evaluation/coverage.md` is the coverage report, written by `scripts/dataset-report.cjs` from the seed files: counting rule (creation date in `America/New_York`), records by kind, all 24 months by kind and by seed, each total also without notices, distinct dates (266 of 730), earliest and latest dates (2025-01-06, 2026-12-25), gaps, delivery gaps and program status histories, and file hashes. A single account is seasonal; the monthly numbers hold for the six seeds together.
 - Where the size targets come from: 400 to 600 dated records and at least 12 in every month are the author's own targets for meeting the date-window rule of [`docs/submission-evidence.md`](../../docs/submission-evidence.md). They are not numbers recorded as agreed with a maintainer. The fewest records in a month are 14 (2026-08). A notice never stands alone (it is created with a request, a first letter upload or a delivery, or belongs to a request already counted when a writer declines), so the report also counts without notices: there the fewest in a month are 8 (2026-02), below 12.
 - Status and requirement combinations: every request status, complete and incomplete deliveries, updates, all three requirement gaps (`letters_missing`, `document_missing`, and `waiver_required` in 5 deliveries, where a letter that is not waived went to a program that requires waivers) and seven different program status histories, from no answer at all to `received`, `incomplete`, then `complete`. Three deliveries sent on or after 2026-12-15 are still only `received` at the end of the window.
 - The public verifier (`npm run app:verify`) loads the default seed `tavish` and applies `examples/scenario.json` to it; it does not load the other five. The dataset is proven by this package's own checks: `npm run dataset:check`, `npm run dataset:report:check` and `tests/dataset.test.cjs`, which loads every seed on the public runtime and checks that the Agent read tools return the counts the report states.
@@ -151,7 +181,7 @@ Each seed is the account as it stands at the end of 2026. A Task with an earlier
 
 ```text
 app.json, package.json       Identity, entry points, commands
-tools.json                   18 Agent tools (generated by scripts/generate-contracts.cjs)
+tools.json                   19 Agent tools (generated by scripts/generate-contracts.cjs)
 service.cjs, plugin.cjs      Provided launcher; thin export of the hooks
 src/model.cjs                validateSeed and the asset-parent relationships
 src/operations.cjs           Tool handlers
@@ -160,6 +190,8 @@ src/events.cjs               Six event handlers
 src/notices.cjs              Notice records and CloudEvents
 src/views.cjs, help.cjs      Agent-facing views and the rules page
 src/timezone.cjs, util.cjs   Deadline and time-zone checks, shared helpers
+gui/                         Web pages: shell and router (app.js), helpers (lib.js), pages/, style, fonts (Public Sans, OFL), pictures
+vouchfile.registry.json      Registry with this App only, for the web pages' Host
 schemas/                     Seed, event and state schemas (generated); copied public contracts; pinned Mail wire schema
 contribution/                Capability declaration, asset catalog, dataset provenance
 assets/                      Files of the default seed (copied by scripts/generate-dataset.cjs)
@@ -169,9 +201,10 @@ examples/mail-workflow/      Host workflow to Mail and its two router configurat
 examples/connections-workflow/   Workflow for the optional Contacts, Files and Calendar connections
 datasets/evaluation/         Evaluation dataset: six seeds, manifest, coverage report
 scripts/generate-dataset.cjs, dataset-report.cjs, dataset-lib.cjs   Dataset generator, coverage report, shared counting rule
+scripts/gui-host.cjs, layout-capture.cjs, layout_capture.py, gui-icons.py   Host of the web pages; layout comparison; the pages' pictures
 scripts/check-evidence.cjs, capture-logs.cjs   Check mode for the recorded workflow evidence; writer of evidence/logs/
 evidence/                    Evidence index, recorded Mail and connections workflow runs, logs of the package commands
-tests/                       Business tests, real-Core tests, Mail workflow test, connections workflow test, dataset test, harness, verifier cases
+tests/                       Business tests, real-Core tests, Mail workflow test, connections workflow test, dataset test, browser test (gui-browser.cjs, gui_browser.py), harness, verifier cases
 .gitattributes               Keeps Git from converting line endings in byte-checked files
 ```
 
@@ -183,6 +216,8 @@ Every place where this package differs from, or adds to, `proposals/environment/
 
 | Topic | Approved design | This package | Reason |
 | --- | --- | --- | --- |
+| Web pages | MCP only in v1, no GUI | web pages for the applicant over the same Agent tools (see Web pages) | added after approval, so that the workflows can be followed in a browser beside the reference product. No tool, rule or record of the design changed for them |
+| `vouchfile.account.get` | not listed | a read tool with the applicant's name, address, time zone and the service's current time | no other tool says whose account it is, in which zone its dates are read or what time it is |
 | Notice ID | SHA-256 prefix of source object ID, notice type and content; example shows 8 hex characters | also hashes a per-object sequence number; 32 characters, written in letters | decided after approval; the App cannot read the state epoch, and an ID in letters holds no run of digits that reads as a phone number |
 | Notice ID after a reset | the runner starts a new run | the same action on the same object at the same time gives the same ID again | follows from the formula; a host that keeps Mail across a Vouchfile reset will see a duplicate ID |
 | Dates in notice text | not specified | calendar date in the program's zone (delivery) or the account's zone (others); the seed's `applicant` has a required `time_zone` | the text, and so the ID, must not depend on how an instant is written |
@@ -209,10 +244,11 @@ Every place where this package differs from, or adds to, `proposals/environment/
 
 ## Not delivered here
 
-- GUI: none. Version 1 is MCP only by design.
+- A hosted deployment of the web pages: they run on the local public Web Host.
+- Pictures of PDF pages: the document view writes out the text of a PDF whose page contents are stored uncompressed, as all delivered ones are; any other PDF is offered as a download.
 - A cutoff option for the evaluation seeds: each seed is the full window, not a history as of a Task's first session.
 - Human review of the dataset (realism, name collisions) and Infra review of `runtime/registrations/vouchfile.json` are open; see [`evidence/README.md`](evidence/README.md).
 
 ## License
 
-MIT for code and all synthetic fixtures. No third-party assets, logos or copied text.
+MIT for code and all synthetic fixtures. No third-party assets, logos or copied text, except the Public Sans font in `gui/fonts/` (SIL Open Font License, `gui/fonts/OFL.txt`).

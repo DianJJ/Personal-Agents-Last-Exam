@@ -48,7 +48,7 @@
     "mirela": 88,
     "kofi": 93
   },
-  "distinct_dates": 264,
+  "distinct_dates": 266,
   "earliest": "2025-01-06",
   "latest": "2026-12-25",
   "months": [
@@ -78,7 +78,7 @@
       "month": "2025-02",
       "total": 34,
       "total_without_notices": 19,
-      "distinct_dates": 13,
+      "distinct_dates": 14,
       "by_kind": {
         "document": 3,
         "letter_request": 2,
@@ -562,7 +562,7 @@
       "month": "2026-12",
       "total": 20,
       "total_without_notices": 10,
-      "distinct_dates": 7,
+      "distinct_dates": 8,
       "by_kind": {
         "document": 0,
         "letter_request": 3,
@@ -616,10 +616,10 @@
       "notice": []
     },
     "days_in_window": 730,
-    "days_without_records": 466,
+    "days_without_records": 464,
     "longest_run_without_records": {
-      "days": 16,
-      "from": "2026-07-24",
+      "days": 17,
+      "from": "2026-07-23",
       "to": "2026-08-08"
     }
   },
@@ -653,12 +653,12 @@
       "applicant": "Rhea Castellan",
       "applicant_time_zone": "America/Chicago",
       "file": "datasets/evaluation/rhea/seed.json",
-      "sha256": "dd200164abc1d6b746d5e62571d88a908d58cebecb74344ac457d3ef058be941",
+      "sha256": "0fd20b06fd893e6b6446abcb28965017d09b14eecdf968ada175f9abe6a4ecf6",
       "provenance": "synthetic",
       "dated_records": 100,
       "undated_writers": 6,
       "assets": 22,
-      "asset_bytes": 24501,
+      "asset_bytes": 24475,
       "by_kind": {
         "document": 5,
         "letter_request": 18,
@@ -677,12 +677,12 @@
       "applicant": "Idris Halloran",
       "applicant_time_zone": "Europe/London",
       "file": "datasets/evaluation/idris/seed.json",
-      "sha256": "7706bfc8616b2b488fa89a6c55bc5be1810a6a980b7659534175955eafa02149",
+      "sha256": "b3bb2e4c51a969fba5a2f95c3b0118a678ff34c45666a2a386a542c555c4732c",
       "provenance": "synthetic",
       "dated_records": 91,
       "undated_writers": 6,
       "assets": 20,
-      "asset_bytes": 21687,
+      "asset_bytes": 21683,
       "by_kind": {
         "document": 5,
         "letter_request": 15,
@@ -701,12 +701,12 @@
       "applicant": "Noor Vasquez-Lind",
       "applicant_time_zone": "America/Los_Angeles",
       "file": "datasets/evaluation/noor/seed.json",
-      "sha256": "5d40ad397c55abfe71f945c9a6c3e909c2edf4ab034829b2e6943bea57f6a752",
+      "sha256": "dd25efc51d34e52cadadccf07be987cac7fbfd9fc234caa1e116424d248d0e63",
       "provenance": "synthetic",
       "dated_records": 88,
       "undated_writers": 7,
       "assets": 20,
-      "asset_bytes": 23755,
+      "asset_bytes": 23751,
       "by_kind": {
         "document": 4,
         "letter_request": 15,
@@ -717,7 +717,7 @@
       },
       "distinct_dates": 48,
       "earliest": "2025-05-07",
-      "latest": "2026-12-25"
+      "latest": "2026-12-24"
     },
     {
       "slug": "tavish",
@@ -725,12 +725,12 @@
       "applicant": "Tavish Okonkwo-Reyes",
       "applicant_time_zone": "America/New_York",
       "file": "datasets/evaluation/tavish/seed.json",
-      "sha256": "f96eed0f23d63d1fd45c150ba009099305aafd677d68e5ab2340bf8feed48faa",
+      "sha256": "be7cfb072828d48956860765e282da285b052b9cf14cc95e3bca867b6dfdf2dd",
       "provenance": "synthetic",
       "dated_records": 104,
       "undated_writers": 6,
       "assets": 22,
-      "asset_bytes": 29371,
+      "asset_bytes": 29332,
       "by_kind": {
         "document": 4,
         "letter_request": 18,
@@ -741,7 +741,7 @@
       },
       "distinct_dates": 54,
       "earliest": "2025-01-13",
-      "latest": "2026-12-25"
+      "latest": "2026-12-24"
     },
     {
       "slug": "mirela",
@@ -749,12 +749,12 @@
       "applicant": "Mirela Dragan",
       "applicant_time_zone": "Europe/Berlin",
       "file": "datasets/evaluation/mirela/seed.json",
-      "sha256": "8b5d9a1509ebe10dfa206f66943b7c64026dce9c9400d06033fec24d02c5eaae",
+      "sha256": "1f069e1409518906410b95268281bb5ea60919ac38aa45e2c374d218a882ded0",
       "provenance": "synthetic",
       "dated_records": 88,
       "undated_writers": 6,
       "assets": 20,
-      "asset_bytes": 24027,
+      "asset_bytes": 24014,
       "by_kind": {
         "document": 3,
         "letter_request": 16,
@@ -773,12 +773,12 @@
       "applicant": "Kofi Lindahl",
       "applicant_time_zone": "Australia/Sydney",
       "file": "datasets/evaluation/kofi/seed.json",
-      "sha256": "eb1df82e7c5528e023c6cd4526d57baa92afc57ad6a75c0653ab01035fd2c254",
+      "sha256": "bd2aa388c51be8b6567d8fc33d4a6e9630623822e1253821b7b7c00a20a1fa98",
       "provenance": "synthetic",
       "dated_records": 93,
       "undated_writers": 6,
       "assets": 22,
-      "asset_bytes": 26840,
+      "asset_bytes": 26814,
       "by_kind": {
         "document": 4,
         "letter_request": 16,

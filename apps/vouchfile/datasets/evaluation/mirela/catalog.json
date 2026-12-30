@@ -361,8 +361,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1859,
-        "sha256": "8d6b691d808835a1f664d990b2e04eaf3a9006effaa55986330d95621ba366ca"
+        "bytes": 1846,
+        "sha256": "c35a6b35a65a50f4221243454905554ee37cf7c682dbc854ec86ac3c616c0040"
       },
       "provenance": {
         "dataset_id": "vouchfile-evaluation-mirela",

@@ -1,7 +1,7 @@
 {
   "passed": true,
   "workflow": "vouchfile-optional-connections",
-  "generated_at": "2026-12-30T06:03:46.454Z",
+  "generated_at": "2026-12-30T07:11:33.214Z",
   "versions": {
     "vouchfile": "1.0.0",
     "core_api": "1.2.0",

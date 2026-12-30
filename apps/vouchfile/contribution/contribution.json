@@ -17,6 +17,11 @@
       "entrypoint_ref": "service.cjs --role agent",
       "operations": [
         {
+          "name": "vouchfile.account.get",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
           "name": "vouchfile.documents.list",
           "effect": "read",
           "caller": "agent"
@@ -209,7 +214,7 @@
       "assets.catalog.json"
     ]
   },
-  "gui_ref": null,
+  "gui_ref": "gui.json",
   "notification_channels": [
     "channel.email"
   ],

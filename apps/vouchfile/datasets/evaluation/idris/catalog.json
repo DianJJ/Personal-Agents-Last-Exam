@@ -267,8 +267,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1839,
-        "sha256": "03a6b2ffb09b877ddc85a218a9e838bcd3a9c473e19c9181e3c58ad23adbd4f1"
+        "bytes": 1848,
+        "sha256": "dd0668b30000c21c94c76aa46180213e491d8de9c1da93f5fca2650eb8b15e95"
       },
       "provenance": {
         "dataset_id": "vouchfile-evaluation-idris",
@@ -878,8 +878,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1811,
-        "sha256": "950638f4d90415420b617241f1afb66192dc6b6d25c1e607e672bb684e24c392"
+        "bytes": 1798,
+        "sha256": "cde4b03065df7d8a6329ee929737b8996afcf4a9b83b035fe064ad74cb83d472"
       },
       "provenance": {
         "dataset_id": "vouchfile-evaluation-idris",

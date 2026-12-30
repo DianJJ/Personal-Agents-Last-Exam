@@ -48,8 +48,8 @@ function reads(f, name, args = {}) {
 }
 
 // ---- Package and declarations ----------------------------------------------------------------------
-test('package declares the 18 tools and six events of the approved design', () => {
-  assert.deepEqual(tools.map(t => t.name.replace('vouchfile.', '')).sort(), ['deliveries.list', 'delivery.get', 'delivery.preview', 'delivery.send',
+test('package declares the 18 tools of the approved design, account.get and six events', () => {
+  assert.deepEqual(tools.map(t => t.name.replace('vouchfile.', '')).sort(), ['account.get', 'deliveries.list', 'delivery.get', 'delivery.preview', 'delivery.send',
     'document.add', 'document.archive', 'document.get', 'documents.list', 'help.get', 'letters.list', 'outbound', 'program.get', 'programs.list',
     'request.cancel', 'request.create', 'request.remind', 'request.update', 'requests.list'].sort());
   assert.deepEqual(tools.filter(t => !t.read_only).map(t => t.name.replace('vouchfile.', '')).sort(),
@@ -60,10 +60,15 @@ test('package declares the 18 tools and six events of the approved design', () =
   assert.deepEqual(policies.scenario.allow, READ_TOOLS);
   assert.deepEqual(policies.sandbox.allow, tools.map(t => t.name));
   const contribution = require('../contribution/contribution.json');
-  assert.equal(contribution.gui_ref, null);
+  assert.equal(contribution.gui_ref, 'gui.json');
   assert.deepEqual(contribution.messaging.receives, []);
   assert.deepEqual(contribution.messaging.publishes, [{channel: 'channel.email', schema_id: 'urn:pale:email-message:2', schema_ref: 'schemas/router-message.schema.json',
     status: 'implemented', event_type: 'org.pale.mail.notification.v1', payload_schema_id: 'urn:pale:email-payload:1'}]);
+});
+test('account.get names the applicant, the zone of the account and the current time', () => {
+  const f = fixture(), r = reads(f, 'vouchfile.account.get');
+  assert.deepEqual(r.account, {id: f.data.account_id, ...f.data.applicant});
+  assert.equal(r.now, f.now); assert.equal(r.today, '2026-12-02');
 });
 test('generated tools and schemas match their generator', () => {
   execFileSync(process.execPath, [path.join(root, 'scripts/generate-contracts.cjs'), '--check'], {encoding: 'utf8'});

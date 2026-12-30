@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-30T06:03:43.995Z",
+  "generated_at": "2026-12-30T07:11:30.715Z",
   "case": "3-unknown-recipient",
   "title": "Mail is running but holds no mailbox of the applicant",
   "passed": true,
@@ -35,7 +35,7 @@
     },
     "notice_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
     "receipt": {
-      "received_at": "2026-12-30T06:03:37.580Z",
+      "received_at": "2026-12-30T07:11:24.362Z",
       "status": "rejected",
       "code": "recipient_unavailable"
     },

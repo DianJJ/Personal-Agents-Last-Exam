@@ -119,6 +119,8 @@ const programSummary = obj({id, name: str(1, 120), deadline: time, time_zone: ti
 const selection = {program_id: id, document_version_ids: arr(id, {uniqueItems: true, maxItems: 32}), letter_ids: arr(id, {uniqueItems: true, maxItems: 32})};
 const cloudEvent = JSON.parse(fs.readFileSync(path.join(root, 'schemas/router-message.schema.json'), 'utf8'));
 
+tool('account.get', true, 'Read the signed-in applicant account: name, address, time zone, and the current time of the service.',
+  {}, [], {account: obj({id, name: str(1, 120), email, time_zone: timeZone}), now: time, today: {type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$'}});
 tool('documents.list', true, 'List the account\'s documents with their versions. Metadata only; archived documents need include_archived.',
   {include_archived: bool}, ['include_archived'], {items: arr(document, {maxItems: 200})});
 tool('document.get', true, 'Read one document and the bytes of one version (the latest unless version is given). Old versions stay readable. file is null when the bytes are missing or the task does not permit reading them.',

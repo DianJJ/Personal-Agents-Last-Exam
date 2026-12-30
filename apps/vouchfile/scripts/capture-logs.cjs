@@ -19,6 +19,7 @@ const LOGS = {
   'package-npm-test': [['npm', 'test']],
   'test-mail': [['npm', 'run', 'test:mail']],
   'test-connections': [['npm', 'run', 'test:connections']],
+  'test-gui': [['npm', 'run', 'test:gui']],
   'test-dataset': [['npm', 'run', 'test:dataset']],
   'dataset-check': [['npm', 'run', 'dataset:check'], ['npm', 'run', 'dataset:report:check']],
   'real-data-check': [['npm', 'run', 'real-data:check']],

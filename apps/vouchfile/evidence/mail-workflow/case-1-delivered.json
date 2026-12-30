@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-30T06:03:43.995Z",
+  "generated_at": "2026-12-30T07:11:30.715Z",
   "case": "1-delivered",
   "title": "Each of the four notice types is delivered to the applicant's Mail inbox",
   "passed": true,
@@ -156,8 +156,8 @@
             "time": "2026-12-02T09:00:00-05:00"
           },
           "applied_at": "2026-12-02T09:00:00-05:00",
-          "received_at": "2026-12-30T06:03:35.090Z",
-          "committed_at": "2026-12-30T06:03:35.098Z"
+          "received_at": "2026-12-30T07:11:21.703Z",
+          "committed_at": "2026-12-30T07:11:21.718Z"
         },
         "mail_record": {
           "id": "router-9844718cba66f6a303a0f628ed700c60",
@@ -242,8 +242,8 @@
             "time": "2026-12-03T10:15:00-05:00"
           },
           "applied_at": "2026-12-03T10:15:00-05:00",
-          "received_at": "2026-12-30T06:03:35.242Z",
-          "committed_at": "2026-12-30T06:03:35.251Z"
+          "received_at": "2026-12-30T07:11:21.835Z",
+          "committed_at": "2026-12-30T07:11:21.844Z"
         },
         "mail_record": {
           "id": "router-584d40b4fabd9230920be3c413ae6df5",
@@ -328,8 +328,8 @@
             "time": "2026-12-03T11:30:00-05:00"
           },
           "applied_at": "2026-12-03T11:30:00-05:00",
-          "received_at": "2026-12-30T06:03:35.355Z",
-          "committed_at": "2026-12-30T06:03:35.365Z"
+          "received_at": "2026-12-30T07:11:21.949Z",
+          "committed_at": "2026-12-30T07:11:21.958Z"
         },
         "mail_record": {
           "id": "router-bb5040847160728bc702a29c219b9378",
@@ -414,8 +414,8 @@
             "time": "2026-12-03T11:30:00-05:00"
           },
           "applied_at": "2026-12-03T11:30:00-05:00",
-          "received_at": "2026-12-30T06:03:35.488Z",
-          "committed_at": "2026-12-30T06:03:35.499Z"
+          "received_at": "2026-12-30T07:11:22.084Z",
+          "committed_at": "2026-12-30T07:11:22.095Z"
         },
         "mail_record": {
           "id": "router-84ca941c72f4a8c92029f1b06d67f278",

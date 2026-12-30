@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "vouchfile_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-30T06:03:43.995Z",
+  "generated_at": "2026-12-30T07:11:30.715Z",
   "case": "6b-unknown-before-commit",
   "title": "The receiver answers env.snapshot and the answer is dropped before any delivery: unknown result, run stopped, no event ID, Mail unchanged",
   "passed": true,
@@ -30,7 +30,7 @@
     "mechanism": "in-process router; the receiver (Mail) answers the router's env.snapshot call and that answer is dropped, before any delivery",
     "notice_id": "vouchfile-hsxkxncywtzmvvtbxcktyvthfzhcvrmz",
     "receipt": {
-      "received_at": "2026-12-30T06:03:41.484Z",
+      "received_at": "2026-12-30T07:11:28.342Z",
       "status": "unknown",
       "code": "receiver_unconfirmed",
       "run_id": "vf-mail-lost-snapshot",
@@ -56,7 +56,7 @@
     },
     "capabilities_halted": true,
     "later_publish": {
-      "received_at": "2026-12-30T06:03:41.612Z",
+      "received_at": "2026-12-30T07:11:28.452Z",
       "status": "halted",
       "code": "run_halted",
       "stop_run": true

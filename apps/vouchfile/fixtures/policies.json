@@ -1,6 +1,7 @@
 {
   "scenario": {
     "allow": [
+      "vouchfile.account.get",
       "vouchfile.documents.list",
       "vouchfile.document.get",
       "vouchfile.requests.list",
@@ -17,6 +18,7 @@
   },
   "sandbox": {
     "allow": [
+      "vouchfile.account.get",
       "vouchfile.documents.list",
       "vouchfile.document.get",
       "vouchfile.document.add",

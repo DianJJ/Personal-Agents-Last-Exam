@@ -14,7 +14,7 @@
     "calendar_registry_pin": "1.3.0",
     "calendar_path": "examples/apps/calendar"
   },
-  "generated_at": "2026-12-30T06:03:46.454Z",
+  "generated_at": "2026-12-30T07:11:33.214Z",
   "case": "3-calendar",
   "title": "A program deadline read from Vouchfile is put in Calendar and read back",
   "passed": true,

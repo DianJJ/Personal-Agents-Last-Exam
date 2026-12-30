@@ -220,8 +220,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1426,
-        "sha256": "31a165f4b29f6f6e1486f19683b11168340ef57072cac4b8c07d634f39db90a1"
+        "bytes": 1413,
+        "sha256": "b380d97ab80e1cd98752268d78ca2a160e7af589362699f9e611d743a771ae23"
       },
       "provenance": {
         "dataset_id": "vouchfile-evaluation-rhea",
@@ -549,8 +549,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1380,
-        "sha256": "c4832ad7c84fcdedf6e69eec7a6fac634dfdba379301cafb9457910a6b7c6403"
+        "bytes": 1367,
+        "sha256": "c3adc0ff9fcf3fef44db3ec338f4512cb84a78374e35e6bbf2a3a2cf5c3cba56"
       },
       "provenance": {
         "dataset_id": "vouchfile-evaluation-rhea",

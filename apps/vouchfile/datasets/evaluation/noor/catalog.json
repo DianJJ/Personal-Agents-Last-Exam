@@ -173,8 +173,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1415,
-        "sha256": "89276afdc9e5db51a01af2a197a416aa5a1711308ff5e760e8e3a3369ce22523"
+        "bytes": 1402,
+        "sha256": "d1e58068fbf6a7ebd8be4c5c2fb4788bb643f2d8b426d08482c41ea3757a4127"
       },
       "provenance": {
         "dataset_id": "vouchfile-evaluation-noor",
@@ -549,8 +549,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 1855,
-        "sha256": "b1d42d14b83072adc8b99f8ffd09d4bb641219b6d235024d90b4e2829ae702a4"
+        "bytes": 1864,
+        "sha256": "108c1f8a9c4b29c02b85eac2508f7ccbcc47e0c6b274532b183faa6d044e8721"
       },
       "provenance": {
         "dataset_id": "vouchfile-evaluation-noor",

@@ -15,6 +15,10 @@ function openRequest(data, id) {
 }
 
 const handlers = {
+  'vouchfile.account.get'(ctx, data) {
+    // The clock and the zone the account's dates are read in; every other time in the App is an instant.
+    return {account: {id: data.account_id, ...copy(data.applicant)}, now: ctx.virtual_now, today: tz.localDate(data.applicant.time_zone, ctx.virtual_now)};
+  },
   'vouchfile.documents.list'(ctx, data, args) {
     return {items: copy(data.documents.filter(d => args.include_archived || !d.archived))};
   },
