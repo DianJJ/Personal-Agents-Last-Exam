@@ -2,7 +2,7 @@
 // photo (porchlight.profile.update), what the agency lets them see and do in this portal (its nine
 // Family Portal settings), and the types of notification, each on or off. Turning a type off on the bell's "…" menu is
 // undone here.
-import {el, avatar, phone, filePicker, ROLE, NOTICE_TYPE} from '../lib.js';
+import {el, cardHead, avatar, phone, filePicker, ROLE, NOTICE_TYPE} from '../lib.js';
 
 const fail = message => Object.assign(new Error(message), {code: 'invalid_input'});
 // Edit: only what was changed is sent. The relationship, the role and the access settings are the agency's.
@@ -35,18 +35,18 @@ const ACCESS = {view_timeline: 'View Timeline', view_shift_notes: 'View Shift No
 export default async function profilePage(ctx) {
   const {account: me, agency, client} = ctx.account;
   const show = (label, value, testid) => el('div', {class: 'vfield', 'data-testid': testid}, el('dt', {}, label), el('dd', {}, value || '-'));
-  const details = el('section', {class: 'card profile-card recipient-card', 'data-testid': 'my-profile'}, el('div', {class: 'card-head'}, el('h2', {}, 'Profile Detail'),
+  const details = el('section', {class: 'card profile-card recipient-card', 'data-testid': 'my-profile'}, cardHead('person', 'Profile Detail',
     el('button', {type: 'button', class: 'btn btn-outline btn-small', 'data-testid': 'edit-profile', disabled: !ctx.can('porchlight.profile.update'), onclick: () => editDialog(ctx, me)}, 'Edit')),
     el('div', {class: 'recipient-body'}, avatar({id: me.account_id, member: me.member_id, name: me.name}, 'xxl'), el('div', {class: 'field-box plain'},
       el('dl', {class: 'field-col'}, show('Name', me.name, 'my-name'), show('Contact Number', me.phone && phone(me.phone), 'my-phone'), show('Email Address', me.email, 'my-email'), show('Managed by', agency.name, 'my-agency')),
       el('dl', {class: 'field-col'}, show('Relationship', me.relationship, 'my-relationship'), show('Role', ROLE[me.role] || me.role, 'my-role'), show('Care Recipient', client.name, 'my-recipient')))));
-  const access = el('section', {class: 'card', 'data-testid': 'my-access'}, el('div', {class: 'card-head'}, el('h2', {}, 'Portal Access'), el('span', {class: 'muted'}, 'Set by the agency')),
+  const access = el('section', {class: 'card', 'data-testid': 'my-access'}, cardHead('access', 'Portal Access', el('span', {class: 'muted'}, 'Set by the agency')),
     el('table', {class: 'tasks-table'}, el('thead', {}, el('tr', {}, el('th', {}, 'Setting'), el('th', {}, 'Allowed'))),
       el('tbody', {}, Object.entries(ACCESS).map(([key, label]) => el('tr', {'data-access': key}, el('td', {}, label), el('td', {}, me.access[key] ? 'Yes' : 'No'))))));
   let notices = null;
   if (me.access.view_notifications) {
     const [{turned_off_types: off}] = await ctx.read([['porchlight.notifications.list', {limit: 1}]]);
-    notices = el('section', {class: 'card', 'data-testid': 'my-notifications'}, el('div', {class: 'card-head'}, el('h2', {}, 'Notifications'), el('span', {class: 'muted'}, 'A type that is off reaches neither the bell nor your email')),
+    notices = el('section', {class: 'card', 'data-testid': 'my-notifications'}, cardHead('notices', 'Notifications', el('span', {class: 'muted'}, 'A type that is off reaches neither the bell nor your email')),
       el('ul', {class: 'toggle-list'}, Object.entries(NOTICE_TYPE).map(([type, label]) => el('li', {}, el('label', {}, el('input', {type: 'checkbox', role: 'switch', checked: !off.includes(type), disabled: !ctx.can('porchlight.notification.set_type'), 'data-notice-type': type,
         onchange: async e => {
           const on = e.target.checked;
@@ -57,5 +57,5 @@ export default async function profilePage(ctx) {
           document.querySelector(`[data-notice-type="${type}"]`)?.focus();
         }}), el('span', {}, label))))));
   }
-  return {title: 'My Profile', node: el('section', {class: 'page'}, el('div', {class: 'page-head'}, el('h1', {}, 'My Profile')), details, access, notices)};
+  return {title: 'My Profile', node: el('section', {class: 'page'}, el('div', {class: 'page-head'}, el('h1', {class: 'h-small'}, 'My Profile')), details, access, notices)};
 }

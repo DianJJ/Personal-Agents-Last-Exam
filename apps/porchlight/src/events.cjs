@@ -56,10 +56,10 @@ const handlers = {
     const day = time.localDate(policy.time_zone, visit.start);
     notices.record(ctx, data, 'substitute_offered', offer.id, 'Substitute offered for ' + time.dayName(day) + '\'s visit',
       (hadCaregiver ? 'The scheduled caregiver cannot come on ' + time.shortDate(day) + '. ' : 'The visit on ' + time.shortDate(day) + ' has no caregiver. ') +
-      // ShiftCare's family portal has no page for an offer, and neither has Porchlight: the notice states the offer and how long
-      // it stays open, without asking for an answer in the portal (the family answers through porchlight.offer.respond). As in
+      // ShiftCare's family portal has no page for an offer, and neither has Porchlight: the notice states the offer, how long
+      // it stays open and how the family answers: by a message or a call to the office (or porchlight.offer.respond). As in
       // the design's example, it does not name the substitute: who it is, and the family's mark on them, are in the offer.
-      'A substitute is offered. The offer is open until ' + time.clock(policy.time_zone, offer.respond_by) + ' on ' + checks.dayOf(policy, offer.respond_by) + '.');
+      'A substitute is offered. The offer is open until ' + time.clock(policy.time_zone, offer.respond_by) + ' on ' + checks.dayOf(policy, offer.respond_by) + '. To accept or decline it, send the office a message or call.');
   },
 
   'porchlight.agency.change_decided'(ctx, data, payload) {

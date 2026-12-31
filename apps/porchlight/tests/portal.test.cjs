@@ -29,7 +29,7 @@ test('account.get: the signed-in member, every invited member with their access,
   assert.equal(account.account.member_id, 'fm-1');
   assert.equal(account.account.access.view_timeline, true);
   assert.deepEqual(account.family.map(m => [m.id, m.relationship, m.role]), [['fm-1', 'daughter', 'representative'], ['fm-2', 'son', 'scheduler']]);
-  assert.deepEqual(account.client.profile, {email: null, phone: '+1-555-0117', gender: 'Male', date_of_birth: '1938-02-11', marital_status: 'Widowed', religion: 'Lutheran', nationality: 'American', language: 'English'});
+  assert.deepEqual(account.client.profile, {email: null, phone: '+1-555-0117', gender: 'Male', date_of_birth: '1938-02-11', marital_status: 'Widowed', religion: 'Christianity - Lutheran', nationality: 'United States - American', language: 'English'});
   assert.deepEqual(account.agency.services.map(s => s.name), ['Personal Care', 'Companionship', 'Homemaking']);
   assert.equal(CALENDAR_ONLY(f).access.view_timeline, false);
 });

@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-29T09:20:02.061Z",
+  "generated_at": "2026-12-31T01:35:56.274Z",
   "case": "1-delivered",
   "title": "Each of the nine notice types is delivered to the family member's Mail inbox",
   "passed": true,
@@ -246,8 +246,8 @@
             "time": "2027-06-07T15:00:00-05:00"
           },
           "applied_at": "2027-06-07T15:00:00-05:00",
-          "received_at": "2026-12-29T09:19:32.208Z",
-          "committed_at": "2026-12-29T09:19:32.220Z"
+          "received_at": "2026-12-31T01:35:37.258Z",
+          "committed_at": "2026-12-31T01:35:37.269Z"
         },
         "mail_record": {
           "id": "router-9bcdfb3514b00455c2247c05f8bdfe80",
@@ -275,7 +275,7 @@
       },
       {
         "notice_type": "substitute_offered",
-        "notice_id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
+        "notice_id": "porchlight-qsyhcrqntfbnvrtzywbzrmyctfczwvfm",
         "source_object": {
           "app_id": "porchlight",
           "account_id": "porchlight-mei",
@@ -284,7 +284,7 @@
         },
         "wire_message": {
           "specversion": "1.0",
-          "id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
+          "id": "porchlight-qsyhcrqntfbnvrtzywbzrmyctfczwvfm",
           "source": "urn:pale:app:porchlight:account:porchlight-mei",
           "type": "org.pale.mail.notification.v1",
           "time": "2027-06-08T07:30:00-05:00",
@@ -306,7 +306,7 @@
               "title": "Substitute offered for Wednesday's visit",
               "body": {
                 "format": "text/plain",
-                "text": "The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8."
+                "text": "The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8. To accept or decline it, send the office a message or call."
               },
               "asset_ids": []
             },
@@ -316,7 +316,7 @@
         "clock_synchronized_to": "2027-06-08T07:30:00-05:00",
         "receipt": {
           "status": "committed",
-          "event_id": "router-cff7b647761b69e3e2ca68560d9b97de",
+          "event_id": "router-481b29251bad3677054f32dd7d203c54",
           "target": {
             "app_id": "mail",
             "account_id": "mail-mei"
@@ -327,24 +327,24 @@
           },
           "cloud_event": {
             "source": "urn:pale:app:porchlight:account:porchlight-mei",
-            "id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
+            "id": "porchlight-qsyhcrqntfbnvrtzywbzrmyctfczwvfm",
             "type": "org.pale.mail.notification.v1",
             "time": "2027-06-08T07:30:00-05:00"
           },
           "applied_at": "2027-06-08T07:30:00-05:00",
-          "received_at": "2026-12-29T09:19:32.435Z",
-          "committed_at": "2026-12-29T09:19:32.446Z"
+          "received_at": "2026-12-31T01:35:37.468Z",
+          "committed_at": "2026-12-31T01:35:37.477Z"
         },
         "mail_record": {
-          "id": "router-cff7b647761b69e3e2ca68560d9b97de",
-          "thread_id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
+          "id": "router-481b29251bad3677054f32dd7d203c54",
+          "thread_id": "porchlight-qsyhcrqntfbnvrtzywbzrmyctfczwvfm",
           "account_id": "mail-mei",
           "from": "porchlight@pale.example",
           "to": [
             "mei.thorvaldsen@mail.example"
           ],
           "subject": "Substitute offered for Wednesday's visit",
-          "body": "The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8.",
+          "body": "The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8. To accept or decline it, send the office a message or call.",
           "received_at": "2027-06-08T07:30:00-05:00",
           "folder": "inbox",
           "read": false,
@@ -352,7 +352,7 @@
         },
         "mail_event_status": {
           "status": "committed",
-          "event_id": "router-cff7b647761b69e3e2ca68560d9b97de",
+          "event_id": "router-481b29251bad3677054f32dd7d203c54",
           "version": {
             "epoch": 2,
             "revision": 4
@@ -418,8 +418,8 @@
             "time": "2027-06-08T09:00:00-05:00"
           },
           "applied_at": "2027-06-08T09:00:00-05:00",
-          "received_at": "2026-12-29T09:19:32.652Z",
-          "committed_at": "2026-12-29T09:19:32.662Z"
+          "received_at": "2026-12-31T01:35:37.625Z",
+          "committed_at": "2026-12-31T01:35:37.633Z"
         },
         "mail_record": {
           "id": "router-7aaadaf5f85d39faadbff0de267d69b8",
@@ -504,8 +504,8 @@
             "time": "2027-06-08T10:00:00-05:00"
           },
           "applied_at": "2027-06-08T10:00:00-05:00",
-          "received_at": "2026-12-29T09:19:32.873Z",
-          "committed_at": "2026-12-29T09:19:32.884Z"
+          "received_at": "2026-12-31T01:35:37.792Z",
+          "committed_at": "2026-12-31T01:35:37.800Z"
         },
         "mail_record": {
           "id": "router-2c15df53d30df9c182a21680385a8e80",
@@ -590,8 +590,8 @@
             "time": "2027-06-08T11:00:00-05:00"
           },
           "applied_at": "2027-06-08T11:00:00-05:00",
-          "received_at": "2026-12-29T09:19:33.166Z",
-          "committed_at": "2026-12-29T09:19:33.177Z"
+          "received_at": "2026-12-31T01:35:37.948Z",
+          "committed_at": "2026-12-31T01:35:37.957Z"
         },
         "mail_record": {
           "id": "router-ab8b25ab5587861c31372a4348ea0591",
@@ -676,8 +676,8 @@
             "time": "2027-06-08T12:00:00-05:00"
           },
           "applied_at": "2027-06-08T12:00:00-05:00",
-          "received_at": "2026-12-29T09:19:33.398Z",
-          "committed_at": "2026-12-29T09:19:33.410Z"
+          "received_at": "2026-12-31T01:35:38.112Z",
+          "committed_at": "2026-12-31T01:35:38.122Z"
         },
         "mail_record": {
           "id": "router-5957c18ed178b3781c39aa904afd264e",
@@ -762,8 +762,8 @@
             "time": "2027-06-10T09:00:00-05:00"
           },
           "applied_at": "2027-06-10T09:00:00-05:00",
-          "received_at": "2026-12-29T09:19:33.636Z",
-          "committed_at": "2026-12-29T09:19:33.647Z"
+          "received_at": "2026-12-31T01:35:38.290Z",
+          "committed_at": "2026-12-31T01:35:38.302Z"
         },
         "mail_record": {
           "id": "router-0263e089da49844a545391f5e619f57a",
@@ -848,8 +848,8 @@
             "time": "2027-06-10T18:15:00-05:00"
           },
           "applied_at": "2027-06-10T18:15:00-05:00",
-          "received_at": "2026-12-29T09:19:33.874Z",
-          "committed_at": "2026-12-29T09:19:33.888Z"
+          "received_at": "2026-12-31T01:35:38.468Z",
+          "committed_at": "2026-12-31T01:35:38.477Z"
         },
         "mail_record": {
           "id": "router-aa7c12c61a89310a61e2704b53467a32",
@@ -934,8 +934,8 @@
             "time": "2027-06-11T10:00:00-05:00"
           },
           "applied_at": "2027-06-11T10:00:00-05:00",
-          "received_at": "2026-12-29T09:19:34.113Z",
-          "committed_at": "2026-12-29T09:19:34.127Z"
+          "received_at": "2026-12-31T01:35:38.638Z",
+          "committed_at": "2026-12-31T01:35:38.650Z"
         },
         "mail_record": {
           "id": "router-9b740eb6306cbd6f87bb9e0314087c13",
@@ -965,7 +965,7 @@
     "inbox_ids": [
       "welcome",
       "router-9bcdfb3514b00455c2247c05f8bdfe80",
-      "router-cff7b647761b69e3e2ca68560d9b97de",
+      "router-481b29251bad3677054f32dd7d203c54",
       "router-7aaadaf5f85d39faadbff0de267d69b8",
       "router-2c15df53d30df9c182a21680385a8e80",
       "router-ab8b25ab5587861c31372a4348ea0591",

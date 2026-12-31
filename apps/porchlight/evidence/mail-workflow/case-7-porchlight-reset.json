@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-29T09:20:02.061Z",
+  "generated_at": "2026-12-31T01:35:56.274Z",
   "case": "7-porchlight-reset",
   "title": "Porchlight alone is reset: the notice committed in Mail is untouched, and the repeated notice is a duplicate",
   "passed": true,
@@ -65,8 +65,8 @@
           "time": "2027-06-07T15:00:00-05:00"
         },
         "applied_at": "2027-06-07T15:00:00-05:00",
-        "received_at": "2026-12-29T09:20:01.750Z",
-        "committed_at": "2026-12-29T09:20:01.762Z"
+        "received_at": "2026-12-31T01:35:56.001Z",
+        "committed_at": "2026-12-31T01:35:56.010Z"
       }
     },
     "porchlight_reset": {
@@ -149,8 +149,8 @@
           "time": "2027-06-07T15:00:00-05:00"
         },
         "applied_at": "2027-06-07T15:00:00-05:00",
-        "received_at": "2026-12-29T09:20:01.750Z",
-        "committed_at": "2026-12-29T09:20:01.762Z"
+        "received_at": "2026-12-31T01:35:56.001Z",
+        "committed_at": "2026-12-31T01:35:56.010Z"
       }
     },
     "mail_at_end": {

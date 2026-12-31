@@ -1,6 +1,6 @@
 {
   "schema": "porchlight.gui-sequences.v1",
-  "browser": "chromium 131.0.6778.33",
+  "browser": "chromium 159.0.8154.112",
   "viewport": {
     "width": 1440,
     "height": 900
@@ -21,7 +21,7 @@
       "picture": "05b-request-change-form.png",
       "action": "Request Change, choose \"Extend this service\"",
       "expected": "New end time offered; deadline line says when to ask by",
-      "observed": "Ask by Sun, Jun 13 \u00b7 9:00 AM \u00b7 24 hours before the current start. 9:00 AM\u20131:00 PM (4 h).",
+      "observed": "Ask by Sun, Jun 13 \u00b7 9:00 AM \u00b7 24 hours before the current start. 9:00 AM - 1:00 PM (4 h).",
       "passed": true
     },
     {
@@ -30,7 +30,7 @@
       "picture": "05b2-confirm-change.png",
       "action": "Submit",
       "expected": "The portal asks to confirm, with the times now and the times requested; nothing sent yet",
-      "observed": "Request this change? \u00d7 The agency approves or declines it. Until then your schedule stays as it is. Service Personal Care with Rosalind A Now Monday, June 14, 2027, 9:00 AM\u201312:00 PM Requested Monday, June 14, 2027, 9:00 AM\u20131:00 PM Back Confirm Update",
+      "observed": "Request this change? \u00d7 The agency approves or declines it. Until then your schedule stays as it is. Service Personal Care with Rosalind A Now Monday, June 14, 2027, 9:00 AM - 12:00 PM Requested Monday, June 14, 2027, 9:00 AM - 1:00 PM Back Confirm Update",
       "passed": true
     },
     {
@@ -65,7 +65,7 @@
       "picture": "07a-request-new-service.png",
       "action": "Shift Requests > Request New Service; Homemaking, 2027-06-15 1:00\u20133:00 PM, one task added, a shift name, and another address",
       "expected": "Form with shift type, staff, date, time, address, description and tasks",
-      "observed": "Ask by Mon, Jun 14 \u00b7 1:00 PM \u00b7 24 hours before the start. 1:00\u20133:00 PM (2 h).",
+      "observed": "Ask by Mon, Jun 14 \u00b7 1:00 PM \u00b7 24 hours before the start. 1:00 PM - 3:00 PM (2 h).",
       "passed": true
     },
     {
@@ -138,7 +138,7 @@
       "picture": "09c-cancel-recurring.png",
       "action": "Open the Jun 12 service of a weekly series, Cancel Service",
       "expected": "\"Cancel Recurring Shift?\" with this occurrence only (chosen) and this and all future occurrences",
-      "observed": "Cancel this occurrence only Date: Saturday, June 12, 2027 Time: 10:00 AM\u20133:00 PM Staff: Hana M Shift Type: Personal Care Care Recipient: Arvid Thorvaldsen Cancel this and all future occurrences This will cancel the selec",
+      "observed": "Cancel this occurrence only Date: Saturday, June 12, 2027 Time: 10:00 AM - 3:00 PM Staff: Hana M Shift Type: Personal Care Care Recipient: Arvid Thorvaldsen Cancel this and all future occurrences This will cancel the sel",
       "passed": true
     },
     {
@@ -408,7 +408,7 @@
         ],
         [
           "pill-box.png",
-          363
+          355
         ]
       ],
       "passed": true

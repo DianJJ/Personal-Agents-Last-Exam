@@ -39,8 +39,8 @@
     "gender": "Female",
     "date_of_birth": "1944-09-30",
     "marital_status": "Married",
-    "religion": "Catholic",
-    "nationality": "Mexican",
+    "religion": "Christianity - Catholic",
+    "nationality": "Mexico - Mexican",
     "language": "Spanish"
   },
   "agency": {
@@ -1340,64 +1340,64 @@
   "disputes": [],
   "notices": [
     {
-      "id": "porchlight-mwfmmywhwxkcnmbvqchtvnvqwxxkskcx",
+      "id": "porchlight-kyynctwcswxynrchkzxqhcqfnfmhwswx",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-1",
       "sequence": 1,
       "at": "2027-06-08T15:00:00-05:00",
       "title": "Substitute offered for Thursday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 10. A substitute is offered. The offer is open until 12:00 on Jun 9."
+      "text": "The scheduled caregiver cannot come on Jun 10. A substitute is offered. The offer is open until 12:00 on Jun 9. To accept or decline it, send the office a message or call."
     },
     {
-      "id": "porchlight-wfbfvqkyztmqbqyhbhhfmqffvxtznfqt",
+      "id": "porchlight-smhfmvvtcrxkbrvnsnzfwhxqnbhwkncc",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-2",
       "sequence": 1,
       "at": "2027-06-11T09:00:00-05:00",
       "title": "Substitute offered for Saturday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 12. A substitute is offered. The offer is open until 17:00 on Jun 11."
+      "text": "The scheduled caregiver cannot come on Jun 12. A substitute is offered. The offer is open until 17:00 on Jun 11. To accept or decline it, send the office a message or call."
     },
     {
-      "id": "porchlight-qqvyczncftrzcfmccyqtwcyfxmscckrr",
+      "id": "porchlight-mnrhzwstbswvqszhhcbmvktbbzhxrfqh",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-3",
       "sequence": 1,
       "at": "2027-06-14T08:00:00-05:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 15. A substitute is offered. The offer is open until 20:00 on Jun 14."
+      "text": "The scheduled caregiver cannot come on Jun 15. A substitute is offered. The offer is open until 20:00 on Jun 14. To accept or decline it, send the office a message or call."
     },
     {
-      "id": "porchlight-xbhczwbqnkcsfwzvhnxqtnffcvzrmfmh",
+      "id": "porchlight-bmywscncwnmfzfxmkyhhmnyznwknqcwn",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-4",
       "sequence": 1,
       "at": "2027-06-14T09:00:00-05:00",
       "title": "Substitute offered for Thursday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 17. A substitute is offered. The offer is open until 12:00 on Jun 16."
+      "text": "The scheduled caregiver cannot come on Jun 17. A substitute is offered. The offer is open until 12:00 on Jun 16. To accept or decline it, send the office a message or call."
     },
     {
-      "id": "porchlight-wmnknqbxtcyhsznfnshwnwkfyyqtvfmy",
+      "id": "porchlight-rfqsfrbbtbqxfwfsvqwrmktnsymtbrsz",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-5",
       "sequence": 1,
       "at": "2027-06-14T10:00:00-05:00",
       "title": "Substitute offered for Saturday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 19. A substitute is offered. The offer is open until 18:00 on Jun 17."
+      "text": "The scheduled caregiver cannot come on Jun 19. A substitute is offered. The offer is open until 18:00 on Jun 17. To accept or decline it, send the office a message or call."
     },
     {
-      "id": "porchlight-znfwhsqsqcbwmqbnwqczhsvbzsxwstmb",
+      "id": "porchlight-nyhktfvktzzsnbvchrtwwxsswskhvctk",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-6",
       "sequence": 1,
       "at": "2027-06-14T11:00:00-05:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 22. A substitute is offered. The offer is open until 12:00 on Jun 18."
+      "text": "The scheduled caregiver cannot come on Jun 22. A substitute is offered. The offer is open until 12:00 on Jun 18. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-bwwvbsrhkhwqsfbsbmkmcvmnxhhttzvh",

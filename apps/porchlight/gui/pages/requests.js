@@ -3,7 +3,7 @@
 // booked services (move or extend). Each request opens its own page; a new service still pending has Cancel Service
 // and Request Change, as the reference portal's requested shift has. Requests are made with the
 // allow_shift_requests access (new services and care plan) and allow_editing_shifts (changes to services, also to one still requested).
-import {el, chip, REQUEST_STATUS, CHANGE_KIND, mayWithdraw, hours, when, stamp, timeRange, dayLong, zoneAbbr, plainNote, clock, dayShort, staffName, statusStamp} from '../lib.js';
+import {el, cardHead, chip, REQUEST_STATUS, CHANGE_KIND, mayWithdraw, hours, when, stamp, timeRange, dayLong, zoneAbbr, plainNote, clock, dayShort, staffName, statusStamp} from '../lib.js';
 import {planChangeDialog, withdrawPlanDialog, withdrawChangeDialog} from './dialogs.js';
 
 const TABS = [['services', 'New services'], ['plan', 'Care plan'], ['changes', 'Changes to services']];
@@ -54,7 +54,7 @@ const field = (label, value, sub, key) => el('div', {class: 'vfield', ...(key ? 
 export async function requestPage(ctx) {
   const id = ctx.params[0], access = ctx.account.account.access;
   const [changes, plans] = await ctx.read([['porchlight.changes.list'], ['porchlight.plan_changes.list']]);
-  const crumbs = tab => el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: '/requests' + (tab === 'services' ? '' : '?tab=' + tab), 'data-link': true, 'data-testid': 'back-to-requests'}, '‹ Shift Requests'));
+  const crumbs = tab => el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: '/requests' + (tab === 'services' ? '' : '?tab=' + tab), 'data-link': true, 'data-testid': 'back-to-requests', 'aria-label': 'Back to Shift Requests', title: 'Back to Shift Requests'}, el('img', {src: '/img/icons/back.png', alt: '', width: 18, height: 18})));
   const plan = plans.items.find(p => p.id === id), change = changes.items.find(c => c.id === id);
   if (!plan && !change) return {title: 'Request not found', node: el('section', {class: 'page'}, el('div', {class: 'empty big', 'data-testid': 'request-missing'},
     el('h1', {}, 'We could not find that request'), el('a', {href: '/requests', 'data-link': true, class: 'btn btn-primary'}, 'Back to Shift Requests')))};
@@ -69,7 +69,7 @@ export async function requestPage(ctx) {
     return {title: 'Care plan request', node: el('section', {class: 'page'},
       el('div', {class: 'page-head'}, el('div', {class: 'head-title'}, crumbs('plan'), el('h1', {}, 'Care Plan Change')), buttons.length ? el('div', {class: 'head-actions'}, buttons) : null),
       el('section', {class: 'card detail-card', 'data-testid': 'plan-request'},
-        el('div', {class: 'card-head'}, el('h2', {}, 'Request'), chip(REQUEST_STATUS, plan.status)),
+        cardHead('details', 'Request', chip(REQUEST_STATUS, plan.status)),
         el('p', {class: 'req-body'}, plan.description),
         el('div', {class: 'field-box'}, el('dl', {class: 'field-col'}, field('Requested by', memberName(ctx, plan.requested_by)), field('Requested', stamp(plan.created_at))),
           el('dl', {class: 'field-col'}, decision(plan)))))};
@@ -81,7 +81,7 @@ export async function requestPage(ctx) {
       el('div', {class: 'page-head'}, el('div', {class: 'head-title'}, crumbs('changes'), el('h1', {}, 'Change to a Service')),
         open && mayWithdraw(ctx.account.account.access, c) && ctx.can('porchlight.change.withdraw') ? el('div', {class: 'head-actions'}, el('button', {type: 'button', class: 'btn btn-outline', 'data-testid': 'withdraw-change', onclick: () => withdrawChangeDialog(ctx, c)}, 'Withdraw')) : null),
       el('section', {class: 'card detail-card', 'data-testid': 'change-request'},
-        el('div', {class: 'card-head'}, el('h2', {}, CHANGE_KIND[c.kind]), chip(REQUEST_STATUS, c.status)),
+        cardHead('details', CHANGE_KIND[c.kind], chip(REQUEST_STATUS, c.status)),
         el('div', {class: 'field-box'},
           el('dl', {class: 'field-col'}, field('Booked time', when(c.previous_start, c.previous_end)), field('Requested time', when(c.start, c.end)),
             plainNote(c.note) ? field('Your note', '“' + c.note + '”') : null, c.agreed_minutes ? field('Private pay agreed', hours(c.agreed_minutes)) : null),
@@ -106,13 +106,13 @@ export async function requestPage(ctx) {
     c.status === 'withdrawn' ? el('span', {}, 'Cancelled by your family on ' + statusStamp(c.updated_at)) : null,
     c.status === 'lapsed' ? el('span', {}, 'Lapsed without an answer on ' + statusStamp(c.lapses_at)) : null,
     plainNote(c.reason) ? el('span', {}, 'Reason: ' + c.reason) : null, el('span', {}, asked));
-  const tasks = el('section', {class: 'card tasks-card'}, el('div', {class: 'card-head'}, el('h2', {}, 'Tasks')),
+  const tasks = el('section', {class: 'card tasks-card'}, cardHead('tasks', 'Tasks'),
     el('table', {class: 'tasks-table'}, el('thead', {}, el('tr', {}, el('th', {}, 'Task Name'), el('th', {}, 'Mandatory'))),
       el('tbody', {}, c.tasks.length ? c.tasks.map(t => el('tr', {}, el('td', {}, t.name), el('td', {}, t.mandatory ? 'Yes' : 'No'))) : el('tr', {}, el('td', {colspan: 2, class: 'muted'}, 'No tasks listed')))));
   return {title: 'Requested service', node: el('section', {class: 'page'},
     el('div', {class: 'page-head'}, el('div', {class: 'head-title'}, crumbs('services'), el('h1', {}, 'Requested Service')), buttons.length ? el('div', {class: 'head-actions'}, buttons) : null),
     el('section', {class: 'card detail-card', 'data-testid': 'service-request'},
-      el('div', {class: 'card-head'}, el('h2', {}, 'Shift Details'), chip(REQUEST_STATUS, c.status), statusLine),
+      cardHead('details', 'Shift Details', chip(REQUEST_STATUS, c.status), statusLine),
       el('div', {class: 'field-box'},
         el('dl', {class: 'field-col'}, field('Shift Type', c.service || 'New service', null, 'service'),
           field('Staff', c.caregiver ? staffName(c.caregiver) : 'Any available staff', null, 'staff'), field('Shift Name (Optional)', c.shift_name || '-', null, 'shift-name'),

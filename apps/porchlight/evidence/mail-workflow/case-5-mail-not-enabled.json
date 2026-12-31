@@ -10,7 +10,7 @@
     "mail_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0",
     "porchlight_wire_schema_sha256": "74d5a4b4406b7ac1870dbecc114cae3f8978846a6e9999b46d33b7470598b4f0"
   },
-  "generated_at": "2026-12-29T09:20:02.061Z",
+  "generated_at": "2026-12-31T01:35:56.274Z",
   "case": "5-mail-not-enabled",
   "title": "Without Mail in the run the notices are recorded and nothing is published",
   "passed": true,
@@ -35,7 +35,7 @@
       },
       {
         "notice_type": "substitute_offered",
-        "notice_id": "porchlight-hskwkvxvxnktwqwwkrxhtscnhxwrkwsw",
+        "notice_id": "porchlight-qsyhcrqntfbnvrtzywbzrmyctfczwvfm",
         "published": false,
         "reason": "Mail is not enabled in this run"
       },

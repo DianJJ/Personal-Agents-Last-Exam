@@ -513,7 +513,7 @@ def scenario_main(browser):
     goto(page, origin, '/visits/v-6')
     v6 = probe(h, 'porchlight.visit.get', {'id': 'v-6'})['visit']
     log = text(page, '[data-testid=care-log]')
-    check('main: Service Details shows the care log of a completed service', 'checked in' in log.lower() and v6['care_log']['note']['text'][:30] in log and page.locator('[data-testid=care-log] img').count() == 0, log[:200])
+    check('main: Service Details shows the care log of a completed service', 'checked in' in log.lower() and v6['care_log']['note']['text'][:30] in log and page.locator('[data-testid=care-log] img:not(.head-icon)').count() == 0, log[:200])
     line = text(page, '[data-testid=status-line]')
     check('main: a completed service reads Approved, with the date and time of its approval', text(page, '[data-testid=visit-details] .chip') == 'Approved' and re.fullmatch(r'Approved by the agency on \d{1,2} \w+ 2027 at \d{1,2}:\d\d [AP]M', line), line)
     files = v6['care_log']['note']['attachments']
@@ -949,7 +949,8 @@ def scenario_main(browser):
          and all(x in card for x in ['Mei Thorvaldsen-Reyes', '555-0123', 'mei.reyes@mail.example']) and 'Mei Thorvaldsen-Reyes' in text(page, '[data-testid=signed-in]')
          and page.locator('[data-testid=signed-in] [data-testid=own-photo], [data-testid=my-profile] [data-testid=own-photo]').count() == 2 and page.locator('[data-testid=my-profile] [data-testid=own-photo]').evaluate('e => e.naturalWidth') == 160)
     page.click('[data-testid=edit-profile]'); dialog(page); page.check('dialog[open] input[name=remove_photo]'); confirm(page)
-    check('main: the photo can be removed; the initials are back', probe(h, 'porchlight.profile.get')['profile']['photo'] is None and page.locator('[data-testid=own-photo]').count() == 0)
+    check('main: the photo can be removed; the picture for everyone without a photo is back', probe(h, 'porchlight.profile.get')['profile']['photo'] is None and page.locator('[data-testid=own-photo]').count() == 0
+          and page.locator('[data-testid=my-profile] img.avatar').get_attribute('src') == '/img/icons/someone.png')
 
     # Reload, back and forward, direct visits, and links to things that do not exist.
     goto(page, origin, '/timeline'); goto(page, origin, '/staff'); goto(page, origin, '/requests?tab=changes')
@@ -1060,6 +1061,14 @@ def scenario_substitute(browser):
     notes = probe(h, 'porchlight.notifications.list', {'limit': 30})['items']
     page.click('[data-testid=bell]')
     check('substitute: the substitute offers are among the notices', page.locator('[data-type=substitute_offered]').count() == len([n for n in notes if n['type'] == 'substitute_offered']) > 0)
+    # The offer's notice says how the family answers, and its button opens the service the offer is for.
+    offer = next(n for n in notes if n['type'] == 'substitute_offered')
+    visit = next(o['visit_id'] for o in probe(h, 'porchlight.offers.list')['items'] if o['id'] == offer['object_id'])
+    entry = page.locator(f'[data-notification="{offer["id"]}"]'); said = ' '.join(entry.inner_text().split())
+    link = entry.locator('a', has_text='View Service')
+    check('substitute: the notice of an offer says how to answer it and has View Service', 'send the office a message or call' in said and link.count() == 1, said)
+    link.click(); settle(page)
+    check('substitute: View Service opens the service the offer is for', page.url.endswith('/visits/' + visit) and page.locator('[data-testid=visit-details]').count() == 1, page.url)
     ctx.close()
 
 
@@ -1121,6 +1130,8 @@ def scenario_dataset(browser, h):
         check(f'{h}: the Timeline shows every entry and a care log for every completed service', page.locator('[data-testid=activity] article.activity').count() == len(feed)
               and done and all(page.locator(f'[data-testid=care-log-{v["id"]}]').count() == 1 for v in done), (len(feed), len(done)))
         shot(page, f'18-{h}-timeline')
+        if h == 'okafor':
+            month_dots(page, h)
         # Further back: pictures and documents of the household load, for a member who may see attachments.
         for k in (range(1, 9) if access['view_attachments'] else ()):
             goto(page, origin, f'/timeline?earlier={k}')
@@ -1152,6 +1163,8 @@ def scenario_dataset(browser, h):
     check(f'{h}: the calendar shows the services visits.list gives for the weeks shown', shown == listed, (len(shown), len(listed), sorted(listed - shown)[:5]))
     shot(page, f'19-{h}-schedule')
     if h == 'okafor':
+        day_order(page, h)
+        check('okafor: no week of the calendar is tinted', page.evaluate("() => new Set([...document.querySelectorAll('.cal-week')].map(e => getComputedStyle(e).backgroundColor)).size") == 1)
         # The week the reviewer named on PR #224: 4 h agreed and 45 m not agreed above the authorization.
         goto(page, origin, '/schedule?week=2026-08-31')
         cw = probe(h, 'porchlight.week.get', {'date': '2026-08-31'})['week']
@@ -1202,6 +1215,22 @@ def scenario_dataset(browser, h):
         goto(page, origin, '/requests/cr-26/edit')
         check('okafor: the Update Service form is closed after the notice limit', 'could be made until' in text(page, 'main'), text(page, 'main')[:200])
     ctx.close()
+
+
+def day_order(page, h):
+    """Every day of the calendar on show lists its entries, the family's requested services among them, in the order they start."""
+    days = page.evaluate("""() => [...document.querySelectorAll('.cal-day')].map(d => [d.dataset.date, [...d.querySelectorAll('.visit-time')].map(t => {
+      const m = /^(\\d+):(\\d+)\\s([AP])M/.exec(t.innerText); return (m[1] % 12 + (m[3] === 'P' ? 12 : 0)) * 60 + +m[2]; })])""")
+    check(h + ': the entries of a day are in the order they start', all(t == sorted(t) for _, t in days) and any(len(t) > 1 for _, t in days), [d for d in days if d[1] != sorted(d[1])])
+
+
+def month_dots(page, h):
+    """The Timeline's month marks every day on show with a service, a cancelled one and the days of the months beside it too."""
+    days = page.locator('a.mini-day').evaluate_all('els => els.map(e => [e.dataset.date, e.classList.contains("has-record")])')
+    items = probe(h, 'porchlight.visits.list', {'from': days[0][0], 'to': days[-1][0]})['items']
+    want = {v['local_date'] for v in items}
+    check(h + ': the Timeline\'s month marks every day that has a service, cancelled ones and the neighbouring months\' too', {d for d, on in days if on} == want
+          and any(v['status'] == 'cancelled' for v in items), sorted({d for d, on in days if on} ^ want))
 
 
 def scenario_signed_out(browser):

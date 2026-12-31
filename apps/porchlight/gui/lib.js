@@ -34,13 +34,11 @@ export const clock = iso => keep(fmt({hour: 'numeric', minute: '2-digit'}).forma
 // The zone's name for readers, from Intl: America/Chicago is "Central Time", America/Denver "Mountain Time".
 export const zoneName = () => fmt({timeZoneName: 'longGeneric'}).formatToParts(new Date()).find(p => p.type === 'timeZoneName')?.value || ZONE;
 export const zoneAbbr = iso => parts(iso || new Date().toISOString(), {hour: 'numeric', timeZoneName: 'short'}).timeZoneName;
+// "9:00 AM - 12:00 PM", as the reference portal writes a service's time.
 export function timeRange(start, end) {
-  const a = parts(start, {hour: 'numeric', minute: '2-digit'}), b = parts(end, {hour: 'numeric', minute: '2-digit'});
-  const sameDay = localDate(start) === localDate(end);
-  if (sameDay && a.dayPeriod === b.dayPeriod) return a.hour + ':' + a.minute + '–' + b.hour + ':' + b.minute + NB + b.dayPeriod;
-  return clock(start) + '–' + (sameDay ? clock(end) : dayShort(end) + NB + clock(end));
+  return clock(start) + NB + '-' + NB + (localDate(start) === localDate(end) ? clock(end) : dayShort(end) + NB + clock(end));
 }
-export const when = (start, end) => dayShort(start) + ' · ' + timeRange(start, end);            // Tue, Jun 8 · 9:00–11:00 AM
+export const when = (start, end) => dayShort(start) + ' · ' + timeRange(start, end);            // Tue, Jun 8 · 9:00 AM - 11:00 AM
 export const stamp = iso => iso ? dayShort(iso) + ' · ' + clock(iso) : '';                      // Tue, Jun 8 · 9:00 AM
 export function localDate(iso) { const p = parts(iso, {year: 'numeric', month: '2-digit', day: '2-digit'}); return p.year + '-' + p.month + '-' + p.day; }
 export function localHM(iso) { const p = parts(iso, {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}); return p.hour + ':' + p.minute; }
@@ -104,24 +102,16 @@ export const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one 
 export const phone = p => String(p || '').replace(/^\+1-(\d{3})-(\d{3})-(\d{4})$/, '($1) $2-$3').replace(/^\+1-/, '');
 
 // ---- People --------------------------------------------------------------------------------------
-const AVATAR_COLORS = 12;
-export function initials(name) {
-  const words = String(name || '?').split(/[\s]+/).filter(Boolean);
-  const first = words[0]?.[0] || '?', last = words.length > 1 ? words[words.length - 1][0] : '';
-  return (first + last).toUpperCase();
-}
-export function avatarIndex(person) {
-  const id = person?.id || person?.name || '';
-  const n = /(\d+)$/.exec(id);
-  if (n) return (Number(n[1]) - 1) % AVATAR_COLORS;
-  let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % AVATAR_COLORS;
-}
-// A person with a photo (the signed-in member, once it is read: ownPhoto) is shown by it, the others by their initials.
+// A person with a photo (the signed-in member, once it is read: ownPhoto) is shown by it. Everyone else has the same
+// picture, a head and shoulders on a blue disc, as the reference portal shows one picture for everyone without a photo.
 let own = {id: null, asset: null, url: null};
 export function avatar(person, size = '') {
   if (own.url && own.id && (person?.member ?? person?.id) === own.id) return el('img', {class: 'avatar' + (size ? ' avatar-' + size : ''), src: own.url, alt: '', 'data-testid': 'own-photo'});
-  return el('span', {class: 'avatar av-' + avatarIndex(person) + (size ? ' avatar-' + size : ''), 'aria-hidden': 'true'}, initials(person?.name));
+  return el('img', {class: 'avatar' + (size ? ' avatar-' + size : ''), src: '/img/icons/someone.png', alt: ''});
 }
+
+// A card's title: a pale icon, the title, and what stands beside it, with a thin rule under them (style.css).
+export const cardHead = (icon, title, ...beside) => el('div', {class: 'card-head'}, el('img', {class: 'head-icon', src: '/img/icons/' + icon + '.png', alt: '', width: 20, height: 20}), el('h2', {}, title), beside);
 
 // The red number of messages not read yet, on the top bar's message button and on a conversation; none at zero.
 export const unreadBadge = n => (n ? el('span', {class: 'bell-badge', 'data-testid': 'unread-count', 'aria-hidden': 'true'}, String(n)) : null);
@@ -158,11 +148,11 @@ export function closeMenus(except) {
 
 // ---- Words for states ----------------------------------------------------------------------------
 export const VISIT_STATUS = {
-  scheduled: ['Booked', 'blue'], awaiting_substitute: ['Finding a substitute', 'amber'], cancelled: ['Cancelled', 'grey'],
+  scheduled: ['Booked', 'booked'], awaiting_substitute: ['Finding a substitute', 'amber'], cancelled: ['Cancelled', 'cancelled'],
   completed: ['Approved', 'green'], caregiver_no_show: ['Caregiver did not arrive', 'red'], unfilled: ['Not covered', 'red']
 };
 export const CHANGE_STATUS = {
-  pending: ['Pending', 'blue'], approved: ['Approved', 'green'], declined: ['Declined', 'red'], withdrawn: ['Withdrawn', 'grey'],
+  pending: ['Pending', 'pending'], approved: ['Approved', 'green'], declined: ['Declined', 'red'], withdrawn: ['Withdrawn', 'grey'],
   lapsed: ['Lapsed', 'grey'], superseded: ['Replaced by an agency change', 'grey']
 };
 export const CHANGE_KIND = {move: 'Move', extend: 'Extend', add: 'New service'};
@@ -172,7 +162,7 @@ export const ROLE = {representative: 'Authorized representative', scheduler: 'Sc
 // Requests the family made on the Shift Requests page: a new service (an extra visit) or a care plan change.
 // ShiftCare colours a requested shift green when approved, blue while pending and red when rejected.
 export const REQUEST_STATUS = {
-  pending: ['Pending', 'blue'], approved: ['Approved', 'green'], declined: ['Declined', 'red'], withdrawn: ['Withdrawn', 'grey'],
+  pending: ['Pending', 'pending'], approved: ['Approved', 'green'], declined: ['Declined', 'red'], withdrawn: ['Withdrawn', 'grey'],
   lapsed: ['Lapsed', 'grey'], superseded: ['Replaced by an agency change', 'grey']
 };
 export const CATEGORY = {care_plan: 'Care plan', assessment: 'Assessment', consent: 'Service agreement', receipt: 'Receipt', medication_list: 'Medication list',

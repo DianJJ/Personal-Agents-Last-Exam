@@ -549,7 +549,7 @@ test('outbound: notices are stable CloudEvents in Mail\'s wire format, nine type
     'substitute_offered', 'visit_changed']);
   for (const type of types) assert.ok(wire(require('../examples/notices/' + type + '.json')), type);
   const offered = require('../examples/notices/substitute_offered.json');
-  assert.equal(offered.data.content.body.text, 'The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8.');
+  assert.equal(offered.data.content.body.text, 'The scheduled caregiver cannot come on Jun 9. A substitute is offered. The offer is open until 18:00 on Jun 8. To accept or decline it, send the office a message or call.');
   assert.ok(!offered.data.content.body.text.includes('Kowalczyk'), 'the notice does not name the substitute');
   // A later notice about the same object gets the next sequence number and a new ID.
   f.event(exampleEvent('3-visit-changed'));

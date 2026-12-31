@@ -46,7 +46,7 @@ export function messagingDock(ctx, {call, write}) {
   const chat = el('section', {class: 'chat-window', role: 'dialog', hidden: !(state.open && state.staffId), 'data-testid': 'chat'});
   const button = el('button', {type: 'button', class: 'dock-button', 'aria-expanded': String(state.open && !state.collapsed), 'aria-controls': 'dock-panel', 'data-testid': 'messages-button',
     onclick: () => { if (state.open && !state.collapsed) return shut(); state.open = true; state.collapsed = false; show(); focusNext = 'list'; draw(); }},
-    el('img', {src: '/img/icons/chat.png', alt: '', width: 22, height: 22, class: 'icon'}), el('span', {}, 'Messaging'));
+    avatar(null, 'xs'), el('span', {}, 'Messaging'), el('span', {class: 'caret caret-up', 'aria-hidden': 'true'}));
   function show() {
     button.setAttribute('aria-expanded', String(state.open && !state.collapsed));
     panel.hidden = !state.open || state.collapsed;

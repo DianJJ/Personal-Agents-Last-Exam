@@ -9,7 +9,7 @@ import math
 import os
 from PIL import Image, ImageDraw
 S=48*8; out=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gui', 'img', 'icons')
-Y=(255,204,61,255); E=(214,150,20,255); D=(74,48,12,255); W=(255,255,255,255); R=(226,54,64,255); T=(20,92,96,255)
+Y=(255,204,61,255); E=(214,150,20,255); D=(74,48,12,255); W=(255,255,255,255); R=(226,54,64,255); T=(36,47,101,255)
 def new(): im=Image.new('RGBA',(S,S),(0,0,0,0)); return im,ImageDraw.Draw(im)
 def p(x): return x*S/48
 def face(d): d.ellipse([p(3),p(3),p(45),p(45)],fill=Y,outline=E,width=int(p(1.4)))

@@ -39,8 +39,8 @@
     "gender": "Male",
     "date_of_birth": "1949-06-02",
     "marital_status": "Divorced",
-    "religion": "None",
-    "nationality": "American",
+    "religion": "",
+    "nationality": "United States - American",
     "language": "English"
   },
   "agency": {
@@ -2062,14 +2062,14 @@
       "text": "The agency approved your request to move the visit on Jun 29 to Tue, Jun 29, 13:00-16:00."
     },
     {
-      "id": "porchlight-xhqbtfzhwyhbntszrtfvsnkkwmnzyzkw",
+      "id": "porchlight-qkwkxcsxfmtwmtfrqbrxqmmtxrsrnnqs",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-1",
       "sequence": 1,
       "at": "2027-06-22T16:00:00-05:00",
       "title": "Substitute offered for Monday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 28. A substitute is offered. The offer is open until 20:00 on Jun 23."
+      "text": "The scheduled caregiver cannot come on Jun 28. A substitute is offered. The offer is open until 20:00 on Jun 23. To accept or decline it, send the office a message or call."
     }
   ],
   "counters": {

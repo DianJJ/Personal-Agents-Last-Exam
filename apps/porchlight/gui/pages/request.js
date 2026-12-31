@@ -3,7 +3,7 @@
 // Change" to move or extend a booked service (/visits/:id/change). A title row with Cancel and Submit, the Shift
 // Details card and, for a new service, the Tasks card. Submit first asks to confirm what the request says, as there. The agency approves or declines each request; until then the
 // schedule stays as it is. A request is made no later than the agency's notice hours before the start.
-import {el, chip, VISIT_STATUS, REQUEST_STATUS, hours, money, stamp, clock, timeRange, localDate, localHM, instant, hmLabel, quarterHours,
+import {el, cardHead, chip, VISIT_STATUS, REQUEST_STATUS, hours, money, stamp, clock, timeRange, localDate, localHM, instant, hmLabel, quarterHours,
   minutesBetween, addDays, dayLong, zoneAbbr, staffName} from '../lib.js';
 
 const field = (label, control, hint, cls = '') => el('label', {class: 'field ' + cls}, el('span', {class: 'field-label'}, label), control, hint ? el('span', {class: 'field-hint'}, hint) : null);
@@ -23,7 +23,7 @@ function closedPage(title, text, back, backLabel) {
     el('div', {class: 'empty', 'data-testid': 'request-closed'}, el('h2', {}, 'This request cannot be made now'), el('p', {}, text),
       el('a', {href: back, 'data-link': true, class: 'btn btn-primary'}, backLabel)))};
 }
-const crumb = (href, label) => el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href, 'data-link': true}, '‹ ' + label));
+const crumb = (href, label) => el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href, 'data-link': true, 'aria-label': 'Back to ' + label, title: 'Back to ' + label}, el('img', {src: '/img/icons/back.png', alt: '', width: 18, height: 18})));
 const TIMES = quarterHours('05:00', '23:45').map(t => [t, hmLabel(t)]);
 
 // The line under the times: the request deadline and the visit's length, redrawn as the form changes.
@@ -56,7 +56,7 @@ function tasksCard(initial) {
   const fill = list => { body.replaceChildren(); (list.length ? list : [undefined]).forEach(row); };
   fill(initial);
   const card = el('section', {class: 'card tasks-card', 'data-testid': 'tasks'},
-    el('div', {class: 'card-head'}, el('h2', {}, 'Tasks'), el('button', {type: 'button', class: 'btn btn-primary btn-small', 'data-testid': 'add-task', onclick: () => row()}, '+ Task')),
+    cardHead('tasks', 'Tasks', el('button', {type: 'button', class: 'btn btn-primary btn-small', 'data-testid': 'add-task', onclick: () => row()}, '+ Task')),
     el('table', {class: 'tasks-table'}, el('thead', {}, el('tr', {}, el('th', {}, 'Task Name'), el('th', {}, 'Mandatory'), el('th', {'aria-label': 'Remove'}))), body));
   card.fill = fill;
   card.value = () => [...body.querySelectorAll('tr')].map(tr => ({name: tr.querySelector('[name=task_name]').value.trim(), mandatory: tr.querySelector('[name=task_mandatory]').checked}))

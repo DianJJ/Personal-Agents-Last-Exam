@@ -1,7 +1,7 @@
 // Porchlight family portal: session, Agent-tool transport, routing, page shell and dialogs.
 // Every value on screen comes from the App's Agent read tools at the moment the page is drawn; every change goes
 // through an Agent write tool with the version the page observed and a request ID that a retry reuses.
-import {el, setZone, setToday, dateLong, dateMonthDay, clock, hours, zoneAbbr, zoneName, phone, avatar, ROLE, readable, stamp, setFileReader, releasePhotos, ownPhoto, unreadBadge, unreadWords, age, moreMenu, closeMenus, NOTICE_TYPE} from './lib.js';
+import {el, cardHead, setZone, setToday, dateLong, dateMonthDay, clock, hours, zoneAbbr, zoneName, phone, avatar, ROLE, readable, stamp, setFileReader, releasePhotos, ownPhoto, unreadBadge, unreadWords, age, moreMenu, closeMenus, NOTICE_TYPE} from './lib.js';
 import schedule from './pages/schedule.js';
 import visit from './pages/visit.js';
 import timeline from './pages/timeline.js';
@@ -193,7 +193,7 @@ function formPage({title, crumb, intro, cardTitle, status, left = [], right = []
       el('div', {class: 'head-actions'}, el('a', {href: cancelHref, 'data-link': true, class: 'btn btn-ghost', 'data-action': 'dismiss'}, 'Cancel'), confirm)),
     err,
     el('section', {class: 'card form-card'},
-      el('div', {class: 'card-head'}, el('h2', {}, cardTitle), status || null),
+      cardHead('details', cardTitle, status || null),
       el('div', {class: 'field-box'}, el('div', {class: 'field-col'}, rows(left)), el('div', {class: 'field-col'}, rows(right)))),
     below);
   form.addEventListener('input', () => { if (err.dataset.code !== 'stale_version') err.hidden = true; });
@@ -240,7 +240,7 @@ function rail(ctx, navId) {
       el('img', {src: '/img/mark.png', alt: '', class: 'brand-mark', width: 40, height: 40}),
       el('span', {class: 'brand-text'}, el('strong', {}, 'Porchlight'), el('small', {}, 'Family Portal'))),
     el('nav', {class: 'mainnav', 'aria-label': 'Portal'}, NAV.filter(n => n.allowed(access)).map(n => el('a', {href: n.href, 'data-link': true, 'data-nav': n.id, class: 'navlink' + (n.id === navId ? ' active' : ''), 'aria-current': n.id === navId ? 'page' : false},
-      icon(n.icon), el('span', {class: 'navlabel'}, n.label)))),
+      icon(n.icon + (n.id === navId ? '-on' : '')), el('span', {class: 'navlabel'}, n.label)))),
     el('div', {class: 'rail-foot'},
       el('p', {}, 'Care team ', el('a', {href: 'tel:' + ag.phone, class: 'quiet-link'}, phone(ag.phone))),
       el('p', {class: 'rail-mail'}, ag.email),
@@ -251,8 +251,8 @@ function rail(ctx, navId) {
 // only. Each entry has a "…" menu that deletes it or turns its type off. The badge counts the entries of the last seven
 // days of the run's clock and is not drawn at zero. Needs the view_notifications access.
 const NOTICE_LINK = {
-  change_request: id => ['/requests/' + encodeURIComponent(id), 'View request'], plan_change: id => ['/requests/' + encodeURIComponent(id), 'View request'],
-  visit: id => ['/visits/' + encodeURIComponent(id), 'View service'], note: () => ['/timeline', 'View timeline'], document: () => ['/timeline', 'View timeline']
+  change_request: id => ['/requests/' + encodeURIComponent(id), 'View Request'], plan_change: id => ['/requests/' + encodeURIComponent(id), 'View Request'],
+  visit: id => ['/visits/' + encodeURIComponent(id), 'View Service'], offer: (id, offers) => { const o = offers.find(x => x.id === id); return o ? ['/visits/' + encodeURIComponent(o.visit_id), 'View Service'] : []; }, note: () => ['/timeline', 'View Timeline'], document: () => ['/timeline', 'View Timeline']
 };
 const NOTICE_TONE = {upcoming_service: 'blue', change_decided: 'blue', plan_change_decided: 'blue', visit_changed: 'amber', substitute_offered: 'amber', care_note_shared: 'green',
   document_shared: 'green', message_received: 'blue', dispute_decided: 'grey', authorization_changed: 'grey'};
@@ -264,7 +264,7 @@ function notifications(ctx, list) {
   const panel = el('div', {class: 'notif-panel', id: 'notif-panel', role: 'region', 'aria-label': 'Notifications', hidden: !noticesOpen, 'data-testid': 'notifications'},
     el('div', {class: 'notif-head'}, el('strong', {}, 'Notifications'), el('small', {class: 'muted', 'data-testid': 'notif-email'}, 'Notices from the agency are also sent by email to ' + a.account.email)),
     items.length ? el('ul', {class: 'notif-list'}, items.map(n => {
-      const [href, label] = (NOTICE_LINK[n.object_type] || (() => []))(n.object_id);
+      const [href, label] = (NOTICE_LINK[n.object_type] || (() => []))(n.object_id, list.offers);
       const usable = href && (n.object_type === 'note' || n.object_type === 'document' ? access.view_timeline
         : ['change_request', 'plan_change'].includes(n.object_type) ? canRequest(access) : true);
       return el('li', {class: 'notif tone-' + (NOTICE_TONE[n.type] || 'grey'), 'data-notification': n.id, 'data-type': n.type},
@@ -400,9 +400,11 @@ async function render({keepScroll = false} = {}) {
     tools = new Set(discovered.tools.map(t => t.name));
     const [acc] = await ctx.read([['porchlight.account.get']]);
     ctx.account = acc; signedInRole = acc.account.role; setZone(acc.agency.time_zone); setToday(acc.today);
-    await ownPhoto(acc.account).catch(() => {});            // without it the initials are shown
+    await ownPhoto(acc.account).catch(() => {});            // without it the picture for everyone without a photo is shown
     const access = acc.account.access;
     const notices = access.view_notifications ? await call('porchlight.notifications.list', {limit: 30}) : null;
+    // A notice of a substitute names the offer; its button opens the service the offer is for.
+    if (notices) notices.offers = notices.items.some(n => n.object_type === 'offer') ? (await call('porchlight.offers.list')).items : [];
     const nav = typeof route?.nav === 'function' ? route.nav(ctx) : route?.nav;
     const view = !route ? {title: 'Page not found', node: el('section', {class: 'page'}, el('div', {class: 'empty big'},
       el('h1', {}, 'We could not find that page'), el('p', {}, 'The link may be out of date.'), el('a', {href: '/', 'data-link': true, class: 'btn btn-primary'}, 'Go to the home page')))}

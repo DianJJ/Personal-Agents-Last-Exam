@@ -9,415 +9,415 @@ TAP version 13
 # Subtest: package declares the 19 tools and six events of the approved design, the fifteen tools and four events of the ShiftCare functions, and three tools that read files
 ok 1 - package declares the 19 tools and six events of the approved design, the fifteen tools and four events of the ShiftCare functions, and three tools that read files
   ---
-  duration_ms: 21.939692
+  duration_ms: 13.518342
   type: 'test'
   ...
 # Subtest: generated tools, schemas and fixtures match their generators
 ok 2 - generated tools, schemas and fixtures match their generators
   ---
-  duration_ms: 547.915127
+  duration_ms: 411.819027
   type: 'test'
   ...
 # Subtest: the pinned copy of Mail 1.3.0 wire schema is the reviewed one
 ok 3 - the pinned copy of Mail 1.3.0 wire schema is the reviewed one
   ---
-  duration_ms: 1.415688
+  duration_ms: 0.855897
   type: 'test'
   ...
 # Subtest: the three smoke seeds load, and together hold every stored and derived status
 ok 4 - the three smoke seeds load, and together hold every stored and derived status
   ---
-  duration_ms: 152.370745
+  duration_ms: 84.621734
   type: 'test'
   ...
 # Subtest: history after each example event and after every write is loadable as a seed
 ok 5 - history after each example event and after every write is loadable as a seed
   ---
-  duration_ms: 331.53959
+  duration_ms: 206.52141
   type: 'test'
   ...
 # Subtest: validateSeed rejects stored derived statuses, unbound accounts and inconsistent history
 ok 6 - validateSeed rejects stored derived statuses, unbound accounts and inconsistent history
   ---
-  duration_ms: 34.829895
+  duration_ms: 21.709541
   type: 'test'
   ...
 # Subtest: a long history of two years loads (seed limits fit 1,300-1,800 visits)
 ok 7 - a long history of two years loads (seed limits fit 1,300-1,800 visits)
   ---
-  duration_ms: 442.069955
+  duration_ms: 264.467364
   type: 'test'
   ...
 # Subtest: account.get and policy.get: role, client, authorization and every rule value
 ok 8 - account.get and policy.get: role, client, authorization and every rule value
   ---
-  duration_ms: 34.030519
+  duration_ms: 19.88952
   type: 'test'
   ...
 # Subtest: visits.list, visit.get and week.get: windows, marks, billing and the week view
 ok 9 - visits.list, visit.get and week.get: windows, marks, billing and the week view
   ---
-  duration_ms: 75.330629
+  duration_ms: 49.917413
   type: 'test'
   ...
 # Subtest: caregivers.list, caregiver.get and caregiver.mark: marks are the family's own note
 ok 10 - caregivers.list, caregiver.get and caregiver.mark: marks are the family's own note
   ---
-  duration_ms: 35.125628
+  duration_ms: 23.003205
   type: 'test'
   ...
 # Subtest: visit.cancel: free up to the notice limit, a fee after it, and the role rule
 ok 11 - visit.cancel: free up to the notice limit, a fee after it, and the role rule
   ---
-  duration_ms: 55.700397
+  duration_ms: 31.829986
   type: 'test'
   ...
 # Subtest: visit.cancel: a repeating visit, this occurrence only or this one and all later ones, with the whole cost told before
 ok 12 - visit.cancel: a repeating visit, this occurrence only or this one and all later ones, with the whole cost told before
   ---
-  duration_ms: 112.049377
+  duration_ms: 61.458262
   type: 'test'
   ...
 # Subtest: visit.cancel of a repeating visit withdraws the pending request and the open offer of a later one, and visit.get says so beforehand
 ok 13 - visit.cancel of a repeating visit withdraws the pending request and the open offer of a later one, and visit.get says so beforehand
   ---
-  duration_ms: 48.964276
+  duration_ms: 26.364682
   type: 'test'
   ...
 # Subtest: visit.get: since when a visit has its status, also for a status that is worked out from the clock
 ok 14 - visit.get: since when a visit has its status, also for a status that is worked out from the clock
   ---
-  duration_ms: 28.121025
+  duration_ms: 18.110994
   type: 'test'
   ...
 # Subtest: visit.cancel: a visit waiting for a substitute or unfilled is never late, and a pending offer is withdrawn
 ok 15 - visit.cancel: a visit waiting for a substitute or unfilled is never late, and a pending offer is withdrawn
   ---
-  duration_ms: 29.447587
+  duration_ms: 18.062506
   type: 'test'
   ...
 # Subtest: visit.shorten: on a quarter hour, at least the minimum, not with a pending request
 ok 16 - visit.shorten: on a quarter hour, at least the minimum, not with a pending request
   ---
-  duration_ms: 31.184836
+  duration_ms: 14.587796
   type: 'test'
   ...
 # Subtest: change.create: move, extend and add with their limits
 ok 17 - change.create: move, extend and add with their limits
   ---
-  duration_ms: 41.85162
+  duration_ms: 24.217941
   type: 'test'
   ...
 # Subtest: change.create: private pay above the authorization needs the flag from a representative
 ok 18 - change.create: private pay above the authorization needs the flag from a representative
   ---
-  duration_ms: 32.408205
+  duration_ms: 19.458227
   type: 'test'
   ...
 # Subtest: changes.list and change.withdraw
 ok 19 - changes.list and change.withdraw
   ---
-  duration_ms: 37.129396
+  duration_ms: 26.786323
   type: 'test'
   ...
 # Subtest: offers.list and offer.respond: accept, decline, expiry and the mark on the substitute
 ok 20 - offers.list and offer.respond: accept, decline, expiry and the mark on the substitute
   ---
-  duration_ms: 61.521477
+  duration_ms: 39.454324
   type: 'test'
   ...
 # Subtest: offer.respond: an acceptance that leaves the week above the authorization needs the flag
 ok 21 - offer.respond: an acceptance that leaves the week above the authorization needs the flag
   ---
-  duration_ms: 39.046553
+  duration_ms: 27.600374
   type: 'test'
   ...
 # Subtest: records.list, record.dispute and dispute.withdraw
 ok 22 - records.list, record.dispute and dispute.withdraw
   ---
-  duration_ms: 78.922589
+  duration_ms: 50.292731
   type: 'test'
   ...
 # Subtest: outbound: notices are stable CloudEvents in Mail's wire format, nine types
 ok 23 - outbound: notices are stable CloudEvents in Mail's wire format, nine types
   ---
-  duration_ms: 42.081571
+  duration_ms: 28.050392
   type: 'test'
   ...
 # Subtest: each example event is valid, commits on the steady smoke seed and records the expected effect
 ok 24 - each example event is valid, commits on the steady smoke seed and records the expected effect
   ---
-  duration_ms: 353.936487
+  duration_ms: 231.135953
   type: 'test'
   ...
 # Subtest: rejected events: every "Rejected when" of the design, with nothing changed
 ok 25 - rejected events: every "Rejected when" of the design, with nothing changed
   ---
-  duration_ms: 122.968232
+  duration_ms: 74.053353
   type: 'test'
   ...
 # Subtest: agency changes close pending objects: an offer supersedes a request, a change withdraws an offer
 ok 26 - agency changes close pending objects: an offer supersedes a request, a change withdraws an offer
   ---
-  duration_ms: 34.957724
+  duration_ms: 25.298295
   type: 'test'
   ...
 # Subtest: a request and the recording of its visit at the same instant: the visit stays terminal in either order
 ok 27 - a request and the recording of its visit at the same instant: the visit stays terminal in either order
   ---
-  duration_ms: 42.882649
+  duration_ms: 28.191257
   type: 'test'
   ...
 # Subtest: limits of the seed schema are the App's own failures: recorded time above 48 hours, a history of 200 entries
 ok 28 - limits of the seed schema are the App's own failures: recorded time above 48 hours, a history of 200 entries
   ---
-  duration_ms: 618.846005
+  duration_ms: 437.931678
   type: 'test'
   ...
 # Subtest: App code: read handlers leave the data they are given unchanged, at several clocks
 ok 29 - App code: read handlers leave the data they are given unchanged, at several clocks
   ---
-  duration_ms: 51.02993
+  duration_ms: 28.773695
   type: 'test'
   ...
 # Subtest: App code: a failed attempt leaves no trace; the outcome depends only on the data and the clock given
 ok 30 - App code: a failed attempt leaves no trace; the outcome depends only on the data and the clock given
   ---
-  duration_ms: 102.873953
+  duration_ms: 56.113827
   type: 'test'
   ...
 # Subtest: account.get: the signed-in member, every invited member with their access, and the profile card
 ok 31 - account.get: the signed-in member, every invited member with their access, and the profile card
   ---
-  duration_ms: 43.494624
+  duration_ms: 29.984882
   type: 'test'
   ...
 # Subtest: a member with the calendar only sees the schedule and nothing the agency did not open to them
 ok 32 - a member with the calendar only sees the schedule and nothing the agency did not open to them
   ---
-  duration_ms: 60.634978
+  duration_ms: 39.214705
   type: 'test'
   ...
 # Subtest: a notice is read only by a member who may read what it is about, on the bell and in outbound (the e-mails)
 ok 33 - a notice is read only by a member who may read what it is about, on the bell and in outbound (the e-mails)
   ---
-  duration_ms: 54.61185
+  duration_ms: 38.615993
   type: 'test'
   ...
 # Subtest: the care log of a completed visit: actual times, tasks done, the shared note and its attachments; a private note stays hidden
 ok 34 - the care log of a completed visit: actual times, tasks done, the shared note and its attachments; a private note stays hidden
   ---
-  duration_ms: 17.388849
+  duration_ms: 11.824681
   type: 'test'
   ...
 # Subtest: timeline.list: visits around today with their care logs and the shared documents, newest first
 ok 35 - timeline.list: visits around today with their care logs and the shared documents, newest first
   ---
-  duration_ms: 20.546897
+  duration_ms: 12.797535
   type: 'test'
   ...
 # Subtest: staff: the portal name is the first name and the initial, with the completed visits for this client
 ok 36 - staff: the portal name is the first name and the initial, with the completed visits for this client
   ---
-  duration_ms: 11.242762
+  duration_ms: 6.987184
   type: 'test'
   ...
 # Subtest: change.update (Update Service): a pending request for a new visit is checked again and keeps its ID
 ok 37 - change.update (Update Service): a pending request for a new visit is checked again and keeps its ID
   ---
-  duration_ms: 42.788583
+  duration_ms: 29.300874
   type: 'test'
   ...
 # Subtest: care plan requests: create, decide by event, withdraw only while pending
 ok 38 - care plan requests: create, decide by event, withdraw only while pending
   ---
-  duration_ms: 22.550624
+  duration_ms: 15.528614
   type: 'test'
   ...
 # Subtest: messages: the family writes to an office staff member, the agency answers by event with a notice
 ok 39 - messages: the family writes to an office staff member, the agency answers by event with a notice
   ---
-  duration_ms: 26.697001
+  duration_ms: 18.004431
   type: 'test'
   ...
 # Subtest: messages carry files both ways: stored through Core, read back with message.get, refused when they do not fit
 ok 40 - messages carry files both ways: stored through Core, read back with message.get, refused when they do not fit
   ---
-  duration_ms: 121.5769
+  duration_ms: 84.380278
   type: 'test'
   ...
 # Subtest: messages: a conversation is private between one family member and one staff member
 ok 41 - messages: a conversation is private between one family member and one staff member
   ---
-  duration_ms: 60.680072
+  duration_ms: 43.058156
   type: 'test'
   ...
 # Subtest: messages: unread until the conversation is opened, read by, and one reaction a person
 ok 42 - messages: unread until the conversation is opened, read by, and one reaction a person
   ---
-  duration_ms: 100.08161
+  duration_ms: 69.42459
   type: 'test'
   ...
 # Subtest: My Profile: a member changes their own name, contact number, email and photo; a PNG is stored with its size
 ok 43 - My Profile: a member changes their own name, contact number, email and photo; a PNG is stored with its size
   ---
-  duration_ms: 111.359306
+  duration_ms: 83.418653
   type: 'test'
   ...
 # Subtest: notifications: one can be deleted, a type turned off and on; the emails already handed to Mail stay
 ok 44 - notifications: one can be deleted, a type turned off and on; the emails already handed to Mail stay
   ---
-  duration_ms: 74.558445
+  duration_ms: 51.06943
   type: 'test'
   ...
 # Subtest: the bell reminds of a service the family asked for, from 72 hours before it starts until it starts; it is never an email
 ok 45 - the bell reminds of a service the family asked for, from 72 hours before it starts until it starts; it is never an email
   ---
-  duration_ms: 97.251224
+  duration_ms: 69.61115
   type: 'test'
   ...
 # Subtest: a new service may have a shift name and another address; the approved visit keeps both, and Update Service can take them back
 ok 46 - a new service may have a shift name and another address; the approved visit keeps both, and Update Service can take them back
   ---
-  duration_ms: 28.520863
+  duration_ms: 22.479115
   type: 'test'
   ...
 # Subtest: documents: the agency shares a file by event; the list is newest first and filters by category; document.get returns the bytes
 ok 47 - documents: the agency shares a file by event; the list is newest first and filters by category; document.get returns the bytes
   ---
-  duration_ms: 29.408363
+  duration_ms: 19.930797
   type: 'test'
   ...
 # Subtest: files are read through Core: without the policy's permission the file is null and no bytes are returned
 ok 48 - files are read through Core: without the policy's permission the file is null and no bytes are returned
   ---
-  duration_ms: 10.998775
+  duration_ms: 8.335383
   type: 'test'
   ...
 # Subtest: note.get: a shared care note with its photo; its files need view_attachments; a note kept for the office is not the family's
 ok 49 - note.get: a shared care note with its photo; its files need view_attachments; a note kept for the office is not the family's
   ---
-  duration_ms: 70.605148
+  duration_ms: 37.282116
   type: 'test'
   ...
 # Subtest: every invited member can be the signed-in account of the same seed
 ok 50 - every invited member can be the signed-in account of the same seed
   ---
-  duration_ms: 21.798839
+  duration_ms: 9.92554
   type: 'test'
   ...
 # Subtest: quarter-hour billing, rounded up, no minimum and not clipped
 ok 51 - quarter-hour billing, rounded up, no minimum and not clipped
   ---
-  duration_ms: 1.64082
+  duration_ms: 1.945256
   type: 'test'
   ...
 # Subtest: notice limit: free at the limit, late one minute after; the fee uses the length at the limit
 ok 52 - notice limit: free at the limit, late one minute after; the fee uses the length at the limit
   ---
-  duration_ms: 1.376265
+  duration_ms: 1.894847
   type: 'test'
   ...
 # Subtest: change-request limit: the earlier of the old and new start
 ok 53 - change-request limit: the earlier of the old and new start
   ---
-  duration_ms: 47.670616
+  duration_ms: 42.97421
   type: 'test'
   ...
 # Subtest: weekly hours: what counts, weeks outside the authorization, and authorization periods
 ok 54 - weekly hours: what counts, weeks outside the authorization, and authorization periods
   ---
-  duration_ms: 112.917591
+  duration_ms: 83.244675
   type: 'test'
   ...
 # Subtest: agreement: the flag is needed exactly when the week goes above the authorization by more than agreed
 ok 55 - agreement: the flag is needed exactly when the week goes above the authorization by more than agreed
   ---
-  duration_ms: 38.627239
+  duration_ms: 25.666023
   type: 'test'
   ...
 # Subtest: agreement: the request stores the whole shortfall, as the design says (reviewer's example)
 ok 56 - agreement: the request stores the whole shortfall, as the design says (reviewer's example)
   ---
-  duration_ms: 21.504348
+  duration_ms: 15.5622
   type: 'test'
   ...
 # Subtest: status function: lapsed, expired, unfilled and final at their boundaries
 ok 57 - status function: lapsed, expired, unfilled and final at their boundaries
   ---
-  duration_ms: 23.70266
+  duration_ms: 15.704987
   type: 'test'
   ...
 # Subtest: time: a week boundary and a visit that passes midnight
 ok 58 - time: a week boundary and a visit that passes midnight
   ---
-  duration_ms: 9.125982
+  duration_ms: 6.768525
   type: 'test'
   ...
 # Subtest: time: daylight-saving changes; hours are elapsed time, dates and weeks are local
 ok 59 - time: daylight-saving changes; hours are elapsed time, dates and weeks are local
   ---
-  duration_ms: 13.215031
+  duration_ms: 9.597952
   type: 'test'
   ...
 # Subtest: real Core: Agent and Infra are separate, a read-only profile denies writes, reads change nothing
 ok 60 - real Core: Agent and Infra are separate, a read-only profile denies writes, reads change nothing
   ---
-  duration_ms: 3245.746131
+  duration_ms: 2163.678902
   type: 'test'
   ...
 # Subtest: real Core: App failures, stale and duplicate writes change nothing
 ok 61 - real Core: App failures, stale and duplicate writes change nothing
   ---
-  duration_ms: 3277.216412
+  duration_ms: 2308.290004
   type: 'test'
   ...
 # Subtest: real Core: rejected events roll back data and clock; advance_time runs no handler; reset restores the baseline
 ok 62 - real Core: rejected events roll back data and clock; advance_time runs no handler; reset restores the baseline
   ---
-  duration_ms: 3401.614209
+  duration_ms: 2510.238516
   type: 'test'
   ...
 # Subtest: real Core: the three smoke seeds load with their binding and clock; a stored derived status is rejected
 ok 63 - real Core: the three smoke seeds load with their binding and clock; a stored derived status is rejected
   ---
-  duration_ms: 2898.894257
+  duration_ms: 2207.785803
   type: 'test'
   ...
 # Subtest: real Core: shared documents and care-note photos are read through Core's asset store, byte for byte
 ok 64 - real Core: shared documents and care-note photos are read through Core's asset store, byte for byte
   ---
-  duration_ms: 2680.341568
+  duration_ms: 1953.31749
   type: 'test'
   ...
 # Subtest: real Core: a photo recorded with a care note is stored with its size and reads back through note.get and MCP resources
 ok 65 - real Core: a photo recorded with a care note is stored with its size and reads back through note.get and MCP resources
   ---
-  duration_ms: 3051.87847
+  duration_ms: 1893.605806
   type: 'test'
   ...
 # Subtest: real Core: a message with files is stored through Core and read back byte for byte
 ok 66 - real Core: a message with files is stored through Core and read back byte for byte
   ---
-  duration_ms: 2860.834811
+  duration_ms: 2074.875137
   type: 'test'
   ...
 # Subtest: real Core: a profile photo (PNG) is stored for its member, read back, and given to no one once it is replaced
 ok 67 - real Core: a profile photo (PNG) is stored for its member, read back, and given to no one once it is replaced
   ---
-  duration_ms: 3000.184678
+  duration_ms: 1945.2369
   type: 'test'
   ...
 # Subtest: real Core: without the platform registration every read still answers, and the files are not available
 ok 68 - real Core: without the platform registration every read still answers, and the files are not available # SKIP the platform registration is present
   ---
-  duration_ms: 0.447397
+  duration_ms: 0.329476
   type: 'test'
   ...
 # Subtest: real Core: MCP resources give an Agent only the files the signed-in member may read through the App
 ok 69 - real Core: MCP resources give an Agent only the files the signed-in member may read through the App
   ---
-  duration_ms: 9500.865698
+  duration_ms: 5561.84639
   type: 'test'
   ...
 1..69
@@ -428,6 +428,6 @@ ok 69 - real Core: MCP resources give an Agent only the files the signed-in memb
 # cancelled 0
 # skipped 1
 # todo 0
-# duration_ms 34067.532903
+# duration_ms 26229.486843
 [exit code 0]
 

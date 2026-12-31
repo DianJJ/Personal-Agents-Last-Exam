@@ -5,14 +5,14 @@ $ npm run test:gui
 > @pale/app-porchlight@1.0.0 test:gui
 > node tests/gui-browser.cjs
 
-host main: http://127.0.0.1:35185 (seed steady, sandbox)
-host viewonly: http://127.0.0.1:40579 (seed steady, scenario)
-host member: http://127.0.0.1:38207 (seed steady, sandbox, signed in as fm-2)
-host substitute: http://127.0.0.1:36721 (seed substitute, sandbox)
-host over: http://127.0.0.1:35587 (seed over-authorization, sandbox)
-host okafor: http://127.0.0.1:40747 (seed okafor, sandbox)
-host brandt: http://127.0.0.1:42811 (seed brandt, sandbox)
-browser: apptainer exec --cleanenv --env PYTHONPATH=<container-dir>/pylib,PLAYWRIGHT_BROWSERS_PATH=/ms-playwright,HOME=<container-dir>/smoke,TMPDIR=<checkout>/.artifacts/porchlight-gui/tmp --bind <checkout>:<checkout> --bind <container-dir>:<container-dir> <container-dir>/playwright-python.sif python3 <checkout>/apps/porchlight/tests/gui_browser.py <checkout>/.artifacts/porchlight-gui/browser-config-20261229092248.json
+host main: http://127.0.0.1:43205 (seed steady, sandbox)
+host viewonly: http://127.0.0.1:36361 (seed steady, scenario)
+host member: http://127.0.0.1:40761 (seed steady, sandbox, signed in as fm-2)
+host substitute: http://127.0.0.1:42159 (seed substitute, sandbox)
+host over: http://127.0.0.1:40023 (seed over-authorization, sandbox)
+host okafor: http://127.0.0.1:42083 (seed okafor, sandbox)
+host brandt: http://127.0.0.1:42695 (seed brandt, sandbox)
+browser: python3 <checkout>/apps/porchlight/tests/gui_browser.py <checkout>/.artifacts/porchlight-gui/browser-config-20261231020502.json
 PASS main: signed in as the account owner, all nine access settings on
 PASS main: home is the Timeline
 PASS main: navigation has Timeline, Care Recipient Profile, Schedule, Staff, Shift Requests
@@ -133,7 +133,7 @@ PASS main: a form half filled in on the page survives reading and writing a mess
 PASS main: Edit My Profile opens with the member's details, and saving them unchanged says so
 PASS sequence "Edit My Profile" step 1: The dialog with the four changes; a PDF as the photo is refused; nothing saved yet
 PASS sequence "Edit My Profile" step 2: profile.get has the four changes, the photo byte for byte; My Profile and the top bar show them
-PASS main: the photo can be removed; the initials are back
+PASS main: the photo can be removed; the picture for everyone without a photo is back
 PASS main: back, forward and reload keep the page
 PASS main: a change request opens on its own page
 PASS main change request: no internal IDs, null or undefined on the page
@@ -176,6 +176,8 @@ PASS substitute: its calendar entry reads "No Staff" in the colour of a service 
 PASS substitute: each state of a calendar entry has its own colour, and its accessible name ends with the state in words
 PASS substitute: Service Details shows the status
 PASS substitute: the substitute offers are among the notices
+PASS substitute: the notice of an offer says how to answer it and has View Service
+PASS substitute: View Service opens the service the offer is for
 PASS over: agreed and not-agreed private pay and late fees shown, adding up to the amount due
 PASS sequence "Request New Service above the authorized hours" step 1: Refused: the week would be above its authorized hours; nothing sent
 PASS sequence "Request New Service above the authorized hours" step 2: Request sent with the private-pay agreement
@@ -186,10 +188,13 @@ PASS over: a service under way can no longer be cancelled or changed, and pressi
 PASS okafor: evaluation seed loaded, at its clock
 PASS okafor: navigation follows the signed-in member's access
 PASS okafor: the Timeline shows every entry and a care log for every completed service
+PASS okafor: the Timeline's month marks every day that has a service, cancelled ones and the neighbouring months' too
 PASS okafor: care-note photos load (four weeks back x1)
 PASS okafor: the household has 10 to 20 documents
 PASS okafor: a shared document downloads from the Timeline as a PDF
 PASS okafor: the calendar shows the services visits.list gives for the weeks shown
+PASS okafor: the entries of a day are in the order they start
+PASS okafor: no week of the calendar is tinted
 PASS okafor: week of Aug 31 2026: each charge row priced by its own hours, adding up to the amount due
 PASS okafor: Staff cards give Services Completed as caregivers.list does
 PASS okafor: Shift Requests counts match changes.list and plan_changes.list
@@ -225,7 +230,6 @@ PASS brandt: at 1280 wide no date, time or length is split across two lines on /
 PASS signed-out: direct visit without the access link shows sign-in required
 PASS no picture shows null, undefined, NaN, an object or an invalid date
 PASS no console errors, page errors or unexpected failed requests
-212/212 checks passed; report <checkout>/.artifacts/porchlight-gui/browser-report.json
-WARNING: Overriding HOME environment variable with APPTAINERENV_HOME is not permitted
+217/217 checks passed; report <checkout>/.artifacts/porchlight-gui/browser-report.json
 [exit code 0]
 

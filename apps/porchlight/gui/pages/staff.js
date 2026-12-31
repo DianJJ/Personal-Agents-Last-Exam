@@ -1,7 +1,7 @@
 // Staff, as the reference portal's Staff page and "View Staff Profile" show them: each caregiver as a first name and
 // an initial, the services they have completed for this client, the languages they speak, and their own About text.
 // Needs the view_staff_profile access.
-import {el, avatar, plural, staffName} from '../lib.js';
+import {el, cardHead, avatar, plural, staffName} from '../lib.js';
 
 export async function staffPage(ctx) {
   const [roster] = await ctx.read([['porchlight.caregivers.list']]);
@@ -11,13 +11,13 @@ export async function staffPage(ctx) {
     el('p', {}, el('strong', {}, 'Services Completed: '), el('span', {'data-testid': 'completed-' + c.id}, String(c.services_completed))),
     el('p', {}, el('strong', {}, 'Language Spoken: '), (c.languages || []).join(', ')),
     el('a', {href: '/staff/' + encodeURIComponent(c.id), 'data-link': true, class: 'link view-more', 'data-testid': 'profile-' + c.id}, 'View more'))));
-  return {title: 'Staff', node: el('section', {class: 'page'}, el('div', {class: 'page-head'}, el('h1', {}, 'Staff')),
-    el('section', {class: 'card roster-card'}, el('div', {class: 'card-head'}, el('h2', {}, 'Staff'), el('span', {class: 'muted'}, plural(shown.length, 'staff member', 'staff members'))), list))};
+  return {title: 'Staff', node: el('section', {class: 'page'}, el('div', {class: 'page-head'}, el('h1', {class: 'h-small'}, 'Staff')),
+    el('section', {class: 'card roster-card'}, cardHead('team', 'Staff', el('span', {class: 'muted'}, plural(shown.length, 'staff member', 'staff members'))), list))};
 }
 
 export async function staffProfile(ctx) {
   const id = ctx.params[0];
-  const back = el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: '/staff', 'data-link': true, 'data-testid': 'back-to-staff'}, '‹ Staff'));
+  const back = el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: '/staff', 'data-link': true, 'data-testid': 'back-to-staff', 'aria-label': 'Back to Staff', title: 'Back to Staff'}, el('img', {src: '/img/icons/back.png', alt: '', width: 18, height: 18})));
   let c;
   try {
     [{caregiver: c}] = await ctx.read([['porchlight.caregiver.get', {id}]]);
@@ -29,11 +29,11 @@ export async function staffProfile(ctx) {
   const name = staffName(c);
   const show = (label, value, testid) => el('div', {class: 'vfield', ...(testid ? {'data-testid': testid} : {})}, el('dt', {}, label), el('dd', {}, value));
   const profile = el('section', {class: 'card profile-card', 'data-testid': 'caregiver-profile', 'data-caregiver': c.id},
-    el('div', {class: 'card-head'}, el('h2', {}, 'View Staff Profile')),
+    el('div', {class: 'back-head'}, back, cardHead('team', 'View Staff Profile')),
     el('div', {class: 'profile-photo'}, avatar(c, 'xxl')),
     el('div', {class: 'field-box plain'},
       el('dl', {class: 'field-col'}, show('Name', name), show('Language Spoken', (c.languages || []).join(', ') || '-')),
       el('dl', {class: 'field-col'}, show('Service Completed', String(c.services_completed), 'services-completed'))),
     el('dl', {class: 'about'}, show('About ' + name, c.about || '-', 'about')));
-  return {title: name, node: el('section', {class: 'page'}, el('div', {class: 'page-head'}, el('div', {class: 'head-title'}, back)), profile)};
+  return {title: name, node: el('section', {class: 'page'}, profile)};
 }

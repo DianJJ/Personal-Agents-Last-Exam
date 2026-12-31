@@ -3,7 +3,7 @@
 // type, staff, shift name, date and how it repeats, time, address, service description); the Tasks card; and, once the
 // service is completed, the Attachments card with the caregiver's photos and the care log: checked in and out, the tasks
 // done and the caregiver's shared note. A pending change request shows under the details with Withdraw.
-import {el, chip, VISIT_STATUS, CHANGE_STATUS, CHANGE_KIND, mayWithdraw, hours, money, timeRange, when, stamp, dayLong, zoneAbbr, plainNote, clock,
+import {el, cardHead, chip, VISIT_STATUS, CHANGE_STATUS, CHANGE_KIND, mayWithdraw, hours, money, timeRange, when, stamp, dayLong, zoneAbbr, plainNote, clock,
   dayShort, phone, staffName, canOpenRequests, statusStamp, repeatsText, repeatsCancelled, fileButtons} from '../lib.js';
 import {cancelDialog, withdrawChangeDialog} from './dialogs.js';
 import {noteBlock} from './timeline.js';
@@ -64,14 +64,14 @@ export default async function visitPage(ctx) {
   const left = [field('Shift Type', v.service, null, 'service'), field('Staff', staffValue, null, 'staff'), field('Shift Name (Optional)', v.shift_name || '-', null, 'shift-name'),
     v.late ? field('Late cancellation fee', money(v.fee_cents), hours(v.fee_minutes) + ' at ' + money(policy.hourly_rate_cents) + ' an hour', 'fee') : null,
     open && !started ? field('Free cancellation until', stamp(v.notice_limit), cost.late ? 'Cancelling now costs ' + money(cost.fee_cents) : null, 'notice') : null];
-  const right = [field('Date', dayLong(v.start), v.repeats ? [repeatsText(v.repeats) + ' ', el('strong', {}, v.repeats.occurrences + ' occurrence(s)'), repeatsCancelled(v.repeats)] : null, 'date'), field('Time', timeRange(v.start, v.end) + ' ' + zoneAbbr(v.start), hours(v.length_minutes)),
+  const right = [field('Date', dayLong(v.start), v.repeats ? [repeatsText(v.repeats) + ' ', el('strong', {'data-occurrences': true}, v.repeats.occurrences + ' occurrence(s)'), repeatsCancelled(v.repeats)] : null, 'date'), field('Time', timeRange(v.start, v.end) + ' ' + zoneAbbr(v.start), hours(v.length_minutes)),
     field('Address', v.address, null, 'address'), field('Service Description', v.description || '-', null, 'description')];
   const details = el('section', {class: 'detail-card card', 'data-testid': 'visit-details'},
-    el('div', {class: 'card-head'}, el('h2', {}, 'Shift Details'), chip(VISIT_STATUS, v.status), statusLine),
+    cardHead('details', 'Shift Details', chip(VISIT_STATUS, v.status), statusLine),
     el('div', {class: 'field-box'}, el('dl', {class: 'field-col'}, left), el('dl', {class: 'field-col'}, right)),
     open ? el('p', {class: 'help-line'}, 'For a change within ' + policy.notice_hours + ' hours, call the care team at ', el('strong', {}, phone(ctx.account.agency.phone)), '.') : null);
 
-  const tasks = el('section', {class: 'card tasks-card', 'data-testid': 'visit-tasks'}, el('div', {class: 'card-head'}, el('h2', {}, 'Tasks')),
+  const tasks = el('section', {class: 'card tasks-card', 'data-testid': 'visit-tasks'}, cardHead('tasks', 'Tasks'),
     el('table', {class: 'tasks-table'}, el('thead', {}, el('tr', {}, el('th', {}, 'Task Name'), el('th', {}, 'Mandatory'))),
       el('tbody', {}, v.tasks.length ? v.tasks.map(t => el('tr', {}, el('td', {}, t.name), el('td', {}, t.mandatory ? 'Yes' : 'No')))
         : el('tr', {}, el('td', {colspan: 2, class: 'muted'}, 'No tasks listed')))));
@@ -79,7 +79,7 @@ export default async function visitPage(ctx) {
   // The care log of a completed service: what the caregiver recorded.
   const log = v.care_log;
   const careLog = log ? el('section', {class: 'card care-log-card', 'data-testid': 'care-log'},
-    el('div', {class: 'card-head'}, el('h2', {}, 'Care Log')),
+    cardHead('log', 'Care Log'),
     el('dl', {class: 'facts compact'},
       fact('Checked in', clock(log.check_in), dayShort(log.check_in)), fact('Checked out', clock(log.check_out), dayShort(log.check_out)),
       fact('Time on site', hours(Math.round((Date.parse(log.check_out) - Date.parse(log.check_in)) / 60000)))),
@@ -89,11 +89,11 @@ export default async function visitPage(ctx) {
 
   // The files the caregiver left with the completed service, by name.
   const files = log?.note?.attachments || [];
-  const attachments = files.length ? el('section', {class: 'card attachments-card', 'data-testid': 'attachments'}, el('div', {class: 'card-head'}, el('h2', {}, 'Attachments')),
+  const attachments = files.length ? el('section', {class: 'card attachments-card', 'data-testid': 'attachments'}, cardHead('files', 'Attachments'),
     fileButtons('porchlight.note.get', log.note.id, files)) : null;
 
   const head = el('div', {class: 'page-head'},
-    el('div', {class: 'head-title'}, el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: '/schedule?week=' + v.week_start, 'data-link': true, 'data-testid': 'back-to-week'}, '‹ Schedule')),
+    el('div', {class: 'head-title'}, el('nav', {class: 'crumbs', 'aria-label': 'Breadcrumb'}, el('a', {href: '/schedule?week=' + v.week_start, 'data-link': true, 'data-testid': 'back-to-week', 'aria-label': 'Back to Schedule', title: 'Back to Schedule'}, el('img', {src: '/img/icons/back.png', alt: '', width: 18, height: 18}))),
       el('h1', {'data-testid': 'visit-title'}, 'Service Details')),
     buttons.length ? el('div', {class: 'head-actions'}, buttons) : null);
   return {title: 'Service Details · ' + dayShort(v.start), node: el('section', {class: 'page'}, head, details,
@@ -105,7 +105,7 @@ const fact = (label, value, sub) => el('div', {class: 'fact'}, el('dt', {}, labe
 
 function changeCard(ctx, c) {
   return el('section', {class: 'pending-card card', 'data-testid': 'pending-change'},
-    el('div', {class: 'card-head'}, el('h2', {}, 'Your ' + CHANGE_KIND[c.kind].toLowerCase() + ' request'), chip(CHANGE_STATUS, c.status)),
+    cardHead('details', 'Your ' + CHANGE_KIND[c.kind].toLowerCase() + ' request', chip(CHANGE_STATUS, c.status)),
     el('p', {}, c.kind === 'move' ? 'Move to ' + when(c.start, c.end) : 'Extend to end at ' + clock(c.end) + ' (' + timeRange(c.start, c.end) + ')'),
     el('p', {class: 'muted'}, 'Asked ' + stamp(c.created_at) + '. If the agency has not decided by ' + stamp(c.lapses_at) + ', the request lapses and the service stays as it is.'),
     plainNote(c.note) ? el('p', {class: 'quote'}, '“' + c.note + '”') : null,

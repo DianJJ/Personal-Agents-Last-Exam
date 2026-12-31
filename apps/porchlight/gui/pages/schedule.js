@@ -1,7 +1,7 @@
 // Schedule: the month's services in a calendar, each entry with its time, service and staff member ("Tamsin O"), and the
 // services the family asked for on their day, coloured by the agency's answer; for the selected week the hours against
 // the authorization, private pay, fees and the family's requests.
-import {el, chip, VISIT_STATUS, CHANGE_STATUS, REQUEST_STATUS, CHANGE_KIND, mayWithdraw, hours, money, timeRange, when, weekRange, dateShort,
+import {el, cardHead, chip, VISIT_STATUS, CHANGE_STATUS, REQUEST_STATUS, CHANGE_KIND, mayWithdraw, hours, money, timeRange, when, weekRange, dateShort,
   dayNumber, stamp, plainNote, dayShort, clock, addDays, monthTitle, shiftMonth, staffName, localDate, canOpenRequests} from '../lib.js';
 import {withdrawChangeDialog} from './dialogs.js';
 
@@ -31,8 +31,8 @@ export default async function schedule(ctx) {
       el('a', {class: 'btn btn-quiet', href: '/schedule?week=' + shiftMonth(ym, -1) + '-01', 'data-link': true, 'data-testid': 'prev-month', 'aria-label': 'Previous month'}, '‹'),
       el('a', {class: 'btn btn-quiet', href: '/schedule?week=' + shiftMonth(ym, 1) + '-01', 'data-link': true, 'data-testid': 'next-month', 'aria-label': 'Next month'}, '›')));
 
-  // The month calendar: one row per week, the selected week marked; each visit opens its page. Services the family
-  // asked for and the agency has not added show on their day too: blue while pending, red when declined.
+  // The month calendar: one row per week, each visit opens its page. Services the family asked for and the agency
+  // has not added show on their day too, blue while pending and red when declined. A day's entries are in the order they start.
   const askedShifts = changes.items.filter(c => c.kind === 'add' && ['pending', 'declined'].includes(c.status));
   const calendar = el('section', {class: 'card cal-card', 'aria-label': 'Visits by day', 'data-testid': 'calendar'},
     el('div', {class: 'cal-head', 'aria-hidden': 'true'}, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => el('span', {}, d))),
@@ -40,7 +40,8 @@ export default async function schedule(ctx) {
       ...(wk.week_start === week.week_start ? {'data-testid': 'week-board'} : {})},
       wk.days.map(day => el('div', {class: 'cal-day' + (day.date === today ? ' today' : '') + (day.date.slice(0, 7) !== ym ? ' other-month' : '') + (day.date < today ? ' past' : ''), 'data-date': day.date},
         el('a', {class: 'cal-num', href: '/schedule?week=' + day.date, 'data-link': true, 'aria-label': 'Week of ' + dateShort(wk.week_start)}, String(dayNumber(day.date))),
-        day.visits.map(v => visitCard(v)), askedShifts.filter(c => localDate(c.start) === day.date).map(c => requestCard(c, canOpenRequests(ctx.account.account.access)))))))));
+        [...day.visits.map(v => [v, visitCard(v)]), ...askedShifts.filter(c => localDate(c.start) === day.date).map(c => [c, requestCard(c, canOpenRequests(ctx.account.account.access))])]
+          .sort(([a], [b]) => Date.parse(a.start) - Date.parse(b.start) || Date.parse(a.end) - Date.parse(b.end)).map(([, card]) => card)))))));
 
   // The selected week: hours against the authorization, charges and requests.
   const weekHead = el('div', {class: 'week-head'},
@@ -82,7 +83,7 @@ export default async function schedule(ctx) {
       el('div', {class: 'money-total'}, el('dt', {}, 'Amount due'), el('dd', {'data-testid': 'amount-due'}, money(week.amount_due_cents)))));
 
   const reqList = el('section', {class: 'card', 'aria-label': 'Requests for this week', 'data-testid': 'week-requests'},
-    el('div', {class: 'card-head'}, el('h2', {}, 'Your requests for this week'), el('span', {class: 'muted'}, plainCount(weekChanges.length))),
+    cardHead('requests', 'Your requests for this week', el('span', {class: 'muted'}, plainCount(weekChanges.length))),
     weekChanges.length ? el('ul', {class: 'req-list'}, weekChanges.map(c => requestRow(ctx, c, visits))) :
       el('p', {class: 'empty-line'}, 'You have not asked for any changes to this week.'));
 
@@ -97,8 +98,8 @@ const plainCount = n => n === 0 ? '' : n === 1 ? '1 request' : n + ' requests';
 const stat = (label, value, tone = '') => el('div', {class: 'stat ' + tone}, el('dt', {}, label), el('dd', {}, value));
 const moneyRow = (label, detail, value, tone = '') => el('div', {class: 'money-row ' + tone}, el('dt', {}, label, detail ? el('small', {}, detail) : null), el('dd', {}, value));
 
-// The visit's time, as "9:00 AM–12:00 PM", with no-break spaces: a narrow day breaks it only after the dash.
-const visitTime = v => el('span', {class: 'visit-time'}, timeRange(v.start, v.end).replace(/ /g, '\u00a0'));
+// The entry's time, as "9:00 AM - 12:00 PM": a narrow day breaks it only after the dash.
+const visitTime = v => el('span', {class: 'visit-time'}, timeRange(v.start, v.end).replace('-\u00a0', '- '));
 
 // A calendar entry as the reference portal writes it: the time, the service and the staff member ("Tamsin O"), or
 // "No Staff". As there, the state is the entry's colour (green booked or done, yellow cancelled, blue with a change
@@ -117,7 +118,7 @@ function requestCard(c, open) {
   const who = c.caregiver ? staffName(c.caregiver) : 'No Staff', state = 'Requested service, ' + REQUEST_STATUS[c.status][0].toLowerCase();
   return el(open ? 'a' : 'div', {class: 'visit-card request-card req-' + c.status, title: state, 'data-request': c.id,
     ...(open ? {href: '/requests/' + encodeURIComponent(c.id), 'data-link': true, 'aria-label': [timeRange(c.start, c.end), c.service || 'New service', who, state].join(', ')} : {})},
-    el('span', {class: 'visit-time'}, timeRange(c.start, c.end).replace(/ /g, '\u00a0')), el('span', {class: 'visit-service'}, c.service || 'New service'),
+    visitTime(c), el('span', {class: 'visit-service'}, c.service || 'New service'),
     el('span', {class: 'visit-who'}, who), open ? null : el('span', {class: 'sr-only'}, state));
 }
 
@@ -135,8 +136,8 @@ function requestRow(ctx, c, visits) {
       c.reason && plainNote(c.reason) ? el('span', {class: 'req-note'}, 'Agency: ' + c.reason) : null),
     chip(CHANGE_STATUS, c.status),
     el('span', {class: 'req-actions'},
-      v ? el('a', {href: '/visits/' + encodeURIComponent(v.id), 'data-link': true, class: 'btn btn-small btn-quiet'}, 'View service') : null,
-      c.kind === 'add' && canOpenRequests(ctx.account.account.access) ? el('a', {href: '/requests/' + encodeURIComponent(c.id), 'data-link': true, class: 'btn btn-small btn-quiet'}, 'View request') : null,
+      v ? el('a', {href: '/visits/' + encodeURIComponent(v.id), 'data-link': true, class: 'btn btn-small btn-quiet'}, 'View Service') : null,
+      c.kind === 'add' && canOpenRequests(ctx.account.account.access) ? el('a', {href: '/requests/' + encodeURIComponent(c.id), 'data-link': true, class: 'btn btn-small btn-quiet'}, 'View Request') : null,
       c.status === 'pending' && mayWithdraw(ctx.account.account.access, c) ? actionButton(ctx, 'porchlight.change.withdraw', 'Withdraw', () => withdrawChangeDialog(ctx, c), 'btn-small btn-ghost', 'withdraw-' + c.id) : null));
 }
 const cap = s => String(s).replace(/^./, x => x.toUpperCase());

@@ -81,8 +81,8 @@
     "gender": "Male",
     "date_of_birth": "1939-04-17",
     "marital_status": "Widowed",
-    "religion": "Anglican",
-    "nationality": "Nigerian",
+    "religion": "Christianity - Anglican",
+    "nationality": "Nigeria - Nigerian",
     "language": "English"
   },
   "agency": {
@@ -56339,14 +56339,14 @@
       "text": "The agency declined your request to extend the visit on Feb 12 to end at 12:30. Reason: No caregiver is free for the extra time."
     },
     {
-      "id": "porchlight-wtczhnynnxhxxhcwvbbzmfsftccqbxzb",
+      "id": "porchlight-mmkcwmnfycmtcnrfthhbwrrwwhfnvsyr",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-1",
       "sequence": 1,
       "at": "2025-02-09T14:33:00-06:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Feb 11. A substitute is offered. The offer is open until 07:15 on Feb 10."
+      "text": "The scheduled caregiver cannot come on Feb 11. A substitute is offered. The offer is open until 07:15 on Feb 10. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-rbzcmfmvttvyzwfrwfrvhwvqkqrnhqfs",
@@ -56439,14 +56439,14 @@
       "text": "Rosalind A left a note after the visit on Mon, Mar 3, 09:00-12:00: Ezekiel preferred a quick shower today instead of a bath. Good appetite: he finished a whole banana. Doors locked and lights on in the hall."
     },
     {
-      "id": "porchlight-zzhrhyfkscfqcxzmckskskcnfknqnhqq",
+      "id": "porchlight-wccvtyzbbwnkvntkzchmfxvzbxskkxzv",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-2",
       "sequence": 1,
       "at": "2025-03-03T14:53:00-06:00",
       "title": "Substitute offered for Wednesday's visit",
-      "text": "The scheduled caregiver cannot come on Mar 5. A substitute is offered. The offer is open until 07:15 on Mar 4."
+      "text": "The scheduled caregiver cannot come on Mar 5. A substitute is offered. The offer is open until 07:15 on Mar 4. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-qzvhxrfhhshzshsbvccxbccfkmmxkvfs",
@@ -56809,14 +56809,14 @@
       "text": "Hana M left a note after the visit on Sat, Jun 7, 10:00-13:00: Listened to the radio and Ezekiel sang along to a couple of songs. Ezekiel watched the birds at the feeder for a long time. See you on Saturday."
     },
     {
-      "id": "porchlight-nhzbtvzvcwhkzwfnwqztzzwqbzfktvfh",
+      "id": "porchlight-fsxbnkbmymtbzqxyhktzrvqqwzzrfkct",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-3",
       "sequence": 1,
       "at": "2025-06-08T11:05:00-05:00",
       "title": "Substitute offered for Wednesday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 11. A substitute is offered. The offer is open until 18:00 on Jun 8."
+      "text": "The scheduled caregiver cannot come on Jun 11. A substitute is offered. The offer is open until 18:00 on Jun 8. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-xbzztvszqynkhxnysyzbbnykcxhnwrbv",
@@ -57039,14 +57039,14 @@
       "text": "Rosalind A left a note after the visit on Wed, Jul 23, 09:00-11:30: Put lotion on his dry legs after the bath. He said he slept badly; quieter than usual. Left a note on the fridge for the family."
     },
     {
-      "id": "porchlight-rtqqcbshrvvfzvrkqmnwxsvycctbhnnc",
+      "id": "porchlight-ntfzqyyrkmfcrhmfnhnvzfvrhfhybsvq",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-4",
       "sequence": 1,
       "at": "2025-07-23T14:28:00-05:00",
       "title": "Substitute offered for Saturday's visit",
-      "text": "The scheduled caregiver cannot come on Jul 26. A substitute is offered. The offer is open until 08:00 on Jul 24."
+      "text": "The scheduled caregiver cannot come on Jul 26. A substitute is offered. The offer is open until 08:00 on Jul 24. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-zsyxqzhfrrvfzcmcrrqvtzbbvksrtmmh",
@@ -57279,14 +57279,14 @@
       "text": "Rosalind A left a note after the visit on Mon, Sep 15, 09:00-12:00: Made scrambled eggs and toast; Ezekiel ate nearly all of it. He said he slept badly; quieter than usual."
     },
     {
-      "id": "porchlight-ntzfchzfcmtmyxskzwznbxcnrxyymhmb",
+      "id": "porchlight-zhzybmnbtzcwwfmfnbwvhbfvzybfkwfk",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-5",
       "sequence": 1,
       "at": "2025-09-17T11:31:00-05:00",
       "title": "Substitute offered for Friday's visit",
-      "text": "The scheduled caregiver cannot come on Sep 19. A substitute is offered. The offer is open until 15:30 on Sep 18."
+      "text": "The scheduled caregiver cannot come on Sep 19. A substitute is offered. The offer is open until 15:30 on Sep 18. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-fryrczhhcxxvwtxtnbvfwwssctbsbfxv",
@@ -57569,14 +57569,14 @@
       "text": "Tamsin O left a note after the visit on Thu, Nov 6, 09:00-11:30: Blood pressure 129/85 today; Ezekiel said he felt fine. He said he slept badly; quieter than usual. See you on Thursday."
     },
     {
-      "id": "porchlight-xtqnrfqrnsqsxxthczvmhfwznmsbwswc",
+      "id": "porchlight-ckfsxkrxsncrtqbzbwcnfyqqmsyrwhqm",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-6",
       "sequence": 1,
       "at": "2025-11-10T13:10:00-06:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Nov 11. A substitute is offered. The offer is open until 10:00 on Nov 11."
+      "text": "The scheduled caregiver cannot come on Nov 11. A substitute is offered. The offer is open until 10:00 on Nov 11. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-ynbnfyvsbbzfwnkxrwfxhsfnvthtxvfz",
@@ -57649,14 +57649,14 @@
       "text": "Priya V left a note after the visit on Tue, Nov 25, 14:00-17:00: Did one load of laundry and folded it into the drawers. Drank plenty of water. The kitchen is tidy and the dishwasher is running."
     },
     {
-      "id": "porchlight-bczhkmtnrkwxhqhyxbtxnmtmwwymybvq",
+      "id": "porchlight-rqrkrzhcckfbksvnywhhntrnxqqxyqmr",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-7",
       "sequence": 1,
       "at": "2025-11-25T19:50:00-06:00",
       "title": "Substitute offered for Saturday's visit",
-      "text": "The scheduled caregiver cannot come on Nov 29. A substitute is offered. The offer is open until 08:15 on Nov 27."
+      "text": "The scheduled caregiver cannot come on Nov 29. A substitute is offered. The offer is open until 08:15 on Nov 27. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-kthqffybxrrvwxzkhtyxzzrsnrczxssc",
@@ -57969,14 +57969,14 @@
       "text": "Hana M left a note after the visit on Sat, Jan 17, 10:00-13:00: Ezekiel told me about his first job while we looked at photo albums. Ezekiel was proud of getting out of the chair without help."
     },
     {
-      "id": "porchlight-mxxnxtxnvsqxyqzsvywcrzcmscrvsfbh",
+      "id": "porchlight-hxqryzbyrxvqfcbwzxrctktnztwmstkb",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-8",
       "sequence": 1,
       "at": "2026-01-17T17:52:00-06:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Jan 20. A substitute is offered. The offer is open until 08:15 on Jan 18."
+      "text": "The scheduled caregiver cannot come on Jan 20. A substitute is offered. The offer is open until 08:15 on Jan 18. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-mxvsmwrmmwcqvqwxyqkqymxbkcrtkfhf",
@@ -58179,14 +58179,14 @@
       "text": "Noor H left a note after the visit on Tue, Mar 17, 14:00-17:00: Made a chicken and rice dish and put it in the fridge with a label. Good appetite: he finished a whole banana."
     },
     {
-      "id": "porchlight-mzwtkzzktswhxyyfwwssbmbbxtcbzxfv",
+      "id": "porchlight-brrnqvnmmqhhqvnvbnkznxrfckwyxnzq",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-9",
       "sequence": 1,
       "at": "2026-03-19T16:28:00-05:00",
       "title": "Substitute offered for Saturday's visit",
-      "text": "The scheduled caregiver cannot come on Mar 21. A substitute is offered. The offer is open until 07:15 on Mar 20."
+      "text": "The scheduled caregiver cannot come on Mar 21. A substitute is offered. The offer is open until 07:15 on Mar 20. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-zyxrcfhwmtmrvbfrbhrbkhzwnhcmfmcx",
@@ -58299,14 +58299,14 @@
       "text": "The agency moved the visit on Wed, Apr 15, 09:00-12:00 to Wed, Apr 15, 10:00-13:00. It keeps its caregiver."
     },
     {
-      "id": "porchlight-mbttxvqfbzxwxqthmbqybczmmthtvzfq",
+      "id": "porchlight-fncxnmkqbyfrmssrcvbqfmsyttnrsqyh",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-10",
       "sequence": 1,
       "at": "2026-04-14T10:17:00-05:00",
       "title": "Substitute offered for Wednesday's visit",
-      "text": "The scheduled caregiver cannot come on Apr 15. A substitute is offered. The offer is open until 09:00 on Apr 15."
+      "text": "The scheduled caregiver cannot come on Apr 15. A substitute is offered. The offer is open until 09:00 on Apr 15. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-kqzwryzncxmntxvtrfbymbmxnqccrcnz",
@@ -58559,14 +58559,14 @@
       "text": "Hana M left a note after the visit on Sat, Jun 13, 10:00-13:00: Read the newspaper aloud; he wanted the sports pages twice. He told me about his first job again and enjoyed it."
     },
     {
-      "id": "porchlight-zkzczhtbzbkzvyqxqktmfsvvqfkfrnwy",
+      "id": "porchlight-wkrfwvwvqckvhkvcbsnkywxcmbzmwvcv",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-11",
       "sequence": 1,
       "at": "2026-06-15T08:18:00-05:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 16. A substitute is offered. The offer is open until 07:45 on Jun 16."
+      "text": "The scheduled caregiver cannot come on Jun 16. A substitute is offered. The offer is open until 07:45 on Jun 16. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-rnnfqksfkymsnnwzyvqstxnssztttmxz",
@@ -58589,14 +58589,14 @@
       "text": "Hollowbrook Home Companions shared \"Care plan, effective June 29, 2026\" with you. Open it from the Timeline in the portal."
     },
     {
-      "id": "porchlight-msrzzmtrnkqzsyzsyvwvcqsrwqzhrzfz",
+      "id": "porchlight-kbvcbbyvrcfkrvncfqsnvwbzfkswxryn",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-12",
       "sequence": 1,
       "at": "2026-06-21T08:19:00-05:00",
       "title": "Substitute offered for Wednesday's visit",
-      "text": "The scheduled caregiver cannot come on Jun 24. A substitute is offered. The offer is open until 07:00 on Jun 22."
+      "text": "The scheduled caregiver cannot come on Jun 24. A substitute is offered. The offer is open until 07:00 on Jun 22. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-sfzzqcyytqqsnhmtsqshystmxhzryssx",
@@ -58909,14 +58909,14 @@
       "text": "Noor H left a note after the visit on Tue, Aug 18, 14:00-17:00: Vacuumed the living room and watered the plants. He was a little restless for a while; music helped. Doors locked and lights on in the hall."
     },
     {
-      "id": "porchlight-trxsmkfzvccvyvnmkkysrhqtkkwbwsrb",
+      "id": "porchlight-ynvvfttkmbhbvbkqxhxzkrykzzcyczmc",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-13",
       "sequence": 1,
       "at": "2026-08-19T07:43:00-05:00",
       "title": "Substitute offered for Thursday's visit",
-      "text": "The scheduled caregiver cannot come on Aug 20. A substitute is offered. The offer is open until 07:30 on Aug 20."
+      "text": "The scheduled caregiver cannot come on Aug 20. A substitute is offered. The offer is open until 07:30 on Aug 20. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-bwtnkyxwzqzfnqrbkzzwhhffvzhzfzzf",
@@ -59019,14 +59019,14 @@
       "text": "Hana M left a note after the visit on Sat, Sep 5, 10:00-13:00: Walked to the corner shop for a newspaper, taking it slowly. Ezekiel was a bit low at first but brighter by the end. Everything put away before I left."
     },
     {
-      "id": "porchlight-rffxcmwtbhrnmqvnbtsbmvwbzyxtqsvb",
+      "id": "porchlight-chrvfrmhkcbmzkrhbwtskyyhxcxnrbzy",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-14",
       "sequence": 1,
       "at": "2026-09-06T13:47:00-05:00",
       "title": "Substitute offered for Wednesday's visit",
-      "text": "The scheduled caregiver cannot come on Sep 9. A substitute is offered. The offer is open until 08:00 on Sep 7."
+      "text": "The scheduled caregiver cannot come on Sep 9. A substitute is offered. The offer is open until 08:00 on Sep 7. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-ywyvyshszymwbbrqxzwhcxymzfybbcfz",
@@ -59349,14 +59349,14 @@
       "text": "Hollowbrook Home Companions shared \"Six-month assessment, November 30, 2026\" with you. Open it from the Timeline in the portal."
     },
     {
-      "id": "porchlight-fywchkhhsmyhtrkswstqtwchqnsqqkvf",
+      "id": "porchlight-vnqwtshyzxntcrmqzkfwyzmckbmkwxsw",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-15",
       "sequence": 1,
       "at": "2026-12-07T13:24:00-06:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Dec 8. A substitute is offered. The offer is open until 11:15 on Dec 8."
+      "text": "The scheduled caregiver cannot come on Dec 8. A substitute is offered. The offer is open until 11:15 on Dec 8. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-nybhbbtfqmnqmqyzymsksvbmttzynkcv",
@@ -59509,14 +59509,14 @@
       "text": "The agency declined your request to add a visit on Thu, Jan 7, 14:00-16:00. Reason: No caregiver is free at that time."
     },
     {
-      "id": "porchlight-kmqnqykksmvhcycmsfkxsysybhvtzzxm",
+      "id": "porchlight-vzwtxcxcnqwxsnrrntxhsmntnnbhbkcz",
       "type": "substitute_offered",
       "object_type": "offer",
       "object_id": "of-16",
       "sequence": 1,
       "at": "2026-12-26T10:00:00-06:00",
       "title": "Substitute offered for Tuesday's visit",
-      "text": "The scheduled caregiver cannot come on Dec 29. A substitute is offered. The offer is open until 18:00 on Dec 28."
+      "text": "The scheduled caregiver cannot come on Dec 29. A substitute is offered. The offer is open until 18:00 on Dec 28. To accept or decline it, send the office a message or call."
     },
     {
       "id": "porchlight-wnvcrkbmcqkwtcxmrvztfqztxxxmfykn",

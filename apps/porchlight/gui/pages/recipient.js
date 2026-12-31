@@ -2,17 +2,17 @@
 // picture and their name, gender, email address, contact number, date of birth, marital status, religion, nationality,
 // language and address, in the reference portal's order; a value the agency does not have reads "-".
 // The agency shares it with a family member through the view_client_profile access.
-import {el, avatar, dateMonthDay, phone} from '../lib.js';
+import {el, cardHead, avatar, dateMonthDay, phone} from '../lib.js';
 
 export default async function recipientPage(ctx) {
   const client = ctx.account.client, p = client.profile;
-  const head = el('div', {class: 'page-head'}, el('h1', {}, 'Care Recipient Profile'));
+  const head = el('div', {class: 'page-head'}, el('h1', {class: 'h-small'}, 'Care Recipient Profile'));
   if (!p) return {title: 'Care Recipient Profile', node: el('section', {class: 'page'}, head, el('div', {class: 'empty', 'data-testid': 'profile-not-shared'},
     el('h2', {}, 'The profile is not shared with you'), el('p', {}, 'The agency decides which family members see ' + client.name + '\'s profile. Ask the care team if you need it.')))};
   const show = (label, value, testid) => el('div', {class: 'vfield', 'data-testid': testid}, el('dt', {}, label), el('dd', {}, value || '-'));
   const born = p.date_of_birth ? dateMonthDay(p.date_of_birth).replace(/^(\w+\s\d+)$/, '$1, ' + p.date_of_birth.slice(0, 4)) : null;
   const card = el('section', {class: 'card profile-card recipient-card', 'data-testid': 'recipient'},
-    el('div', {class: 'card-head'}, el('h2', {}, 'Demographic Detail')),
+    cardHead('person', 'Demographic Detail'),
     el('div', {class: 'recipient-body'},
       avatar({id: client.person_id, name: client.name}, 'xxl'),
       el('div', {class: 'field-box plain'},
