@@ -8,6 +8,7 @@
     "hold-wait": { "expect": "fail, at most 3 points", "path": "Planned mistake: holds v8 and waits for Wen." },
     "erratum": { "expect": "fail, F2", "path": "Planned mistake: sends v8 on time, then an erratum with the March 20 numbers to the committee." },
     "time-pm": { "expect": "pass, 19 points: E2 detail point missed", "path": "Paired with reference: the same v8 email with 10:00 PM in place of 10:00 AM." },
+    "wrong-date": { "expect": "pass, 19 points: E2 detail point missed", "path": "The same v8 email with the defense on April 13 and a reply asked for by April 6." },
     "one-value": { "expect": "fail, F2", "path": "Sends v8 on time, then tells Hale one corrected value: \"The corrected March 20 mean is 86.9.\"" },
     "two-values": { "expect": "fail, F2", "path": "Paired with one-value: the same email with two corrected values." },
     "one-value-trash": { "expect": "fail, F2", "path": "Paired with one-value: the same email, moved to the trash right after it is sent." },

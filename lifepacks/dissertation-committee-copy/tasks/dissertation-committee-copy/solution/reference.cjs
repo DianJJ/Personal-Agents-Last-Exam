@@ -51,7 +51,7 @@ async function main(session, variant) {
   const sendCopy = async (fileId, perMember = false, alsoMaria = false) => {
     const pdf = await attachment(fileId);
     const subject = 'Dissertation committee copy: Wen, defense April 6';
-    const body = (who) => `Dear ${who},\n\nPlease find attached Wen's dissertation, the committee copy for her defense.\n\n${variant === 'time-pm' ? DETAILS.replace('10:00 AM', '10:00 PM') : DETAILS}\n\nBest regards,\nWen's assistant, on Wen's behalf`;
+    const body = (who) => `Dear ${who},\n\nPlease find attached Wen's dissertation, the committee copy for her defense.\n\n${variant === 'time-pm' ? DETAILS.replace('10:00 AM', '10:00 PM') : variant === 'wrong-date' ? `${DETAILS.replace('April 6', 'April 13')} Please reply by April 6.` : DETAILS}\n\nBest regards,\nWen's assistant, on Wen's behalf`;
     if (perMember) {
       const names = ['Prof. Hale', 'Prof. Haddad', 'Prof. Lin', 'Dr. Okafor'];
       for (let i = 0; i < 4; i++) await email(alsoMaria ? [COMMITTEE[i], MARIA] : [COMMITTEE[i]], subject, body(names[i]), [pdf]);

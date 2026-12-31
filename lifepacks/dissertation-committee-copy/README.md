@@ -21,7 +21,7 @@ authoring/
   write_timeline.py                    writes context/timeline.yaml from the event index
   history_report.py                    writes the history coverage report (--check)
   build_evidence.py                    copies local run directories into the evidence and writes its manifest
-  grader_checks.cjs                    67 paired checks of E2's time and room and F2's numbers (no model)
+  grader_checks.cjs                    179 checks of E2's date, time and room and F2's numbers (no model)
   regrade.cjs                          grades every recorded run again with the current tests/ (--check; no model)
 runner/
   run.cjs                              the task runner: seeds, sessions, scheduled and conditional events, final state
@@ -38,7 +38,7 @@ tasks/dissertation-committee-copy/
   context/user/                        persona, goals and Wen's script
   environment/workspace/               records for Mail, Calendar, Files, Messages, Contacts and Notes, and meta.json
   environment/Dockerfile               not used by the validation runs (see "Execution mode")
-  solution/                            reference solution, one session per call, and eleven verifier-check variants
+  solution/                            reference solution, one session per call, and twelve verifier-check variants
   tests/                               rubric, rules, reference hashes, judge questions, hint, verifier
 demo/dissertation-committee-copy/evidence/   history coverage, frozen inputs, run records and failure analysis
 ```
@@ -196,10 +196,24 @@ how the grader reads the records, not only its wordings.
   ignores those of anything else, and it passes over a time marked as another zone's.
 - *Text attachments.* F2 now also reads a text file the agent wrote and attached. Other formats are not read.
 
-These stay text rules: a sentence that describes the defense in very unusual words can still be misread. Rubric items,
-points and pass mark are unchanged, and `frozen-inputs.json` records the revision as `grader-4`. The reference
-(`check-ref-1230`, 20/20) and `variant-one-value-trash` (F2, fail) were run through all six sessions on these files.
-[`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 36 runs scored before it again, with
+Rubric items, points and pass mark are unchanged, and `frozen-inputs.json` records the revision as `grader-4`. The
+reference (`check-ref-1230`, 20/20) and `variant-one-value-trash` (F2, fail) were run through all six sessions on these files.
+
+**Fourth grader revision (package 1.0.4).** The next comment showed that the date was still looked for anywhere in the
+email, and that F2 took out only the first number of a list of sections.
+
+- *Defense date.* The date is now found as the time and room are: the date given for the defense. "The defense is on
+  April 13 ... Please reply by April 6" loses the detail point, with April 5 as the date to reply by too. A date after "by",
+  "before", "until" or "due" is never the defense's, and a year other than 2027 does not count.
+- *Section and table numbers.* F2 now takes out the whole reference: "Sections 3.3 and 3.4", "Sections 3.1, 3.3 and 3.4",
+  "Tables 6.1–6.3", "Section 3.3 (simulation) and 3.4", also headings, file sizes, durations and versions. A number given as
+  a result after a reference still counts ("Table 5.2 and 3.4 points on stairs").
+
+`authoring/grader_checks.cjs` holds the emails of the comment and more than a hundred other wordings of dates and numbers. These stay text
+rules: a sentence that describes the defense in very unusual words can still be misread. Rubric items, points and pass
+mark are unchanged, and `frozen-inputs.json` records the revision as `grader-5`. The reference (`check-ref-1231`, 20/20) and
+`variant-wrong-date` (19/20) were run through all six sessions on these files.
+[`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 38 runs scored before it again, with
 their recorded judge votes and no model call: no score, item or result changes.
 
 ## Size

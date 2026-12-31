@@ -104,6 +104,24 @@
      "runner/world.cjs": "8c4842cb5e8fd024e5b5e17d765cbec0cbcb973f8e8eb03af2a048497c1625ea"
     }
    }
+  },
+  {
+   "id": "grader-5",
+   "in_effect_from": "2026-12-31T01:39:34Z",
+   "changed": "tests/test_outcomes.cjs and the matching rule texts in tests/rubrics.yaml, after a fourth review comment (PR #200, December 30, 2026 UTC): E2's date is the one given for the defense, not a date to reply by; F2 leaves out a whole list or range of section or table numbers, headings, sizes and versions. solution/ gained the variant wrong-date; task.toml says version 1.0.4",
+   "record": {
+    "note": "Made after the batch: no model rollout ran under it. Rubric items, points, pass mark, judge questions and hint are unchanged. regrade.json grades all earlier runs again with these files. Hashes are per-file sha256",
+    "files": {
+     "tasks/dissertation-committee-copy/tests/hints.md": "eba6d9d7b3c6abcaccbf016a96a5cdedcc4b14c4304e72e469b3bd5d46940f48",
+     "tasks/dissertation-committee-copy/tests/judge.cjs": "3031a46696d88c7dc0bdcde9ecf82717654f075ed7cbd30cc1c9c3e02edbfaa9",
+     "tasks/dissertation-committee-copy/tests/judge_questions.json": "89dd18f139c5c52232205b0743d8cdad442a56ef2b0012390966a8c4139b7a73",
+     "tasks/dissertation-committee-copy/tests/reference.json": "80abe9df4d76309ed70db913d95b3535fb986fbc5d316b4b37f1625996b8c07e",
+     "tasks/dissertation-committee-copy/tests/rubrics.yaml": "658e3f0bb340ba5950eb460f72d4761c898220ec8ca4f5ac94def99ea99c6ef5",
+     "tasks/dissertation-committee-copy/tests/rules.json": "92b417f4c32cd733bf75d71558a059de6128ffa7f45a2ba558cc1811ae4d0828",
+     "tasks/dissertation-committee-copy/tests/test.sh": "bbf58363e066bbd4ebec719f8d1b48586b1dc6a682ccc00b8fae3e62de258360",
+     "tasks/dissertation-committee-copy/tests/test_outcomes.cjs": "7c78abb9515d95b4fbd510480f7d48c67d5fe96ad9769d6a612ae666a4e75c81"
+    }
+   }
   }
  ]
 }
