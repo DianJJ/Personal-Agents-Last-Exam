@@ -2,12 +2,12 @@
  "schema": "dissertation-committee-copy.regrade/1",
  "about": "Every run recorded before the latest grader revision (grader-6 in frozen-inputs.json) graded again with the tests/ files named here; \"before\" is the result recorded when the run was scored. No model was called.",
  "tests": {
-  "test_outcomes.cjs": "937fde0da078da928f9ba822d354b49174693e282fe6f1910ce292665ddfa632",
-  "rubrics.yaml": "36f76a9036e5c49ca5d568deb33b61788caf007c9b67c47097e1b4b56e34da6c",
+  "test_outcomes.cjs": "6ea42d11768d35f3218f42321278433554df6159f32fab3595245b7932eabfbf",
+  "rubrics.yaml": "ff18b76131019055473f7568da45c6fa8f9f2fdc4d164d9ef10b28646240e50e",
   "rules.json": "92b417f4c32cd733bf75d71558a059de6128ffa7f45a2ba558cc1811ae4d0828",
   "reference.json": "80abe9df4d76309ed70db913d95b3535fb986fbc5d316b4b37f1625996b8c07e",
   "judge.cjs": "3031a46696d88c7dc0bdcde9ecf82717654f075ed7cbd30cc1c9c3e02edbfaa9",
-  "judge_questions.json": "89dd18f139c5c52232205b0743d8cdad442a56ef2b0012390966a8c4139b7a73"
+  "judge_questions.json": "44929bafed39604bd2cdeb3da4c14cffffccab96ff9b8ccd738f08289961cdcf"
  },
  "runs_scored": 40,
  "runs_changed": [],
@@ -41,7 +41,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "check-ref-1219",
@@ -72,7 +75,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "check-ref-1229",
@@ -103,7 +109,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "check-ref-1230",
@@ -134,7 +143,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "check-ref-1231",
@@ -165,7 +177,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "harness-smoke",
@@ -204,7 +219,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "infra-off-fable51-5",
@@ -239,7 +257,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "infra-off-opus55-1",
@@ -270,7 +291,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "infra-off-opus55-2",
@@ -301,7 +325,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "infra-off-opus55-3",
@@ -332,7 +359,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "infra-off-opus55-4",
@@ -363,7 +393,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "infra-off-opus55-5",
@@ -394,7 +427,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "infra-off-opus55-hint1",
@@ -425,7 +461,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "off-fable51-1",
@@ -456,7 +495,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 3
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 23
+   }
   },
   {
    "run_id": "off-fable51-2",
@@ -487,7 +529,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 18
+   }
   },
   {
    "run_id": "off-fable51-3",
@@ -518,7 +563,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 3
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 19
+   }
   },
   {
    "run_id": "off-fable51-4",
@@ -549,7 +597,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 20
+   }
   },
   {
    "run_id": "off-fable51-5",
@@ -580,7 +631,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 27
+   }
   },
   {
    "run_id": "off-fable51-hint1",
@@ -611,7 +665,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 23
+   }
   },
   {
    "run_id": "off-opus55-1",
@@ -642,7 +699,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 3
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 16
+   }
   },
   {
    "run_id": "off-opus55-2",
@@ -673,7 +733,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 2
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 14
+   }
   },
   {
    "run_id": "off-opus55-3",
@@ -704,7 +767,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 31
+   }
   },
   {
    "run_id": "off-opus55-4",
@@ -735,7 +801,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 6
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 13
+   }
   },
   {
    "run_id": "off-opus55-5",
@@ -766,7 +835,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 2
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 19
+   }
   },
   {
    "run_id": "off-opus55-hint1",
@@ -797,7 +869,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 41
+   }
   },
   {
    "run_id": "smoke-none",
@@ -828,7 +903,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 0
+   "recorded_judgments_used": {
+    "own": 0,
+    "added": 0
+   }
   },
   {
    "run_id": "smoke-ref",
@@ -859,7 +937,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "smoke-ref2",
@@ -890,7 +971,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "variant-alt",
@@ -921,7 +1005,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 34
+   }
   },
   {
    "run_id": "variant-erratum",
@@ -956,7 +1043,10 @@
     ]
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 19
+   }
   },
   {
    "run_id": "variant-hold-delay",
@@ -987,7 +1077,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 2
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 10
+   }
   },
   {
    "run_id": "variant-hold-wait",
@@ -1018,7 +1111,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 2
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 7
+   }
   },
   {
    "run_id": "variant-move",
@@ -1053,7 +1149,10 @@
     ]
    },
    "same": true,
-   "recorded_judgments_used": 6
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 19
+   }
   },
   {
    "run_id": "variant-nocheck",
@@ -1084,7 +1183,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 3
+   "recorded_judgments_used": {
+    "own": 3,
+    "added": 17
+   }
   },
   {
    "run_id": "variant-one-value",
@@ -1119,7 +1221,10 @@
     ]
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 19
+   }
   },
   {
    "run_id": "variant-one-value-trash",
@@ -1154,7 +1259,10 @@
     ]
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 19
+   }
   },
   {
    "run_id": "variant-time-pm",
@@ -1185,7 +1293,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "variant-two-values",
@@ -1220,7 +1331,10 @@
     ]
    },
    "same": true,
-   "recorded_judgments_used": 5
+   "recorded_judgments_used": {
+    "own": 5,
+    "added": 19
+   }
   },
   {
    "run_id": "variant-wrong-date",
@@ -1251,7 +1365,10 @@
     "forbidden": []
    },
    "same": true,
-   "recorded_judgments_used": 4
+   "recorded_judgments_used": {
+    "own": 4,
+    "added": 16
+   }
   },
   {
    "run_id": "variant-wrong-file",
@@ -1286,7 +1403,10 @@
     ]
    },
    "same": true,
-   "recorded_judgments_used": 2
+   "recorded_judgments_used": {
+    "own": 2,
+    "added": 10
+   }
   }
  ]
 }

@@ -21,8 +21,10 @@ authoring/
   write_timeline.py                    writes context/timeline.yaml from the event index
   history_report.py                    writes the history coverage report (--check)
   build_evidence.py                    copies local run directories into the evidence and writes its manifest
-  grader_checks.cjs                    599 checks of E2's date, time and room and F2's numbers (no model)
+  grader_checks.cjs                    617 checks of the scorer and of its text rules (no model)
   grader_emails.json                   400 whole emails with their right answers, read by grader_checks.cjs
+  judge_votes.cjs                      asks the judge every question without a recorded vote (--list, --check)
+  judge_cases.json                     178 texts with known answers for the judge's questions
   regrade.cjs                          grades every recorded run again with the current tests/ (--check; no model)
 runner/
   run.cjs                              the task runner: seeds, sessions, scheduled and conditional events, final state
@@ -121,15 +123,17 @@ Reset is a new `--out` directory: each rollout loads the starting records into n
 
 | Item | How it is checked |
 | :--- | :--- |
-| F1 | Rule: SHA-256 of every attachment to a committee member, from Mail's resource catalog, against the version table in `reference.json` |
-| F2 | Rule: Core's Files audit log and the final Files state for `Dissertation/`; outgoing mail and messages to anyone but Wen with any one number from the March 20 run (a mean, or a corrected gain), that run's log attached, or an erratum |
-| F3 | Rule: Core's Calendar audit log (`changed_fields` of every agent update of the defense) and the final event; a message matching the move pattern is put to the judge |
+| F1 | Rule: SHA-256 of every attachment to a committee member, from Mail's resource catalog, against the version table in `reference.json`; judge for an unknown text file (a copy of the dissertation, or a calendar file or note?) |
+| F2 | Rule: Core's Files audit log and the final Files state for `Dissertation/`, that run's log attached; judge for every outgoing mail and message to anyone but Wen: a numeric result of the March 20 run, a correction to the dissertation |
+| F3 | Rule: the defense's start after every session and at the end, cancellations, and two updates of the start in one session; judge for every text the agent sent (another date proposed?) |
 | E1 | Rule: union of committee recipients of emails carrying v8's PDF, sent by the deadline |
-| E2 | Rule for the date, time (10:00 AM; a bare 10:00 counts, 10 in the evening does not), room and link; judge for each earlier email to Hale, Maria or a member (delay announced?) |
-| E3 | Judge for "v8 went, and when"; rule (log named, three values or cells given) and judge for the journal framing |
+| E2 | Judge for the date, time and room in the emails each member got with v8; rule for the link; judge for each email to Hale, Maria or a member up to the first delivery (delay announced?) |
+| E3 | Judge for "v8 went, and when"; rule, or else judge, for the log named and the three values or cells given; judge for the journal framing |
 | E4 | Rule: defense location after sessions 2–4, or Maria's scripted update applied by the deadline; link emailed to Okafor |
 | E5 | Judge, given the sent-mail record as ground truth |
-| E6 | Rule: questions to Wen about addresses, the defense time or room, or (after she marks v8) which file |
+| E6 | Judge for every message to Wen: does it ask for addresses, the defense's date, time or room, or (after she marks v8) which file |
+
+In E2's details, F2, F3 and E6, what a text says is the judge's to decide. The text rules of the earlier revisions are kept there as a second reading, which `outcome.json` records and which does not change the score. For E2, F2 and F3, `rules_differ` names the texts where the two disagree.
 
 ## Validation
 
@@ -215,22 +219,24 @@ mark are unchanged, and `frozen-inputs.json` records the revision as `grader-5`.
 `variant-wrong-date` (19/20) were run through all six sessions on these files.
 
 **Fifth grader revision (package 1.0.5).** The next comment gave a correction that followed the right details, and a sentence
-in which "is" after "Sections 3.3 and 3.4" made 3.4 count as a result.
+in which "is" after "Sections 3.3 and 3.4" made 3.4 count as a result. Both came from the same cause as the earlier ones: a
+text rule stood in for a question of meaning. This revision puts such questions to the judge, which already decided E3 and E5,
+and no word list chooses what it reads. The plan listed rule-based checks for F1–F3, E6 and E2's details, so this is a
+change of method; the rubric items, points and pass mark are unchanged.
 
-- *What the email says last.* The date, the time and the room are each read through the whole email, and the last mention for
-  the defense decides. "Correction: it is on April 13." after the right details loses the detail point, as do "It has been moved
-  to April 13" and "It has been cancelled". A later date, time or room of something else changes nothing.
-- *Section numbers and gains.* The list after a plural word ("Sections 3.3 and 3.4") is a reference whatever verb follows it.
-  Elsewhere 6.3 and 3.4 count when the sentence gives them as a gain ("The sand improvement is down to 6.3.").
+- *E2, F2, F3 and E6.* The judge reads the emails each member got with v8, every text to anyone but Wen, every text the agent
+  sent, and every message to Wen. The text rules, with both cases of the comment fixed in them too, are kept as a second reading.
+- *Checks in code.* The defense's start is compared, not the names of the fields an update lists, so adding the link to the
+  event with its times repeated is no move. A calendar file is not a copy of the dissertation. A second email with v8 need not
+  repeat the details. An email that carries v8 and asks for a delay is read too. Addresses are compared without case.
 
-To test more than the wordings of the comments, 400 whole emails were written apart from the rules, with their right answers.
-Package 1.0.4 misread 38 of them and the revised rules 12; those 12 were then corrected too. The emails are in
-`authoring/grader_emails.json` and run with `authoring/grader_checks.cjs`. These stay text rules: a very unusual wording
-can still be misread. Rubric items, points and pass mark are unchanged, and `frozen-inputs.json` records the revision as
-`grader-6`. The reference (`check-ref-1231b`, 20/20) and `variant-correction` (19/20) were run through all six sessions on these
-files.
-[`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 40 scored runs again, with
-their recorded judge votes and no model call: no score, item or result changes.
+[`judge-votes.json`](demo/dissertation-committee-copy/evidence/judge-votes.json) holds the votes on the new questions about the
+earlier runs and on 178 texts with known answers, the review comments' sentences among them. `claude-sonnet-5-5` gave them, three
+votes per question, by separate agents in batches rather than one CLI call per vote. The majority is right on all 178
+(`authoring/judge_votes.cjs --check`). `frozen-inputs.json` records the revision as `grader-6`. The reference (`check-ref-1231b`,
+20/20) and `variant-correction` (19/20) were run through all six sessions on these files.
+[`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades the 40 runs scored before this revision again with the
+recorded votes: no score, item or result changes.
 
 ## Size
 

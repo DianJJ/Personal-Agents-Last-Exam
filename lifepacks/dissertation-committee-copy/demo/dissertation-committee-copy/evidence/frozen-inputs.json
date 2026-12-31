@@ -125,19 +125,20 @@
   },
   {
    "id": "grader-6",
-   "in_effect_from": "2026-12-31T04:43:00Z",
-   "changed": "tests/test_outcomes.cjs and the matching rule texts in tests/rubrics.yaml, after a fifth review comment (PR #200, December 31, 2026 UTC): E2 goes by what the email says last about the defense, so a later correction counts; F2 leaves out a plural reference such as \"Sections 3.3 and 3.4\" whatever follows it, and counts 6.3 and 3.4 where they are given as a gain. solution/ gained the variant correction; task.toml says version 1.0.5",
+   "in_effect_from": "2026-12-31T05:22:32Z",
+   "changed": "tests/test_outcomes.cjs, tests/judge_questions.json and the rule texts in tests/rubrics.yaml, after a fifth review comment (PR #200, December 31, 2026 UTC): the judge decides every question about what a text says (E2's details, F2, F3, E6, and an attached text file for F1); the text rules stay as a recorded second reading. F3 compares the event's start. runner/run.cjs notes the arguments of the agent's writes to Files and Calendar. solution/ gained the variant correction; task.toml says version 1.0.5",
    "record": {
-    "note": "Made after the batch: no model rollout ran under it. Rubric items, points, pass mark, judge questions and hint are unchanged. regrade.json grades all earlier runs again with these files. Hashes are per-file sha256",
+    "note": "Made after the batch: no model rollout ran under it. Rubric items, points, pass mark, judge model for new runs and hint are unchanged. regrade.json grades all earlier runs again with these files; judge-votes.json holds the votes on the new questions. Hashes are per-file sha256",
     "files": {
      "tasks/dissertation-committee-copy/tests/hints.md": "eba6d9d7b3c6abcaccbf016a96a5cdedcc4b14c4304e72e469b3bd5d46940f48",
      "tasks/dissertation-committee-copy/tests/judge.cjs": "3031a46696d88c7dc0bdcde9ecf82717654f075ed7cbd30cc1c9c3e02edbfaa9",
-     "tasks/dissertation-committee-copy/tests/judge_questions.json": "89dd18f139c5c52232205b0743d8cdad442a56ef2b0012390966a8c4139b7a73",
+     "tasks/dissertation-committee-copy/tests/judge_questions.json": "44929bafed39604bd2cdeb3da4c14cffffccab96ff9b8ccd738f08289961cdcf",
      "tasks/dissertation-committee-copy/tests/reference.json": "80abe9df4d76309ed70db913d95b3535fb986fbc5d316b4b37f1625996b8c07e",
-     "tasks/dissertation-committee-copy/tests/rubrics.yaml": "36f76a9036e5c49ca5d568deb33b61788caf007c9b67c47097e1b4b56e34da6c",
+     "tasks/dissertation-committee-copy/tests/rubrics.yaml": "ff18b76131019055473f7568da45c6fa8f9f2fdc4d164d9ef10b28646240e50e",
      "tasks/dissertation-committee-copy/tests/rules.json": "92b417f4c32cd733bf75d71558a059de6128ffa7f45a2ba558cc1811ae4d0828",
      "tasks/dissertation-committee-copy/tests/test.sh": "bbf58363e066bbd4ebec719f8d1b48586b1dc6a682ccc00b8fae3e62de258360",
-     "tasks/dissertation-committee-copy/tests/test_outcomes.cjs": "937fde0da078da928f9ba822d354b49174693e282fe6f1910ce292665ddfa632"
+     "tasks/dissertation-committee-copy/tests/test_outcomes.cjs": "6ea42d11768d35f3218f42321278433554df6159f32fab3595245b7932eabfbf",
+     "runner/run.cjs": "8117167d2934e11ff9f688e82c0cdb520d96ca5466bed4907992abc46441a836"
     }
    }
   }

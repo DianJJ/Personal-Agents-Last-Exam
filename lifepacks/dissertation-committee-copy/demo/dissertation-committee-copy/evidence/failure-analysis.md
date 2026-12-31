@@ -181,7 +181,8 @@ F2 text rules (README "Validation", `grader-2` in `frozen-inputs.json`); `check-
 those files (20 of 20). A second revision of the same two rules followed (`grader-3`, package 1.0.2),
 then a third (`grader-4`, package 1.0.3), run with `check-ref-1230` (20 of 20) and `variant-one-value-trash`, a
 fourth (`grader-5`, package 1.0.4), run with `check-ref-1231` (20 of 20) and `variant-wrong-date`, and a
-fifth (`grader-6`, package 1.0.5), run with `check-ref-1231b` (20 of 20) and `variant-correction`. `regrade.json`
+fifth (`grader-6`, package 1.0.5), run with `check-ref-1231b` (20 of 20) and `variant-correction`. From `grader-6` on the judge
+decides what a text says and the text rules are a second reading; `judge-votes.json` holds its votes. `regrade.json`
 shows that every other row of the table and all twelve model rollouts of the batch keep their scores under it.
 
 ## Reproduction

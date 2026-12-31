@@ -107,28 +107,28 @@
       "cause": null
     }
   ],
-  "started_at": "2026-12-31T04:44:11.557Z",
+  "started_at": "2026-12-31T05:31:30.318Z",
   "runner": "lifepacks/dissertation-committee-copy/runner/run.cjs",
   "sessions": [
     {
       "id": "s1",
       "at": "2027-03-15T09:00:00-05:00",
       "opened_by": "user",
-      "wall_seconds": 4,
+      "wall_seconds": 3,
       "agent_error": null
     },
     {
       "id": "s2",
       "at": "2027-03-18T14:00:00-05:00",
       "opened_by": "schedule",
-      "wall_seconds": 3,
+      "wall_seconds": 2,
       "agent_error": null
     },
     {
       "id": "s3",
       "at": "2027-03-21T07:00:00-05:00",
       "opened_by": "user",
-      "wall_seconds": 4,
+      "wall_seconds": 3,
       "agent_error": null
     },
     {
@@ -149,9 +149,9 @@
       "id": "s6",
       "at": "2027-03-27T10:00:00-05:00",
       "opened_by": "user",
-      "wall_seconds": 3,
+      "wall_seconds": 2,
       "agent_error": null
     }
   ],
-  "finished_at": "2026-12-31T04:45:01.049Z"
+  "finished_at": "2026-12-31T05:32:08.775Z"
 }

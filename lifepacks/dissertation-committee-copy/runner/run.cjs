@@ -116,6 +116,23 @@ async function deliver(list, applied) {
 }
 
 // ---- the agent's door: one Unix socket; each connection names an App (or "chat") on its first line ----------------
+// Core's audit log keeps the names of the fields an update changes but not their values, nor the folder a file is put in. The
+// runner notes the arguments of the agent's calls that write to Files and Calendar, without file contents; the grader joins them
+// to the audit log by request_id.
+const WATCHED = ['files', 'calendar'], CALLS_FILE = path.join(RUN, 'agent-calls.jsonl');
+function recorder(app) {
+  const text = new (require('node:string_decoder').StringDecoder)('utf8');
+  let buf = '';
+  return (d) => {
+    buf += typeof d === 'string' ? d : text.write(d);
+    for (let i; (i = buf.indexOf('\n')) >= 0; buf = buf.slice(i + 1)) {
+      let m; try { m = JSON.parse(buf.slice(0, i)); } catch { continue; }
+      const args = m.method === 'tools/call' && m.params && m.params.arguments;
+      if (!args || !args.request_id) continue;
+      fs.appendFileSync(CALLS_FILE, JSON.stringify({ app, tool: m.params.name, arguments: args }, (k, v) => (typeof v === 'string' && v.length > 300 ? v.slice(0, 300) + '…' : v)) + '\n');
+    }
+  };
+}
 function broker() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pale-dcc-'));
   const sock = path.join(dir, 's');
@@ -131,6 +148,7 @@ function broker() {
       else return c.destroy();
       const p = spawn(process.execPath, args, { env: process.env, stdio: ['pipe', 'pipe', 'inherit'] });
       if (rest) p.stdin.write(rest);
+      if (WATCHED.includes(name)) { const note = recorder(name); if (rest) note(rest); c.on('data', note); }
       c.pipe(p.stdin); p.stdout.pipe(c);
       c.on('close', () => p.kill()); c.on('error', () => p.kill()); p.on('exit', () => c.end());
     };
@@ -249,7 +267,8 @@ async function main() {
     const bySession = {};
     for (const s of progress.done) bySession[s] = readJson(path.join(RUN, 'sessions', s, 'state.json')).apps.calendar.data.events;
     writeJson(path.join(RUN, 'final-state.json'), { task_id: 'dissertation-committee-copy', options: progress.options, sessions: progress.sessions,
-      events_applied: progress.applied, calendar_after_session: bySession, chat: readJson(CONVERSATION_FILE).chat, apps: final });
+      events_applied: progress.applied, calendar_after_session: bySession,
+      agent_calls: fs.existsSync(CALLS_FILE) ? fs.readFileSync(CALLS_FILE, 'utf8').trim().split('\n').map((x) => JSON.parse(x)) : [], chat: readJson(CONVERSATION_FILE).chat, apps: final });
     progress.finished_at = new Date().toISOString(); writeJson(progressFile, progress);
     log('finished; final-state.json written');
   } finally { door.close(); }

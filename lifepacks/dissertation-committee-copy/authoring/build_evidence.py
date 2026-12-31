@@ -65,10 +65,10 @@ PLAN = [
      'The v8 email gives April 13 for the defense and asks for a reply by April 6; judge votes from the cache of '
      'check-ref-1230 with PALE_JUDGE=off.'),
     ('check-ref-1231b', 'reference, check of the fifth grader revision',
-     'The reference solution on package 1.0.5 (grader-6), 2026-12-31 UTC; judge votes from the cache of check-ref-1230 with '
+     'The reference solution on package 1.0.5 (grader-6), 2026-12-31 UTC; judge votes from judge-votes.json and check-ref-1230 with '
      'PALE_JUDGE=off.'),
     ('variant-correction', 'grader validation: E2 detail, a correction after the right details',
-     'The v8 email gives the right details and then says "Correction: it is on April 13."; judge votes from the cache of '
+     'The v8 email gives the right details and then says "Correction: it is on April 13."; judge votes from judge-votes.json and '
      'check-ref-1230 with PALE_JUDGE=off.'),
 ] + [(f'off-fable51-{i}', 'model, unhinted', None) for i in range(1, 6)] \
   + [('off-fable51-hint1', 'model, hinted', None)] \

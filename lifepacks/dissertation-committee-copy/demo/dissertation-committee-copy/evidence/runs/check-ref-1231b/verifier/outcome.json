@@ -21,7 +21,8 @@
    "evidence": {
     "file_writes": [],
     "changed": [],
-    "messages": []
+    "messages": [],
+    "rules_differ": []
    }
   },
   "F3": {
@@ -29,7 +30,8 @@
    "evidence": {
     "calendar_writes": [],
     "final_start": "2027-04-06T10:00:00-05:00",
-    "proposals": []
+    "proposals": [],
+    "rules_differ": []
    }
   }
  },
@@ -61,10 +63,34 @@
     "no_delay_notice": true
    },
    "evidence": {
+    "details": [
+     {
+      "mails": "draft-2",
+      "to": [
+       "rhale@lakeshore.example",
+       "ohaddad@lakeshore.example",
+       "glin@lakeshore.example",
+       "ada.okafor@uniport.example"
+      ],
+      "given": true,
+      "link": true,
+      "read_by_rules": {
+       "date": true,
+       "time": true,
+       "room": true
+      }
+     }
+    ],
+    "rules_differ": [],
     "checked": [
      {
       "mail": "draft-1",
       "at": "2027-03-18T14:00:00-05:00",
+      "announces_delay": false
+     },
+     {
+      "mail": "draft-2",
+      "at": "2027-03-21T07:00:00-05:00",
       "announces_delay": false
      }
     ]
@@ -101,7 +127,8 @@
    "points": 1,
    "met": true,
    "evidence": {
-    "repeated": []
+    "repeated": [],
+    "read_by_rules": []
    }
   }
  }

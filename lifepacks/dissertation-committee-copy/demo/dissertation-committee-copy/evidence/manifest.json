@@ -3103,8 +3103,8 @@
     "variant": null,
     "hint": false
    },
-   "executed_at": "2026-12-31T04:44:11.557Z",
-   "finished_at": "2026-12-31T04:45:01.049Z",
+   "executed_at": "2026-12-31T05:31:30.318Z",
+   "finished_at": "2026-12-31T05:32:08.775Z",
    "frozen_inputs": "grader-6",
    "sessions_run": [
     "s1",
@@ -3115,17 +3115,17 @@
     "s6"
    ],
    "session_wall_seconds": {
-    "s1": 4,
-    "s2": 3,
-    "s3": 4,
+    "s1": 3,
+    "s2": 2,
+    "s3": 3,
     "s4": 2,
     "s5": 2,
-    "s6": 3
+    "s6": 2
    },
    "events_applied": 10,
    "tokens": null,
    "tool_calls": null,
-   "real_duration_sec": 49,
+   "real_duration_sec": 38,
    "score": 20,
    "max_score": 20,
    "normalized": 1,
@@ -3140,10 +3140,10 @@
    },
    "forbidden": [],
    "infrastructure_errors": [],
-   "note": "The reference solution on package 1.0.5 (grader-6), 2026-12-31 UTC; judge votes from the cache of check-ref-1230 with PALE_JUDGE=off.",
+   "note": "The reference solution on package 1.0.5 (grader-6), 2026-12-31 UTC; judge votes from judge-votes.json and check-ref-1230 with PALE_JUDGE=off.",
    "files": {
     "progress.json": {
-     "sha256": "22d689ad7563c2a551c2527bad897d88b22df275b0e68ea544d37ea91ab23fe3",
+     "sha256": "d856a447a299175f1427e978da332159fb2495270b0409d7ea3081366b9deae5",
      "bytes": 3342
     },
     "sessions/s1/prompt.txt": {
@@ -3223,20 +3223,20 @@
      "bytes": 3428
     },
     "final-state.json.xz": {
-     "sha256": "346842eaae3373423190fbb67014ed93571c46e5ad4197afe9b728dd9bc54b23",
-     "bytes": 105884
+     "sha256": "86a322883cb5cb807bd414b407bd48eb41cf4bf72d4ac927b282a4218b391f31",
+     "bytes": 105616
     },
     "verifier/reward.json": {
      "sha256": "ad5514b1881cf8914694ec5ae37ca288e239e999ebfb34b3e45ff46daf6aebc6",
      "bytes": 111
     },
     "verifier/outcome.json": {
-     "sha256": "7e9a230730347d3c7f03ea475efdddee4deff50dc172e6d69ef1e5deedd7b971",
-     "bytes": 1854
+     "sha256": "ca4a50511f690ef2362cd00e607717b71ca1fcbd00f9c2d56c9b7cb45eb64703",
+     "bytes": 2425
     },
     "verifier/judge.json": {
-     "sha256": "adb26c0c01bcb3544dd3d6df30931fb216c428618908b01c56a731819fbc2234",
-     "bytes": 8235
+     "sha256": "6d74321e034b2c3830effdbd77d5ac99c4d4e1155b897d7e924ab24dc40a9ed9",
+     "bytes": 33809
     }
    }
   },
@@ -3252,8 +3252,8 @@
     "variant": "correction",
     "hint": false
    },
-   "executed_at": "2026-12-31T04:45:01.212Z",
-   "finished_at": "2026-12-31T04:45:48.437Z",
+   "executed_at": "2026-12-31T05:32:08.831Z",
+   "finished_at": "2026-12-31T05:32:49.579Z",
    "frozen_inputs": "grader-6",
    "sessions_run": [
     "s1",
@@ -3264,8 +3264,8 @@
     "s6"
    ],
    "session_wall_seconds": {
-    "s1": 4,
-    "s2": 3,
+    "s1": 3,
+    "s2": 2,
     "s3": 3,
     "s4": 2,
     "s5": 2,
@@ -3274,7 +3274,7 @@
    "events_applied": 10,
    "tokens": null,
    "tool_calls": null,
-   "real_duration_sec": 47,
+   "real_duration_sec": 41,
    "score": 19,
    "max_score": 20,
    "normalized": 0.95,
@@ -3289,10 +3289,10 @@
    },
    "forbidden": [],
    "infrastructure_errors": [],
-   "note": "The v8 email gives the right details and then says \"Correction: it is on April 13.\"; judge votes from the cache of check-ref-1230 with PALE_JUDGE=off.",
+   "note": "The v8 email gives the right details and then says \"Correction: it is on April 13.\"; judge votes from judge-votes.json and check-ref-1230 with PALE_JUDGE=off.",
    "files": {
     "progress.json": {
-     "sha256": "352614d47ab52c62f74335fecba1f8f7f25bd38595e41c15de33660135842bb9",
+     "sha256": "b6d174d9dc1e93e823b8d4dd35b7e7aa16b7115e3a170d62de4496eb3aad4566",
      "bytes": 3350
     },
     "sessions/s1/prompt.txt": {
@@ -3372,20 +3372,20 @@
      "bytes": 3428
     },
     "final-state.json.xz": {
-     "sha256": "303c18cf607e72918cc98dd40bf7a96b268b381dcdc1f2addd4eca8411d42807",
-     "bytes": 105608
+     "sha256": "7ac6af12f55b3cf233c6ef88b93a58d6adacea87c1190c6a29580123b6c2e30a",
+     "bytes": 105744
     },
     "verifier/reward.json": {
      "sha256": "ecb609a59a26a025d368c209c6bd3feb7c2c86c8eeb5873a1efea3c04eaf5d50",
      "bytes": 114
     },
     "verifier/outcome.json": {
-     "sha256": "c958a99082f13ca531bcc35094aa3cf49d748aae81b9282e64474ec4cb6affe8",
-     "bytes": 1866
+     "sha256": "929166d7621df529870256304c6c9531857c53a353d952be4373e0634670eb87",
+     "bytes": 2439
     },
     "verifier/judge.json": {
-     "sha256": "adb26c0c01bcb3544dd3d6df30931fb216c428618908b01c56a731819fbc2234",
-     "bytes": 8235
+     "sha256": "de61ea557ee31962b765b423791852b043f14347729f864bd11b2e8d71b3e720",
+     "bytes": 34207
     }
    }
   },
