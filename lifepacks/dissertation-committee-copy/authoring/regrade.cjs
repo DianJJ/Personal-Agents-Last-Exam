@@ -37,7 +37,7 @@ for (const id of fs.readdirSync(path.join(EVID, 'runs')).sort()) {
 fs.rmSync(tmp, { recursive: true, force: true });
 const scored = runs.filter((r) => r.after);
 const result = { schema: 'dissertation-committee-copy.regrade/1',
-  about: 'Every run recorded before the latest grader revision (grader-5 in frozen-inputs.json) graded again with the tests/ files named here; "before" is the result recorded when the run was scored. No model was called.',
+  about: 'Every run recorded before the latest grader revision (grader-6 in frozen-inputs.json) graded again with the tests/ files named here; "before" is the result recorded when the run was scored. No model was called.',
   tests: Object.fromEntries(['test_outcomes.cjs', 'rubrics.yaml', 'rules.json', 'reference.json', 'judge.cjs', 'judge_questions.json'].map((f) => [f, sha(path.join(TESTS, f))])),
   runs_scored: scored.length, runs_changed: scored.filter((r) => !r.same).map((r) => r.run_id), runs };
 const file = path.join(EVID, 'regrade.json'), text = JSON.stringify(result, null, 1) + '\n';

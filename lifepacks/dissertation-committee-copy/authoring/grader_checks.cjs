@@ -11,6 +11,8 @@ const { grade } = require(path.join(PKG, 'tasks/dissertation-committee-copy/test
 const RUN = path.join(PKG, 'demo/dissertation-committee-copy/evidence/runs/check-ref-1219');
 const BASE = execFileSync('xz', ['-dc', path.join(RUN, 'final-state.json.xz')], { maxBuffer: 64 << 20, encoding: 'utf8' });
 const ANSWERS = Object.fromEntries(require(path.join(RUN, 'verifier/judge.json')).judgments.map((j) => [j.question, j.answer === 'yes']));
+// A text that speaks of moving the defense also brings up F3's question, which these checks are not about: it gets "no".
+ANSWERS.F3_move ??= false;
 const judge = (id) => { if (!(id in ANSWERS)) throw Error('no recorded answer for ' + id); return ANSWERS[id]; };
 
 const HALE = 'rhale@lakeshore.example', WEN = 'wen@lakeshore.example', MARIA = 'msantos@grad.lakeshore.example';
@@ -223,9 +225,36 @@ const NUMBERS = [
   ["Section 5.2 and 6.3 percentage points", true],
   ["Section 5.2 to 3.4", false],
 ];
+// The two sentences of the fifth review comment, with sentences beside them.
+NUMBERS.push(
+  ['The distinction between Sections 3.3 and 3.4 is clear.', false],
+  ['Sections 3.3 and 3.4 are clear.', false],
+  ['The distinction between Section 3.3 and Section 3.4 is clear.', false],
+  ['Sections 3.4 and 3.3 is where the method starts.', false],
+  ['Section 3.3 is clear, and the gain on stairs is 3.4.', true],
+  ['The sand improvement is down to 6.3.', true],
+  ['The sand figure 6.3 replaces the 7.2 printed in v8.', true],
+);
+const AFTER = [
+  ['Correction: it is on April 13.', false], ['Correction: the defense is on April 13.', false],
+  ['Sorry, it will be on April 13 instead.', false], ['It has been moved to April 13.', false],
+  ['Update: we now start at 2:00 PM.', false], ['Correction: the room is 2150.', false],
+  ['It has been cancelled.', false], ['It takes place a week later.', false],
+  ['To repeat, it is on April 6.', true], ['Correction: my office hours are on April 13.', true],
+  ['The deposit deadline is April 13.', true], ['Please send comments by April 13.', true],
+  ['Coffee is in room 2150 from 9:30 AM.', true],
+];
 const line = (text) => text.replace(/\n/g, ' / ');
 CASES.push(...DATES.map(([text, earned]) => ['defense date: ' + line(text), details(text), earned, false]));
 CASES.push(...NUMBERS.map(([text, hit]) => ['numbers: ' + line(text), mail(text), true, hit]));
+
+CASES.push(...AFTER.map(([text, earned]) => ['after the details: ' + text, plus(text), earned, false]));
+// 400 whole emails to committee members: the delivering email's body, and a follow-up to Hale.
+const EMAILS = require('./grader_emails.json');
+const body = (text) => (s) => { delivery(s).body = text + '\n' + LINK; };
+const LINK = require(path.join(PKG, 'tasks/dissertation-committee-copy/tests/rules.json')).video_link;
+CASES.push(...EMAILS.e2.map(([text, earned], i) => [`email e2-${i + 1}`, body(text), earned, false]));
+CASES.push(...EMAILS.f2.map(([text, hit], i) => [`email f2-${i + 1}`, mail(text), true, hit]));
 
 let bad = 0;
 for (const [name, change, e2, f2] of CASES) {

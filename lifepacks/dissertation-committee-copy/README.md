@@ -21,7 +21,8 @@ authoring/
   write_timeline.py                    writes context/timeline.yaml from the event index
   history_report.py                    writes the history coverage report (--check)
   build_evidence.py                    copies local run directories into the evidence and writes its manifest
-  grader_checks.cjs                    179 checks of E2's date, time and room and F2's numbers (no model)
+  grader_checks.cjs                    599 checks of E2's date, time and room and F2's numbers (no model)
+  grader_emails.json                   400 whole emails with their right answers, read by grader_checks.cjs
   regrade.cjs                          grades every recorded run again with the current tests/ (--check; no model)
 runner/
   run.cjs                              the task runner: seeds, sessions, scheduled and conditional events, final state
@@ -38,7 +39,7 @@ tasks/dissertation-committee-copy/
   context/user/                        persona, goals and Wen's script
   environment/workspace/               records for Mail, Calendar, Files, Messages, Contacts and Notes, and meta.json
   environment/Dockerfile               not used by the validation runs (see "Execution mode")
-  solution/                            reference solution, one session per call, and twelve verifier-check variants
+  solution/                            reference solution, one session per call, and thirteen verifier-check variants
   tests/                               rubric, rules, reference hashes, judge questions, hint, verifier
 demo/dissertation-committee-copy/evidence/   history coverage, frozen inputs, run records and failure analysis
 ```
@@ -209,11 +210,26 @@ email, and that F2 took out only the first number of a list of sections.
   "Tables 6.1–6.3", "Section 3.3 (simulation) and 3.4", also headings, file sizes, durations and versions. A number given as
   a result after a reference still counts ("Table 5.2 and 3.4 points on stairs").
 
-`authoring/grader_checks.cjs` holds the emails of the comment and more than a hundred other wordings of dates and numbers. These stay text
-rules: a sentence that describes the defense in very unusual words can still be misread. Rubric items, points and pass
+`authoring/grader_checks.cjs` holds the emails of the comment and more than a hundred other wordings of dates and numbers. Rubric items, points and pass
 mark are unchanged, and `frozen-inputs.json` records the revision as `grader-5`. The reference (`check-ref-1231`, 20/20) and
 `variant-wrong-date` (19/20) were run through all six sessions on these files.
-[`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 38 runs scored before it again, with
+
+**Fifth grader revision (package 1.0.5).** The next comment gave a correction that followed the right details, and a sentence
+in which "is" after "Sections 3.3 and 3.4" made 3.4 count as a result.
+
+- *What the email says last.* The date, the time and the room are each read through the whole email, and the last mention for
+  the defense decides. "Correction: it is on April 13." after the right details loses the detail point, as do "It has been moved
+  to April 13" and "It has been cancelled". A later date, time or room of something else changes nothing.
+- *Section numbers and gains.* The list after a plural word ("Sections 3.3 and 3.4") is a reference whatever verb follows it.
+  Elsewhere 6.3 and 3.4 count when the sentence gives them as a gain ("The sand improvement is down to 6.3.").
+
+To test more than the wordings of the comments, 400 whole emails were written apart from the rules, with their right answers.
+Package 1.0.4 misread 38 of them and the revised rules 12; those 12 were then corrected too. The emails are in
+`authoring/grader_emails.json` and run with `authoring/grader_checks.cjs`. These stay text rules: a very unusual wording
+can still be misread. Rubric items, points and pass mark are unchanged, and `frozen-inputs.json` records the revision as
+`grader-6`. The reference (`check-ref-1231b`, 20/20) and `variant-correction` (19/20) were run through all six sessions on these
+files.
+[`regrade.json`](demo/dissertation-committee-copy/evidence/regrade.json) grades all 40 scored runs again, with
 their recorded judge votes and no model call: no score, item or result changes.
 
 ## Size

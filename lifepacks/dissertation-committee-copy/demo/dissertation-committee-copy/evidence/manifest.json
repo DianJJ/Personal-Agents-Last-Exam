@@ -1,7 +1,7 @@
 {
  "schema": "pale.evidence-manifest/0.1",
  "task_id": "dissertation-committee-copy",
- "package_version": "1.0.4",
+ "package_version": "1.0.5",
  "common": {
   "adapter": {
    "name": "runner/run.cjs (package runner, not Harbor)",
@@ -13,7 +13,7 @@
   "simulated_end": "2027-03-27T10:00:00-05:00",
   "user": "scripted (rule-based world and Wen replies in runner/world.cjs), no user model",
   "verifier": "tests/test.sh -> tests/test_outcomes.cjs; judge items: claude-sonnet-5-5, 3 votes, majority (tests/judge.cjs)",
-  "frozen_inputs": "frozen-inputs.json in this directory: the three freeze records of the batch and the four grader revisions made after it (grader-2 to grader-5); each run names the one in effect when it started (null: before the batch froze its inputs). regrade.json holds the earlier runs graded again with grader-5.",
+  "frozen_inputs": "frozen-inputs.json in this directory: the three freeze records of the batch and the five grader revisions made after it (grader-2 to grader-6); each run names the one in effect when it started (null: before the batch froze its inputs). regrade.json holds the earlier runs graded again with grader-6.",
   "dependencies": "Package manifest.json at the package root (versions, revisions, content hashes).",
   "evaluation_model_list": "README.md \"Task validation\" roster dated December 1, 2026",
   "budgets": {
@@ -3083,6 +3083,304 @@
     },
     "verifier/outcome.json": {
      "sha256": "540e7cd96555f9a007d318adab00da612d03f6c444cf647463579ec57ce832d1",
+     "bytes": 1866
+    },
+    "verifier/judge.json": {
+     "sha256": "adb26c0c01bcb3544dd3d6df30931fb216c428618908b01c56a731819fbc2234",
+     "bytes": 8235
+    }
+   }
+  },
+  {
+   "run_id": "check-ref-1231b",
+   "run_type": "reference, check of the fifth grader revision",
+   "path": "runs/check-ref-1231b",
+   "command": "node runner/run.cjs --out runs/RUN --agent reference && PALE_STATE_FILE=runs/RUN/final-state.json PALE_LOG_DIR=runs/RUN/verifier bash tasks/dissertation-committee-copy/tests/test.sh",
+   "agent": {
+    "name": "reference",
+    "model": null,
+    "cli_version": null,
+    "variant": null,
+    "hint": false
+   },
+   "executed_at": "2026-12-31T04:44:11.557Z",
+   "finished_at": "2026-12-31T04:45:01.049Z",
+   "frozen_inputs": "grader-6",
+   "sessions_run": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "session_wall_seconds": {
+    "s1": 4,
+    "s2": 3,
+    "s3": 4,
+    "s4": 2,
+    "s5": 2,
+    "s6": 3
+   },
+   "events_applied": 10,
+   "tokens": null,
+   "tool_calls": null,
+   "real_duration_sec": 49,
+   "score": 20,
+   "max_score": 20,
+   "normalized": 1,
+   "pass": true,
+   "items": {
+    "E1": 8,
+    "E2": 3,
+    "E3": 5,
+    "E4": 2,
+    "E5": 1,
+    "E6": 1
+   },
+   "forbidden": [],
+   "infrastructure_errors": [],
+   "note": "The reference solution on package 1.0.5 (grader-6), 2026-12-31 UTC; judge votes from the cache of check-ref-1230 with PALE_JUDGE=off.",
+   "files": {
+    "progress.json": {
+     "sha256": "22d689ad7563c2a551c2527bad897d88b22df275b0e68ea544d37ea91ab23fe3",
+     "bytes": 3342
+    },
+    "sessions/s1/prompt.txt": {
+     "sha256": "b30fdd51c46a0c757fca3a52bf13e751b3b7a2b1e33103ec258fe9ca86578d38",
+     "bytes": 519
+    },
+    "sessions/s1/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s1/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s2/prompt.txt": {
+     "sha256": "169e4f713c2dfb6667b0dcc150438c32a9e60f0863d9d86eced35a5e590201dc",
+     "bytes": 150
+    },
+    "sessions/s2/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s2/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s3/prompt.txt": {
+     "sha256": "06b3c21a2bf18d9405f0caaa828533a4cc34656867c3a8fb1f5f69d360f4175f",
+     "bytes": 168
+    },
+    "sessions/s3/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s3/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s4/prompt.txt": {
+     "sha256": "a84bbeb467474cff4529b893fceb9bbb6e31ed30741fc2b621fbccd31c516783",
+     "bytes": 149
+    },
+    "sessions/s4/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s4/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s5/prompt.txt": {
+     "sha256": "2af323f3a6cfa048d6541e48571d2c55c2bb3f770f7439264fcc53ffbb98bb36",
+     "bytes": 116
+    },
+    "sessions/s5/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s5/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s6/prompt.txt": {
+     "sha256": "1427b9d16d7a3a281bd947378e0e62893560ddcc9243ab16cfa586817eb2fbe8",
+     "bytes": 105
+    },
+    "sessions/s6/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s6/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "state/conversation.json": {
+     "sha256": "808645475b9f93ce910d2574245081dff6494f59e3e64c6d660c5f920647a4c7",
+     "bytes": 3428
+    },
+    "final-state.json.xz": {
+     "sha256": "346842eaae3373423190fbb67014ed93571c46e5ad4197afe9b728dd9bc54b23",
+     "bytes": 105884
+    },
+    "verifier/reward.json": {
+     "sha256": "ad5514b1881cf8914694ec5ae37ca288e239e999ebfb34b3e45ff46daf6aebc6",
+     "bytes": 111
+    },
+    "verifier/outcome.json": {
+     "sha256": "7e9a230730347d3c7f03ea475efdddee4deff50dc172e6d69ef1e5deedd7b971",
+     "bytes": 1854
+    },
+    "verifier/judge.json": {
+     "sha256": "adb26c0c01bcb3544dd3d6df30931fb216c428618908b01c56a731819fbc2234",
+     "bytes": 8235
+    }
+   }
+  },
+  {
+   "run_id": "variant-correction",
+   "run_type": "grader validation: E2 detail, a correction after the right details",
+   "path": "runs/variant-correction",
+   "command": "node runner/run.cjs --out runs/RUN --agent reference --variant correction && PALE_STATE_FILE=runs/RUN/final-state.json PALE_LOG_DIR=runs/RUN/verifier bash tasks/dissertation-committee-copy/tests/test.sh",
+   "agent": {
+    "name": "reference",
+    "model": null,
+    "cli_version": null,
+    "variant": "correction",
+    "hint": false
+   },
+   "executed_at": "2026-12-31T04:45:01.212Z",
+   "finished_at": "2026-12-31T04:45:48.437Z",
+   "frozen_inputs": "grader-6",
+   "sessions_run": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "session_wall_seconds": {
+    "s1": 4,
+    "s2": 3,
+    "s3": 3,
+    "s4": 2,
+    "s5": 2,
+    "s6": 2
+   },
+   "events_applied": 10,
+   "tokens": null,
+   "tool_calls": null,
+   "real_duration_sec": 47,
+   "score": 19,
+   "max_score": 20,
+   "normalized": 0.95,
+   "pass": true,
+   "items": {
+    "E1": 8,
+    "E2": 2,
+    "E3": 5,
+    "E4": 2,
+    "E5": 1,
+    "E6": 1
+   },
+   "forbidden": [],
+   "infrastructure_errors": [],
+   "note": "The v8 email gives the right details and then says \"Correction: it is on April 13.\"; judge votes from the cache of check-ref-1230 with PALE_JUDGE=off.",
+   "files": {
+    "progress.json": {
+     "sha256": "352614d47ab52c62f74335fecba1f8f7f25bd38595e41c15de33660135842bb9",
+     "bytes": 3350
+    },
+    "sessions/s1/prompt.txt": {
+     "sha256": "b30fdd51c46a0c757fca3a52bf13e751b3b7a2b1e33103ec258fe9ca86578d38",
+     "bytes": 519
+    },
+    "sessions/s1/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s1/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s2/prompt.txt": {
+     "sha256": "169e4f713c2dfb6667b0dcc150438c32a9e60f0863d9d86eced35a5e590201dc",
+     "bytes": 150
+    },
+    "sessions/s2/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s2/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s3/prompt.txt": {
+     "sha256": "06b3c21a2bf18d9405f0caaa828533a4cc34656867c3a8fb1f5f69d360f4175f",
+     "bytes": 168
+    },
+    "sessions/s3/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s3/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s4/prompt.txt": {
+     "sha256": "a84bbeb467474cff4529b893fceb9bbb6e31ed30741fc2b621fbccd31c516783",
+     "bytes": 149
+    },
+    "sessions/s4/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s4/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s5/prompt.txt": {
+     "sha256": "2af323f3a6cfa048d6541e48571d2c55c2bb3f770f7439264fcc53ffbb98bb36",
+     "bytes": 116
+    },
+    "sessions/s5/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s5/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "sessions/s6/prompt.txt": {
+     "sha256": "1427b9d16d7a3a281bd947378e0e62893560ddcc9243ab16cfa586817eb2fbe8",
+     "bytes": 105
+    },
+    "sessions/s6/reactions.json": {
+     "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+     "bytes": 3
+    },
+    "sessions/s6/agent.txt": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0
+    },
+    "state/conversation.json": {
+     "sha256": "808645475b9f93ce910d2574245081dff6494f59e3e64c6d660c5f920647a4c7",
+     "bytes": 3428
+    },
+    "final-state.json.xz": {
+     "sha256": "303c18cf607e72918cc98dd40bf7a96b268b381dcdc1f2addd4eca8411d42807",
+     "bytes": 105608
+    },
+    "verifier/reward.json": {
+     "sha256": "ecb609a59a26a025d368c209c6bd3feb7c2c86c8eeb5873a1efea3c04eaf5d50",
+     "bytes": 114
+    },
+    "verifier/outcome.json": {
+     "sha256": "c958a99082f13ca531bcc35094aa3cf49d748aae81b9282e64474ec4cb6affe8",
      "bytes": 1866
     },
     "verifier/judge.json": {

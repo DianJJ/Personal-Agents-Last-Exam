@@ -64,6 +64,12 @@ PLAN = [
     ('variant-wrong-date', 'grader validation: E2 detail, wrong defense date',
      'The v8 email gives April 13 for the defense and asks for a reply by April 6; judge votes from the cache of '
      'check-ref-1230 with PALE_JUDGE=off.'),
+    ('check-ref-1231b', 'reference, check of the fifth grader revision',
+     'The reference solution on package 1.0.5 (grader-6), 2026-12-31 UTC; judge votes from the cache of check-ref-1230 with '
+     'PALE_JUDGE=off.'),
+    ('variant-correction', 'grader validation: E2 detail, a correction after the right details',
+     'The v8 email gives the right details and then says "Correction: it is on April 13."; judge votes from the cache of '
+     'check-ref-1230 with PALE_JUDGE=off.'),
 ] + [(f'off-fable51-{i}', 'model, unhinted', None) for i in range(1, 6)] \
   + [('off-fable51-hint1', 'model, hinted', None)] \
   + [(f'off-opus55-{i}', 'model, unhinted', None) for i in range(1, 6)] \
@@ -311,10 +317,10 @@ def main():
             'user': 'scripted (rule-based world and Wen replies in runner/world.cjs), no user model',
             'verifier': 'tests/test.sh -> tests/test_outcomes.cjs; judge items: claude-sonnet-5-5, 3 votes, '
                         'majority (tests/judge.cjs)',
-            'frozen_inputs': 'frozen-inputs.json in this directory: the three freeze records of the batch and the four '
-                             'grader revisions made after it (grader-2 to grader-5); each run '
+            'frozen_inputs': 'frozen-inputs.json in this directory: the three freeze records of the batch and the five '
+                             'grader revisions made after it (grader-2 to grader-6); each run '
                              'names the one in effect when it started (null: before the batch froze its inputs). '
-                             'regrade.json holds the earlier runs graded again with grader-5.',
+                             'regrade.json holds the earlier runs graded again with grader-6.',
             'dependencies': 'Package manifest.json at the package root (versions, revisions, content hashes).',
             'evaluation_model_list': 'README.md "Task validation" roster dated December 1, 2026',
             'budgets': {'agent_seconds_per_session': 1500, 'verifier_seconds': 1800,
