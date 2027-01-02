@@ -6,6 +6,630 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/teodoro.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4685,
+        "sha256": "218a952ac1ddb9032d314c20fdf9afade8c0c9f0ff32ae0bbb707079e5e1eedd"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-2-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-2"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/priya.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3639,
+        "sha256": "c9ce9995ea5bf8bfdc49cd085e6bd4e037602d566ef36cfd1c52dc5f1e3eafa1"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-3-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-3"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bertrand.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3439,
+        "sha256": "7c287f1753330a99c6fcf0a004c92ab3e031554cb85c3bdeb24bf8b0126cfabd"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-4-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-4"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hana.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4644,
+        "sha256": "f916fa8f88c647bc8644cfdc770f80778944ff384f5a305135bfc331fe28c70d"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-5-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-5"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/lucia.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4292,
+        "sha256": "7617c2e1f805c9090c3187566dd2e55e01b8582838317b3034f7196ce5810d35"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-6-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-6"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/samir.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4794,
+        "sha256": "77b3de4f1927fe68a4f0a186fd1e93a3ed69dd108a36557d451f967d73521e4e"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-7-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-7"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/tamsin.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4421,
+        "sha256": "f5521f625276f6ff59d8492858ae446f738f8477a1fd31de6ea05757241031db"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-8-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-8"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/dana-whitcombe.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4671,
+        "sha256": "0f7ad0863744df449ee9126b572663dfa0be452292b49e51d24dbed9752a040d"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-9-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-9"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/oluwaseun-brandvold.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3707,
+        "sha256": "5c74c214d16b6fb484fe8c557b0fd4fcc33626a76795ed04ea57a7ea731bdc07"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-10-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-10"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/perpetua-halloran.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4085,
+        "sha256": "95b90fcd1afc37ea4f4b2521be2b6e6be6744fcf85034dc43a275baaf369daba"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-11-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "portrait",
+          "object_id": "pt-11"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hildegard.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4613,
+        "sha256": "c465cab721afca2494ce965ea7c5ca7bacfee87eb4d0417399218ecc730c4ce1"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fm-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-tobias",
+          "object_type": "member",
+          "object_id": "fm-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/tobias.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4592,
+        "sha256": "ac5fcc7af20b0985707c71226e9348f7964d92c289ed03c59d512a09d7f89cff"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-brandt",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "doc-1-pdf",
       "scope": {
         "level": "package",

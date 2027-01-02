@@ -27,6 +27,11 @@
           "caller": "agent"
         },
         {
+          "name": "porchlight.portraits.list",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
           "name": "porchlight.profile.update",
           "effect": "write",
           "caller": "agent"

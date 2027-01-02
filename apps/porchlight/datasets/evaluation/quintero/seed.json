@@ -59126,5 +59126,87 @@
     "message": 51,
     "dispute": 13,
     "authorization": 6
-  }
+  },
+  "portraits": [
+    {
+      "id": "pt-1",
+      "person_id": "jr-1",
+      "asset_id": "pt-1-photo",
+      "filename": "esperanza.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4884
+    },
+    {
+      "id": "pt-2",
+      "person_id": "jr-2",
+      "asset_id": "pt-2-photo",
+      "filename": "callum.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 3620
+    },
+    {
+      "id": "pt-3",
+      "person_id": "jr-3",
+      "asset_id": "pt-3-photo",
+      "filename": "ifeoma.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 5436
+    },
+    {
+      "id": "pt-4",
+      "person_id": "jr-4",
+      "asset_id": "pt-4-photo",
+      "filename": "bartholomew.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4161
+    },
+    {
+      "id": "pt-5",
+      "person_id": "jr-5",
+      "asset_id": "pt-5-photo",
+      "filename": "lidia.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4660
+    },
+    {
+      "id": "pt-6",
+      "person_id": "jr-6",
+      "asset_id": "pt-6-photo",
+      "filename": "thaddeus.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4342
+    },
+    {
+      "id": "pt-7",
+      "person_id": "jr-7",
+      "asset_id": "pt-7-photo",
+      "filename": "rosamund.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4601
+    },
+    {
+      "id": "pt-8",
+      "person_id": "jr-8",
+      "asset_id": "pt-8-photo",
+      "filename": "anselmo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 3882
+    },
+    {
+      "id": "pt-9",
+      "person_id": "st-1",
+      "asset_id": "pt-9-photo",
+      "filename": "joaquim-restrepo-lund.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4668
+    },
+    {
+      "id": "pt-10",
+      "person_id": "st-2",
+      "asset_id": "pt-10-photo",
+      "filename": "wren-castellane.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4171
+    }
+  ]
 }

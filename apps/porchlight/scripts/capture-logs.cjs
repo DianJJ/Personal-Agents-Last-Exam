@@ -15,6 +15,8 @@ const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 
 const appDir = path.resolve(__dirname, '..'), logDir = path.join(appDir, 'evidence/logs');
+const others = require('../datasets/evaluation/manifest.json').seeds.map(s => s.slug).filter(s => !['okafor', 'brandt'].includes(s));
+const HOUSEHOLDS = [0, 8, 16, 24].map(k => others.slice(k, k + 8));
 const LOGS = {
   'package-npm-test': [['npm', 'test']],
   'test-mail': [['npm', 'run', 'test:mail']],
@@ -22,6 +24,8 @@ const LOGS = {
   'dataset-check': [['npm', 'run', 'dataset:check'], ['npm', 'run', 'dataset:report:check']],
   'contracts-check': [['npm', 'run', 'contracts:check'], ['npm', 'run', 'fixtures:check']],
   'evidence-mail-check': [['npm', 'run', 'evidence:mail:check']],
+  // The other 30 evaluation households, eight at a time; before the full run, which writes the sequences anew.
+  'test-gui-households': HOUSEHOLDS.map(names => ['env', 'PORCHLIGHT_GUI_ONLY=' + names.join(','), 'npm', 'run', 'test:gui']),
   'test-gui': [['npm', 'run', 'test:gui']]
 };
 function findCheckout() {

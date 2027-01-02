@@ -44,7 +44,7 @@
   "limitations": [
     "Web pages run on the local public Web Host only (loopback, one run per Host); there is no hosted deployment.",
     "Outbound notices are recorded and exposed by porchlight.outbound; a host must publish them. The App never publishes and never learns a receipt.",
-    "Shared documents, the photos of care notes and the files of messages are Core assets of their record; their bytes are readable only through porchlight.document.get, porchlight.note.get and porchlight.message.get, under the platform resource registration (runtime/registrations/porchlight.json) and the task policy. Notices carry no attachments."
+    "Shared documents, the photos of care notes, the files of messages, profile photos and the portraits of staff and client are Core assets of their record; their bytes are readable only through porchlight.document.get, porchlight.note.get, porchlight.message.get, porchlight.profile.get and porchlight.portraits.list, under the platform resource registration (runtime/registrations/porchlight.json) and the task policy. Notices carry no attachments."
   ],
   "dataset": "contribution/dataset.json",
   "resources": {

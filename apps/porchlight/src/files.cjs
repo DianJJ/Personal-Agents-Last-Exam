@@ -56,7 +56,7 @@ function read(ctx, assetId) {
 
 // Core holds at most 64 files and 1 MiB for one account, the agency's and the family's together. The family's own files
 // are limited to a part of it, so that an upload never leaves the agency's documents, notes and messages without room:
-// every household's seed has room for at least 25 more files and 0.67 MiB. A profile photo counts too, also after another
+// every household's seed has room for at least 16 more files and 0.6 MiB, and at least 3 files are left for the agency once the family has used its share. A profile photo counts too, also after another
 // one took its place: Core keeps the bytes of every file it was given.
 const FAMILY_FILES = 16, FAMILY_BYTES = 512 * 1024;
 function familyRoom(data, files) {

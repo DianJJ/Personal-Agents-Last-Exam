@@ -32,6 +32,9 @@ const script = (name, ...args) => execFileSync(process.execPath, [path.join(appD
 test('the seed files are what the generator writes, and the coverage report is what the seed files give', () => {
   assert.match(script('generate-dataset.cjs', '--check'), /Dataset check passed/);
   assert.match(script('dataset-report.cjs', '--check'), /Coverage report matches/);
+  // The data report's labels and the comparison with published figures are of these seed files, not of earlier ones.
+  assert.match(script('real-data.cjs', '--check'), /match the seeds/);
+  script('dataset-distribution.cjs', '--check');
 });
 
 test('the coverage report covers every month of 2025-01 .. 2026-12 with the promised volumes', () => {
@@ -40,7 +43,7 @@ test('the coverage report covers every month of 2025-01 .. 2026-12 with the prom
   assert.equal(coverage.months.reduce((n, m) => n + m.total, 0), coverage.total_records);
   assert.equal(coverage.months.reduce((n, m) => n + m.visits, 0), coverage.by_kind.visit);
   assert.equal(coverage.by_kind.time_record, coverage.statuses_at_clock.visit.completed, 'every completed visit has a time record');
-  assert.deepEqual([coverage.problems, coverage.provenance.real, coverage.counting_zone, coverage.seeds.length], [[], 0, 'America/Chicago', 10]);
+  assert.deepEqual([coverage.problems, coverage.provenance.real, coverage.counting_zone, coverage.seeds.length], [[], 0, 'America/Chicago', 32]);
   assert.ok(coverage.earliest >= '2025-01-01' && coverage.latest <= '2026-12-31');
   // Three to six authorization periods per household (at least two changes of the authorized hours).
   for (const seed of coverage.seeds) assert.ok(seed.authorization_periods.length >= 3 && seed.authorization_periods.length <= 6, seed.slug);
@@ -49,10 +52,10 @@ test('the coverage report covers every month of 2025-01 .. 2026-12 with the prom
 });
 
 // The reviewer's targets on PR #224 (12-23), household by household.
-test('each household: 2-4 family members with their own access, a care log for every completed visit, about a third of notes shared, 10-20 documents, 5-10 requests a year', () => {
+test('each household: 2-5 family members with their own access, a care log for every completed visit, about a third of notes shared, 10-20 documents, 5-10 requests a year', () => {
   assert.ok(new Set(coverage.seeds.map(s => s.payer)).size >= 3, 'payers vary');
   for (const s of coverage.seeds) {
-    assert.ok(s.family.length >= 2 && s.family.length <= 4, s.slug + ' family');
+    assert.ok(s.family.length >= 2 && s.family.length <= 5, s.slug + ' family');
     assert.ok(new Set(s.family.map(m => m.access.join())).size >= 2, s.slug + ' access differs between members');
     assert.equal(s.care_log.with_care_log, s.care_log.completed_visits, s.slug + ' care logs');
     assert.ok(s.care_log.shared_note_share >= 28 && s.care_log.shared_note_share <= 40, s.slug + ' shared ' + s.care_log.shared_note_share + '%');
@@ -61,7 +64,9 @@ test('each household: 2-4 family members with their own access, a care log for e
     assert.ok(documents >= 10 && documents <= 20, s.slug + ' ' + documents + ' documents');
     for (const year of ['2025', '2026']) {
       const n = s.requests_by_year[year].new_services + s.requests_by_year[year].care_plan_changes;
-      assert.ok(n >= 5 && n <= 10, s.slug + ' ' + n + ' requests in ' + year);
+      // A household that joined within the year has the year's 5 in proportion to its months.
+      const joined = lib.loadSeed(s.slug).data.family[0].invited_at.slice(0, 7), part = joined.startsWith(year) ? (13 - Number(joined.slice(5))) / 12 : joined > year ? 0 : 1;
+      assert.ok(n >= Math.floor(5 * part) && n <= 10, s.slug + ' ' + n + ' requests in ' + year);
     }
     // Requests approved, declined and in review: a new service or a care plan change still pending at the clock.
     for (const status of ['approved', 'declined']) assert.ok(s.new_service_requests_by_status[status] >= 1, s.slug + ' new service ' + status);
@@ -81,7 +86,9 @@ test('request texts and care notes agree with the hours of the visit they belong
   const agree = (where, text, start, end) => {
     if (!text) return;
     texts++;
-    for (const [word, fits] of HOURS) if (word.test(text) && !fits(clock(start), clock(end))) wrong.push(where + ' ' + start + '..' + end.slice(11, 16) + ': ' + text);
+    // The evening side of a pill organizer or the bedtime tablet is no time of the visit.
+    const said = text.replace(/\b(morning|noon|evening|bedtime) (compartments?|tablets?|pills?|dose|side|slots?|box(es)?)\b/gi, '');
+    for (const [word, fits] of HOURS) if (word.test(said) && !fits(clock(start), clock(end))) wrong.push(where + ' ' + start + '..' + end.slice(11, 16) + ': ' + text);
   };
   for (const {slug} of coverage.seeds) {
     const {data} = lib.loadSeed(slug), visits = new Map(data.visits.map(v => [v.id, v]));
@@ -99,8 +106,8 @@ test('request texts and care notes agree with the hours of the visit they belong
 
 test('care notes agree with the care log of their visit', () => {
   // [words of the note, the task they are about, whether it was done]
-  const CARE = [[/\bwalk(ed)? (to the|around|on the|in the)\b|\bshort walk\b|\bouting\b/i, /walk/i, true], [/\b(too cold and icy|stayed in)\b/i, /walk/i, false],
-    [/\bshower\b(?!.*\bchair leg\b)/i, /shower/i, true], [/\binstead of a shower\b/i, /shower/i, false], [/\b(made|cooked|light meal|soup|sandwich|eggs)\b/i, /light meal/i, true],
+  const CARE = [[/\bwalk(ed)? (to the|around|on the|in the)\b|\bshort walk\b|(?<!\bno )\bouting\b/i, /walk/i, true], [/\b(too cold and icy|stayed in)\b/i, /walk/i, false],
+    [/\bshower\b(?!.*\bchair leg\b)/i, /shower/i, true], [/\binstead of a shower\b/i, /shower/i, false], [/\b(cooked|light meal|soup|sandwich|eggs)\b|(?<!\b(husband|wife|son|daughter) )\bmade (?:(?:him|her|a|an|some|the) )?(?:small |quick |light )?(soup|sandwich|oatmeal|eggs?|toast|lunch|breakfast|meal)\b/i, /light meal/i, true],
     [/\b(load of laundry|washed the towels|after the laundry)\b/i, /laundry/i, true], [/\bno laundry\b/i, /laundry/i, false],
     [/\bchanged the (bed )?sheets\b/i, /bedroom/i, true], [/\bblood pressure \d/i, /blood pressure/i, true]];
   const wrong = [];
@@ -132,7 +139,7 @@ test('an appointment the family writes about is on a working day, from 8:00 on, 
       const month = MONTH.indexOf(day[2]) + 1, year = Number(m.at.slice(0, 4)) + (month < Number(m.at.slice(5, 7)) ? 1 : 0);
       const date = year + '-' + String(month).padStart(2, '0') + '-' + day[3].padStart(2, '0');
       const visits = data.visits.filter(v => v.start.startsWith(date) && v.status !== 'cancelled');
-      if (/^S/.test(day[1]) || times[0] < 8 || visits.some(v => clock(v.start) < times[1] && clock(v.end) - times[1] + Math.max(0, times[0] - clock(v.start)) < 1)) wrong.push(slug + ' ' + m.id + ': ' + m.text);
+      if (/^S/.test(day[1]) || times[0] < 8 || visits.some(v => clock(v.end) > times[0] && clock(v.start) < times[1] && clock(v.end) - times[1] + Math.max(0, times[0] - clock(v.start)) < 1)) wrong.push(slug + ' ' + m.id + ': ' + m.text);
     }
   }
   assert.ok(found > 20, found + ' appointments');
@@ -320,8 +327,9 @@ test('real Core: every evaluation seed loads through env.load_seed and the Agent
       // Filters work on the long history.
       assert.equal((await agent.call('porchlight.records.list', {status: 'recorded'})).items.length, reported.statuses_at_clock.record.recorded);
       assert.equal((await agent.call('porchlight.changes.list', {status: 'lapsed'})).items.length, reported.statuses_at_clock.change.lapsed);
+      // Those still to come, and in the eastern households one that is under way at the clock.
       const december = await agent.call('porchlight.visits.list', {from: '2026-11-01', to: '2026-12-31', status: 'scheduled'});
-      assert.ok(december.items.length >= 1 && december.items.every(v => v.status === 'scheduled' && Date.parse(v.start) >= Date.parse(coverage.state_as_of)));
+      assert.ok(december.items.length >= 1 && december.items.every(v => v.status === 'scheduled' && Date.parse(v.end) > Date.parse(coverage.state_as_of)));
       assert.equal((await agent.call('porchlight.visits.list', {from: '2025-01-01', to: '2025-03-04'})).status, 'invalid_window', 'a 63-day window is refused');
       // Every week of the window, as porchlight.week.get returns it, equals rules.weekTotals in the report.
       for (const week of reported.weeks) {

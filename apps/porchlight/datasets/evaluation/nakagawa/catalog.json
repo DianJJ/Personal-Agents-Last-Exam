@@ -6,6 +6,526 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/priya.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3639,
+        "sha256": "c9ce9995ea5bf8bfdc49cd085e6bd4e037602d566ef36cfd1c52dc5f1e3eafa1"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-2-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-2"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/hana.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4644,
+        "sha256": "f916fa8f88c647bc8644cfdc770f80778944ff384f5a305135bfc331fe28c70d"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-3-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-3"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/lucia.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4292,
+        "sha256": "7617c2e1f805c9090c3187566dd2e55e01b8582838317b3034f7196ce5810d35"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-4-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-4"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/noor.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4771,
+        "sha256": "51b92ccedadb06f27d7aac558e3e5efd584bf1c4424547a9ff76b1bd2bd7406b"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-5-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-5"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/ottilie.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4068,
+        "sha256": "ab89073936282ae7208f5cd5c0bb860b4624db6cb073ff1321c8c7cbe55cacf9"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-6-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-6"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/kwabena.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4281,
+        "sha256": "71212be64858ea5dc75136c10c60be5634a969422526f7eeee402a4ba1d3cf0c"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-7-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-7"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/dana-whitcombe.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4671,
+        "sha256": "0f7ad0863744df449ee9126b572663dfa0be452292b49e51d24dbed9752a040d"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-8-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-8"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/oluwaseun-brandvold.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3707,
+        "sha256": "5c74c214d16b6fb484fe8c557b0fd4fcc33626a76795ed04ea57a7ea731bdc07"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-9-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "portrait",
+          "object_id": "pt-9"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/perpetua-halloran.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4085,
+        "sha256": "95b90fcd1afc37ea4f4b2521be2b6e6be6744fcf85034dc43a275baaf369daba"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fm-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-keiko",
+          "object_type": "member",
+          "object_id": "fm-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/keiko.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4916,
+        "sha256": "07b122361a2145eadd357930311e268e6c04b67a75c620805a752fcc4656ba59"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-nakagawa",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "doc-1-pdf",
       "scope": {
         "level": "package",

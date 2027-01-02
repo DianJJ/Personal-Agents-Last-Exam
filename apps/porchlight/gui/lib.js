@@ -102,12 +102,14 @@ export const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one 
 export const phone = p => String(p || '').replace(/^\+1-(\d{3})-(\d{3})-(\d{4})$/, '($1) $2-$3').replace(/^\+1-/, '');
 
 // ---- People --------------------------------------------------------------------------------------
-// A person with a photo (the signed-in member, once it is read: ownPhoto) is shown by it. Everyone else has the same
-// picture, a head and shoulders on a blue disc, as the reference portal shows one picture for everyone without a photo.
+// A person with a photo (the signed-in member, once it is read: ownPhoto; a caregiver, a member of the office staff or the
+// client: portraits) is shown by it. Everyone else has the same picture, a head and shoulders on a blue disc, as the reference portal shows one picture for everyone without a photo.
 let own = {id: null, asset: null, url: null};
+let faces = new Map(), facesOf = null;
 export function avatar(person, size = '') {
   if (own.url && own.id && (person?.member ?? person?.id) === own.id) return el('img', {class: 'avatar' + (size ? ' avatar-' + size : ''), src: own.url, alt: '', 'data-testid': 'own-photo'});
-  return el('img', {class: 'avatar' + (size ? ' avatar-' + size : ''), src: '/img/icons/someone.png', alt: ''});
+  const face = person?.id && faces.get(person.id);
+  return el('img', {class: 'avatar' + (size ? ' avatar-' + size : ''), src: face || '/img/icons/someone.png', alt: '', ...(face ? {'data-person': person.id} : {})});
 }
 
 // A card's title: a pale icon, the title, and what stands beside it, with a thin rule under them (style.css).
@@ -277,6 +279,14 @@ export async function ownPhoto(account) {
   if (!asset) return;
   const {photo} = await readTool('porchlight.profile.get', {});
   if (photo && own.asset === asset) own.url = blobUrl(photo);
+}
+
+// The photos of the caregivers, the office staff and the client, read once per account (porchlight.portraits.list).
+export async function portraits(accountId) {
+  if (facesOf === accountId) return;
+  const {items} = await readTool('porchlight.portraits.list', {});
+  for (const url of faces.values()) URL.revokeObjectURL(url);
+  faces = new Map(items.map(p => [p.person_id, blobUrl(p.photo)])); facesOf = accountId;
 }
 
 // ---- Files to send with a message ----------------------------------------------------------------------------------

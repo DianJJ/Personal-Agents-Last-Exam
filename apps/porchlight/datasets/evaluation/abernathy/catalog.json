@@ -6,6 +6,474 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/esperanza.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4884,
+        "sha256": "fa5c90bfdd3448f7650b2e4357cc7efe5c81d83d60743221be5c58fc07690c56"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-2-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-2"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/callum.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3620,
+        "sha256": "a6f0d6c4cbfb9b0f32992f1d79f8c90b1573337f901e625aa8b2b05137397be7"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-3-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-3"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/lidia.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4660,
+        "sha256": "7c4795291b9049d3d87f04bc4e18ac3f768108d88e26cb7dd070f101d9d92e83"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-4-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-4"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/thaddeus.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4342,
+        "sha256": "f3a0c33927ab22412ec7df0cc77bf57222b6eacb2da3c77fa89fba706eda3c77"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-5-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-5"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/anselmo.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3882,
+        "sha256": "91cd82fdca11b79e1c6ce8795e1f371ef93097994b87157c70df35326edf149f"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-6-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-6"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/desmond.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4290,
+        "sha256": "0c546908e589c9da26f9353b03c2045998045ba6f87f32f29ac18a54ab905aac"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-7-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-7"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/joaquim-restrepo-lund.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4668,
+        "sha256": "783cc6872502ef3514034cf62afa501581c105d46f31cc84d3655a4b788b863f"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-8-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "portrait",
+          "object_id": "pt-8"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/wren-castellane.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4171,
+        "sha256": "1d6825ea9597ff0f42542b1daaf63ef8bf1fc51caa3f09406ed4e181699de378"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fm-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-celeste",
+          "object_type": "member",
+          "object_id": "fm-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/celeste.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4602,
+        "sha256": "2496f2f447c00c028ef81c686aaa6c3c1e4eb54a26966cd5abbb8e3aaf30f04e"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-abernathy",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "doc-1-pdf",
       "scope": {
         "level": "package",

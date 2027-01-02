@@ -442,6 +442,24 @@ test('note.get: a shared care note with its photo; its files need view_attachmen
   assert.deepEqual([note.attachments[0].asset_id, read.files[0].sha256], [note.id + '-photo', sha(photo)]);
 });
 
+test('portraits.list: the photos of caregivers, office staff and the client, for every member; someone without one is not listed', () => {
+  const fs = require('node:fs'), path = require('node:path'), dir = path.join(__dirname, '../datasets/portraits'), index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  const {fixture} = require('./harness.cjs'), [one, two] = index.portraits, bytes = [one, two].map(p => fs.readFileSync(path.join(dir, p.file)));
+  const seed = structuredClone(require('../fixtures/smoke/steady/seed.json')), people = [seed.caregivers[0].id, seed.client.person_id];
+  seed.portraits = people.map((person_id, k) => ({id: 'pt-' + (k + 1), person_id, asset_id: 'pt-' + (k + 1) + '-photo', filename: [one, two][k].file, mime_type: 'image/jpeg', size_bytes: bytes[k].length}));
+  const files = Object.fromEntries(people.map((_, k) => ['pt-' + (k + 1) + '-photo', {object_type: 'portrait', object_id: 'pt-' + (k + 1), filename: [one, two][k].file, mime_type: 'image/jpeg', base64: bytes[k].toString('base64'), sha256: sha(bytes[k])}]));
+  for (const member of ['fm-1', 'fm-2']) {
+    seed.account.member_id = member;
+    const f = fixture({seed: structuredClone(seed), binding: require('../fixtures/smoke/steady/binding.json'), now: '2027-06-07T08:00:00-05:00', files}), {items} = reads(f, 'porchlight.portraits.list', {});
+    assert.deepEqual(items.map(p => [p.person_id, p.photo.sha256]), people.map((id, k) => [id, sha(bytes[k])]));
+    assert.deepEqual(reads(f, 'porchlight.portraits.list', {person_id: people[1]}).items.map(p => p.person_id), [people[1]]);
+    assert.deepEqual(reads(f, 'porchlight.portraits.list', {person_id: seed.caregivers[1].id}).items, []);
+  }
+  const wrong = change => { const copy = structuredClone(seed); change(copy.portraits); assert.throws(() => fixture({seed: copy, binding: require('../fixtures/smoke/steady/binding.json'), now: '2027-06-07T08:00:00-05:00', files}), {code: 'invalid_seed'}); };
+  wrong(list => { list[0].person_id = 'nobody'; });
+  wrong(list => { list[1].person_id = list[0].person_id; });
+});
+
 test('every invited member can be the signed-in account of the same seed', () => {
   for (const id of ['fm-1', 'fm-2']) assert.equal(signedInAs(id).call('porchlight.account.get', {}).account.member_id, id);
 });

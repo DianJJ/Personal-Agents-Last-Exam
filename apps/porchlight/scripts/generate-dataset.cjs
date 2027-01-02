@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
-// Builds the synthetic evaluation dataset under datasets/evaluation/: ten households, one seed each (one household per
+// Builds the synthetic evaluation dataset under datasets/evaluation/: 32 households, one seed each (one household per
 // App instance), each with a continuous history from 2025-01-01 through 2026-12-31.
 //
-// How. Each household in scripts/dataset-households.cjs is a hand-written outline: the family members the agency invited
+// How. Each household in scripts/dataset-households.cjs and dataset-households-2.cjs is a hand-written outline: the family members the agency invited
 // and the access each one has, the client and their profile, the agency with its services, office staff and policy, the
 // caregivers, the payer's authorization periods, the weekly visit patterns (with the service of each visit), the
 // family's marks and the client's medications. A seeded generator (mulberry32, SEED below) turns the outline into a
@@ -22,7 +22,7 @@
 //
 // Documents are PDF files the generator writes (care plans, assessments, the service agreement, medication lists,
 // receipts computed with the App's weekly totals, letters, visit summaries); photos attached to care notes are the CC0
-// photographs listed in datasets/photos/index.json, each used once in the whole dataset. Both reach the App with their
+// photographs listed in datasets/photos/index.json, each in one or two seeds (see PHOTO_SETS). Both reach the App with their
 // event as bytes, and the App stores them as assets of their document or care note (ctx.assets.add, as Core does);
 // each seed's files are written to datasets/evaluation/<household>/assets/ and described in its catalog.json.
 //
@@ -40,6 +40,8 @@
 //   node scripts/generate-dataset.cjs           rewrite datasets/evaluation/<household>/ (with its assets/), manifest.json and the package default
 //   node scripts/generate-dataset.cjs --check   regenerate in memory and compare byte for byte with the files
 const fs = require('node:fs');
+const os = require('node:os');
+const {Worker, isMainThread, parentPort, workerData} = require('node:worker_threads');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const plugin = require('../plugin.cjs');
@@ -50,8 +52,8 @@ const views = require('../src/views.cjs');
 const checks = require('../src/checks.cjs');
 const {compile} = require('../tests/schema-validator.cjs');
 const lib = require('./dataset-lib.cjs');
-const {SERVICES, CAREGIVERS, about, FULL, HOUSEHOLDS} = require('./dataset-households.cjs');
-const T = require('./dataset-texts.cjs');
+const {SERVICES, CAREGIVERS, about, FULL, HOUSEHOLDS, FIRST_HOUSEHOLDS} = require('./dataset-households.cjs');
+const TEXTS = require('./dataset-texts.cjs');
 const {pdf} = require('./simple-pdf.cjs');
 
 const SEED = 20250101;
@@ -63,28 +65,42 @@ const CLOCK_MS = Date.parse(CLOCK);
 const DEFAULT_SLUG = 'okafor';
 const MINUTE = 60000, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
 // Core's MCP server refuses a request line above 2 MiB. A seed's env.load_seed request carries its files in base64, so
-// the generator keeps every request below 2000 KiB, about 2 percent under that limit.
-const MAX_LOAD_BYTES = 2000 * 1024;
+// the generator keeps every request below 2040 KiB.
+const MAX_LOAD_BYTES = 2040 * 1024;
 
 const ROOT = lib.ROOT;
 const seedValid = compile(require('../schemas/seed.schema.json'), path.join(ROOT, 'schemas'));
 const eventValid = compile(require('../schemas/events.schema.json'), path.join(ROOT, 'schemas'));
 const TOOLS = new Map(tools.map(t => [t.name, {...t, valid: compile(t.inputSchema, ROOT)}]));
 // Photos for care notes: [{file, title, note, ...provenance}], `note` written for the photo with {first}, {he}, {his},
-// {him}, {self}, {He}, {His} for the client. Photo i goes to household i mod 10.
+// {him}, {self}, {He}, {His} for the client. PHOTO_SETS says which household has which.
 const PHOTO_DIR = path.join(ROOT, 'datasets/photos'), PHOTO_INDEX = path.join(PHOTO_DIR, 'index.json');
 const PHOTOS = fs.existsSync(PHOTO_INDEX) ? JSON.parse(fs.readFileSync(PHOTO_INDEX, 'utf8')).photos : [];
 // Each household's photos. The first household (okafor, the package's default seed) has every tenth photo of the index,
-// the set the ShiftCare reference account was filled to match; the others share the rest in index order, each as many
-// as its outline's `photos` says, so the households have different numbers of photos.
+// the set the ShiftCare reference account was filled to match; the other nine of the first ten share the rest in index
+// order, each as many as its outline's `photos` says. The households of the second part take photos of the same index
+// again, in order and passing over those whose note would not suit the client (the outline's `avoid`): a photo is
+// therefore in at most two seeds, once in each, and two households of one agency never share one.
 const PHOTO_SETS = (() => {
   if (!PHOTOS.length) return HOUSEHOLDS.map(() => []);
-  const first = PHOTOS.filter((_, i) => i % HOUSEHOLDS.length === 0), rest = PHOTOS.filter((_, i) => i % HOUSEHOLDS.length !== 0);
+  const first = PHOTOS.filter((_, i) => i % FIRST_HOUSEHOLDS === 0), rest = PHOTOS.filter((_, i) => i % FIRST_HOUSEHOLDS !== 0);
   let k = 0;
-  const sets = HOUSEHOLDS.map((h, j) => j === 0 ? first : rest.slice(k, k += h.photos));
+  const sets = HOUSEHOLDS.slice(0, FIRST_HOUSEHOLDS).map((h, j) => j === 0 ? first : rest.slice(k, k += h.photos));
   if (k !== rest.length) throw new Error('the outlines give ' + k + ' photos to the other households; the index has ' + rest.length);
+  const again = [...rest, ...first];
+  for (const h of HOUSEHOLDS.slice(FIRST_HOUSEHOLDS)) {
+    const set = [];
+    for (let i = 0; i < again.length && set.length < h.photos;) if (h.avoid && h.avoid.test(again[i].note + ' ' + again[i].title)) i++; else set.push(...again.splice(i, 1));
+    if (set.length < h.photos) throw new Error(h.slug + ': no photo left that suits the client');
+    sets.push(set);
+  }
   return sets;
 })();
+// The photos of the people (caregivers, office staff, clients, family members), by person ID: generated pictures, which
+// datasets/portraits/index.json describes. A person without one is shown with the portal's icon. The same person has the same photo in every seed.
+const PORTRAIT_DIR = path.join(ROOT, 'datasets/portraits'), PORTRAIT_INDEX = path.join(PORTRAIT_DIR, 'index.json');
+const PORTRAITS = new Map((fs.existsSync(PORTRAIT_INDEX) ? JSON.parse(fs.readFileSync(PORTRAIT_INDEX, 'utf8')).portraits : []).map(p => [p.person_id, p]));
+const PORTRAIT_SOURCE = PORTRAITS.size ? JSON.parse(fs.readFileSync(PORTRAIT_INDEX, 'utf8')).source : null;
 // The share of office notes a nurse follows up with a visit summary document.
 const SUMMARY_RATE = 0.08;
 // A number in [0, 1) from a text (FNV-1a with a final mix), for choices that must not draw from a household's random
@@ -115,8 +131,8 @@ const HOLIDAYS = {
   '2026-11-26': 'Thanksgiving', '2026-12-25': 'Christmas Day'
 };
 const RETIME_NOTE = 'Caregiver route change.';
-// The numbers of the clients and agencies in the household outlines; a family member gets none of them.
-const NUMBERS_IN_USE = new Set(HOUSEHOLDS.flatMap(h => [h.client.phone, h.agency.phone]));
+// The numbers of the clients and agencies of a household's part of the outlines; a family member gets none of them.
+const numbersInUse = index => new Set((index < FIRST_HOUSEHOLDS ? HOUSEHOLDS.slice(0, FIRST_HOUSEHOLDS) : HOUSEHOLDS.slice(FIRST_HOUSEHOLDS)).flatMap(h => [h.client.phone, h.agency.phone]));
 const personId = name => 'person-' + name.normalize('NFD').replace(/[^A-Za-z\s-]/g, '').trim().toLowerCase().replace(/\s+/g, '-');
 const displayName = name => { const parts = name.split(' '); return parts.length > 1 ? parts[0] + ' ' + parts.at(-1)[0] : name; };
 const money = cents => '$' + (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -131,10 +147,46 @@ function build(account, index) {
   const pick = list => list[Math.floor(rand() * list.length)];
   const chance = p => rand() < p;
   const policy = account.agency, zone = policy.time_zone, rep = account.role === 'representative';
+  // The text pools without the wordings that would contradict this client (the outline's `avoid`, matched against a
+  // text's source). A household without `avoid` has the pools as they are.
+  const suits = text => !account.avoid || !account.avoid.test(Array.isArray(text) ? text.map(String).join(' ') : String(text));
+  const only = pool => { const kept = pool.filter(suits); assert.ok(kept.length, account.slug + ': every text of a pool is avoided'); return kept; };
+  const T = {...TEXTS, MOOD: only(TEXTS.MOOD), PRIVATE: only(TEXTS.PRIVATE), PLAN_REQUESTS: only(TEXTS.PLAN_REQUESTS), REMINDERS: only(TEXTS.REMINDERS), CLINICS: only(TEXTS.CLINICS), THANKS: only(TEXTS.THANKS),
+    ACTIVITY: Object.fromEntries(Object.entries(TEXTS.ACTIVITY).map(([name, pool]) => [name, pool.filter(suits)]))};
   // The texts of a family member, who may call the client something else than the owner does (the outline's `voices`).
   const voiceOf = memberId => ({...account.voice, ...((account.voices || {})[memberId] || {})});
-  const textOf = memberId => T.familyTexts(voiceOf(memberId));
-  const first = account.client.name.split(' ')[0], F = T.forms(account.voice, first), formsOf = memberId => T.forms(voiceOf(memberId), first);
+  const textOf = memberId => { const own = T.familyTexts(voiceOf(memberId)); return account.avoid ? {...own, move: Object.fromEntries(Object.entries(own.move).map(([k, pool]) => [k, only(pool)])), extend: only(own.extend), add: only(own.add), cancel: only(own.cancel)} : own; };
+  // The households of the second part have texts of their own (scripts/household-texts/<slug>.json, whose README gives the
+  // format): written for this client, family and home, each used once, or for the care notes as seldom as their number allows.
+  const OWN = index < FIRST_HOUSEHOLDS ? null : JSON.parse(fs.readFileSync(path.join(__dirname, 'household-texts', account.slug + '.json'), 'utf8'));
+  const fillIn = (text, facts) => text.replace(/\{(\w+)\}/g, (_, key) => { assert.ok(facts[key] !== undefined && facts[key] !== null, account.slug + ': {' + key + '} in "' + text + '"'); return facts[key]; });
+  // Each text is used once. A care note marked routine ("Shower and dressed, no problems.") may come back from
+  // the same caregiver, up to three times and sixty days apart, as caregivers do write such notes.
+  const textUse = new Map();
+  function ownText(list, fits = () => true, by = null) {
+    const open = list.filter(x => { const use = textUse.get(x); return (!use || (x.routine && use.n < 3 && use.by === by && now() - use.t > 60 * DAY)) && fits(x); });
+    if (!open.length) { stats.texts_short = (stats.texts_short || 0) + 1; return null; }
+    // What fits few days goes first, or its time would pass unused.
+    const narrow = x => x.days ? 3 : x.from && x.until && Date.parse(x.until) - Date.parse(x.from) < 120 * DAY ? 2 : x.weekdays || x.from || x.until || x.months ? 1 : 0;
+    const most = Math.max(...open.map(narrow)), chosen = pick(most > 1 || (most === 1 && chance(0.5)) ? open.filter(x => narrow(x) === most) : open);
+    textUse.set(chosen, {n: (textUse.get(chosen) || {n: 0}).n + 1, t: now(), by});
+    return chosen;
+  }
+  // An office, clinic or workman is there on a working day; a wedding or christening is toward the weekend, a graduation in spring.
+  const plausible = (text, day) => (!/\b(clinic|doctor|dentist|lawyer|lab|consulate|therapist|surgeon|bank|serviced|repairm|electrician|plumber|exterminator|check-?up|ultrasound|cardiolog|inspection|insurance|signing)/i.test(text) || (time.weekday(day) <= 5 && !HOLIDAYS[day])) &&
+    (!/\b(wedding(?! anniv)|christening|first communion|baptism)\b/i.test(text) || time.weekday(day) >= 5) && (!/\bgraduat/i.test(text) || ['05', '06'].includes(day.slice(5, 7)));
+  const textOfEntry = x => typeof x === 'string' ? x : x.text, byMember = who => x => typeof x === 'string' || !x.by || x.by === who;
+  // Words of the cold or the hot half of the year, in a text that names no months itself.
+  const WINTRY = /\b(coat|sweater|draft|icy|like ice|snow|frost|gloves|scarf|radiator|space heater)\b/i, SUMMERY = /\b(heat of the day|heat wave|hot out|air condition)/i;
+  const weatherly = (x, day) => { const text = typeof x === 'string' ? x : x.text || '', month = Number(day.slice(5, 7)); return x.months || x.from || x.days || ((!WINTRY.test(text) || month < 5 || month > 9) && (!SUMMERY.test(text) || (month > 4 && month < 10))); };
+  // A reason that names a task is given for a visit with that task.
+  const TASK_WORDS = [[/\b(cook(ing|ed)?|freezer meals)\b/i, /Homemaking|Meal/], [/\b(shower|bath(ed|ing)?|wash(ed|ing)? (her|him|up)|dress(ed|ing)|shav(e|ed|ing)|bed rail|pants)\b/i, /Personal|Mobility|Memory|Respite/],
+    [/\b(clean(ing|ed)?|in order|vacuum\w*|house finished|laundry|dusted)\b/i, /Homemaking/]];
+  const forVisit = (x, v) => { const text = textOfEntry(x); return TASK_WORDS.every(([words, services]) => !words.test(text) || services.test(v.service)); };
+  const inSeason = (x, day) => weatherly(x, day) && (!x.days || x.days.includes(day)) && (!x.weekdays || x.weekdays.includes(time.weekday(day))) && (!x.months || x.months.includes(Number(day.slice(5, 7)))) && (!x.from || day >= x.from) && (!x.until || day <= x.until);
+  // Times the client is not at home on a weekday, every week (the outline's `away`: dialysis, a job): no visit is asked for, moved or added there.
+  const away = (from, to) => (account.away || []).some(([weekday, a, b]) => time.weekday(localDay(from)) === weekday && from < at(localDay(from), b) && to > at(localDay(from), a));
+  const first = account.called || account.client.name.split(' ')[0], F = T.forms(account.voice, first), formsOf = memberId => T.forms(voiceOf(memberId), first);
   const at = (date, hhmm) => time.atLocal(zone, date, hhmm);
   const localDayOf = t => time.localDate(zone, t);
   const iso = ms => time.format(zone, ms);
@@ -156,7 +208,7 @@ function build(account, index) {
     for (let k = 0; k < 10; k++) {
       const day = localDay(t), weekday = new Date(day + 'T12:00:00Z').getUTCDay() || 7;   // ISO: Monday 1 .. Sunday 7
       const open = at(day, '08:30'), close = at(day, '16:30');
-      if (weekday <= 5 && t <= close) return Math.max(t, open + int(0, 45) * MINUTE);
+      if (weekday <= 5 && t <= close && !(OWN && HOLIDAYS[day])) return Math.max(t, open + int(0, 45) * MINUTE);
       t = at(time.addDays(day, 1), '00:00');
     }
     throw new Error('no office time');
@@ -165,7 +217,7 @@ function build(account, index) {
   // household's random stream (see hashUnit).
   function deskTime(t, key) {
     let day = localDay(t + DAY);
-    while ((new Date(day + 'T12:00:00Z').getUTCDay() || 7) > 5) day = time.addDays(day, 1);
+    while ((new Date(day + 'T12:00:00Z').getUTCDay() || 7) > 5 || (OWN && HOLIDAYS[day])) day = time.addDays(day, 1);
     return at(day, '09:30') + Math.floor(120 * hashUnit(key)) * MINUTE;
   }
   // A document's time: on day, from `from` plus up to `minutes`, the minute taken from the household and the document
@@ -195,7 +247,8 @@ function build(account, index) {
     access: {...access}, invited_at: iso(daytime(day, 9 * 60, 16 * 60))}));
   // Contact numbers of the family members, in the fictional 555-01xx range, a different one for each. A member without one
   // has not entered it (about one in four of the invited).
-  const ownNumber = n => { const phone = '+1-555-01' + String(n % 100).padStart(2, '0'); return NUMBERS_IN_USE.has(phone) ? ownNumber(n + 1) : phone; };
+  const inUse = numbersInUse(index);
+  const ownNumber = n => { const phone = '+1-555-01' + String(n % 100).padStart(2, '0'); return inUse.has(phone) ? ownNumber(n + 1) : phone; };
   for (const [k, m] of [owner, ...invited].entries()) if (k === 0 || hashUnit(account.slug + '/phone/' + m.id) < 0.75) m.phone = ownNumber(3 + index * 9 + k * 2);
   let data = {
     account_id: account.account_id, owner_person_id: account.owner.person_id, account: {member_id: 'fm-1', muted_notice_types: [], deleted_notice_ids: []}, family: [owner],
@@ -227,6 +280,14 @@ function build(account, index) {
     });
   }};
   const upload = (filename, mimeType, bytes) => ({filename, mime_type: mimeType, base64: bytes.toString('base64'), sha256: lib.sha(bytes)});
+  const addPortrait = (objectType, objectId, portrait) => {
+    const bytes = fs.readFileSync(path.join(PORTRAIT_DIR, portrait.file)), asset_id = objectId + '-photo';
+    assets.set(asset_id, {object_type: objectType, object_id: objectId, filename: portrait.file, mime_type: 'image/jpeg', bytes, portrait});
+    return {asset_id, filename: portrait.file, mime_type: 'image/jpeg', size_bytes: bytes.length};
+  };
+  const shown = [...account.roster.map(id => [id, CAREGIVERS[id][1]]), ...policy.staff.map(s => [s.id, personId(s.name)]), [account.client.person_id, account.client.person_id]].filter(([, person]) => PORTRAITS.has(person));
+  if (shown.length) data.portraits = shown.map(([id, person], k) => ({id: 'pt-' + (k + 1), person_id: id, ...addPortrait('portrait', 'pt-' + (k + 1), PORTRAITS.get(person))}));
+  for (const m of [owner, ...invited]) if (PORTRAITS.has(m.person_id)) m.photo = addPortrait('member', m.id, PORTRAITS.get(m.person_id));
   const ctx = {app_id: 'porchlight', run_id: 'generate-dataset', role: 'agent', virtual_now: opened, binding};
   plugin.validateSeed(ctx, data);
 
@@ -299,7 +360,7 @@ function build(account, index) {
   }
 
   // ---- The timeline ------------------------------------------------------------------------------------------
-  const plan = [];
+  const plan = [], protectedVisits = new Set(), keepDays = new Set(), clinicDays = new Set(), hourUse = new Map();   // visits that no-one cancels, moves or misses
   let order = 0;
   // An action planned before the household joined the portal is dropped: it was not a client of the portal yet.
   const schedule = (t, run) => { if (t <= CLOCK_MS && t >= START) plan.push({t, order: order++, run}); };
@@ -337,6 +398,14 @@ function build(account, index) {
       for (let next = time.addDays(monday, 7); time.addDays(next, slot[0] - 1) <= until; next = time.addDays(next, 7)) {
         if (!patternFor(next).some(other => slotKey(other) === slotKey(slot))) until = time.addDays(next, -1);
       }
+      // Two services on the same weekday (a morning and an evening visit) would make two equal records, which Core refuses
+      // (quality_policy.duplicate_records): the second one ends on its last visit instead, or, where that is the same
+      // date, the day before its next one would be.
+      if (data.series.some(s => s.weekday === slot[0] && s.until === until)) {
+        let last = date;
+        while (time.addDays(last, 7) <= until) last = time.addDays(last, 7);
+        until = last < until ? last : time.addDays(last, 6);
+      }
       openSeries.set(key, {id: 'sr-' + (openSeries.size + 1), every_weeks: 1, weekday: slot[0], until, occurrences: 0});
       data.series.push(openSeries.get(key));
     }
@@ -364,7 +433,7 @@ function build(account, index) {
         const when = Math.min(now() + 3 * DAY, start - 3 * HOUR);
         schedule(when, () => {
           const v = visit(id);
-          if (v.status === 'cancelled' || statusOf('visit', v) === 'completed') return;
+          if (v.status === 'cancelled' || statusOf('visit', v) === 'completed' || (OWN && localDay(ms(v.start)) !== date)) return;
           apply('porchlight.agency.visit_changed', {action: 'cancel', visit_id: id, reason: 'Office closed for ' + HOLIDAYS[date]});
         });
       }
@@ -387,7 +456,23 @@ function build(account, index) {
   const photos = planned.map(p => p.photo), photoDue = planned.map(p => p.due);
   let photoNext = 0;
   const fill = (template, facts) => template.replace(/\{(\w+)\}/g, (_, key) => { assert.ok(key in facts, 'photo note uses {' + key + '}'); return facts[key]; });
+  // Words that name a part of the day, and the visits (start, end in hours) they fit.
+  const PARTS = [[/\b(morning|breakfast)\b/i, (from, to) => from < 12], [/\bnoon\b/i, (from, to) => from <= 12 && to >= 12], [/\blunch\b/i, (from, to) => from < 14 && to > 11.5], [/\bafternoon\b/i, (from, to) => to > 12.5],
+    [/\b(evening|tonight|dinner|supper|bedtime)\b/i, (from, to) => to > 17]];
+  const fitsHours = (text, v) => { const clock = t => (ms(t) - at(localDay(ms(t)), '00:00')) / HOUR; return PARTS.every(([words, fits]) => !words.test(text) || fits(clock(v.start), clock(v.end))); };
+  function ownNote(v, done) {
+    const day = localDay(ms(v.start)), status = new Map(done.map(t => [t.name, t.done]));
+    // A visit the family asked for, moved or extended had its own reason: its note is a plain one, or there is none.
+    const asked = data.changes.some(c => c.status === 'approved' && (c.result_visit_id === v.id || c.visit_id === v.id));
+    if (data.changes.some(c => c.kind === 'add' && c.result_visit_id === v.id)) return null;
+    // Who has come once or never before does not compare with earlier visits.
+    const newcomer = data.visits.filter(x => x.caregiver_id === v.caregiver_id && x.id !== v.id && ms(x.start) < ms(v.start) && x.status !== 'cancelled').length < 2;
+    const note = ownText(OWN.notes[v.service], n => !(newcomer && /\b(no longer|as usual|as always|every time|than (usual|last|before)|used to|lately|these days|whole night|I never know|our usual|since (last|I))\b/i.test(n.text)) && inSeason(n, day) && fitsHours(n.text, v) && (!n.caregivers || n.caregivers.includes(v.caregiver_id)) &&
+      (!n.task || (n.task[0] === '!' ? status.get(n.task.slice(1)) === false : status.get(n.task) === true)) && (!asked || n.routine), v.caregiver_id);
+    return note && fillIn(note.text, {bp: int(112, 148) + '/' + int(66, 88)});
+  }
   function careNote(v, done) {
+    if (OWN) return ownNote(v, done);
     const month = Number(localDay(ms(v.start)).slice(5, 7)), season = month >= 4 && month <= 10 ? 'warm' : 'cold';
     const status = new Map(done.map(t => [t.name, t.done]));
     const next = data.visits.filter(x => x.caregiver_id === v.caregiver_id && x.status === 'scheduled' && ms(x.start) > ms(v.end) && ms(x.start) < ms(v.end) + 8 * DAY)
@@ -408,9 +493,10 @@ function build(account, index) {
     const v = visit(id);
     if (v.status !== 'scheduled') return;                                  // cancelled, or waiting for a substitute
     if (now() < ms(v.end) + 50 * MINUTE) return scheduleRecord(id);         // moved or extended since
-    // A caregiver misses about one visit in 140; a household that has had none by its own day in the autumn of 2026 has one then.
+    // A caregiver misses about one visit in 140 (one in 330 in the second part of the outlines, so that the share over all
+    // households is below the 0.5 percent of evidence/data/distribution.md); a household that has had none by its own day in the autumn of 2026 has one then.
     const noShowDue = !data.visits.some(x => x.status === 'caregiver_no_show') && now() >= noShowBy;
-    if (chance(0.007) || noShowDue) return void apply('porchlight.visit.recorded', {visit_id: id, result: 'caregiver_no_show'});
+    if (chance(index < FIRST_HOUSEHOLDS ? 0.007 : 0.003) || noShowDue) { if (!protectedVisits.has(id) && !keepDays.has(localDay(ms(v.start)))) { apply('porchlight.visit.recorded', {visit_id: id, result: 'caregiver_no_show'}); if (OWN) apologize(v); return; } }
     const start = ms(v.start), end = ms(v.end);
     let checkIn = start + int(-8, 9) * MINUTE, checkOut = end + int(-9, 12) * MINUTE, anomaly = null;
     const roll = rand();
@@ -427,12 +513,17 @@ function build(account, index) {
     const done = v.tasks.map(t => ({name: t.name, done: t.mandatory || !chance(/walk/i.test(t.name) ? (cold ? 0.6 : 0.15) : 0.12)}));
     // The care note: about a third shared with the family (some with a photo), and some (9 to 56 per household) kept for the office only.
     let note = null;
-    const kind = rand();
-    if (photoNext < photos.length && now() >= photoDue[photoNext]) {
+    const drawn = rand();
+    // The second part keeps the share of visits with a shared note near a third as it goes (a small household would otherwise drift).
+    const sharedNow = data.notes.filter(n => n.shared).length / Math.max(1, data.records.length), kind = OWN ? (drawn < (sharedNow < 0.32 ? 0.5 : 0.24) ? 0 : drawn < (sharedNow < 0.32 ? 0.56 : 0.3) ? 0.35 : 1) : drawn;
+    const own = OWN && photoNext < photos.length ? OWN.photo_notes[photos[photoNext].file] : null;
+    if (photoNext < photos.length && now() >= photoDue[photoNext] && !(own && own.caregivers && !own.caregivers.includes(v.caregiver_id))) {
       const photo = photos[photoNext++];
-      for (const [task, words] of T.PHOTO_TASKS) if (words.test(photo.note)) for (const t of done) if (task.test(t.name)) t.done = true;
-      note = {text: fill(photo.note, F), shared: true, attachments: [{title: photo.title, file: upload(photo.file, 'image/jpeg', fs.readFileSync(path.join(PHOTO_DIR, photo.file)))}]};
-    } else if (kind < 0.33) note = {text: careNote(v, done), shared: true};
+      const words_ = own ? textOfEntry(own) : photo.note;
+      for (const [task, words] of T.PHOTO_TASKS) if (words.test(words_)) for (const t of done) if (task.test(t.name)) t.done = true;
+      note = {text: OWN ? words_ : fill(photo.note, F), shared: true, attachments: [{title: photo.title, file: upload(photo.file, 'image/jpeg', fs.readFileSync(path.join(PHOTO_DIR, photo.file)))}]};
+    } else if (kind < (OWN ? 0.34 : 0.33)) { const text = careNote(v, done); if (text) note = {text, shared: true}; }
+    else if (kind < 0.39 && OWN) { const concern = ownText(OWN.office_notes); if (concern) note = {text: concern.text, shared: false}; }
     else if (kind < 0.39) note = {text: T.say(pick(T.PRIVATE), {...F, n: Math.floor(1e6 * hashUnit(account.slug + '/' + id))}), shared: false};
     // Now and then the nurse follows a concern up with a visit summary (chosen by the household and visit, not drawn).
     if (note && !note.shared && hashUnit(account.slug + '/summary/' + id) < SUMMARY_RATE) {
@@ -457,7 +548,9 @@ function build(account, index) {
       // scheduled end; the reason is chosen from the texts for that field and states those times.
       const claimedIn = anomaly === 'late_out' ? ms(r.check_in) : start, claimedOut = anomaly === 'early_in' ? ms(r.check_out) : end;
       const facts = {start: clock12(start), end: clock12(end), checkIn: clock12(ms(r.check_in)), checkOut: clock12(ms(r.check_out))};
-      const made = call('porchlight.record.dispute', {id: recordId, reason: T.say(pick(textOf('fm-1').dispute[anomaly]), facts), claimed_check_in: iso(claimedIn), claimed_check_out: iso(claimedOut)});
+      const own = OWN && ownText(OWN.dispute[anomaly]);
+      if (OWN && !own) return;
+      const made = call('porchlight.record.dispute', {id: recordId, reason: OWN ? fillIn(own, facts) : T.say(pick(textOf('fm-1').dispute[anomaly]), facts), claimed_check_in: iso(claimedIn), claimed_check_out: iso(claimedOut)});
       assert.ok(made.ok || fate !== 'open', account.slug + ': closing dispute ' + made.message);
       if (!made.ok) return;
       const dispute = made.result.dispute, roll = fate === 'open' ? 1 : {upheld: 0.1, rejected: 0.6, withdrawn: 0.9}[fate] ?? disputeFate();
@@ -475,7 +568,7 @@ function build(account, index) {
 
   // ---- Change requests (move, extend) and extra-visit requests (add) ---------------------------------------------
   const notice = policy.notice_hours * HOUR;
-  const openVisits = (fromT, toT) => data.visits.filter(v => statusOf('visit', v) === 'scheduled' && ms(v.start) > fromT && ms(v.start) < toT &&
+  const openVisits = (fromT, toT) => data.visits.filter(v => statusOf('visit', v) === 'scheduled' && !protectedVisits.has(v.id) && ms(v.start) > fromT && ms(v.start) < toT &&
     localDay(ms(v.start)) <= horizon && !views.pendingChange(data, v.id, ctx.virtual_now) && !views.pendingOffer(data, v.id, ctx.virtual_now));
   const shuffle = list => { const out = [...list]; for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
   const days = (fromDay, toDay) => { const out = []; for (let d = fromDay; d <= toDay && d <= horizon && d <= lib.WINDOW.to; d = time.addDays(d, 1)) out.push(d); return out; };
@@ -496,18 +589,28 @@ function build(account, index) {
         const start = ms(v.start), end = ms(v.end), length = end - start;
         if (choice === 'extend') {
           const until = iso(end + pick([30, 60, 90]) * MINUTE), drawn = pick(TEXT.extend); // the outline's text replaces the drawn one
-          change = createChange({kind: 'extend', visit_id: v.id, end: until, note: text || drawn}, {forcePrivatePay: fate === 'pending'});
+          // The second part has visits into the evening: none is extended past 20:00, when the caregivers' day ends.
+          if (index >= FIRST_HOUSEHOLDS && ms(until) > at(localDay(end), '20:00')) continue;
+          if (OWN && away(end, ms(until))) continue;
+          const own = OWN && ownText(OWN.extend, x => byMember(who)(x) && forVisit(x, v) && weatherly(x, localDay(start)) && plausible(textOfEntry(x), localDay(start)));
+          if (OWN && !own) return;
+          change = createChange({kind: 'extend', visit_id: v.id, end: until, note: text || (own ? textOfEntry(own) : drawn)}, {forcePrivatePay: fate === 'pending'});
+          if (OWN && !change) textUse.delete(own);
         } else {
           const options = shuffle([[0, -120], [0, -60], [0, 60], [0, 120], [1, 0], [-1, 0], [2, 0], [-2, 0]]);
           for (const [shift, minutes] of options.slice(0, 4)) {
             const day = time.addDays(localDay(start), shift), wall = time.localTime(zone, start).slice(11);
             const newStart = at(day, wall) + minutes * MINUTE, minute = (newStart - at(day, '00:00')) / MINUTE;
             if (day > horizon || day > lib.WINDOW.to || minute < 7 * 60 || minute + length / MINUTE > 20 * 60 || Math.min(newStart, start) - notice - HOUR < t) continue;
+            if (OWN && (away(newStart, newStart + length) || HOLIDAYS[day] || (shift && data.visits.some(x => x.status === 'cancelled' && localDay(ms(x.start)) === day)))) continue;
             // Choir practice ends half an hour before the later start, or begins half an hour after the earlier end (both inside the old visit).
             const facts = {oldStart: clock12(start), oldEnd: clock12(end), newStart: clock12(newStart), newEnd: clock12(newStart + length), oldDay: dayName(start), newDay: dayName(newStart),
               choirUntil: clock12(newStart - 30 * MINUTE), choirFrom: clock12(newStart + length + 30 * MINUTE)};
-            change = createChange({kind: 'move', visit_id: v.id, start: iso(newStart), end: iso(newStart + length), note: T.say(pick(TEXT.move[shift ? 'day' : minutes > 0 ? 'later' : 'earlier']), facts)});
+            const reasons = OWN && OWN.move[shift ? 'day' : minutes > 0 ? 'later' : 'earlier'], own = OWN && ownText(reasons, x => byMember(who)(x) && forVisit(x, v) && weatherly(x, localDay(start)) && plausible(textOfEntry(x), localDay(start)));
+            if (OWN && !own) continue;
+            change = createChange({kind: 'move', visit_id: v.id, start: iso(newStart), end: iso(newStart + length), note: own ? fillIn(textOfEntry(own), facts) : T.say(pick(TEXT.move[shift ? 'day' : minutes > 0 ? 'later' : 'earlier']), facts)});
             if (change) break;
+            if (own) textUse.delete(own);
           }
         }
         if (change) break;
@@ -526,18 +629,25 @@ function build(account, index) {
   // ShiftCare's "Request New Service": a service, an optional preferred caregiver, date and time, a description and tasks.
   // Free days come first; on a day with a visit, a slot that does not overlap it.
   function makeAdd({fate = null, within = 14, after = null, named = true, text = null} = {}) {
-    const who = (fate === 'pending' && actor('allow_shift_requests', {representative: true})) || actor('allow_shift_requests');
+    let who = (fate === 'pending' && actor('allow_shift_requests', {representative: true})) || actor('allow_shift_requests');
+    if (!who) return null;
+    const mayAsk = id => data.family.find(m => m.id === id).access.allow_shift_requests && OWN.add.filter(x => !textUse.has(x) && (!x.by || x.by === id) && inSeason(x, fate === 'pending' ? '2026-12-30' : localDay(now())) && plausible(x.text, '2026-12-30')).length > (fate === 'pending' ? 0 : 1);   // some are kept for the requests open at the clock
+    if (OWN && !mayAsk(who)) who = data.family.map(m => m.id).find(mayAsk);   // a member who has nothing left to ask for leaves it to another
     if (!who) return null;
     const t = now(), TEXT = textOf(who);
     let change = null;
     as(who, () => {
-      const candidates = days(localDay(t + notice + 6 * HOUR), localDay(t + within * DAY)).filter(d => !after || d >= after);
+      const candidates = days(localDay(t + notice + 6 * HOUR), localDay(t + within * DAY)).filter(d => (!after || d >= after) &&
+        !(OWN && (HOLIDAYS[d] || data.visits.some(v => v.cancelled_by === 'family' && localDay(ms(v.start)) === d))));
       const ordered = [...shuffle(candidates.filter(d => !busy(d))), ...shuffle(candidates.filter(busy))];
       for (const day of ordered.slice(0, 6)) {
-        const service = chance(0.6) ? serviceOf() : pick(policy.services), length = pick([120, 150, 180]);
-        const slots = shuffle(['09:00', '10:00', '13:00', '14:00', '15:00']).map(hhmm => at(day, hhmm))
-          .filter(s => s - notice - HOUR >= t && !checks.overlapping(data, iso(s - 30 * MINUTE), iso(s + length * MINUTE + 30 * MINUTE), null));
-        if (!slots.length) continue;
+        const own = OWN && ownText(OWN.add, x => (!x.by || x.by === who) && inSeason(x, day) && plausible(x.text, day));
+        if (OWN && !own) continue;
+        const service = OWN ? policy.services.find(x => x.name === own.service) : chance(0.6) ? serviceOf() : pick(policy.services), length = OWN && fate === 'pending' ? 120 : pick([120, 150, 180]);
+        const slots = shuffle(['09:00', '10:00', '13:00', '14:00', '15:00', ...(index < FIRST_HOUSEHOLDS ? [] : ['17:00'])]).map(hhmm => at(day, hhmm))
+          .filter(s => s - notice - HOUR >= t && !checks.overlapping(data, iso(s - 30 * MINUTE), iso(s + length * MINUTE + 30 * MINUTE), null) && !away(s - 30 * MINUTE, s + length * MINUTE + 30 * MINUTE) &&
+            !(OWN && data.changes.some(c => c.kind === 'add' && !['declined', 'withdrawn'].includes(c.status) && ms(c.start) < s + length * MINUTE && ms(c.end) > s)));
+        if (!slots.length) { if (OWN) textUse.delete(own); continue; }
         const preferred = chance(0.45) ? pick(account.roster.filter(c => !marked('do_not_send').includes(c))) : null;
         const tasks = service.tasks.filter(task => task.mandatory || chance(0.7));
         const drawn = pick(TEXT.add); // the outline's text replaces the drawn one
@@ -545,9 +655,10 @@ function build(account, index) {
         // by the household and the time, not drawn).
         const place = {...(!text && hashUnit(account.slug + '/shift-name/' + slots[0]) < 0.3 ? {shift_name: 'Extra ' + service.name.toLowerCase()} : {}),
           ...(account.other_address && hashUnit(account.slug + '/address/' + slots[0]) < 0.4 ? {address: account.other_address} : {})};
-        change = createChange({kind: 'add', start: iso(slots[0]), end: iso(slots[0] + length * MINUTE), service: service.name, description: text || drawn, tasks, ...place,
+        change = createChange({kind: 'add', start: iso(slots[0]), end: iso(slots[0] + length * MINUTE), service: service.name, description: text || (OWN ? own.text : drawn), tasks, ...place,
           ...(preferred && named ? {caregiver_id: preferred} : {})}, {forcePrivatePay: fate === 'pending'});
         if (change) break;
+        if (OWN) textUse.delete(own);
       }
     });
     if (!change) return null;
@@ -556,14 +667,18 @@ function build(account, index) {
     if (chance(0.2)) later(updateAt, () => {
       const current = data.changes.find(c => c.id === change.id);
       if (statusOf('change', current) !== 'pending') return;
-      const shift = pick([-60, 60]) * MINUTE, s = ms(current.start) + shift, e = ms(current.end) + shift;
+      const drawnShift = pick([-60, 60]) * MINUTE, shift = index >= FIRST_HOUSEHOLDS && ms(current.end) + drawnShift > at(localDay(ms(current.end)), '20:00') ? -drawnShift : drawnShift;
+      const s = ms(current.start) + shift, e = ms(current.end) + shift;
+      if (OWN && away(s, e)) return;
       // Updating needs allow_editing_shifts: a member without it leaves it to the owner.
       as(data.family.find(m => m.id === who).access.allow_editing_shifts ? who : 'fm-1', () => call('porchlight.change.update', chance(0.5) ? {id: change.id, start: iso(s), end: iso(e)} : {id: change.id, caregiver_id: pick(account.roster.filter(c => !marked('do_not_send').includes(c)))}));
     }, ms(change.lapses_at) - 4 * HOUR);
     if (fate === 'pending') return change;
     const roll = {approved: 0.1, declined: 0.7, withdrawn: 0.9}[fate] ?? addFate(), lapse = ms(change.lapses_at);
     const decideAt = Math.min(office(t + int(10 * 60, 40 * 60) * MINUTE), lapse - 2 * HOUR);
-    if (roll < 0.6 && decideAt > updateAt) later(decideAt, () => decideChange(change.id, 'approved'), lapse - HOUR);
+    // The first extra visit a household of the second part asks for is approved, so that no small one goes without.
+    const granted = OWN && decideAt > updateAt && !data.changes.some(c => c.kind === 'add' && c.id !== change.id);
+    if (granted || (roll < 0.6 && decideAt > updateAt)) later(decideAt, () => decideChange(change.id, 'approved'), lapse - HOUR);
     else if (roll < 0.8 && decideAt > updateAt) later(decideAt, () => decideChange(change.id, 'declined'), lapse - HOUR);
     else later(Math.min(t + int(12, 40) * HOUR, lapse - HOUR), () => as(who, () => call('porchlight.change.withdraw', {id: change.id})), lapse - HOUR);
     return change;
@@ -578,10 +693,12 @@ function build(account, index) {
       if (result.ok) {
         const done = data.changes.find(c => c.id === id);
         if (done.result_visit_id) scheduleRecord(done.result_visit_id);
+        if (OWN) protectedVisits.add(done.result_visit_id || done.visit_id);   // what was agreed is not changed again
         return;
       }
     }
-    apply('porchlight.agency.change_decided', {change_id: id, decision: 'declined', reason: pick(T.DECLINE_REASONS[change.kind])});
+    if (OWN && change.visit_id) protectedVisits.add(change.visit_id);   // the office does not give later what it has just declined
+    apply('porchlight.agency.change_decided', {change_id: id, decision: 'declined', reason: OWN ? pick(T.DECLINE_REASONS[change.kind].filter(x => !/hours we staff/.test(x))).replace(' with the right training', '') : pick(T.DECLINE_REASONS[change.kind])});
   }
 
   // ---- Care plan requests ------------------------------------------------------------------------------------------
@@ -591,6 +708,7 @@ function build(account, index) {
     if (!who) return null;
     const pattern = patternFor(mondayOf(now())), slot = pick(pattern), service = serviceOf(slot[4]);
     rand();   // a draw an earlier text used, kept so that the rest of the household stays as it was
+    if (OWN) return ownPlan(who, fate);
     const facts = {...formsOf(who), day: time.dayName(time.addDays('2024-12-30', slot[0] - 1)), service: service.name};
     // A request the household has already made is replaced by the next one in list order that it has not (no extra draw).
     const drawn = Math.floor(rand() * T.PLAN_REQUESTS.length), chosen = T.PLAN_REQUESTS.map((_, j) => (drawn + j) % T.PLAN_REQUESTS.length).find(j => !plansAsked.has(j));
@@ -608,9 +726,22 @@ function build(account, index) {
     return id;
   }
 
+  function ownPlan(who, fate) {
+    const own = ownText(OWN.plan);
+    if (!own) return null;
+    const made = as(who, () => call('porchlight.plan_change.create', {description: own.text}));
+    if (!made.ok) { textUse.delete(own); return null; }
+    const id = made.result.plan_change.id;
+    if (fate === 'pending') return id;
+    const roll = {approved: 0.1, declined: 0.7, withdrawn: 0.9}[fate] ?? planFate(), decideAt = office(now() + int(20, 100) * HOUR);
+    if (roll < 0.8) { const decision = roll < 0.6 ? 'approved' : 'declined'; later(decideAt, () => apply('porchlight.agency.plan_change_decided', {plan_change_id: id, decision, reason: own[decision]})); }
+    else later(now() + int(6, 40) * HOUR, () => as(who, () => call('porchlight.plan_change.withdraw', {id})));
+    return id;
+  }
+
   // ---- Substitute offers ----------------------------------------------------------------------------------------
   let offerSeq = 0;
-  function makeOffer({visitId = null, fate = null, respondBy = null} = {}) {
+  function makeOffer({visitId = null, fate = null, respondBy = null, leave = false} = {}) {
     const t = now(), forced = {accepted: 0.1, declined: 0.7, expired: 0.8}[fate];
     // An offer made for a missing outcome looks further ahead: a household with two visits a week may have none in 80 hours.
     const candidates = visitId ? [visit(visitId)].filter(v => ['scheduled', 'unfilled'].includes(statusOf('visit', v)) && ms(v.start) > t + 4 * HOUR && !views.pendingOffer(data, v.id, ctx.virtual_now))
@@ -629,6 +760,7 @@ function build(account, index) {
     const answerAt = t + Math.floor(uniform(0.1, 0.9) * (by - t) / MINUTE) * MINUTE;
     const agencyAfter = (from, then) => { const latest = ms(v.start) - 45 * MINUTE; if (latest > from + 30 * MINUTE) later(from + Math.floor(uniform(0.2, 0.8) * (latest - from) / MINUTE) * MINUTE, then, latest); };
     const reassign = () => {
+      if (leave) return;
       const target = visit(v.id), status = statusOf('visit', target);
       if (!['awaiting_substitute', 'unfilled'].includes(status)) return;
       const choices = account.roster.filter(c => c !== caregiver && !marked('do_not_send').includes(c));
@@ -657,8 +789,17 @@ function build(account, index) {
     as(who, () => {
       const t = now(), late = forceLate || (signedIn().role === 'representative' && chance(0.3));
       const pool = late ? openVisits(t + 2 * HOUR, t + notice - HOUR) : openVisits(t + notice + HOUR, t + 9 * DAY);
-      const v = shuffle(pool)[0];
+      const v = shuffle(pool).find(x => !protectedVisits.has(x.id));
       if (!v) return;
+      if (OWN) {
+        // A reason known only on the day is given only then; one that keeps the client away all day cancels that day's other visit too.
+        const own = ownText(OWN.cancel, x => byMember(who)(x) && inSeason(x, localDay(ms(v.start))) && forVisit(x, v) && !(clinicDays.has(localDay(ms(v.start))) && x.scope === 'day') &&
+        !(/overnight|sleeps there|hotel|for the night|weekend away/i.test(x.text) && data.visits.some(y => y.status !== 'cancelled' && localDay(ms(y.start)) === time.addDays(localDay(ms(v.start)), 1))) && (x.notice === 'short' || plausible(x.text, localDay(ms(v.start)))) && x.notice === (localDay(ms(v.start)) === localDay(t) || ms(v.start) < t + 18 * HOUR ? 'short' : 'planned'));
+        if (!own) return;
+        const others = own.scope === 'day' ? data.visits.filter(x => x.id !== v.id && statusOf('visit', x) === 'scheduled' && ms(x.start) > t && localDay(ms(x.start)) === localDay(ms(v.start))) : [];
+        for (const x of [v, ...others]) call('porchlight.visit.cancel', {id: x.id, reason: own.text});
+        return;
+      }
       call('porchlight.visit.cancel', {id: v.id, reason: pick(textOf(who).cancel)});
     });
   }
@@ -677,13 +818,26 @@ function build(account, index) {
     const t = now(), v = shuffle(openVisits(t + DAY, t + 6 * DAY))[0];
     if (!v) return;
     const shift = pick([-60, -30, 30, 60]) * MINUTE;
+    if (OWN && (ms(v.end) + shift > at(localDay(ms(v.end)), '20:00') || away(ms(v.start) + shift, ms(v.end) + shift))) return;
     apply('porchlight.agency.visit_changed', {action: 'retime', visit_id: v.id, start: iso(ms(v.start) + shift), end: iso(ms(v.end) + shift)});
   }
   function agencyCreate({from = null, to = null} = {}) {
-    const t = now(), day = shuffle(days(from || localDay(t + 2 * DAY), to || localDay(t + 9 * DAY)).filter(d => !busy(d)))[0];
+    const t = now(), day = shuffle(days(from || localDay(t + 2 * DAY), to || localDay(t + 9 * DAY)).filter(d => !busy(d) && !(OWN && (HOLIDAYS[d] || data.visits.some(v => localDay(ms(v.start)) === d)))))[0];
     if (!day) return;
-    const start = at(day, pick(['09:00', '10:00', '13:00'])), id = freeVisitId(), service = serviceOf();
+    const start = at(day, pick((OWN ? ['09:00', '10:00', '13:00', '14:00', '16:00'].filter(x => !away(at(day, x), at(day, x) + 3 * HOUR)) : ['09:00', '10:00', '13:00']))), id = freeVisitId(), service = serviceOf();
     const caregiver = pick(account.roster.filter(c => !marked('do_not_send').includes(c)));
+    if (OWN) {
+      // Only with hours left in the week, and the office says so.
+      const end = start + 120 * MINUTE, week = rules.weekTotals(data, mondayOf(start), ctx.virtual_now);
+      if (week.counted_minutes + 120 > week.authorized_minutes) return;
+      if (apply('porchlight.agency.visit_changed', {action: 'create', visit_id: id, start: iso(start), end: iso(end), caregiver_id: caregiver, service: service.name}).ok) {
+        scheduleRecord(id);
+        later(now() + int(5, 50) * MINUTE, () => agencySay(scheduler || coordinator, fillIn(pick(['You have hours left that week, so I have added a visit on {date}, {start} to {end}, with {name}. Tell me if it does not suit you.',
+          '{name} has time on {date} from {start} to {end}, and your hours that week are not used up. I have put it in the schedule; cancel it if you do not need it.',
+          'There is an extra visit in your schedule on {date}, {start} to {end}, with {name}. It is within the authorized hours and costs you nothing.']), {date: shortDay(day), start: clock12(start), end: clock12(end), name: displayName(caregiverName(caregiver))})));
+      }
+      return;
+    }
     if (apply('porchlight.agency.visit_changed', {action: 'create', visit_id: id, start: iso(start), end: iso(start + pick([120, 180]) * MINUTE), caregiver_id: caregiver,
       service: service.name}).ok) scheduleRecord(id);
   }
@@ -723,7 +877,55 @@ function build(account, index) {
       {text: time.dayName(day) + ', ' + longDate(day) + ' at ' + facts.time}, {text: 'Please arrive ten minutes early and bring the medication list.', gap: 10}]});
     return upload('appointment-' + facts.clinic.replace(/ /g, '-') + '-' + day + '.pdf', 'application/pdf', bytes);
   }
+  // A family message of the household's own texts and the office's answer to exactly that message.
+  function ownMessage(by = null, wanted = null) {
+    const t = now(), today = localDay(t), members = data.family.filter(m => m.access.view_timeline).map(m => m.id);
+    // The next visit, whoever it is with: asked about only while there is time to answer before it.
+    const coming = data.visits.filter(v => ms(v.end) > t && !['cancelled'].includes(v.status)).sort((a, b) => ms(a.start) - ms(b.start))[0];
+    const next = coming && statusOf('visit', coming) === 'scheduled' && ms(coming.start) > office(t + 30 * MINUTE) + 90 * MINUTE && !HOLIDAYS[localDay(ms(coming.start))] ? coming : null;
+    // An appointment of the client's, on a working day three to nine days ahead, at a time no visit or weekly commitment touches.
+    // Office hours first, on any of these days; an hour after four only when nothing else is free.
+    const HOURS = ['10:15', '09:30', '13:30', '14:45', '11:30', '15:30', '08:45', '11:00', '14:00', '15:10', '09:00', '13:10', '12:15', '10:40', '08:15', '13:50'], LATE = ['16:00', '16:15', '16:30', '16:40', '16:50', '17:00', '17:15'];
+    const lasts = from => [60, 75, 90, 105, 120][Math.floor(5 * hashUnit(account.slug + '/until/' + from))] * MINUTE;
+    const clinicTime = m => {
+      const days = [3, 4, 5, 6, 7, 8, 9].map(k => time.addDays(today, k)).filter(day => time.weekday(day) <= 5 && !HOLIDAYS[day] && !HOLIDAYS[time.addDays(day, -1)] && (!m.weekdays || m.weekdays.includes(time.weekday(day))));
+      // No hour comes more than twice while another one is free.
+      const times = hhmm => hourUse.get(hhmm) || 0, fresh = list => list.filter(x => times(x) < 2), worn = list => list.filter(x => times(x) >= 2);
+      for (const list of [fresh(HOURS), fresh(LATE), worn(HOURS), worn(LATE)]) for (const day of days) for (const hhmm of [...list].sort((a, b) => hashUnit(account.slug + m.text + a) - hashUnit(account.slug + m.text + b))) {
+        const from = at(day, hhmm), until = from + lasts(from);
+        if (!away(from - 30 * MINUTE, until + 30 * MINUTE) && !data.visits.some(x => x.status !== 'cancelled' && ms(x.start) < until + 30 * MINUTE && ms(x.end) > from - 30 * MINUTE)) return from;
+      }
+      return null;
+    };
+    const short = m => m.from && m.until && Date.parse(m.until) - Date.parse(m.from) <= 45 * DAY;      // written for one occasion: sent then, or not at all
+    const own = ownText(OWN.messages, m => (wanted ? m === wanted : !short(m)) && (by ? m.by === by : members.includes(m.by)) && inSeason(m.kind === 'appointment' ? {...m, weekdays: null} : m, today) && (m.kind === 'plain' || (m.kind === 'visit' ? next && (!m.caregivers || m.caregivers.includes(next.caregiver_id)) : clinicTime({...m}))));
+    if (!own) return;
+    const v = own.kind === 'visit' ? next : null, person = id => caregiverName(id).split(' ')[0];
+    const from = own.kind === 'appointment' ? clinicTime(own) : null;
+    if (from) { clinicDays.add(localDay(from)); const hhmm = time.localTime(zone, from).slice(11, 16); hourUse.set(hhmm, (hourUse.get(hhmm) || 0) + 1); }
+    const facts = () => { const x = v && visit(v.id); return from ? {date: shortDay(localDay(from)), time: clock12(from), until: clock12(from + lasts(from))} : !v ? {} : {day: dayName(ms(v.start)), caregiver: x.caregiver_id && person(x.caregiver_id), start: clock12(ms(x.start)), end: clock12(ms(x.end))}; };
+    // On the day itself people say today.
+    const sayDay = text => fillIn(v && localDay(ms(v.start)) === localDay(now()) ? text.replace(/^(On )?\{day\}/, 'Today').replace(/([.!?] )(On )?\{day\}/g, '$1Today').replace(/(\bon )?\{day\}('s)?/g, (_, on, s2) => 'today' + (s2 || '')) : text, facts());
+    const card = own.clinic && hashUnit(account.slug + '/card/' + t) < 0.5 ? appointmentCard({clinic: own.clinic, time: clock12(from)}, localDay(from)) : null;
+    const staff = own.kind === 'visit' && scheduler ? scheduler : coordinator;
+    const sent = as(own.by, () => call('porchlight.message.send', {staff_id: staff.id, text: sayDay(own.text), ...(card ? {attachments: [card]} : {})}));
+    if (!sent.ok) return void textUse.delete(own);
+    if (v) protectedVisits.add(v.id);                        // what the office answers about it stays true
+    later(Math.min(office(t + int(20, 300) * MINUTE), v ? ms(v.start) - 40 * MINUTE : Infinity), () => {
+      const x = v && visit(v.id);
+      if (own.kind === 'visit' && (statusOf('visit', x) !== 'scheduled' || !x.caregiver_id)) return void agencySay(staff, 'That visit has changed since you wrote. I am sorting it out and will call you today.', own.by);
+      agencySay(staff, sayDay(own.reply), own.by);
+    });
+  }
+  // The office writes to the family on the next working day after a caregiver did not come.
+  const SORRY = ['I am sorry that no one came on {date}. The caregiver was taken ill and our on-call line did not pass it on. You are not charged for the visit.',
+    'We let you down on {date}: the visit was on the wrong route sheet. There is no charge, and I have checked the rest of the month myself.',
+    'My apologies for the missed visit on {date}. The caregiver had car trouble and could not reach us. There is no charge.', 'Sorry about {date}. Two shifts were swapped and yours was missed. I have spoken with the team, and it is not billed.',
+    'I have only now seen that nobody was with {client} on {date}. That should not happen. The visit is not billed, and I will call you today.'];
+  const apologize = v => { const k = data.visits.filter(x => x.status === 'caregiver_no_show').length - 1 + Math.floor(SORRY.length * hashUnit(account.slug + '/sorry'));
+    const when = office(now() + 90 * MINUTE); schedule(when, () => agencySay(scheduler || coordinator, fillIn(SORRY[k % SORRY.length], {date: shortDay(localDay(ms(v.start))), client: first}))); };
   function familyMessage() {
+    if (OWN) return ownMessage();
     const who = actor('view_timeline');
     if (!who) return;
     const t = now(), soon = shuffle(openVisits(t + 12 * HOUR, t + 7 * DAY));
@@ -759,6 +961,7 @@ function build(account, index) {
     });
   }
   function announcements() {
+    if (OWN) return ownAnnouncements();
     for (const [day, name] of Object.entries(HOLIDAYS)) if (day > '2025-01-10' && chance(0.7)) schedule(office(at(time.addDays(day, -int(6, 9)), '08:00')), () => agencySay(coordinator, T.say(T.ANNOUNCE.holiday, {date: shortDay(day), holiday: name})));
     for (const [from, to] of [['2025-01-06', '2025-02-28'], ['2025-12-01', '2026-02-27'], ['2026-12-01', '2026-12-20']]) {
       for (let k = 0; k < 2; k++) {
@@ -772,6 +975,29 @@ function build(account, index) {
       schedule(office(at(year + '-05-0' + int(4, 8), '09:00')), () => agencySay(coordinator, T.ANNOUNCE.survey({n: Math.floor(1e6 * hashUnit(policy.name + '/' + year))})));
     }
   }
+
+  // Only where the client has a visit on the day; weather warnings by the agency's climate (the outline's `weather`), sent the day before.
+  function ownAnnouncements() {
+    const CLOSED = ['Our office is closed on {date} for {holiday}. Visits on that day are cancelled and not charged. For anything urgent, call the on-call line.', 'A reminder that we are closed for {holiday} on {date}. There is no visit that day and no charge; the on-call line is open.',
+      'We will be closed on {date}, {holiday}. Your visit that day is cancelled at no cost to you. The on-call nurse answers the phone.', '{holiday} is on {date} this year and the office will be closed. No visits that day, and nothing is billed. On call as always.'];
+    const visits = day => patternFor(mondayOf(at(day, '12:00'))).some(slot => slot[0] === time.weekday(day));
+    for (const [day, name] of Object.entries(HOLIDAYS)) if (day > '2025-01-10' && visits(day)) schedule(office(at(time.addDays(day, -int(6, 9)), '08:00')), () => agencySay(coordinator, fillIn(CLOSED[Math.floor(CLOSED.length * hashUnit(policy.name + '/closed'))], {date: shortDay(day), holiday: name})));
+    const WARN = {snow: [['2025-01-06', '2025-02-28'], ['2025-12-01', '2026-02-27'], ['2026-12-01', '2026-12-20']], heat: [['2025-06-15', '2025-08-31'], ['2026-06-15', '2026-08-31']], rain: [['2025-01-06', '2025-03-10'], ['2025-12-01', '2026-03-10']]}[account.weather];
+    const SAY = {snow: [T.ANNOUNCE.snow({day: '{day}'}), 'There is an ice warning for {day}. Your caregiver will still come, but allow for a late start.'],
+      heat: ['An excessive heat warning is out for {day}. Caregivers will keep the blinds down and offer water; please make sure the cooling is on.', 'It will be very hot on {day}. No outings during the visit, and please check that there is cold water in the fridge.'],
+      rain: ['Heavy rain and road flooding are forecast for {day}. Caregivers may arrive late; we will call you if a visit has to move.', 'A wind and rain warning is out for {day}. Your caregiver may need longer to reach you.']}[account.weather];
+    let k = Math.floor(2 * hashUnit(account.slug + '/weather'));
+    for (const [from, to] of WARN) {
+      const open = days_(from, to).filter(d => visits(d) && time.weekday(d) >= 2 && time.weekday(d) <= 5 && !HOLIDAYS[d] && !HOLIDAYS[time.addDays(d, -1)]), day = pick(open), text = SAY[k++ % SAY.length];
+      schedule(at(time.addDays(day, -1), '09:00') + int(0, 300) * MINUTE, () => agencySay(scheduler || coordinator, fillIn(text, {day: time.dayName(day)})));
+    }
+    for (const year of ['2025', '2026']) {
+      const flu = days_(year + '-10-08', year + '-10-24').filter(d => time.weekday(d) <= 5)[int(0, 9)];
+      schedule(office(at(time.addDays(flu, -10), '09:00')), () => agencySay(policy.staff.find(s => /Nurse/.test(s.title)) || coordinator, T.say(T.ANNOUNCE.flu, {...F, date: shortDay(flu)}).replace('Our nurse is', /Nurse/.test((policy.staff.find(s => /Nurse/.test(s.title)) || coordinator).title) ? 'I am' : 'Our nurse is')));
+      schedule(office(at(year + '-05-0' + int(4, 8), '09:00')), () => agencySay(coordinator, T.ANNOUNCE.survey({n: Math.floor(1e6 * hashUnit(policy.name + '/' + year))})));
+    }
+  }
+  const days_ = (from, to) => { const out = []; for (let d = from; d <= to; d = time.addDays(d, 1)) out.push(d); return out; };
 
   // ---- Documents --------------------------------------------------------------------------------------------------
   let documents = 0;
@@ -797,8 +1023,8 @@ function build(account, index) {
     const followUp = ['called the family and checked on ' + first + ' at the next visit. No further action needed; the caregivers will keep an eye on it.',
       'visited ' + first + ' two days later. The family agreed to the steps below.', 'spoke with ' + first + ' and the family by phone and updated the care plan notes.'];
     share('visit_summary', 'Visit summary, ' + longDate(day), name, [
-      section('What the caregiver noted'), {text: concern, indent: 12},
-      section('Follow-up'), {text: nurse.name + ' ' + followUp[Math.floor(followUp.length * hashUnit(account.slug + '/follow/' + visitId))], indent: 12}], v.id);
+      section(OWN ? 'Reason' : 'What the caregiver noted'), {text: OWN ? OWN.office_notes.find(n => n.text === concern).noted : concern, indent: 12},
+      section('Follow-up'), {text: OWN ? OWN.office_notes.find(n => n.text === concern).summary : nurse.name + ' ' + followUp[Math.floor(followUp.length * hashUnit(account.slug + '/follow/' + visitId))], indent: 12}], v.id);
   }
   function schedulePart(monday) {
     return patternFor(monday).map(([weekday, from, to, caregiver, key]) => {
@@ -812,8 +1038,8 @@ function build(account, index) {
       ...s.tasks.map(task => ({text: '- ' + task.name + (task.mandatory ? '' : ' (when possible)'), indent: 24}))]);
   }
   let lastPlan = START;
-  function carePlan(title, name) {
-    const monday = mondayOf(now()), changes = approvedPlans(lastPlan);
+  function carePlan(title, name, effective = null) {
+    const monday = OWN && effective ? time.addDays(effective, -7) : mondayOf(now()), changes = approvedPlans(lastPlan);
     lastPlan = now();
     share('care_plan', title, name, [
       section('About ' + first), {text: account.client.notes, indent: 12},
@@ -837,23 +1063,27 @@ function build(account, index) {
   const room = () => data.documents.length + docsDue < DOC_CAP;
   function documentsPlan() {
     const assessor = policy.staff.find(s => /Nurse|Care Manager|Coordinator/.test(s.title)) || coordinator;
-    const signDay = time.addDays(openDay, 1);
-    planDoc(office(docAt(signDay, '09:00', 150, 'agreement')), () => share('consent', 'Service agreement', 'service-agreement', [
-      section('Parties'), {text: policy.name + ' and ' + account.client.name + ', represented by ' + account.owner.name + ' (' + account.relationship + ').', indent: 12},
+    const signDay = OWN ? openDay : time.addDays(openDay, 1);
+    // The client's representative signs: where the account's owner is a scheduler, the family member who is one.
+    const signer = (OWN && !rep && invited.find(m => m.role === 'representative')) || {name: account.owner.name, relationship: account.relationship};
+    planDoc(office(OWN ? START + 25 * MINUTE : docAt(signDay, '09:00', 150, 'agreement')), () => share('consent', 'Service agreement', 'service-agreement', [
+      section('Parties'), {text: policy.name + ' and ' + account.client.name + ', represented by ' + signer.name + ' (' + signer.relationship + ').', indent: 12},
       section('Services'), {text: 'Home care visits as set out in the care plan, from ' + longDate(openDay) + '. Visits are paid by ' + account.payer + ' (authorization ' + account.reference + ') up to the authorized hours each week.', indent: 12},
       section('Charges and cancellations'),
-      {text: 'Time above the weekly authorization is private pay at ' + money(policy.hourly_rate_cents) + ' an hour, charged only when the family agrees to it in advance.', indent: 12},
-      {text: 'Visits last at least ' + policy.minimum_visit_minutes / 60 + ' hours. A visit cancelled less than ' + policy.notice_hours + ' hours before it starts is charged for its full length at the hourly rate.', indent: 12},
+      {text: 'Time above the weekly authorization is private pay at ' + money(policy.hourly_rate_cents) + ' an hour, ' + (OWN ? 'also when a visit runs longer than planned. The portal asks before the family requests more hours than are authorized.' : 'charged only when the family agrees to it in advance.'), indent: 12},
+      {text: 'Visits last at least ' + (OWN ? policy.minimum_visit_minutes === 60 ? 'one hour' : policy.minimum_visit_minutes === 90 ? 'an hour and a half' : 'two hours' : policy.minimum_visit_minutes / 60 + ' hours') + '. A visit cancelled less than ' + policy.notice_hours + ' hours before it starts is charged for its full length at the hourly rate.', indent: 12},
       {text: 'Recorded visit times can be disputed within ' + policy.dispute_days + ' days. Caregivers may check in up to ' + policy.check_in_early_minutes + ' minutes early.', indent: 12},
-      section('Signatures'), {text: account.owner.name + ', for the client: signed ' + longDate(signDay) + '.', indent: 12}, {text: coordinator.name + ', ' + coordinator.title + ': signed ' + longDate(signDay) + '.', indent: 12}
+      section('Signatures'), {text: signer.name + ', for the client: signed ' + longDate(signDay) + '.', indent: 12}, {text: coordinator.name + ', ' + coordinator.title + ': signed ' + longDate(signDay) + '.', indent: 12}
     ]));
-    planDoc(office(docAt(signDay, '11:00', 240, 'first-plan')), () => carePlan('Care plan, effective ' + longDate(openDay), 'care-plan-' + openDay.slice(0, 7)));
+    planDoc(office(OWN ? START + 70 * MINUTE : docAt(signDay, '11:00', 240, 'first-plan')), () => carePlan('Care plan, effective ' + longDate(openDay), 'care-plan-' + openDay.slice(0, 7), mondayOf(START)));
+    const medicationsNow = () => (OWN && OWN.medication_change && localDay(now()) >= OWN.medication_change.from ? OWN.medication_change.list : account.medications);
     const meds = (title, name) => share('medication_list', title, name, [
-      section('Medications'), ...account.medications.map(([drug, dose, when, purpose]) => ({text: drug + ' ' + dose + ': ' + when + ' (' + purpose + ')', indent: 12})),
+      section('Medications'), ...medicationsNow().map(([drug, dose, when, purpose]) => ({text: drug + ' ' + dose + ': ' + when + ' (' + purpose + ')', indent: 12})),
       section('Allergies'), {text: /Allergic to ([^.]+)/.exec(account.client.notes)?.[0] || 'No known drug allergies.', indent: 12},
       {text: 'Caregivers remind and record; they do not give injections or change doses. Checked by ' + assessor.name + '.', gap: 12}]);
     planDoc(office(docAt(time.addDays(openDay, 8), '09:00', 420, 'first-medications')), () => meds('Medication list', 'medications-' + openDay.slice(0, 7)));
-    if (account.documents.receipts === 'half-yearly') planDoc(office(docAt(time.addDays('2026-02-09', Math.floor(5 * hashUnit(account.slug + '/doc-day/medications-2026-02'))), '08:45', 420, 'medications-2026-02')), () => meds('Medication list, updated ' + longDate(localDay(now())), 'medications-2026-02'));
+    if (OWN) planDoc(office(docAt(time.addDays(OWN.medication_change.from, 7), '09:00', 420, 'medication-change')), () => meds('Medication list, updated ' + longDate(localDay(now())), 'medications-' + localDay(now())));
+    else if (account.documents.receipts === 'half-yearly') planDoc(office(docAt(time.addDays('2026-02-09', Math.floor(5 * hashUnit(account.slug + '/doc-day/medications-2026-02'))), '08:45', 420, 'medications-2026-02')), () => meds('Medication list, updated ' + longDate(localDay(now())), 'medications-2026-02'));
     // An assessment a week before each new authorization, and a care plan update after it. Its name gives the months
     // since the previous authorization was issued, which differ between households.
     const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
@@ -863,16 +1093,21 @@ function build(account, index) {
       const nextIssued = account.authorizations[k + 2]?.[0], until = monthsBetween(issued, nextIssued || time.addDays(issued, since * 30));
       const assessed = office(docAt(time.addDays(issued, -int(5, 9)), '09:00', 360, 'assessment/' + issued));
       // After some assessments the nurse also updates the medication list (chosen by the household and date, not drawn).
-      if (hashUnit(account.slug + '/medications/' + issued) < 0.3) schedule(deskTime(assessed + DAY, account.slug + '/medications-time/' + issued),
+      if (!OWN && hashUnit(account.slug + '/medications/' + issued) < 0.3) schedule(deskTime(assessed + DAY, account.slug + '/medications-time/' + issued),
         () => { if (room()) meds('Medication list, updated ' + longDate(localDay(now())), 'medications-' + localDay(now())); });
-      planDoc(assessed, () => share('assessment', WORDS[since] + '-month assessment, ' + longDate(localDay(now())), 'assessment-' + issued.slice(0, 7), [
+      const atHome = run => () => OWN && data.visits.some(v => v.cancelled_by === 'family' && localDay(ms(v.start)) === localDay(now())) ? (docsDue++, schedule(office(now() + DAY + 11 * MINUTE), () => { docsDue--; atHome(run)(); })) : run();
+      if (OWN) for (let d = 0; d < 4; d++) keepDays.add(time.addDays(localDay(assessed), d));
+      planDoc(assessed, atHome(() => share('assessment', WORDS[since] + '-month assessment, ' + longDate(localDay(now())), 'assessment-' + issued.slice(0, 7), [
         section('Assessed by'), {text: assessor.name + ', ' + assessor.title + ', at the client\'s home.', indent: 12},
-        section('Observations'), {text: account.client.notes, indent: 12},
+        section('Observations'), {text: OWN ? OWN.assessments[k] : account.client.notes, indent: 12},
         {text: 'Visits completed in the last ' + WORDS[since].toLowerCase() + (since === 1 ? ' month: ' : ' months: ') + data.visits.filter(v => statusOf('visit', v) === 'completed' && ms(v.start) > now() - Math.floor(since * 365 / 12) * DAY).length + '.', indent: 12},
-        section('Recommendation'), {text: hours + ' hours of home care a week from ' + longDate(from) + ', requested from ' + account.payer + '.', indent: 12},
-        {text: 'Next review in about ' + WORDS[until].toLowerCase() + (until === 1 ? ' month.' : ' months.'), gap: 12}]));
-      planDoc(office(docAt(time.addDays(issued, int(1, 3)), '09:30', 390, 'plan/' + issued)), () => carePlan('Care plan, effective ' + longDate(from), 'care-plan-' + issued.slice(0, 7)));
+        section('Recommendation'), {text: (OWN ? 'Up to ' : '') + hours + ' hours of home care a week from ' + longDate(from) + ', requested from ' + account.payer + '.', indent: 12},
+        {text: 'Next review in about ' + WORDS[until].toLowerCase() + (until === 1 ? ' month.' : ' months.'), gap: 12}])));
+      planDoc(office(docAt(time.addDays(issued, int(1, 3)), '09:30', 390, 'plan/' + issued)), () => carePlan('Care plan, effective ' + longDate(from), 'care-plan-' + issued.slice(0, 7), from));
     });
+    // A new weekly schedule away from any new authorization has a care plan of its own.
+    if (OWN) for (const [start] of account.patterns.slice(1)) if (!account.authorizations.some(a => a[2] === start) && at(start, '00:00') > START)
+      planDoc(office(docAt(time.addDays(start, -4), '09:30', 390, 'plan/' + start)), () => carePlan('Care plan, effective ' + longDate(start), 'care-plan-' + start, start));
     // Private-pay receipts after each quarter or half-year, from the App's own weekly totals.
     const periods = account.documents.receipts === 'quarterly'
       ? [['2025-01', '2025-03'], ['2025-04', '2025-06'], ['2025-07', '2025-09'], ['2025-10', '2025-12'], ['2026-01', '2026-03'], ['2026-04', '2026-06'], ['2026-07', '2026-09']]
@@ -921,8 +1156,8 @@ function build(account, index) {
     }
   }
   spread(account.rates.change, () => makeChange());
-  spread(account.rates.add, () => makeAdd());
-  spread(account.rates.plan, () => makePlan(), 9 * 60, 21 * 60);
+  spread(account.rates.add, () => { if (!OWN || !full()) makeAdd(); });
+  spread(account.rates.plan, () => { if (!OWN || !full()) makePlan(); }, 9 * 60, 21 * 60);
   spread(account.rates.offer, () => makeOffer(), 6 * 60, 18 * 60);
   spread(account.rates.cancel, familyCancel);
   spread(account.rates.shorten, familyShorten);
@@ -933,6 +1168,24 @@ function build(account, index) {
   documentsPlan();
   for (const [issued, hhmm, from, hours, until] of account.authorizations.slice(1)) {
     schedule(at(issued, hhmm), () => assert.ok(apply('porchlight.authorization.updated', until ? {weekly_hours: hours, from, until} : {weekly_hours: hours, from}).ok, 'authorization ' + from));
+  }
+  // A caregiver the family does not want back has been there in the days before, and is not sent again: for the second part
+  // the agency gives them one visit then, and takes them off the later ones on the next working day.
+  if (OWN) for (const [date, hhmm, id, mark] of account.marks) if (mark === 'do_not_send') {
+    for (const ahead of [9, 6, 4, 3]) schedule(at(time.addDays(date, -ahead), '11:00') + 7 * MINUTE, () => {
+      const marked_ = at(date, hhmm), due = data.visits.some(v => v.caregiver_id === id && v.status !== 'cancelled' && ms(v.end) < marked_ - HOUR && ms(v.start) > marked_ - 8 * DAY);
+      if (due) return;
+      const v = openVisits(now() + 20 * HOUR, marked_ - 5 * HOUR).filter(x => ms(x.end) < marked_ - 2 * HOUR && !HOLIDAYS[localDay(ms(x.start))]).sort((a, b) => ms(b.start) - ms(a.start))[0];
+      if (v && apply('porchlight.agency.visit_changed', {action: 'reassign', visit_id: v.id, caregiver_id: id}).ok) protectedVisits.add(v.id);
+    });
+    schedule(office(at(time.addDays(date, 1), '08:30')), () => agencySay(coordinator, fillIn(pick(['I have read your note about {name}. We will not send {name} again; the visits already planned are with someone else now.',
+      'Thank you for the note about {name}. I have spoken with {name} and taken {who} off that route.', 'I saw that you do not want {name} back. That is noted for good, and I am sorry it went that way.']), {name: CAREGIVERS[id][0].split(' ')[0], who: first})));
+    schedule(at(date, hhmm) + 20 * MINUTE, () => {
+      for (const v of data.visits.filter(x => x.caregiver_id === id && statusOf('visit', x) === 'scheduled' && ms(x.start) > now() + HOUR)) {
+        const usual = patternFor(mondayOf(ms(v.start))).map(slot => slot[3]).find(c => c !== id) || account.roster.find(c => c !== id);
+        apply('porchlight.agency.visit_changed', {action: 'reassign', visit_id: v.id, caregiver_id: usual});
+      }
+    });
   }
   for (const [date, hhmm, id, mark, note] of account.marks) schedule(at(date, hhmm), () => assert.ok(call('porchlight.caregiver.mark', {id, mark, note}).ok, 'mark ' + id));
   // Each status a reader looks for, whatever the draws: a request or offer with a status no draw has reached yet is made
@@ -948,13 +1201,41 @@ function build(account, index) {
       () => { if (missing[kind](fate)) make[kind](fate); })));
   // Five to ten requests a year (new services and care plan changes): a year short of six by the autumn gets an extra-visit
   // request if it has none yet, otherwise a care plan request.
+  const full = () => { const year = localDay(now()).slice(0, 4); return requestsIn(year) >= 10 - (year === '2026' ? closing.plan + closing.add : 0); };
   const requestsIn = year => data.changes.filter(c => c.kind === 'add' && localDay(ms(c.created_at)).startsWith(year)).length +
     data.plan_changes.filter(c => localDay(ms(c.created_at)).startsWith(year)).length;
   const addsIn = year => data.changes.filter(c => c.kind === 'add' && localDay(ms(c.created_at)).startsWith(year)).length;
-  for (const year of ['2025', '2026']) for (const date of ['-10-21', '-11-18']) schedule(at(year + date, '19:40'), () => { if (requestsIn(year) < 6) (addsIn(year) ? makePlan() : makeAdd()); });
+  for (const year of ['2025', '2026']) for (const date of ['-10-21', '-11-18']) schedule(at(year + date, '19:40') - (OWN ? Math.floor(150 * hashUnit(account.slug + '/' + year + date)) * MINUTE : 0), () => { if (requestsIn(year) < 6) (addsIn(year) ? makePlan() : makeAdd()); });
+  if (OWN) {
+    // A visit the agency found nobody for, where there has been none.
+    for (let k = 0; k < 20; k += 4) schedule(at(time.addDays('2026-11-09', k), '09:50'), () => {
+      if (!data.visits.some(v => statusOf('visit', v) === 'unfilled') && !data.offers.some(o => statusOf('offer', o) === 'pending')) makeOffer({fate: 'declined', leave: true});
+    });
+    for (let k = 0; k < 14; k++) schedule(at(time.addDays('2026-11-27', k), '17:20'), () => {
+      if (data.changes.some(c => c.kind === 'add' && statusOf('change', c) === 'declined')) return;
+      const change = makeAdd({fate: 'pending', within: 10});
+      if (change) later(office(now() + int(14, 30) * HOUR), () => decideChange(change.id, 'declined'));
+    });
+    if (rep) ['upheld', 'rejected', 'withdrawn'].forEach((fate, k) => { for (let d = k; d < 70; d += 3) schedule(at(time.addDays('2026-09-28', d), '19:35'), () => {
+      if (data.disputes.some(x => x.status === fate || (x.status === 'open' && now() - ms(x.created_at) < 8 * DAY))) return;
+      const record = data.records.filter(r => r.dispute_id === null && ms(r.dispute_until) > now() + 2 * DAY && disputeClaim(r).anomaly && disputeClaim(r).billed < r.billed_minutes).at(-1);
+      if (record) { const {v, anomaly} = disputeClaim(record); planDispute(record.id, anomaly, ms(v.start), ms(v.end), fate); }
+    }); });
+    // A message written for one occasion (a change of caregiver or medicine) is sent within its own dates.
+    for (const m of OWN.messages.filter(x => x.from && x.until && Date.parse(x.until) - Date.parse(x.from) <= 45 * DAY)) {
+      const days = (Date.parse(m.until) - Date.parse(m.from)) / DAY, key = account.slug + '/occasion/' + m.text;
+      schedule(at(time.addDays(m.from, Math.floor(hashUnit(key) * Math.min(days + 1, 5))), '12:30') + Math.floor(420 * hashUnit(key + '/time')) * MINUTE, () => ownMessage(null, m));
+    }
+    // The same with more dates for households with one visit a week, and a message from each member who has not done anything yet.
+    for (const year of ['2025', '2026']) for (const date of ['-11-28', '-12-05', '-12-12']) schedule(at(year + date, '18:10') + Math.floor(100 * hashUnit(account.slug + year + date)) * MINUTE, () => { if (requestsIn(year) < 6) makePlan(); });
+    for (let k = 0; k < 24; k++) ['declined', 'accepted', 'expired'].forEach((fate, j) => schedule(at(time.addDays('2026-11-23', k), '10:20') + j * 9 * MINUTE, () => { if (missing.offer(fate)) makeOffer({fate}); }));
+    for (const day of ['2026-10-07', '2026-11-03', '2026-12-01', '2026-12-09']) for (const m of invited) schedule(at(day, '12:30') + Math.floor(360 * hashUnit(account.slug + m.id + day)) * MINUTE, () => {
+      if (m.access.view_timeline && ![...data.changes, ...data.plan_changes].some(c => c.requested_by === m.id) && !data.messages.some(x => x.sender === 'family' && x.member_id === m.id)) ownMessage(m.id); });
+  }
   // A representative's account has every outcome of a dispute: a missing one is made on a recent record that was checked in
   // early or out late, tried on three dates.
-  const disputeClaim = r => { const v = visit(r.visit_id), early = ms(r.check_in) < ms(v.start), late = ms(r.check_out) > ms(v.end);
+  const SMALL = OWN ? 9 * MINUTE : 0;   // nobody disputes a few minutes
+  const disputeClaim = r => { const v = visit(r.visit_id), early = ms(r.check_in) < ms(v.start) - SMALL, late = ms(r.check_out) > ms(v.end) + SMALL;
     return {v, anomaly: early && late ? 'both' : early ? 'early_in' : late ? 'late_out' : null,
       billed: rules.billedMinutes(iso(early ? ms(v.start) : ms(r.check_in)), iso(late ? ms(v.end) : ms(r.check_out)))}; };
   if (rep) ['upheld', 'rejected', 'withdrawn'].forEach((fate, k) => ['2026-09-21', '2026-10-26', '2026-11-23'].forEach(monday => schedule(at(time.addDays(monday, k), '19:15'), () => {
@@ -965,6 +1246,16 @@ function build(account, index) {
   // Every household reaches the states a reader looks for, whatever the draws: a representative's late cancellation,
   // a declined extra-visit request, and a booked visit after the clock besides the one with the closing offer.
   if (rep) for (const date of ['2026-10-14', '2026-11-11', '2026-12-02']) schedule(at(date, '18:30'), () => { if (!data.visits.some(v => v.late)) familyCancel({late: true}); });
+  if (index >= FIRST_HOUSEHOLDS) {
+    // The same for the second part, whose agencies give other notice periods and whose visits fall on other days: a
+    // representative's cancellation on the morning of a visit or the afternoon before, and one visit the agency had to cancel.
+    if (rep) for (let k = 0; k < 28; k++) schedule(at(time.addDays('2026-10-12', k >> 1), k % 2 ? '16:10' : '06:50') + k * MINUTE, () => { if (!data.visits.some(v => v.late)) familyCancel({late: true}); });
+    for (const day of ['2026-11-04', '2026-11-12']) schedule(at(day, '16:10'), () => {
+      if (data.visits.some(v => v.cancelled_by === 'agency')) return;
+      const v = openVisits(now() + 12 * HOUR, now() + 7 * DAY)[0];
+      if (v) apply('porchlight.agency.visit_changed', {action: 'cancel', visit_id: v.id, reason: 'The caregiver is ill and no one else is free.'});
+    });
+  }
   schedule(at('2026-12-07', '19:00'), () => {
     if (data.changes.some(c => c.kind === 'add' && statusOf('change', c) === 'declined')) return;
     const change = makeAdd({fate: 'pending', within: 10});
@@ -996,7 +1287,7 @@ function build(account, index) {
   if (rep) schedule(at('2026-12-27', '19:30'), () => {
     // The latest record still open for review that was checked in early or out late enough to bill more than the
     // schedule; the claim puts the early check-in and the late check-out back to the scheduled times.
-    const claim = r => { const v = visit(r.visit_id), early = ms(r.check_in) < ms(v.start), late = ms(r.check_out) > ms(v.end);
+    const claim = r => { const v = visit(r.visit_id), early = ms(r.check_in) < ms(v.start) - SMALL, late = ms(r.check_out) > ms(v.end) + SMALL;
       return {v, anomaly: early && late ? 'both' : early ? 'early_in' : late ? 'late_out' : null,
         billed: rules.billedMinutes(iso(early ? ms(v.start) : ms(r.check_in)), iso(late ? ms(v.end) : ms(r.check_out)))}; };
     const record = data.records.filter(r => r.dispute_id === null && ms(r.dispute_until) > now() + HOUR && claim(r).anomaly && claim(r).billed < r.billed_minutes).at(-1);
@@ -1037,7 +1328,7 @@ function build(account, index) {
   binding.objects = {porchlight: plugin.objects(seed)};
   // Every stored file belongs to a document, care note or message of the seed, and every one of theirs is stored. Core
   // relates to their records (assetReferences) only the files the signed-in member may read.
-  const recorded = [...seed.documents.map(d => d.asset_id), ...seed.notes.flatMap(n => n.attachments.map(a => a.asset_id)), ...seed.messages.flatMap(m => (m.attachments || []).map(a => a.asset_id))];
+  const recorded = [...(seed.portraits || []).map(p => p.asset_id), ...seed.family.filter(m => m.photo).map(m => m.photo.asset_id), ...seed.documents.map(d => d.asset_id), ...seed.notes.flatMap(n => n.attachments.map(a => a.asset_id)), ...seed.messages.flatMap(m => (m.attachments || []).map(a => a.asset_id))];
   assert.deepEqual(recorded.sort(), [...assets.keys()].sort(), account.slug + ': stored files and their records');
   assert.ok(plugin.assetReferences(seed).every(r => assets.has(r.asset_id)), account.slug + ': a related file that is not stored');
   const counts = {records: plugin.records(seed).length, assets: assets.size};
@@ -1054,7 +1345,8 @@ function build(account, index) {
         parameters: {household: account.slug, household_index: index, window_from: lib.WINDOW.from, window_to: lib.WINDOW.to, state_as_of: CLOCK, agency_time_zone: zone, counting_zone: lib.COUNTING_ZONE}}},
       {source_id: 'photos', kind: 'reused', uri: 'https://wordpress.org/photos/', license: 'CC0-1.0', usage: 'permitted',
         collection: {method: 'Searched the WordPress Photo Directory through its public REST API (wordpress.org/photos/wp-json), one query per subject with pauses between requests, keeping CC0 photos only: 176 downloaded, 99 chosen', collected_at: '2026-12-23T08:44:33Z'}, generation: null,
-        description: 'Photographs attached to care notes: CC0 1.0 photographs from the WordPress Photo Directory, resized to 360 pixels wide with their metadata removed; each photo\'s creator and page are in apps/porchlight/datasets/photos/index.json.'}],
+        description: 'Photographs attached to care notes: CC0 1.0 photographs from the WordPress Photo Directory, resized to 360 pixels wide with their metadata removed; each photo\'s creator and page are in apps/porchlight/datasets/photos/index.json.'},
+      ...(PORTRAITS.size ? [{source_id: 'portraits', kind: 'synthetic', uri: null, license: PORTRAIT_SOURCE.license, usage: 'permitted', collection: null, description: PORTRAIT_SOURCE.description, generation: PORTRAIT_SOURCE.generation}] : [])],
     transformations: ['Records produced by the App handlers at generated virtual times; weekly visits written as published by the agency; family members added at their invitation time; actions after the seed clock are dropped.'],
     expected_counts: counts,
     quality_policy: {duplicate_records: 'reject', duplicate_assets: 'reject', missing_assets: 'reject'},
@@ -1068,8 +1360,8 @@ function build(account, index) {
     assets: [...assets].map(([asset_id, a]) => ({schema_version: 'pale.asset-descriptor.v1', asset_id, scope: {level: 'package', app_id: 'porchlight'}, roles: ['content.attachment'],
       subjects: [{app_id: 'porchlight', account_id: account.account_id, object_type: a.object_type, object_id: a.object_id}], mime_type: a.mime_type, availability: {status: 'ready'},
       storage: {adapter: 'storage.file', path: 'assets/' + a.filename, packaging: 'bundled'}, integrity: {bytes: a.bytes.length, sha256: lib.sha(a.bytes)},
-      provenance: {dataset_id, source_ids: [a.mime_type === 'image/jpeg' ? 'photos' : 'generated']}, publication: 'private', access: {audience: ['agent'], rule: 'parent_object'},
-      media: a.mime_type === 'image/jpeg' ? {image: photoSize.get(a.filename)} : {}, extensions: []})),
+      provenance: {dataset_id, source_ids: [a.portrait ? 'portraits' : a.mime_type === 'image/jpeg' ? 'photos' : 'generated']}, publication: 'private', access: {audience: ['agent'], rule: 'parent_object'},
+      media: a.mime_type === 'image/jpeg' ? {image: a.portrait ? {width: a.portrait.width, height: a.portrait.height} : photoSize.get(a.filename)} : {}, extensions: []})),
     extensions: []};
   const files = new Map([['seed.json', json(seed)], ['binding.json', json(binding)], ['dataset.json', json(dataset)], ['catalog.json', json(catalog)], ['clock.json', json({initial_time: CLOCK})],
     ...[...assets.values()].map(a => ['assets/' + a.filename, a.bytes])]);
@@ -1097,9 +1389,11 @@ function verify(built) {
   const all = [], overall = Object.fromEntries(STATUS_KINDS.map(([kind]) => [kind, {}]));
   // A failed check of one household is collected, so one run reports every household's failures.
   const failures = [];
-  for (const {account, seed, counts, loadBytes, stats} of built) try {
+  for (const {account, seed, counts, loadBytes, assetBytes, stats} of built) try {
     const label = account.slug + ': ', statuses = readStatuses(seed);
     if (process.env.PORCHLIGHT_DATASET_DEBUG) console.error(account.slug, JSON.stringify(statuses), JSON.stringify(stats), loadBytes);
+    // src/files.cjs: whatever the family sends, at most 16 files and 512 KiB with those the seed has, the agency's files still find room in Core's 64 and 1 MiB.
+    assert.ok(counts.assets <= 48 && assetBytes <= 0.4 * 2 ** 20, label + counts.assets + ' files, ' + assetBytes + ' bytes');
     assert.ok(loadBytes <= MAX_LOAD_BYTES, label + 'env.load_seed request of ' + loadBytes + ' bytes');
     const stamps = [];
     for (const key of ['visits', 'changes', 'plan_changes', 'offers', 'records', 'disputes']) for (const r of seed[key]) {
@@ -1113,7 +1407,7 @@ function verify(built) {
     // outline's closing); every status is read in some seed (checked over all seeds below).
     for (const [kind, list] of Object.entries({visit: ['scheduled', 'cancelled', 'completed', 'caregiver_no_show', 'unfilled'],
       change: ['approved', 'declined', 'withdrawn'], plan_change: ['approved', 'declined'], offer: ['accepted', 'declined', 'expired'], record: ['recorded', 'final']})) {
-      for (const status of list) assert.ok(statuses[kind][status] >= 1, label + 'no ' + kind + ' reads ' + status);
+      for (const status of list) assert.ok(statuses[kind][status] >= 1 || (status === 'unfilled' && seed.visits.length < 350), label + 'no ' + kind + ' reads ' + status);   // few visits may never leave one without a caregiver
     }
     for (const [kind, tally] of Object.entries(statuses)) for (const [status, n] of Object.entries(tally)) overall[kind][status] = (overall[kind][status] || 0) + n;
     if (account.role === 'representative') {
@@ -1123,10 +1417,10 @@ function verify(built) {
     assert.ok(seed.visits.some(v => v.cancelled_by === 'family') && seed.visits.some(v => v.cancelled_by === 'agency'), label + 'family and agency cancellations');
     assert.ok(seed.visits.some(v => v.history.some(h => h.action === 'retimed')), label + 'retimed visits');
     assert.ok(seed.authorization.periods.length >= 3, label + 'at least two authorization changes');
-    // What the reviewer asked for, per household: 2-4 family members with their own access; a care log for every
+    // What the reviewer asked for, per household: 2-5 family members (2-4 in the first ten) with their own access; a care log for every
     // completed visit; notes shared on about a third of them; 10-20 documents; 5-10 requests (extra visits and care plan
     // changes) a year, approved, declined and in review; messages both ways.
-    assert.ok(seed.family.length >= 2 && seed.family.length <= 4, label + seed.family.length + ' family members');
+    assert.ok(seed.family.length >= 2 && seed.family.length <= 5, label + seed.family.length + ' family members');
     assert.ok(new Set(seed.family.map(m => JSON.stringify(m.access))).size >= 2, label + 'family members all have the same access');
     const completed = seed.visits.filter(v => rules.statusOf(seed, 'visit', v, CLOCK) === 'completed');
     assert.equal(seed.records.length, completed.length, label + 'a completed visit without a time record');
@@ -1136,7 +1430,9 @@ function verify(built) {
     assert.ok(seed.documents.length >= 10 && seed.documents.length <= 20, label + seed.documents.length + ' documents');
     for (const y of ['2025', '2026']) {
       const requests = seed.changes.filter(c => c.kind === 'add' && year(c.created_at) === y).length + seed.plan_changes.filter(p => year(p.created_at) === y).length;
-      assert.ok(requests >= 5 && requests <= 10, label + requests + ' requests in ' + y);
+      // A household that joined the portal after January has fewer weeks for them.
+      const joined = seed.family[0].invited_at.slice(0, 10), least = joined < y + '-02-15' ? 5 : 0;
+      assert.ok(requests >= least && requests <= 10, label + requests + ' requests in ' + y);
     }
     const adds = seed.changes.filter(c => c.kind === 'add').map(c => rules.statusOf(seed, 'change', c, CLOCK));
     for (const status of ['approved', 'declined']) assert.ok(adds.includes(status), label + 'no extra-visit request reads ' + status);
@@ -1150,6 +1446,11 @@ function verify(built) {
     for (const v of seed.visits) {
       assert.equal(v.series_id !== undefined, v.history[0].note === 'Published by the agency.', label + v.id + ' and its repeating service');
       if (v.series_id !== undefined) members.get(v.series_id).push(v);
+    }
+    // Core counts two records of one kind with the same body, the ID aside, as duplicates and refuses the seed.
+    for (const [kind, list] of Object.entries(seed)) if (Array.isArray(list)) {
+      const bodies = new Set(list.map(({id, ...body}) => JSON.stringify(body)));
+      assert.equal(bodies.size, list.length, label + 'two ' + kind + ' have the same content');
     }
     for (const s of seed.series) {
       const days = members.get(s.id).map(v => lib.localDate(v.history[0].start));
@@ -1179,9 +1480,9 @@ function verify(built) {
   assert.ok(built.filter(b => b.seed.visits.some(v => v.history.some(h => h.action === 'shortened'))).length >= 6, 'shortened visits in at least six households');
   assert.ok(built.filter(b => b.seed.messages.some(m => m.attachments)).length >= 8, 'messages with a file in at least eight households');
   assert.ok(built.some(b => b.seed.visits.some(v => v.address)) && built.some(b => b.seed.changes.some(c => c.address)), 'a request and a visit at another address');
-  const photos = built.flatMap(b => b.seed.notes.flatMap(n => n.attachments.map(a => a.filename)));
-  assert.equal(new Set(photos).size, photos.length, 'a photo is used twice');
-  assert.equal(photos.length, PHOTOS.length, 'photos in the index and in the notes differ');
+  const photosOf = list => list.flatMap(b => b.seed.notes.flatMap(n => n.attachments.map(a => a.filename)));
+  for (const part of [built.slice(0, FIRST_HOUSEHOLDS), built.slice(FIRST_HOUSEHOLDS)]) assert.equal(new Set(photosOf(part)).size, photosOf(part).length, 'a photo is used twice in one part');
+  assert.equal(photosOf(built.slice(0, FIRST_HOUSEHOLDS)).length, PHOTOS.length, 'photos in the index and in the notes of the first ten households differ');
   const visits = all.filter(r => r.kind === 'visit');
   const perMonth = Object.fromEntries(lib.months().map(month => [month, visits.filter(r => r.date.startsWith(month)).length]));
   const thin = Object.entries(perMonth).filter(([, n]) => n < lib.MIN_VISITS_PER_MONTH);
@@ -1215,10 +1516,25 @@ function scenarioEvent({seed, binding}) {
   return event;
 }
 
-function main() {
+// Each household is built on its own (its own random stream), so they are built on worker threads, one per processor; the
+// result does not depend on how many there are.
+async function buildAll(indexes) {
+  const built = new Map(), queue = [...indexes];
+  await Promise.all(Array.from({length: Math.min(os.availableParallelism ? os.availableParallelism() : os.cpus().length, queue.length)}, () => new Promise((resolve, reject) => {
+    const worker = new Worker(__filename, {workerData: 'build-households'}), next = () => queue.length ? worker.postMessage(queue.shift()) : void worker.terminate().then(resolve);
+    worker.on('message', ({index, result}) => {
+      built.set(index, {...result, account: HOUSEHOLDS[index], files: new Map([...result.files].map(([name, bytes]) => [name, Buffer.from(bytes)]))});
+      next();
+    });
+    worker.on('error', reject);
+    next();
+  })));
+  return indexes.map(i => built.get(i));
+}
+async function main() {
   const only = process.env.PORCHLIGHT_DATASET_ONLY;   // debugging: build one household and skip the checks across seeds
   const households = only ? HOUSEHOLDS.filter(h => h.slug === only) : HOUSEHOLDS;
-  const built = households.map(h => build(h, HOUSEHOLDS.indexOf(h)));
+  const built = only ? households.map(h => build(h, HOUSEHOLDS.indexOf(h))) : await buildAll([...HOUSEHOLDS.keys()]);
   if (only) {
     const {seed, stats, loadBytes} = built[0];
     console.log(JSON.stringify({loadBytes, stats, statuses: readStatuses(seed), family: seed.family.length, visits: seed.visits.length, records: seed.records.length, notes: seed.notes.length,
@@ -1289,4 +1605,8 @@ function main() {
   console.log('Dataset: ' + built.length + ' seeds, ' + summary.visits + ' visits, ' + summary.dated + ' dated records, ' + outputs.size + ' files (' + built.reduce((n, b) => n + b.counts.assets, 0) + ' of them documents, photos and message files); fewest visits in a month: ' +
     Math.min(...Object.values(summary.perMonth)) + '. By kind: ' + JSON.stringify(summary.totals));
 }
-main();
+if (isMainThread) main().catch(error => { console.error(error); process.exitCode = 1; });
+else if (workerData === 'build-households') parentPort.on('message', index => {
+  const {account, ...result} = build(HOUSEHOLDS[index], index);   // the outline stays here: the main thread has it
+  parentPort.postMessage({index, result});
+});

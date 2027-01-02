@@ -121,6 +121,11 @@ const handlers = {
     const me = member(data);
     return {profile: profileOf(me), photo: me.photo ? files.read(ctx, me.photo.asset_id) : null};
   },
+  // The photos shown beside the names of caregivers, office staff and the client; a person without one is not listed.
+  'porchlight.portraits.list'(ctx, data, args) {
+    const wanted = (data.portraits ?? []).filter(p => !args.person_id || p.person_id === args.person_id);
+    return {items: wanted.map(p => ({person_id: p.person_id, photo: files.read(ctx, p.asset_id)})).filter(p => p.photo)};
+  },
   'porchlight.profile.update'(ctx, data, args) {
     const me = member(data), before = profileOf(me);
     if (args.name !== undefined) {

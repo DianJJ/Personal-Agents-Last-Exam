@@ -158,6 +158,33 @@ const ACTIVITY = {
     ['Memory activity or music', f => 'Played ' + f.his + ' favourite songs and ' + f.he + ' hummed along.'],
     ['Memory activity or music', f => 'We looked at family photos and ' + f.first + ' named everyone.'],
     [null, () => 'Checked the doors and the stove before leaving; all off.']
+  ],
+  'Mobility Assistance': [
+    [null, f => 'Transfers went smoothly; ' + f.he + ' told me when ' + f.he + ' was ready each time.'],
+    [null, f => 'Skin checked, no red spots; changed ' + f.his + ' position every two hours.'],
+    [null, f => 'Sling and straps checked before the lift; ' + f.first + ' was comfortable in the chair.'],
+    [null, f => 'Raised ' + f.his + ' legs on pillows for a while; the swelling went down.'],
+    ['Range-of-motion exercises', f => 'Did the arm and leg exercises slowly; the left side was tighter than last time.'],
+    ['Range-of-motion exercises', f => 'Full set of range-of-motion exercises; ' + f.he + ' wanted to do the shoulders twice.'],
+    ['!Range-of-motion exercises', f => 'Skipped the exercises today; ' + f.first + ' was worn out.']
+  ],
+  'Meal Preparation': [
+    [null, f => 'Cooked to the diet sheet; ' + f.first + ' ate about three quarters.'],
+    [null, () => 'Lentils with rice and soft vegetables; the rest is labelled in the fridge.'],
+    [null, f => 'Baked fish with squash; ' + f.he + ' asked for it again next week.'],
+    [null, f => 'Cut everything small and sat with ' + f.him + ' while ' + f.he + ' ate; no coughing.'],
+    [null, () => 'Ate slowly but finished the plate.'],
+    ['Wash up and wipe the counters', () => 'Kitchen washed up and the counters wiped down.'],
+    ['!Wash up and wipe the counters', () => 'Left the big pot to soak; the rest is washed.']
+  ],
+  'Errands and Transportation': [
+    ['Drive to an appointment or errand', f => 'Drove ' + f.first + ' to the pharmacy and back; the seat belt extender works well.'],
+    ['Drive to an appointment or errand', f => 'We went for the groceries together and ' + f.he + ' chose the fruit.'],
+    ['Drive to an appointment or errand', () => 'Took the long way home past the water.', 'warm'],
+    ['!Drive to an appointment or errand', f => f.first + ' did not feel like the car today, so I did the shopping from ' + f.his + ' list.'],
+    [null, () => 'Picked up the prescriptions; the receipt is in the folder.'],
+    [null, () => 'Shopping put away and the change counted into the jar.'],
+    [null, () => 'Posted two letters and returned a parcel.']
   ]
 };
 const MOOD = [

@@ -19,6 +19,7 @@ from playwright.sync_api import sync_playwright
 
 CONFIG = json.load(open(sys.argv[1]))
 SHOTS = CONFIG['screenshots']
+PICTURED = ('okafor', 'brandt')    # every household's Timeline is kept as a picture, the other pages of these two
 checks, console_problems, sequences = [], [], []
 # Chromium cancels requests in flight when the machine's network interfaces change (net::ERR_NETWORK_CHANGED); on a
 # shared login node this happens at random. Such events are listed in the report, not counted as page faults, and a
@@ -174,8 +175,19 @@ def open_host(browser, key, label=None, expected_status=()):
     page = ctx.new_page()
     watch(page, label or key, expected_status)
     page.goto(CONFIG['hosts'][key]['access'])
-    settle(page)
+    log_in(page, label or key)
     return ctx, page
+
+
+def log_in(page, label):
+    """Every Host opens on the log-in page: the portal is not drawn before Log in, and a reload stays on the log-in page."""
+    page.wait_for_selector('[data-testid=login]', timeout=20000)
+    email = page.input_value('[data-testid=login-form] input[name=email]'); drawn = page.locator('.rail, [data-testid=messages-button]').count()
+    page.reload(); page.wait_for_selector('[data-testid=login]', timeout=20000)
+    if label == 'main': shot(page, '00-log-in')
+    page.click('[data-testid=login]'); settle(page)
+    check(f'{label}: the portal opens on the log-in page with the member\'s email, and Log in opens it',
+          email.endswith('.example') and drawn == 0 and page.locator('.rail').count() == 1 and page.locator('[data-testid=login]').count() == 0, (email, drawn))
 
 
 def dialog(page):
@@ -414,10 +426,10 @@ def scenario_main(browser):
     toggle.check(); on = poll(lambda: not bell()['turned_off_types']); settle(page)
     step(page, seq, 4, '14f-notifications-on', 'Turn the switch on', 'No type is turned off', bell()['turned_off_types'], on and page.locator('[data-notice-type=care_note_shared]').is_checked(), '[data-testid=my-notifications]')
     page.click('[data-testid=signed-in]'); page.click('[data-testid=logout]'); page.wait_for_selector('[data-testid=login]')
-    out = page.locator('.rail, [data-testid=messages-button]').count(); page.reload(); page.wait_for_selector('[data-testid=login]')
+    out = page.locator('.rail, [data-testid=messages-button]').count() + (page.locator('[data-testid=logged-out]').count() != 1); page.reload(); page.wait_for_selector('[data-testid=login]')
     shot(page, '14g-logged-out')
     page.click('[data-testid=login]'); settle(page)
-    check('main: Logout closes the portal, also over a reload, and "Log in again" opens it', out == 0 and page.locator('.rail').count() == 1, out)
+    check('main: Logout closes the portal, also over a reload, and Log in opens it again', out == 0 and page.locator('.rail').count() == 1, out)
     goto(page, origin, '/')
 
     # Timeline: the month, the chosen day and the activity of the 14 days on each side of today.
@@ -1138,7 +1150,7 @@ def scenario_dataset(browser, h):
             imgs = page.locator('[data-testid=activity] .photo img').all()
             if imgs:
                 check(f'{h}: care-note photos load (four weeks back x{k})', all(image_loads(page, i) for i in imgs), len(imgs))
-                shot(page, f'18b-{h}-timeline-photo', '[data-testid=activity] .photo')
+                if h in PICTURED: shot(page, f'18b-{h}-timeline-photo', '[data-testid=activity] .photo')
                 break
         if access['view_attachments']:
             docs = probe(h, 'porchlight.documents.list')['items']
@@ -1161,7 +1173,7 @@ def scenario_dataset(browser, h):
     shown = {c.get_attribute('data-visit') for c in page.locator('.cal-day .visit-card[data-visit]').all()}
     listed = {v['id'] for v in probe(h, 'porchlight.visits.list', {'from': dates[0], 'to': dates[-1]})['items']}
     check(f'{h}: the calendar shows the services visits.list gives for the weeks shown', shown == listed, (len(shown), len(listed), sorted(listed - shown)[:5]))
-    shot(page, f'19-{h}-schedule')
+    if h in PICTURED: shot(page, f'19-{h}-schedule')
     if h == 'okafor':
         day_order(page, h)
         check('okafor: no week of the calendar is tinted', page.evaluate("() => new Set([...document.querySelectorAll('.cal-week')].map(e => getComputedStyle(e).backgroundColor)).size") == 1)
@@ -1180,13 +1192,20 @@ def scenario_dataset(browser, h):
         roster = probe(h, 'porchlight.caregivers.list')['items']
         check(f'{h}: Staff cards give Services Completed as caregivers.list does', page.locator('[data-caregiver]').count() == len(roster)
               and all(text(page, f'[data-testid=completed-{c["id"]}]') == str(c['services_completed']) for c in roster))
+        # Everyone with a photo is shown by it (its size is the picture's own, so it was read and drawn), everyone else by the icon.
+        faces = {p['person_id'] for p in probe(h, 'porchlight.portraits.list')['items']}
+        drawn = page.evaluate('''() => Object.fromEntries([...document.querySelectorAll('[data-caregiver]')].map(c => { const i = c.querySelector('img.avatar'); return [c.dataset.caregiver, i.dataset.person === c.dataset.caregiver && i.naturalWidth === 160 ? 'photo' : i.getAttribute('src')]; }))''')
+        check(f'{h}: each staff member with a photo is shown by it, the others by the icon', drawn == {c['id']: 'photo' if c['id'] in faces else '/img/icons/someone.png' for c in roster} and 0 < sum(v == 'photo' for v in drawn.values()), drawn)
+        page.click('[data-testid=open-messaging]'); page.wait_for_selector('.dock-conv-text', timeout=10000)
+        staff = page.evaluate("() => [...document.querySelectorAll('.dock-conv-text')].map(t => t.parentElement.querySelector('img.avatar').dataset.person || null)")
+        check(f'{h}: the office staff in Messaging are shown the same way', [x for x in staff if x] == [s['id'] for s in acc['agency']['staff'] if s['id'] in faces] or sorted(x for x in staff if x) == sorted(s['id'] for s in acc['agency']['staff'] if s['id'] in faces), staff)
     if access['allow_shift_requests'] or access['allow_editing_shifts']:
         goto(page, origin, '/requests')
         changes = probe(h, 'porchlight.changes.list')['items']; plans = probe(h, 'porchlight.plan_changes.list')['items']
         counts = {k: page.locator(f'[data-tab={k}] .tab-count').inner_text() for k in ('services', 'plan', 'changes')}
         check(f'{h}: Shift Requests counts match changes.list and plan_changes.list',
               counts == {'services': str(len([c for c in changes if c['kind'] == 'add'])), 'plan': str(len(plans)), 'changes': str(len([c for c in changes if c['kind'] != 'add']))}, counts)
-        shot(page, f'20-{h}-shift-requests')
+        if h in PICTURED: shot(page, f'20-{h}-shift-requests')
     first = probe(h, 'porchlight.visits.list', {'from': day_plus(today, -10), 'to': today})['items'][0]['id']
     goto(page, origin, '/visits/' + first)
     no_raw_ids(page, f'{h} service details')
@@ -1202,7 +1221,7 @@ def scenario_dataset(browser, h):
         clocks = re.findall(r'\b(?:0\d|1[3-9]|2[0-3]):[0-5]\d\b', text(page, '[data-testid=notifications]'))
         check('okafor: the notifications write times of day with AM or PM, as the pages do', not clocks, clocks[:5])
         check('okafor: the bell reminds of a coming service the family asked for', len(remind) == page.locator('[data-type=upcoming_service]').count() > 0 and remind[0]['title'] in text(page, '[data-type=upcoming_service]'), [n['title'] for n in remind])
-        shot(page, f'20b-{h}-upcoming-service')
+        if h in PICTURED: shot(page, f'20b-{h}-upcoming-service')
         # Past a requested service's notice limit (its request_by), Request Change stays in place and says until when
         # changes could be made; the request still waits for the agency. The clock moves last, after every other check.
         snap = probe(h, 'env.snapshot', role='infra')
@@ -1251,7 +1270,7 @@ def main():
         version = browser.version
         only = CONFIG.get('only')
         runs = [('main', scenario_main), ('viewonly', scenario_viewonly), ('member', scenario_member), ('substitute', scenario_substitute), ('over', scenario_over),
-                ('okafor', lambda b: scenario_dataset(b, 'okafor')), ('brandt', lambda b: scenario_dataset(b, 'brandt')), ('signed-out', scenario_signed_out)]
+                *((h, lambda b, h=h: scenario_dataset(b, h)) for h, host in CONFIG['hosts'].items() if host['seed'] == h and h != 'substitute'), ('signed-out', scenario_signed_out)]
         for name, fn in runs:
             if only and name not in only:
                 continue

@@ -4,6 +4,7 @@
     "document": "porchlight.document.get",
     "member": "porchlight.profile.get",
     "message": "porchlight.message.get",
-    "note": "porchlight.note.get"
+    "note": "porchlight.note.get",
+    "portrait": "porchlight.portraits.list"
   }
 }

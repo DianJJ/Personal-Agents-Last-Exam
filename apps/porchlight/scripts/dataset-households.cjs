@@ -1,6 +1,6 @@
 'use strict';
-// The hand-written outlines of the evaluation dataset: three agencies with their services and office staff, their
-// caregivers, and ten households. scripts/generate-dataset.cjs turns each outline into a two-year timeline.
+// The hand-written outlines of the evaluation dataset: the first three agencies with their services and office staff,
+// their caregivers, and the first ten households (the others: dataset-households-2.cjs). scripts/generate-dataset.cjs turns each outline into a two-year timeline.
 // Everything is invented: people, agencies, payers, addresses (.example domains) and all texts.
 
 // ---- Services -----------------------------------------------------------------------------------------------------
@@ -19,7 +19,13 @@ const SERVICES = {
     tasks: [{name: 'Supervision and company', mandatory: true}, {name: 'Prepare and serve a meal', mandatory: true}, {name: 'Shared activity', mandatory: false}]},
   memory: {name: 'Memory Care', description: 'A steady routine, gentle prompting and activities for clients living with dementia.',
     tasks: [{name: 'Follow the daily routine card', mandatory: true}, {name: 'Memory activity or music', mandatory: false},
-      {name: 'Check doors and stove before leaving', mandatory: true}]}
+      {name: 'Check doors and stove before leaving', mandatory: true}]},
+  mobility: {name: 'Mobility Assistance', description: 'Safe transfers, positioning and exercises for clients who cannot move about alone.',
+    tasks: [{name: 'Assist with transfers', mandatory: true}, {name: 'Check skin and change position', mandatory: true}, {name: 'Range-of-motion exercises', mandatory: false}]},
+  meals: {name: 'Meal Preparation', description: 'Cooking to the client\'s diet, help at the table and a tidy kitchen.',
+    tasks: [{name: 'Cook a meal to the diet sheet', mandatory: true}, {name: 'Write down what was eaten', mandatory: true}, {name: 'Wash up and wipe the counters', mandatory: false}]},
+  transport: {name: 'Errands and Transportation', description: 'A ride and company to appointments and shops, and errands done for the client.',
+    tasks: [{name: 'Drive to an appointment or errand', mandatory: false}, {name: 'Put the shopping away', mandatory: true}, {name: 'Keep the receipts for the family', mandatory: true}]}
 };
 const services = (...keys) => keys.map(k => SERVICES[k]);
 
@@ -74,10 +80,13 @@ const CAREGIVERS = {
   'br-7': ['Wanjiru Kamau-Ellison', 'person-wanjiru', ['English', 'Swahili'], ['personal care', 'transfers'], 4, 'gardening'],
   'br-8': ['Ilse Vandermeer', 'person-ilse', ['English', 'Dutch'], ['light housekeeping', 'companionship'], 8, 'jigsaw puzzles']
 };
-const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen'];
-// "About me" as caregivers write it on their profile.
+const fs = require('node:fs'), ABOUT_FILE = require('node:path').join(__dirname, 'household-texts/caregivers.json');
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+// "About me" as caregivers write it on their profile; those of the second part have their own texts.
+const ABOUT = fs.existsSync(ABOUT_FILE) ? JSON.parse(fs.readFileSync(ABOUT_FILE, 'utf8')) : {};
 function about(id) {
   const [name, , languages, skills, years, enjoys] = CAREGIVERS[id];
+  if (ABOUT[id]) return ABOUT[id];
   const first = name.split(' ')[0], spoken = languages.length > 1 ? ' I speak ' + languages.join(' and ') + '.' : '';
   const openings = ['I have looked after older adults in their own homes for ' + NUMBER_WORDS[years] + ' years.',
     'Home care has been my work for ' + NUMBER_WORDS[years] + (years === 1 ? ' year' : ' years') + ', mostly with clients who want to stay in their own house.',
@@ -348,4 +357,10 @@ const HOUSEHOLDS = [
   }
 ];
 
-module.exports = {SERVICES, HOLLOWBROOK, THISTLEWICK, BRAMBLECOTE, CAREGIVERS, about, FULL, RECORDS, REQUESTS, CALENDAR, HOUSEHOLDS};
+// The first ten households are above; the second part has seven more agencies and 22 more households. It reads the services
+// and access presets from here, so it is loaded after they are exported.
+const FIRST_HOUSEHOLDS = HOUSEHOLDS.length;
+module.exports = {SERVICES, HOLLOWBROOK, THISTLEWICK, BRAMBLECOTE, CAREGIVERS, about, FULL, RECORDS, REQUESTS, CALENDAR, HOUSEHOLDS, FIRST_HOUSEHOLDS};
+const second = require('./dataset-households-2.cjs');
+Object.assign(CAREGIVERS, second.CAREGIVERS_2);
+HOUSEHOLDS.push(...second.HOUSEHOLDS_2);

@@ -93,6 +93,8 @@ async def main():
         page = await ctx.new_page()
         await page.goto(CONFIG['access'])
         await settle(page)
+        await page.click('[data-testid=login]')                 # the portal opens on its log-in page
+        await settle(page)
         for name, path, steps, member in PAGES:
             if (only and name not in only) or member != CONFIG.get('member'):
                 continue

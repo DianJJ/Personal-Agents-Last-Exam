@@ -24,10 +24,10 @@ const EVENT_FILES = fs.readdirSync(path.join(root, 'examples/events')).sort().ma
 const wire = compile(require('../schemas/router-message.schema.json'), path.join(root, 'schemas'));
 
 // ---- Package and declarations ----------------------------------------------------------------------
-test('package declares the 19 tools and six events of the approved design, the fifteen tools and four events of the ShiftCare functions, and three tools that read files', () => {
+test('package declares the 19 tools and six events of the approved design, the fifteen tools and four events of the ShiftCare functions, and four tools that read files', () => {
   assert.deepEqual(tools.map(t => t.name.replace('porchlight.', '')).sort(), ['account.get', 'caregiver.get', 'caregiver.mark', 'caregivers.list', 'change.create',
     'change.update', 'change.withdraw', 'changes.list', 'document.get', 'documents.list', 'dispute.withdraw', 'message.get', 'message.react', 'message.send', 'messages.list', 'messages.mark_read', 'profile.get', 'profile.update', 'notification.delete', 'notification.set_type', 'notifications.list', 'offer.respond', 'offers.list', 'outbound',
-    'note.get', 'plan_change.create', 'plan_change.withdraw', 'plan_changes.list', 'policy.get', 'record.dispute', 'records.list', 'timeline.list',
+    'note.get', 'plan_change.create', 'plan_change.withdraw', 'plan_changes.list', 'policy.get', 'portraits.list', 'record.dispute', 'records.list', 'timeline.list',
     'visit.cancel', 'visit.get', 'visit.shorten', 'visits.list', 'week.get'].sort());
   assert.deepEqual(WRITE_TOOLS.map(n => n.replace('porchlight.', '')).sort(), ['caregiver.mark', 'change.create', 'change.update', 'change.withdraw', 'dispute.withdraw',
     'message.react', 'message.send', 'messages.mark_read', 'notification.delete', 'notification.set_type', 'offer.respond', 'plan_change.create', 'plan_change.withdraw', 'profile.update', 'record.dispute', 'visit.cancel', 'visit.shorten']);

@@ -6,6 +6,474 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/saskia.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3949,
+        "sha256": "4951716c9c90a22dda42721fcfab2438e33501ee2caca4eb07e6545e89d31280"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-2-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-2"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/augustin.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4428,
+        "sha256": "9f9198321373d9cecd6754b029935c3bed1a337ed4f4dc962731df95c44d2b98"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-3-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-3"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/magdalena.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4034,
+        "sha256": "d603d991eb19dd9313c5402abc43a478b307b3a87625faef34d93acfbd720933"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-4-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-4"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/yesenia.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4501,
+        "sha256": "a98ea4374571bf5c95c267c47aded795cf87eca4982551d1253dc0e9eb9951a7"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-5-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-5"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/fergus.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3739,
+        "sha256": "596bb5ca596766dbdf59269f8d9aedd54921458f85982e897a419559718a0e3d"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-6-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-6"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/wanjiru.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4445,
+        "sha256": "b518a73bb19f9d0453740fcd3a060dc007f06a74ba7a4d8775aff890e8f3a148"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-7-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-7"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/imogen-achebe-ruiz.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4731,
+        "sha256": "f0fc0bb84366c1d503a8e3e7966390008d8b9302c00572154b7bb2167794148a"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-8-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "portrait",
+          "object_id": "pt-8"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/felix-ormsby.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4109,
+        "sha256": "80da03c42033a70abdd7f435e6e0317a3b7b0ec47d4ba27631fe7a7f9df910d4"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "fm-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-renata",
+          "object_type": "member",
+          "object_id": "fm-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/renata.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4070,
+        "sha256": "e1c08681b7e4ae0e26189abaa73e5146f236dea9f58a9d38e59c883565b90a9c"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-kowalski",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "doc-1-pdf",
       "scope": {
         "level": "package",

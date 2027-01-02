@@ -6,6 +6,526 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-1-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-1"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/esperanza.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4884,
+        "sha256": "fa5c90bfdd3448f7650b2e4357cc7efe5c81d83d60743221be5c58fc07690c56"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-2-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-2"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/callum.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3620,
+        "sha256": "a6f0d6c4cbfb9b0f32992f1d79f8c90b1573337f901e625aa8b2b05137397be7"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-3-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-3"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/ifeoma.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 5436,
+        "sha256": "c799ed473c80c5877b66f143c8b8b5813cf9d0b14b25fb0277aba99843a2f400"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-4-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-4"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/bartholomew.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4161,
+        "sha256": "3f357f138b47142309a5ed3933f9a390b54f12cf1d0d5df5f42e8844357585f8"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-5-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-5"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/lidia.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4660,
+        "sha256": "7c4795291b9049d3d87f04bc4e18ac3f768108d88e26cb7dd070f101d9d92e83"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-6-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-6"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/thaddeus.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4342,
+        "sha256": "f3a0c33927ab22412ec7df0cc77bf57222b6eacb2da3c77fa89fba706eda3c77"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-7-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-7"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/rosamund.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4601,
+        "sha256": "5e3ed57e0f03de5b1d5782cbef102987fe8478833affa4c3c1aa7643e0185332"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-8-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-8"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/anselmo.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 3882,
+        "sha256": "91cd82fdca11b79e1c6ce8795e1f371ef93097994b87157c70df35326edf149f"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-9-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-9"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/joaquim-restrepo-lund.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4668,
+        "sha256": "783cc6872502ef3514034cf62afa501581c105d46f31cc84d3655a4b788b863f"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "pt-10-photo",
+      "scope": {
+        "level": "package",
+        "app_id": "porchlight"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "porchlight",
+          "account_id": "porchlight-marisol",
+          "object_type": "portrait",
+          "object_id": "pt-10"
+        }
+      ],
+      "mime_type": "image/jpeg",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/wren-castellane.jpg",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 4171,
+        "sha256": "1d6825ea9597ff0f42542b1daaf63ef8bf1fc51caa3f09406ed4e181699de378"
+      },
+      "provenance": {
+        "dataset_id": "porchlight-evaluation-quintero",
+        "source_ids": [
+          "portraits"
+        ]
+      },
+      "publication": "private",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {
+        "image": {
+          "width": 160,
+          "height": 160
+        }
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
       "asset_id": "doc-1-pdf",
       "scope": {
         "level": "package",

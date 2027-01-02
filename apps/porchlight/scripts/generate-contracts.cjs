@@ -85,6 +85,9 @@ const contactNumber = {type: 'string', pattern: '^[0-9+() .x-]{0,40}$', descript
 const imageMime = {enum: ['image/jpeg', 'image/png']};
 const photoFields = {photo: obj({asset_id: id, filename, mime_type: imageMime, size_bytes: int(1, MAX_FILE_BYTES)}), replaced_photos: obj({files: int(1, 1000), size_bytes: int(1, 100000000)})};
 const familyMember = obj({id, person_id: nullable(id), name: str(1, 120), relationship: str(0, 120), email, role, access, invited_at: time, phone: contactNumber, ...photoFields}, ['phone', 'photo', 'replaced_photos']);
+// A photo the agency keeps of a caregiver, a member of its office staff or the client (person_id: the caregiver's or staff
+// member's ID, or the client's person ID).
+const portrait = obj({id, person_id: id, asset_id: id, filename, mime_type: imageMime, size_bytes: int(1, MAX_FILE_BYTES)});
 // A file as the read tools return it.
 const fileOut = obj({asset_id: id, filename: str(1, 160), mime_type: mime, base64: {type: 'string'}, sha256});
 const period = obj({id, weekly_minutes: int(0, 10080), from: date, until: nullable(date), created_at: time});
@@ -141,7 +144,7 @@ const seed = {
   ...obj({account_id: id, owner_person_id: id, account, family: arr(familyMember, {minItems: 1, maxItems: 8}), client, agency, authorization,
     caregivers: arr(caregiver, {maxItems: 200}), series: arr(obj({...seriesFields, cancelled_from: date}, ['cancelled_from']), {maxItems: 2000}), visits: arr(visit, {maxItems: 5000}), changes: arr(change, {maxItems: 2000}), plan_changes: arr(planChange, {maxItems: 500}),
     offers: arr(offer, {maxItems: 2000}), records: arr(record, {maxItems: 5000}), notes: arr(note, {maxItems: 5000}), documents: arr(documentRecord, {maxItems: 200}),
-    messages: arr(message, {maxItems: 2000}), message_reads: arr(messageRead, {maxItems: 320}), disputes: arr(dispute, {maxItems: 1000}), notices: arr(notice, {maxItems: 8000}), counters})
+    messages: arr(message, {maxItems: 2000}), message_reads: arr(messageRead, {maxItems: 320}), disputes: arr(dispute, {maxItems: 1000}), notices: arr(notice, {maxItems: 8000}), portraits: arr(portrait, {maxItems: 60}), counters}, ['portraits'])
 };
 
 // ---- Events -----------------------------------------------------------------------------------
@@ -232,6 +235,8 @@ tool('account.get', true, 'The signed-in family member (role: representative or 
 const profileView = obj({member_id: id, name: str(1, 120), phone: contactNumber, email, relationship: str(0, 120), role, photo: nullable(photoFields.photo)});
 tool('profile.get', true, 'The signed-in member\'s own profile (My Profile): name, contact number, email, relationship, role and photo, the photo with its bytes in base64 and their SHA-256, read through Core\'s asset reader (null when there is none).',
   {}, [], {profile: profileView, photo: nullable(fileOut)});
+tool('portraits.list', true, 'The photos the portal shows beside the names of the agency\'s caregivers and office staff and of the client, each with its bytes in base64 and their SHA-256, read through Core\'s asset reader. person_id: a caregiver\'s or staff member\'s ID, or the client\'s person ID. People without a photo are not listed. Optional filter by person.',
+  {person_id: id}, ['person_id'], {items: arr(obj({person_id: id, photo: fileOut}), {maxItems: 60})});
 tool('profile.update', false, 'Change the signed-in member\'s own profile (My Profile, Edit): name, contact number (phone; empty to remove it), email, or photo (a PNG or JPEG of at most 256 KiB, as base64 with its SHA-256; null to remove it). What is not given is kept. The photo counts toward the ' + FAMILY_FILES + ' files and ' + FAMILY_BYTES / 1024 + ' KiB of the family (files_full).',
   {name: str(1, 120), phone: contactNumber, email, photo: nullable(obj({...upload.properties, mime_type: imageMime}))}, ['name', 'phone', 'email', 'photo'], {profile: profileView});
 tool('policy.get', true, 'The agency\'s rules and values: time zone, notice hours, minimum visit, hourly rate, dispute days, billing increment, roles, and the text of every rule (cancelling, shortening, change requests, authorized hours and private pay, substitutes, marks, recorded hours, disputes, family members and access, new services and care plan changes, care log, notes and documents, messages, your profile, notices).',

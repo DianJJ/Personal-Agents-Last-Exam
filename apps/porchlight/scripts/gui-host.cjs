@@ -4,8 +4,8 @@
 //
 //   node scripts/gui-host.cjs [--run RUN] [--profile sandbox|scenario] [--seed SEED] [--member MEMBER] [--state-dir DIR] [--port PORT]
 //
-// SEED is one of: okafor (default; the package's default seed, app.json), the other nine evaluation households in
-// datasets/evaluation/ (brandt, quintero, nakagawa, delgado, whitfield, abernathy, petrosyan, mwangi, kowalski), or
+// SEED is one of: okafor (default; the package's default seed, app.json), the other evaluation households in
+// datasets/evaluation/ (any name in its manifest.json), or
 // steady, substitute, over-authorization (the smoke seeds in fixtures/smoke/). MEMBER is the family member who is signed
 // in (fm-1, the account owner, by default; fm-2 ... are the other members with their own access settings). A seed other
 // than okafor, or another member, is loaded through the Infra connection (env.load_seed) before the business listener
@@ -29,7 +29,7 @@ const SEEDS = {
   steady: {dir: 'fixtures/smoke/steady'},
   substitute: {dir: 'fixtures/smoke/substitute'},
   'over-authorization': {dir: 'fixtures/smoke/over-authorization'},
-  ...Object.fromEntries(['brandt', 'quintero', 'nakagawa', 'delgado', 'whitfield', 'abernathy', 'petrosyan', 'mwangi', 'kowalski'].map(s => [s, {dataset: s}]))
+  ...Object.fromEntries(require('../datasets/evaluation/manifest.json').seeds.filter(s => s.slug !== 'okafor').map(s => [s.slug, {dataset: s.slug}]))
 };
 const REGISTRY = path.join(appDir, 'porchlight.registry.json');
 

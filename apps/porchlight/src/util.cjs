@@ -23,6 +23,7 @@ function allIds(data) {
   const ids = [];
   for (const key of COLLECTIONS) for (const record of data[key]) ids.push(record.id);
   for (const period of data.authorization.periods) ids.push(period.id);
+  for (const portrait of data.portraits ?? []) ids.push(portrait.id);
   return ids;
 }
 // Next ID of a kind from the state's counter, skipping IDs already taken (seeds may use any numbering).

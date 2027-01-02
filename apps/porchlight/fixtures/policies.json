@@ -3,6 +3,7 @@
     "allow": [
       "porchlight.account.get",
       "porchlight.profile.get",
+      "porchlight.portraits.list",
       "porchlight.policy.get",
       "porchlight.visits.list",
       "porchlight.visit.get",
@@ -28,6 +29,7 @@
     "allow": [
       "porchlight.account.get",
       "porchlight.profile.get",
+      "porchlight.portraits.list",
       "porchlight.profile.update",
       "porchlight.policy.get",
       "porchlight.visits.list",

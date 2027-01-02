@@ -1,7 +1,7 @@
 // Porchlight family portal: session, Agent-tool transport, routing, page shell and dialogs.
 // Every value on screen comes from the App's Agent read tools at the moment the page is drawn; every change goes
 // through an Agent write tool with the version the page observed and a request ID that a retry reuses.
-import {el, cardHead, setZone, setToday, dateLong, dateMonthDay, clock, hours, zoneAbbr, zoneName, phone, avatar, ROLE, readable, stamp, setFileReader, releasePhotos, ownPhoto, unreadBadge, unreadWords, age, moreMenu, closeMenus, NOTICE_TYPE} from './lib.js';
+import {el, cardHead, setZone, setToday, dateLong, dateMonthDay, clock, hours, zoneAbbr, zoneName, phone, avatar, ROLE, readable, stamp, setFileReader, releasePhotos, ownPhoto, portraits, unreadBadge, unreadWords, age, moreMenu, closeMenus, NOTICE_TYPE} from './lib.js';
 import schedule from './pages/schedule.js';
 import visit from './pages/visit.js';
 import timeline from './pages/timeline.js';
@@ -244,7 +244,7 @@ function rail(ctx, navId) {
     el('div', {class: 'rail-foot'},
       el('p', {}, 'Care team ', el('a', {href: 'tel:' + ag.phone, class: 'quiet-link'}, phone(ag.phone))),
       el('p', {class: 'rail-mail'}, ag.email),
-      el('p', {class: 'rail-fine'}, 'Family Portal by Porchlight. All people, places and records here are fictional.'))));
+      el('p', {class: 'rail-fine'}, 'Family Portal by Porchlight'))));
 }
 // Notifications: the portal's bell lists the agency's notices to this family, newest first (porchlight.notifications.list);
 // each is also sent by email to the signed-in member. A reminder of a coming service the family asked for is on the bell
@@ -307,7 +307,7 @@ function accountMenu(ctx) {
     el('div', {class: 'account-row'}, avatar({id: a.client.person_id, name: a.client.name}, 'sm'), el('div', {}, el('small', {class: 'muted'}, 'Care Recipient'), el('strong', {}, a.client.name)),
       me.access.view_client_profile ? el('a', {href: '/recipient', 'data-link': true, class: 'btn btn-outline btn-small', 'data-testid': 'view-recipient'}, 'View') : null),
     el('a', {href: '/profile', 'data-link': true, class: 'account-link', 'data-testid': 'view-profile'}, 'View My Profile'),
-    el('button', {type: 'button', class: 'account-link', 'data-testid': 'logout', onclick: () => { sessionStorage.setItem(SIGNED_OUT, '1'); render(); }}, 'Logout'));
+    el('button', {type: 'button', class: 'account-link', 'data-testid': 'logout', onclick: () => { sessionStorage.setItem(SIGN_IN, 'out'); render(); }}, 'Logout'));
   const button = el('button', {type: 'button', class: 'who', 'aria-expanded': 'false', 'aria-controls': 'account-menu', 'data-testid': 'signed-in',
     onclick: () => { const open = menu.hidden; menu.hidden = !open; button.setAttribute('aria-expanded', String(open)); }}, avatar({id: me.account_id, member: me.member_id, name: me.name}, 'sm'),
     el('span', {class: 'who-text'}, el('strong', {}, me.name),
@@ -324,13 +324,20 @@ function switchAgency(agency) {
   d.confirm.disabled = true;
   d.dialog.showModal();
 }
-// Logout closes the portal in this browser tab. The portal host has no log-out request, so the page itself keeps the mark
-// (also over a reload) until the member logs in again or opens a new access link.
-const SIGNED_OUT = 'porchlight-signed-out';
-function signedOutPage() {
-  const page = statePage('You have logged out', 'The family portal is closed in this browser tab.', 'signed-out');
-  page.querySelector('.state-card').append(el('button', {type: 'button', class: 'btn btn-primary', 'data-testid': 'login', onclick: () => { sessionStorage.removeItem(SIGNED_OUT); render(); }}, 'Log in again'));
-  return page;
+// The portal opens on its log-in page. The sign-in is simulated: the access link of the portal host carries the session, and
+// the log-in page names the member it belongs to and has one button and no password. Which page shows is a mark of this
+// browser tab: 'in' after Log in, 'out' after Logout, none before the first log-in; a new access link removes it. The
+// address stays, so a link to one service opens that service after Log in.
+const SIGN_IN = 'porchlight-sign-in';
+async function loginPage() {
+  const {account, agency} = await call('porchlight.account.get'), left = sessionStorage.getItem(SIGN_IN) === 'out';
+  const enter = e => { e.preventDefault(); sessionStorage.setItem(SIGN_IN, 'in'); render(); };
+  return el('div', {class: 'state-page login'}, el('form', {class: 'state-card login-card', 'data-testid': 'login-form', onsubmit: enter},
+    el('img', {src: '/img/mark.png', alt: '', width: 56, height: 56}),
+    el('h1', {}, 'Log in to Family Portal'),
+    left ? el('p', {role: 'status', 'data-testid': 'logged-out'}, 'You have logged out.') : el('p', {}, agency.name),
+    el('label', {class: 'field'}, el('span', {class: 'field-label'}, 'Email'), el('input', {type: 'email', name: 'email', value: account.email, readonly: true, autocomplete: 'off'})),
+    el('button', {type: 'submit', class: 'btn btn-primary', 'data-testid': 'login'}, 'Log in')));
 }
 function topbar(ctx, notices) {
   const a = ctx.account;
@@ -387,7 +394,6 @@ function statePage(title, text, kind) {
 }
 async function render({keepScroll = false} = {}) {
   const ticket = ++renderTicket;
-  if (sessionStorage.getItem(SIGNED_OUT)) { document.title = 'Family Portal'; root().replaceChildren(signedOutPage()); root().setAttribute('aria-busy', 'false'); return; }
   const path = location.pathname, query = new URLSearchParams(location.search);
   rendered = path + location.search;
   const route = ROUTES.find(r => r.match.test(path));
@@ -398,9 +404,15 @@ async function render({keepScroll = false} = {}) {
     const ctx = makeContext(params, query);
     const discovered = await request('/api/tools');
     tools = new Set(discovered.tools.map(t => t.name));
+    if (sessionStorage.getItem(SIGN_IN) !== 'in') {
+      const page = await loginPage();
+      if (ticket !== renderTicket) return;
+      document.title = 'Log in · Family Portal'; root().replaceChildren(page); return;
+    }
     const [acc] = await ctx.read([['porchlight.account.get']]);
     ctx.account = acc; signedInRole = acc.account.role; setZone(acc.agency.time_zone); setToday(acc.today);
-    await ownPhoto(acc.account).catch(() => {});            // without it the picture for everyone without a photo is shown
+    // Without them the picture for everyone without a photo is shown.
+    await Promise.all([ownPhoto(acc.account), portraits(acc.account.account_id)].map(p => p.catch(() => {})));
     const access = acc.account.access;
     const notices = access.view_notifications ? await call('porchlight.notifications.list', {limit: 30}) : null;
     // A notice of a substitute names the offer; its button opens the service the offer is for.
@@ -433,7 +445,7 @@ async function render({keepScroll = false} = {}) {
 async function boot() {
   const token = new URLSearchParams(location.hash.slice(1)).get('access');
   try {
-    if (token) { sessionStorage.removeItem(SIGNED_OUT); history.replaceState(null, '', location.pathname + location.search); ({csrf} = await request('/session', 'POST', {token})); }
+    if (token) { sessionStorage.removeItem(SIGN_IN); history.replaceState(null, '', location.pathname + location.search); ({csrf} = await request('/session', 'POST', {token})); }
     else ({csrf} = await request('/session'));
   } catch (error) {
     root().replaceChildren(statePage('Sign-in link required', 'This family portal opens from the access link the portal host prints when it starts. Open that link to continue.', 'denied'));

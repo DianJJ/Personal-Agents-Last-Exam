@@ -784,6 +784,114 @@
     }
   },
   {
+    "name": "porchlight.portraits.list",
+    "description": "The photos the portal shows beside the names of the agency's caregivers and office staff and of the client, each with its bytes in base64 and their SHA-256, read through Core's asset reader. person_id: a caregiver's or staff member's ID, or the client's person ID. People without a photo are not listed. Optional filter by person.",
+    "read_only": true,
+    "scope": "porchlight.portraits.list",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "person_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "porchlight"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "person_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "photo": {
+                "type": "object",
+                "properties": {
+                  "asset_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "filename": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "mime_type": {
+                    "enum": [
+                      "application/pdf",
+                      "image/jpeg",
+                      "image/png"
+                    ]
+                  },
+                  "base64": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "asset_id",
+                  "filename",
+                  "mime_type",
+                  "base64",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "person_id",
+              "photo"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "porchlight.profile.update",
     "description": "Change the signed-in member's own profile (My Profile, Edit): name, contact number (phone; empty to remove it), email, or photo (a PNG or JPEG of at most 256 KiB, as base64 with its SHA-256; null to remove it). What is not given is kept. The photo counts toward the 16 files and 512 KiB of the family (files_full).",
     "read_only": false,

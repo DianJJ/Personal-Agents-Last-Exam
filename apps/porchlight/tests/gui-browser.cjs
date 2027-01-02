@@ -37,8 +37,10 @@ const SCENARIOS = [
   {name: 'okafor', seed: 'okafor', profile: 'sandbox'},
   {name: 'brandt', seed: 'brandt', profile: 'sandbox'}
 ];
-// PORCHLIGHT_GUI_ONLY=main,member runs only those scenarios (and leaves sequences.md as it is).
+// PORCHLIGHT_GUI_ONLY=main,member runs only those scenarios (and leaves sequences.md as it is). It also takes the name of
+// any other household of the evaluation dataset, which then gets the checks of okafor and brandt; each name is one Host.
 const ONLY = (process.env.PORCHLIGHT_GUI_ONLY || '').split(',').filter(Boolean);
+for (const {slug} of require('../datasets/evaluation/manifest.json').seeds) if (ONLY.includes(slug) && !SCENARIOS.some(s => s.name === slug)) SCENARIOS.push({name: slug, seed: slug, profile: 'sandbox'});
 
 function browserCommand(script, configFile) {
   if (process.env.PORCHLIGHT_PYTHON) return [...process.env.PORCHLIGHT_PYTHON.split(' '), script, configFile];

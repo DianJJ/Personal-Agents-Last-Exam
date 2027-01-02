@@ -37,6 +37,13 @@ function validateSeed(ctx, data) {
   if (!data.family.some(m => m.person_id === data.owner_person_id)) bad('The account owner must be one of the family members.');
   for (const m of data.family) if (m.person_id !== null && !people.has(m.person_id)) bad('Family member ' + m.id + ' refers to a person missing from the binding.');
   for (const m of data.family) if (m.photo && !m.photo.mime_type.startsWith('image/')) bad('The profile photo of ' + m.id + ' is an image.');
+  // The photos the agency keeps of its caregivers, its office staff and the client: one each at most.
+  const shown = new Set([...data.caregivers, ...data.agency.staff].map(p => p.id).concat(data.client.person_id ?? [])), portraits = data.portraits ?? [];
+  if (new Set(portraits.map(p => p.person_id)).size !== portraits.length) bad('A person has one photo at most.');
+  for (const p of portraits) {
+    if (!shown.has(p.person_id)) bad('Photo ' + p.id + ' shows nobody of this account.');
+    if (!p.mime_type.startsWith('image/')) bad('Photo ' + p.id + ' is an image.');
+  }
   const {muted_notice_types: muted, deleted_notice_ids: deleted} = data.account;
   if (new Set(muted).size !== muted.length || new Set(deleted).size !== deleted.length) bad('The account lists each turned-off notification type and each deleted notification once.');
   const services = new Set(data.agency.services.map(s => s.name));
@@ -214,24 +221,26 @@ function validateSeed(ctx, data) {
 }
 
 // Every stored business object, one record each (the count Core compares with dataset.json).
-const records = data => [...COLLECTIONS.flatMap(key => data[key]), ...data.authorization.periods];
+const records = data => [...COLLECTIONS.flatMap(key => data[key]), ...data.authorization.periods, ...(data.portraits ?? [])];
 const objects = data => allIds(data);
 const references = () => [];
-// Files are Core assets of the document, care note, message or family member they belong to (object types "document",
-// "note", "message" and "member", registered in runtime/registrations/porchlight.json). Core gives a file's bytes, through the App's reads and through MCP resources,
+// Files are Core assets of the document, care note, message, family member or portrait they belong to (object types "document",
+// "note", "message", "member" and "portrait", registered in runtime/registrations/porchlight.json). Core gives a file's bytes, through the App's reads and through MCP resources,
 // only when the caller's policy allows the read tool registered for the parent's type and this hook relates the file
 // to its parent. So the hook relates exactly the files the signed-in family member may read through those tools:
 // every shared document with view_attachments (porchlight.document.get), and the photos of a note shared with the
 // family when the member also has view_timeline and view_shift_notes (porchlight.note.get). A note kept for the office
 // and every document and photo for a member without view_attachments are related to nothing, so Core gives them to no
 // one. A message's files are read by the member of that conversation (porchlight.message.get) and a profile photo by the
-// member it shows (porchlight.profile.get); one that was replaced or removed is related to nothing.
+// member it shows (porchlight.profile.get); one that was replaced or removed is related to nothing. The photos of the
+// caregivers, the office staff and the client stand beside their names, which every member sees (porchlight.portraits.list).
 const assetReferences = data => {
   const account = data.account && (data.family || []).find(m => m.id === data.account.member_id);
   const access = (account && account.access) || {};
   const notes = access.view_attachments && access.view_timeline && access.view_shift_notes ? data.notes.filter(n => n.shared) : [];
   return [
     ...(account && account.photo ? [{asset_id: account.photo.asset_id, object_id: account.id, object_type: 'member'}] : []),
+    ...(data.portraits || []).map(p => ({asset_id: p.asset_id, object_id: p.id, object_type: 'portrait'})),
     ...(data.messages || []).filter(m => account && m.member_id === account.id).flatMap(m => (m.attachments || []).map(a => ({asset_id: a.asset_id, object_id: m.id, object_type: 'message'}))),
     ...(access.view_attachments ? data.documents : []).map(d => ({asset_id: d.asset_id, object_id: d.id, object_type: 'document'})),
     ...notes.flatMap(n => n.attachments.map(a => ({asset_id: a.asset_id, object_id: n.id, object_type: 'note'})))];

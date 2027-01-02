@@ -26,7 +26,13 @@
         "cancel_services": true
       },
       "invited_at": "2025-01-01T00:00:00-06:00",
-      "phone": "+1-555-0103"
+      "phone": "+1-555-0103",
+      "photo": {
+        "asset_id": "fm-1-photo",
+        "filename": "adaeze.jpg",
+        "mime_type": "image/jpeg",
+        "size_bytes": 4399
+      }
     },
     {
       "id": "fm-2",
@@ -68,7 +74,13 @@
         "cancel_services": false
       },
       "invited_at": "2025-09-02T14:52:00-05:00",
-      "phone": "+1-555-0107"
+      "phone": "+1-555-0107",
+      "photo": {
+        "asset_id": "fm-3-photo",
+        "filename": "ngozi-lindgren.jpg",
+        "mime_type": "image/jpeg",
+        "size_bytes": 3967
+      }
     }
   ],
   "client": {
@@ -59540,5 +59552,95 @@
     "message": 41,
     "dispute": 9,
     "authorization": 5
-  }
+  },
+  "portraits": [
+    {
+      "id": "pt-1",
+      "person_id": "cg-1",
+      "asset_id": "pt-1-photo",
+      "filename": "rosalind.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4305
+    },
+    {
+      "id": "pt-2",
+      "person_id": "cg-3",
+      "asset_id": "pt-2-photo",
+      "filename": "priya.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 3639
+    },
+    {
+      "id": "pt-3",
+      "person_id": "cg-4",
+      "asset_id": "pt-3-photo",
+      "filename": "marguerite.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 3913
+    },
+    {
+      "id": "pt-4",
+      "person_id": "cg-6",
+      "asset_id": "pt-4-photo",
+      "filename": "hana.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4644
+    },
+    {
+      "id": "pt-5",
+      "person_id": "cg-7",
+      "asset_id": "pt-5-photo",
+      "filename": "ignatius.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4666
+    },
+    {
+      "id": "pt-6",
+      "person_id": "cg-8",
+      "asset_id": "pt-6-photo",
+      "filename": "lucia.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4292
+    },
+    {
+      "id": "pt-7",
+      "person_id": "cg-10",
+      "asset_id": "pt-7-photo",
+      "filename": "tamsin.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4421
+    },
+    {
+      "id": "pt-8",
+      "person_id": "cg-12",
+      "asset_id": "pt-8-photo",
+      "filename": "noor.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4771
+    },
+    {
+      "id": "pt-9",
+      "person_id": "st-1",
+      "asset_id": "pt-9-photo",
+      "filename": "dana-whitcombe.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4671
+    },
+    {
+      "id": "pt-10",
+      "person_id": "st-2",
+      "asset_id": "pt-10-photo",
+      "filename": "oluwaseun-brandvold.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 3707
+    },
+    {
+      "id": "pt-11",
+      "person_id": "st-3",
+      "asset_id": "pt-11-photo",
+      "filename": "perpetua-halloran.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 4085
+    }
+  ]
 }

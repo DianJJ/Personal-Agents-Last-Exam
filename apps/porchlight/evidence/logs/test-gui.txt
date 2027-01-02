@@ -5,14 +5,15 @@ $ npm run test:gui
 > @pale/app-porchlight@1.0.0 test:gui
 > node tests/gui-browser.cjs
 
-host main: http://127.0.0.1:43205 (seed steady, sandbox)
-host viewonly: http://127.0.0.1:36361 (seed steady, scenario)
-host member: http://127.0.0.1:40761 (seed steady, sandbox, signed in as fm-2)
-host substitute: http://127.0.0.1:42159 (seed substitute, sandbox)
-host over: http://127.0.0.1:40023 (seed over-authorization, sandbox)
-host okafor: http://127.0.0.1:42083 (seed okafor, sandbox)
-host brandt: http://127.0.0.1:42695 (seed brandt, sandbox)
-browser: python3 <checkout>/apps/porchlight/tests/gui_browser.py <checkout>/.artifacts/porchlight-gui/browser-config-20261231020502.json
+host main: http://127.0.0.1:46561 (seed steady, sandbox)
+host viewonly: http://127.0.0.1:42659 (seed steady, scenario)
+host member: http://127.0.0.1:34405 (seed steady, sandbox, signed in as fm-2)
+host substitute: http://127.0.0.1:45955 (seed substitute, sandbox)
+host over: http://127.0.0.1:46123 (seed over-authorization, sandbox)
+host okafor: http://127.0.0.1:39871 (seed okafor, sandbox)
+host brandt: http://127.0.0.1:33133 (seed brandt, sandbox)
+browser: python3 <checkout>/apps/porchlight/tests/gui_browser.py <checkout>/.artifacts/porchlight-gui/browser-config-20270102130627.json
+PASS main: the portal opens on the log-in page with the member's email, and Log in opens it
 PASS main: signed in as the account owner, all nine access settings on
 PASS main: home is the Timeline
 PASS main: navigation has Timeline, Care Recipient Profile, Schedule, Staff, Shift Requests
@@ -31,7 +32,7 @@ PASS main: Switch lists the one agency of this sign-in, and Proceed to Switch is
 PASS main: View opens the Care Recipient Profile, and View My Profile a page with the member's own details and access
 PASS sequence "Notifications: delete one, turn a type off and on" step 3: The type is in turned_off_types and its switch is off, the others on
 PASS sequence "Notifications: delete one, turn a type off and on" step 4: No type is turned off
-PASS main: Logout closes the portal, also over a reload, and "Log in again" opens it
+PASS main: Logout closes the portal, also over a reload, and Log in opens it again
 PASS main: Activity Timeline has one entry per timeline.list entry
 PASS main: every completed service in the feed shows its care log
 PASS main: every service in the feed shows its address
@@ -151,6 +152,7 @@ PASS main: at 1280 wide no date, time or length is split across two lines on /re
 PASS main: at 1280 wide no date, time or length is split across two lines on /visits/v-6
 PASS main: at 1280 wide no date, time or length is split across two lines on /visits/v-16/change
 PASS main: at 1280 wide no date, time or length is split across two lines on /schedule/new
+PASS viewonly: the portal opens on the log-in page with the member's email, and Log in opens it
 PASS viewonly: scenario profile exposes read tools only
 PASS viewonly: banner says the session is view-only
 PASS viewonly: Request New Service disabled
@@ -162,6 +164,7 @@ PASS viewonly: messages stay unread and take no reaction
 PASS viewonly: Edit My Profile disabled
 PASS viewonly: the notifications have no choices that change anything
 PASS viewonly: state unchanged
+PASS member: the portal opens on the log-in page with the member's email, and Log in opens it
 PASS member: signed in as the second family member, with no access settings on
 PASS sequence "A family member whose access settings are all off" step 1: Home is the Schedule, the only page in the menu; no bell and no Request New Service
 PASS member: a requested service, which does not link anywhere for this member, says its state in words
@@ -171,6 +174,7 @@ PASS member: a completed service shows no care log without the Timeline access
 PASS member: no Withdraw on the family's requests without the access to make them
 PASS sequence "A family member whose access settings are all off" step 3: Each page says it is not shared with this member (the picture is Shift Requests)
 PASS member: Care Recipient Profile not shared
+PASS substitute: the portal opens on the log-in page with the member's email, and Log in opens it
 PASS substitute: a service waiting for a substitute lies ahead
 PASS substitute: its calendar entry reads "No Staff" in the colour of a service without staff, and names the state in its accessible name
 PASS substitute: each state of a calendar entry has its own colour, and its accessible name ends with the state in words
@@ -178,6 +182,7 @@ PASS substitute: Service Details shows the status
 PASS substitute: the substitute offers are among the notices
 PASS substitute: the notice of an offer says how to answer it and has View Service
 PASS substitute: View Service opens the service the offer is for
+PASS over: the portal opens on the log-in page with the member's email, and Log in opens it
 PASS over: agreed and not-agreed private pay and late fees shown, adding up to the amount due
 PASS sequence "Request New Service above the authorized hours" step 1: Refused: the week would be above its authorized hours; nothing sent
 PASS sequence "Request New Service above the authorized hours" step 2: Request sent with the private-pay agreement
@@ -185,6 +190,7 @@ PASS over: a scheduled service lies ahead for the clock check
 PASS over: account.get gives the advanced instant in the agency's offset
 PASS over: header shows the run's current time
 PASS over: a service under way can no longer be cancelled or changed, and pressing the buttons says why
+PASS okafor: the portal opens on the log-in page with the member's email, and Log in opens it
 PASS okafor: evaluation seed loaded, at its clock
 PASS okafor: navigation follows the signed-in member's access
 PASS okafor: the Timeline shows every entry and a care log for every completed service
@@ -197,6 +203,8 @@ PASS okafor: the entries of a day are in the order they start
 PASS okafor: no week of the calendar is tinted
 PASS okafor: week of Aug 31 2026: each charge row priced by its own hours, adding up to the amount due
 PASS okafor: Staff cards give Services Completed as caregivers.list does
+PASS okafor: each staff member with a photo is shown by it, the others by the icon
+PASS okafor: the office staff in Messaging are shown the same way
 PASS okafor: Shift Requests counts match changes.list and plan_changes.list
 PASS okafor service details: no internal IDs, null or undefined on the page
 PASS okafor: at 1280 wide no date, time or length is split across two lines on /timeline
@@ -211,12 +219,15 @@ PASS okafor: the notifications write times of day with AM or PM, as the pages do
 PASS okafor: the bell reminds of a coming service the family asked for
 PASS okafor: after its notice limit Request Change on a requested service says until when it could be changed
 PASS okafor: the Update Service form is closed after the notice limit
+PASS brandt: the portal opens on the log-in page with the member's email, and Log in opens it
 PASS brandt: evaluation seed loaded, at its clock
 PASS brandt: navigation follows the signed-in member's access
 PASS brandt: the Timeline shows every entry and a care log for every completed service
 PASS brandt: without access to attachments, no photo or document link and documents.list refuses
 PASS brandt: the calendar shows the services visits.list gives for the weeks shown
 PASS brandt: Staff cards give Services Completed as caregivers.list does
+PASS brandt: each staff member with a photo is shown by it, the others by the icon
+PASS brandt: the office staff in Messaging are shown the same way
 PASS brandt: Shift Requests counts match changes.list and plan_changes.list
 PASS brandt service details: no internal IDs, null or undefined on the page
 PASS brandt: at 1280 wide no date, time or length is split across two lines on /timeline
@@ -230,6 +241,6 @@ PASS brandt: at 1280 wide no date, time or length is split across two lines on /
 PASS signed-out: direct visit without the access link shows sign-in required
 PASS no picture shows null, undefined, NaN, an object or an invalid date
 PASS no console errors, page errors or unexpected failed requests
-217/217 checks passed; report <checkout>/.artifacts/porchlight-gui/browser-report.json
+228/228 checks passed; report <checkout>/.artifacts/porchlight-gui/browser-report.json
 [exit code 0]
 
